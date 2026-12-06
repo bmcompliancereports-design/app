@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme {
+  --color-red: #a9202c;
+  --color-red-deep: #8a1822;
+  --color-choc: #3c211a;
+  --color-choc-soft: #5a382d;
+  --color-cream: #f7f0e5;
+  --color-cream-deep: #efe4d3;
+  --color-pink: #e995aa;
+  --color-blue: #9bc6d9;
+  --color-green: #81925c;
+  --color-ink: #24140f;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --gutter: clamp(1.25rem, 3.2vw, 3rem);
+  --header-h: 4rem;
+  --banner-h: 2rem;
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.1vw, 1.125rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+/* Display type: Fraunces with optical sizing. */
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 420;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+.h-xl {
+  font-size: clamp(2.75rem, 6vw, 7rem);
+}
+.h-lg {
+  font-size: clamp(2.25rem, 4.4vw, 4.75rem);
+}
+.h-md {
+  font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+  line-height: 1.06;
+}
+.measure {
+  max-width: 65ch;
+}
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* 12-column editorial grid */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  padding-inline: var(--gutter);
+}
+
+/* Masked line reveals: each .line has an inner span that moves. */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.mask-line > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-dark :focus-visible,
+.on-red :focus-visible {
+  outline-color: var(--color-cream);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 0.2s var(--ease-out-soft),
+    color 0.2s var(--ease-out-soft),
+    transform 0.2s var(--ease-out-soft);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-red {
+  background: var(--color-red);
+  color: var(--color-cream);
+}
+.btn-red:hover {
+  background: var(--color-red-deep);
+}
+.btn-cream {
+  background: var(--color-cream);
+  color: var(--color-red);
+}
+.btn-cream:hover {
+  background: #fff;
+}
+.btn-line {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.btn-line:hover {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Form controls */
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+.field > span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.input {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  background: #fffdf9;
+  border: 1.5px solid color-mix(in oklab, var(--color-choc) 22%, transparent);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.input:focus {
+  border-color: var(--color-red);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-red) 18%, transparent);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--color-red);
+}
+
+/* Missing-asset slot: a build-state marker, intentionally not decorative. */
+.asset-slot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: clamp(0.9rem, 7%, 3rem);
+  background-color: #d9cfc2;
+  background-image: repeating-linear-gradient(135deg, rgb(60 33 26 / 0.07) 0 1px, transparent 1px 14px);
+  color: #3c211a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  outline: 1.5px dashed rgb(60 33 26 / 0.45);
+  outline-offset: -8px;
+  overflow: hidden;
+}
+.asset-slot[data-tone="dark"] {
+  background-color: #2b1813;
+  background-image: repeating-linear-gradient(135deg, rgb(247 240 229 / 0.06) 0 1px, transparent 1px 14px);
+  color: #e9dccb;
+  outline-color: rgb(247 240 229 / 0.4);
+}
+
+}
+
+/* Reduced motion: everything rests at its final, readable state. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Act One initial states (pre-hydration = first timeline frame) ---------- */
+.a1-cake { clip-path: inset(0% 0% 0% 100%); }
+.a1-m { clip-path: inset(100% 0% 0% 0%); }
+.a1-ptext [data-line] { transform: translateY(110%); }
+.a1-ptext { opacity: 0; visibility: hidden; }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .a1p-static { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a1d .a1-m, .a1d .a1-ptext { display: none; }
+  .a1p { height: auto !important; }
+  .a1p > div { position: relative !important; height: 100svh; top: 0 !important; }
+  .a1p-m1, .a1p-m2 { display: none; }
+  [data-line] { transform: none !important; }
+}
