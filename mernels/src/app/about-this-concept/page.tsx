@@ -53,7 +53,7 @@ export default function About() {
           {facts.map((f) => (
             <li key={f.id} className="max-w-3xl border-l-2 border-red/60 pl-4 text-choc">
               <p>{f.statement}</p>
-              <p className="mt-1 text-[0.8125rem] text-choc/65">
+              <p className="mt-1 text-[0.8125rem] text-choc/75">
                 Status: {f.status === "brief" ? "from the cited sources, re-check pending" : f.status}
                 {f.note ? ` · ${f.note}` : ""}
               </p>

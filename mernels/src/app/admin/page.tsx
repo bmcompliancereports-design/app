@@ -46,14 +46,14 @@ export default async function Orders({ searchParams }: { searchParams: Promise<R
             <tbody>
               {orders.map((o) => (
                 <tr key={o.ref} className="border-t border-choc/10 align-top">
-                  <td className="px-3 py-2.5 font-mono"><Link className="underline" href={`/track?ref=${o.ref}`}>{o.ref}</Link><div className="text-[0.75rem] text-choc/60">{o.created_at}</div></td>
+                  <td className="px-3 py-2.5 font-mono"><Link className="underline" href={`/track?ref=${o.ref}`}>{o.ref}</Link><div className="text-[0.75rem] text-choc/75">{o.created_at}</div></td>
                   <td className="px-3 py-2.5 tabular-nums">{o.pickup_date} {o.pickup_slot}</td>
                   <td className="px-3 py-2.5">{o.branch_name}</td>
-                  <td className="px-3 py-2.5">{o.customer_name}<div className="text-[0.75rem] text-choc/60">{o.phone}</div>{o.notes && <div className="mt-1 max-w-[24ch] text-[0.75rem] italic">{o.notes}</div>}</td>
+                  <td className="px-3 py-2.5">{o.customer_name}<div className="text-[0.75rem] text-choc/75">{o.phone}</div>{o.notes && <div className="mt-1 max-w-[24ch] text-[0.75rem] italic">{o.notes}</div>}</td>
                   <td className="px-3 py-2.5 text-right tabular-nums">{o.cakes}</td>
                   <td className="px-3 py-2.5 text-right tabular-nums">{peso(o.total_cents)}</td>
                   <td className="px-3 py-2.5">
-                    <ActionForm key={`${o.ref}-${o.status}`} action={updateOrderStatus} className="flex flex-wrap items-center gap-2" submit="Update">
+                    <ActionForm resetKey={`${o.ref}-${o.status}`} action={updateOrderStatus} className="flex flex-wrap items-center gap-2" submit="Update">
                       <input type="hidden" name="ref" value={o.ref} />
                       <label className="sr-only" htmlFor={`st-${o.ref}`}>Status for {o.ref}</label>
                       <select id={`st-${o.ref}`} name="status" defaultValue={o.status} className="input !min-h-9 !w-auto !py-1">

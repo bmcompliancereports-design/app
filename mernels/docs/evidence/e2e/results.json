@@ -1,0 +1,157 @@
+[
+  {
+    "name": "Quote rejects empty cart",
+    "pass": true,
+    "detail": "Your cart is empty."
+  },
+  {
+    "name": "Quote rejects unknown variant",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Quote prices on server (2 × 650 + 2 × 50 greeting = 1400)",
+    "pass": true,
+    "detail": "140000"
+  },
+  {
+    "name": "Availability rejects past dates",
+    "pass": true,
+    "detail": "The earliest pickup date is 2026-12-08."
+  },
+  {
+    "name": "Order rejects invalid name",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Shop lists products",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Shop search shows empty state",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Occasion filter narrows results",
+    "pass": true,
+    "detail": "1 result(s) for graduation"
+  },
+  {
+    "name": "Configurator total = 2 × 950 + 2 × 50",
+    "pass": true,
+    "detail": "₱2,000"
+  },
+  {
+    "name": "Greeting preview is labelled illustrative",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Add to cart confirms",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Cart total re-priced by server",
+    "pass": true,
+    "detail": "₱2,000"
+  },
+  {
+    "name": "Order saved with DEMO reference",
+    "pass": true,
+    "detail": "DEMO-YS38SF"
+  },
+  {
+    "name": "Confirmation states demonstration",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Cart cleared after order",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Capacity: fills window to its limit",
+    "pass": true,
+    "detail": "capacity 4"
+  },
+  {
+    "name": "Capacity: next order in full window rejected",
+    "pass": true,
+    "detail": "The 10:00 window is full. Choose another time."
+  },
+  {
+    "name": "Availability reports the window as full",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Tracking unknown reference shows error",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Inquiry validation error shown",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Inquiry saved with reference",
+    "pass": true,
+    "detail": "DEMO-INQ-V5ZCCW"
+  },
+  {
+    "name": "Dashboard rejects wrong passcode",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Dashboard lists the new order",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Dashboard select keeps the saved status",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Saved status persists after reload",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Status change visible on tracking page",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Price edit flows into server pricing",
+    "pass": true,
+    "detail": "70000"
+  },
+  {
+    "name": "Closing a branch blocks availability",
+    "pass": true,
+    "detail": "Los Baños is not taking pickup orders right now."
+  },
+  {
+    "name": "Inquiry reply visible to customer",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Reports render demo totals",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "No browser console errors during flow",
+    "pass": true,
+    "detail": ""
+  }
+]

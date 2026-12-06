@@ -35,7 +35,7 @@ export function Hometown() {
       });
       // The ridge draws while the landscape is already rising beneath it: no empty frame.
       tl.to(path, { strokeDashoffset: 0, duration: 0.3, ease: "power1.inOut" }, 0)
-        .fromTo(q(".ht-land"), { clipPath: "inset(62% 0% 0% 0%)" }, { clipPath: "inset(34% 0% 0% 0%)", duration: 0.3, ease: "none" }, 0)
+        .fromTo(q(".ht-land"), { clipPath: "inset(48% 0% 0% 0%)" }, { clipPath: "inset(30% 0% 0% 0%)", duration: 0.3, ease: "none" }, 0)
         .to(q(".ht-label"), { autoAlpha: 1, y: 0, duration: 0.1 }, 0.18)
         .to(q(".ht-land"), { clipPath: "inset(0% 0% 0% 0%)", duration: 0.3 }, 0.3)
         .fromTo(q(".ht-land-inner"), { scale: 1.14, yPercent: 4 }, { scale: 1, yPercent: 0, duration: 0.55, ease: "power1.out" }, 0)
@@ -67,14 +67,14 @@ export function Hometown() {
   });
 
   return (
-    <section ref={ref} aria-labelledby="ht-title" className="relative overflow-hidden bg-cream md:h-[calc(100svh-var(--header-h))]">
-      <div className="ht-stage relative h-[62svh] md:absolute md:inset-0 md:h-auto">
+    <section ref={ref} aria-labelledby="ht-title" className="relative overflow-hidden bg-cream lg:h-[calc(100svh-var(--header-h))]">
+      <div className="ht-stage relative h-[62svh] lg:absolute lg:inset-0 lg:h-auto">
         <div className="ht-land absolute inset-0">
           <div className="ht-land-inner absolute inset-0">
             <Photo id="makiling-landscape" sizes="100vw" tone="dark" />
           </div>
         </div>
-        <div className="ht-line pointer-events-none absolute inset-x-0 top-[14%] h-[30%] text-choc md:top-[10%] md:h-[34%]">
+        <div className="ht-line pointer-events-none absolute inset-x-0 top-[14%] h-[30%] text-choc lg:top-[10%] lg:h-[34%]">
           <svg viewBox={MAKILING_VIEWBOX} preserveAspectRatio="none" className="h-full w-full" aria-hidden="true" fill="none">
             <path className="ht-path" d={MAKILING_PATH} stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
           </svg>
@@ -82,7 +82,7 @@ export function Hometown() {
         </div>
       </div>
 
-      <div className="ht-panel on-dark relative z-10 bg-choc px-[var(--gutter)] py-10 text-cream md:absolute md:inset-y-0 md:left-0 md:flex md:w-[42%] md:flex-col md:justify-end md:pb-[8vh] md:pt-0">
+      <div className="ht-panel on-dark relative z-10 bg-choc px-[var(--gutter)] py-10 text-cream lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[42%] lg:flex-col lg:justify-end lg:pb-[8vh] lg:pt-0">
         <div className="ht-copy">
           <p className="eyebrow text-cream/70">Los Baños, Laguna</p>
           <MaskLines id="ht-title" lines={["A town at the foot", "of Mount Makiling."]} className="display h-lg mt-4" />
@@ -93,7 +93,7 @@ export function Hometown() {
         <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-cream/20 pt-6 text-[0.875rem]">
           {NOTES.map((n) => (
             <div key={n.k} className="ht-note">
-              <dt className="eyebrow text-cream/55">{n.k}</dt>
+              <dt className="eyebrow text-cream/70">{n.k}</dt>
               <dd className="mt-1 font-semibold">{n.v}</dd>
             </div>
           ))}

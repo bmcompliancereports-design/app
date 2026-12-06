@@ -35,7 +35,7 @@ export function Footer() {
             Sources and credits
           </Link>
         </div>
-        <p className="col-span-12 border-t border-cream/15 pt-6 text-[0.8125rem] text-cream/55">
+        <p className="col-span-12 border-t border-cream/15 pt-6 text-[0.8125rem] text-cream/70">
           14°10′ N 121°13′ E · Los Baños, Laguna · Concept by G. Studio, 2026
         </p>
       </div>

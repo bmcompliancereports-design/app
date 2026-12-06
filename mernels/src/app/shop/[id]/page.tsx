@@ -27,7 +27,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           <p className="eyebrow text-red">{p.category}</p>
           <h1 className="display h-lg mt-3 text-choc">{p.name}</h1>
           <p className="measure mt-4 text-choc/80">{p.description}</p>
-          <p className="mt-2 text-[0.875rem] text-choc/65">Good for: {p.occasions.map((o) => OCCASIONS[o] ?? o).join(", ")}</p>
+          <p className="mt-2 text-[0.875rem] text-choc/75">Good for: {p.occasions.map((o) => OCCASIONS[o] ?? o).join(", ")}</p>
         </div>
         <OrderDisclosure className="md:col-span-4 md:col-start-9" />
       </div>

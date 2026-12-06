@@ -5,7 +5,7 @@ function Table({ title, head, rows }: { title: string; head: string[]; rows: (st
   return (
     <section className="rounded-lg border border-choc/15 bg-white p-5">
       <h2 className="mb-3 font-bold">{title}</h2>
-      {rows.length === 0 ? <p className="text-[0.875rem] text-choc/60">No data yet.</p> : (
+      {rows.length === 0 ? <p className="text-[0.875rem] text-choc/75">No data yet.</p> : (
         <table className="w-full text-left text-[0.875rem]">
           <thead className="text-choc/70"><tr>{head.map((h, i) => <th key={h} className={`pb-2 ${i > 0 ? "text-right" : ""}`}>{h}</th>)}</tr></thead>
           <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-choc/10">{r.map((c, j) => <td key={j} className={`py-1.5 ${j > 0 ? "text-right tabular-nums" : ""}`}>{c}</td>)}</tr>)}</tbody>

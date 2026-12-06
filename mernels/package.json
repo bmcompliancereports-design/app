@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "capture": "node scripts/capture.mjs http://localhost:3000 docs/evidence/screens home",
+    "e2e": "node scripts/e2e.mjs http://localhost:3000 docs/evidence/e2e",
+    "docs": "node --experimental-strip-types --no-warnings scripts/docs.mts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",

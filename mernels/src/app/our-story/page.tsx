@@ -42,7 +42,7 @@ export default function OurStory() {
         <div className="grid-12 items-end gap-y-8">
           <h2 id="ch-name" className="sr-only">The name</h2>
           <p className="display col-span-12 text-[clamp(3.5rem,11vw,11rem)] leading-[0.9] md:col-span-8" aria-hidden="true">
-            Mer<span className="text-cream/45">le</span> + Nel<span className="text-cream/45">son</span>
+            Mer<span className="text-cream/70">le</span> + Nel<span className="text-cream/70">son</span>
           </p>
           <p data-rise className="col-span-12 max-w-[36ch] text-[1.125rem] text-cream/85 md:col-span-4">
             The name Mer-Nel&rsquo;s combines the names of its two founders.
@@ -151,7 +151,7 @@ export default function OurStory() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-[0.8125rem] text-choc/65">
+            <p className="mt-6 text-[0.8125rem] text-choc/80">
               Facts on this page come from the concept&rsquo;s fact register. Independent re-reading of each source is pending before any launch.
             </p>
           </div>

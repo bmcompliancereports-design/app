@@ -13,8 +13,8 @@ export default async function Branches() {
       </div>
       {branches.map((b) => (
         <section key={b.id} className="rounded-lg border border-choc/15 bg-white p-5">
-          <h2 className="mb-3 text-[1.125rem] font-bold">{b.name} <span className="font-normal text-choc/60">· {b.town}</span></h2>
-          <ActionForm key={JSON.stringify(b)} action={saveBranch} className="grid gap-4">
+          <h2 className="mb-3 text-[1.125rem] font-bold">{b.name} <span className="font-normal text-choc/75">· {b.town}</span></h2>
+          <ActionForm resetKey={JSON.stringify(b)} action={saveBranch} className="grid gap-4">
             <input type="hidden" name="id" value={b.id} />
             <div className="grid gap-3 md:grid-cols-4">
               <label className="flex items-center gap-2 text-[0.875rem]"><input type="checkbox" name="is_open" defaultChecked={b.is_open} />Taking pickup orders</label>

@@ -109,7 +109,7 @@ export function Checkout({ branches, minDate, maxDate }: { branches: BranchLite[
               <div className="mt-2 flex justify-between border-t border-choc/15 pt-3 text-[1.25rem] font-bold"><dt>Total at pickup (demo)</dt><dd className="tabular-nums">{peso(qs.quote.totalCents)}</dd></div>
             </dl>
           )}
-          <p className="mt-2 text-[0.8125rem] text-choc/60">Totals are calculated by the server from current prices.</p>
+          <p className="mt-2 text-[0.8125rem] text-choc/75">Totals are calculated by the server from current prices.</p>
         </div>
       </section>
 
@@ -138,7 +138,7 @@ export function Checkout({ branches, minDate, maxDate }: { branches: BranchLite[
         <button type="submit" className="btn btn-red w-full" disabled={submit.busy || qs.kind !== "ok" || tooMany}>
           {submit.busy ? "Saving demo order…" : "Place demo order"}
         </button>
-        <p className="text-[0.8125rem] text-choc/65">No payment is collected and nothing is sent to Mer-Nel’s.</p>
+        <p className="text-[0.8125rem] text-choc/75">No payment is collected and nothing is sent to Mer-Nel’s.</p>
       </form>
     </div>
   );

@@ -11,16 +11,19 @@ export function ActionForm({
   children,
   className = "",
   submit = "Save",
+  resetKey,
 }: {
   action: (s: ActionState, fd: FormData) => Promise<ActionState>;
   children: React.ReactNode;
   className?: string;
   submit?: string;
+  /** Changes when saved data changes, so fields remount with the new values while the status message stays. */
+  resetKey?: string;
 }) {
   const [state, formAction] = useActionState(action, null);
   return (
     <form action={formAction} className={className}>
-      {children}
+      <div key={resetKey} className="contents">{children}</div>
       <div className="flex flex-wrap items-center gap-3">
         <Submit label={submit} />
         <span aria-live="polite" className={`text-[0.8125rem] font-semibold ${state?.error ? "text-red" : "text-green"}`}>

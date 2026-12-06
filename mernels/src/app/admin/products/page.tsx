@@ -38,13 +38,13 @@ export default async function Products() {
         <section key={p.id} className="grid gap-6 rounded-lg border border-choc/15 bg-white p-5 lg:grid-cols-2">
           <div>
             <h2 className="mb-3 text-[1.125rem] font-bold">{p.name} {!p.active && <span className="text-[0.75rem] text-red">(hidden)</span>}</h2>
-            <ActionForm key={JSON.stringify(p)} action={saveProduct} className="grid gap-4"><ProductFields p={p} /></ActionForm>
+            <ActionForm resetKey={JSON.stringify(p)} action={saveProduct} className="grid gap-4"><ProductFields p={p} /></ActionForm>
           </div>
           <div>
             <h3 className="mb-3 text-[0.9375rem] font-bold">Sizes and prices (₱)</h3>
             <div className="grid gap-3">
               {p.variants.map((v) => (
-                <ActionForm key={`${v.id}-${v.label}-${v.price_cents}-${v.active}`} action={saveVariant} className="flex flex-wrap items-end gap-2 border-b border-choc/10 pb-3" submit="Save size">
+                <ActionForm key={v.id} resetKey={`${v.id}-${v.label}-${v.price_cents}-${v.active}`} action={saveVariant} className="flex flex-wrap items-end gap-2 border-b border-choc/10 pb-3" submit="Save size">
                   <input type="hidden" name="product_id" value={p.id} />
                   <input type="hidden" name="id" value={v.id} />
                   <label className="field flex-1"><span>Label</span><input name="label" className="input !min-h-9 !py-1" defaultValue={v.label} required /></label>
@@ -52,7 +52,7 @@ export default async function Products() {
                   <label className="flex items-center gap-1.5 pb-2 text-[0.8125rem]"><input type="checkbox" name="active" defaultChecked={v.active} />Active</label>
                 </ActionForm>
               ))}
-              <ActionForm key={`new-${p.variants.length}`} action={saveVariant} className="flex flex-wrap items-end gap-2" submit="Add size">
+              <ActionForm resetKey={`new-${p.variants.length}`} action={saveVariant} className="flex flex-wrap items-end gap-2" submit="Add size">
                 <input type="hidden" name="product_id" value={p.id} />
                 <label className="field flex-1"><span>New size label</span><input name="label" className="input !min-h-9 !py-1" required /></label>
                 <label className="field w-28"><span>Price</span><input name="price" type="number" step="0.01" min="0" className="input !min-h-9 !py-1" required /></label>

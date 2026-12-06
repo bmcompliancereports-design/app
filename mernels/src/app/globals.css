@@ -224,7 +224,7 @@ body {
 .a1-m { clip-path: inset(100% 0% 0% 0%); }
 .a1-ptext [data-line] { transform: translateY(110%); }
 .a1-ptext { opacity: 0; visibility: hidden; }
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .a1p-static { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

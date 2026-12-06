@@ -46,10 +46,10 @@ export function Collection({ items }: { items: CollectionItem[] }) {
 
   return (
     <section ref={ref} id="collection" aria-labelledby="cl-title" className="relative bg-cream">
-      <div className="cl-curtain on-red bg-red pb-24 pt-24 text-cream md:pb-36 md:pt-32">
+      <div className="cl-curtain on-red overflow-hidden bg-red pb-24 pt-24 text-cream md:pb-36 md:pt-32">
         <div className="grid-12">
           <div className="col-span-12 md:col-span-6">
-            <p className="eyebrow text-cream/75">The collection</p>
+            <p className="eyebrow text-cream/90">The collection</p>
             <h2 id="cl-title" className="display h-lg mt-4">Chocolate cakes, in three forms.</h2>
           </div>
         </div>
@@ -67,10 +67,10 @@ export function Collection({ items }: { items: CollectionItem[] }) {
                   </div>
                 </div>
                 <div className={`cl-text col-span-12 md:col-span-4 ${flip ? "md:order-1 md:col-start-1 md:row-start-1" : ""}`}>
-                  <p className="eyebrow text-cream/70">{String(i + 1).padStart(2, "0")} · {p.name}</p>
+                  <p className="eyebrow text-cream/90">{String(i + 1).padStart(2, "0")} · {p.name}</p>
                   <MaskLines as="h3" lines={e.lines} className="display h-md mt-3" />
-                  <p className="mt-4 max-w-[36ch] text-cream/80">{e.body}</p>
-                  <p className="mt-4 text-[0.875rem] text-cream/70">From {peso(p.fromCents)} <span className="opacity-80">(demo price)</span></p>
+                  <p className="mt-4 max-w-[36ch] text-cream/95">{e.body}</p>
+                  <p className="mt-4 text-[0.875rem] text-cream/90">From {peso(p.fromCents)} <span>(demo price)</span></p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a href={`/?product=${p.id}#configure`} data-pick={p.id} className="btn btn-cream">Choose this cake</a>
                     <Link href={`/shop/${p.id}`} className="btn btn-line text-cream">Details</Link>

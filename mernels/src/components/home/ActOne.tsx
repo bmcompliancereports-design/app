@@ -22,7 +22,7 @@ export function ActOne() {
       gsap.set(q(".a1-cake"), { clipPath: "inset(0% 0% 0% 100%)" });
       gsap.set(q(".a1-m"), { clipPath: "inset(100% 0% 0% 0%)" });
       gsap.set(q(".a1-m img, .a1-m .asset-slot"), { scale: 1.15 });
-      gsap.set(q(".a1-ptext [data-line]"), { yPercent: 110 });
+      gsap.set(q(".a1-ptext [data-line]"), { y: 0, yPercent: 110 });
       gsap.set(q(".a1-ptext"), { x: 48, autoAlpha: 0 });
       gsap.set(q(".a1-cake-inner"), { transformOrigin: "50% 50%" });
 
@@ -96,15 +96,15 @@ export function ActOne() {
       {/* ---------- Desktop stage ---------- */}
       <section
         aria-labelledby="a1-title"
-        className="a1d on-red relative hidden h-[calc(100svh-var(--header-h))] min-h-[600px] overflow-hidden bg-red text-cream md:block"
+        className="a1d on-red relative hidden h-[calc(100svh-var(--header-h))] min-h-[600px] overflow-hidden bg-red text-cream lg:block"
       >
         <div className="a1-frame absolute z-10 overflow-hidden" style={{ top: "6%", bottom: "6%", left: "43%", right: "11.25%" }}>
           <div className="a1-hero-inner absolute inset-0">
-            <Photo id="hero-box-cake" sizes="(min-width: 768px) 100vw" priority tone="dark" />
+            <Photo id="hero-box-cake" sizes="(min-width: 1024px) 100vw" priority tone="dark" />
           </div>
           <div className="a1-cake absolute inset-0">
             <div className="a1-cake-inner absolute inset-0">
-              <Photo id="cake-full" sizes="(min-width: 768px) 100vw" tone="dark" />
+              <Photo id="cake-full" sizes="(min-width: 1024px) 100vw" tone="dark" />
             </div>
           </div>
         </div>
@@ -115,8 +115,8 @@ export function ActOne() {
         </div>
 
         <div className="a1-meta absolute left-[var(--gutter)] top-[8%] z-20 max-w-[30%]">
-          <p className="eyebrow text-cream/85">Los Baños, Laguna · Since January 1996</p>
-          <p className="mt-2 text-[0.9375rem] text-cream/80">30th year of chocolate cakes for birthdays, graduations and pasalubong.</p>
+          <p className="eyebrow text-cream/95">Los Baños, Laguna · Since January 1996</p>
+          <p className="mt-2 text-[0.9375rem] text-cream/95">30th year of chocolate cakes for birthdays, graduations and pasalubong.</p>
         </div>
 
         <div className="a1-text absolute bottom-[7%] left-[var(--gutter)] z-20 w-[50%]">
@@ -128,13 +128,13 @@ export function ActOne() {
         </div>
 
         {/* Portrait state (revealed by the timeline) */}
-        <div className="a1-m a1-m1 absolute z-20 overflow-hidden" style={{ top: "7%", right: "var(--gutter)", width: "22%", aspectRatio: "4 / 5" }}>
+        <div className="a1-m a1-m1 absolute z-20 overflow-hidden" style={{ top: "7%", right: "var(--gutter)", width: "19%", aspectRatio: "4 / 5" }}>
           <Photo id="macro-frosting" sizes="22vw" compact />
         </div>
-        <div className="a1-m a1-m2 absolute z-30 overflow-hidden shadow-[0_18px_40px_rgb(36_20_15/0.25)]" style={{ top: "36%", right: "calc(var(--gutter) + 16%)", width: "15%", aspectRatio: "4 / 5" }}>
+        <div className="a1-m a1-m2 absolute z-30 overflow-hidden shadow-[0_18px_40px_rgb(36_20_15/0.25)]" style={{ top: "22%", right: "calc(var(--gutter) + 15%)", width: "12.5%", aspectRatio: "4 / 5" }}>
           <Photo id="macro-icing-flower" sizes="15vw" compact />
         </div>
-        <div className="a1-ptext absolute bottom-[8%] right-[var(--gutter)] z-20 w-[38%] text-choc">
+        <div className="a1-ptext absolute bottom-[7%] right-[var(--gutter)] z-20 w-[40%] text-choc">
           <p className="eyebrow mb-4 text-red">The cake</p>
           <MaskLines lines={PORTRAIT} className="display h-md" />
           <p className="mt-5 max-w-[42ch] text-[0.9375rem] text-choc/80">
@@ -144,14 +144,14 @@ export function ActOne() {
       </section>
 
       {/* ---------- Mobile opening ---------- */}
-      <section aria-labelledby="a1m-title" className="a1m-hero on-red bg-red pb-10 pt-3 text-cream md:hidden">
+      <section aria-labelledby="a1m-title" className="a1m-hero on-red bg-red pb-10 pt-3 text-cream lg:hidden">
         <div className="a1m-frame relative h-[50svh] min-h-[320px] overflow-hidden">
           <div className="a1m-frame-inner absolute inset-0">
             <Photo id="hero-box-cake" sizes="100vw" priority tone="dark" position="50% 40%" />
           </div>
         </div>
         <div className="a1m-copy px-[var(--gutter)] pt-6">
-          <p className="eyebrow text-cream/85">Los Baños, Laguna · Since 1996</p>
+          <p className="eyebrow text-cream/95">Los Baños, Laguna · Since 1996</p>
           <MaskLines as="h1" id="a1m-title" lines={HEADLINE} className="display mt-3 text-[2.75rem]" />
           <div className="mt-6 flex gap-3">
             <Link href="/shop" className="btn btn-cream">Order for pickup</Link>
@@ -163,25 +163,25 @@ export function ActOne() {
       {/* ---------- Mobile portrait (also the reduced-motion desktop portrait) ---------- */}
       <section aria-labelledby="a1p-title" className="a1p a1p-static relative h-[210svh] bg-cream">
         <div className="sticky top-[var(--header-h)] h-[calc(100svh-var(--header-h))] overflow-hidden">
-          <div className="relative mx-auto h-full max-w-[1440px] md:grid md:grid-cols-12 md:gap-6 md:px-[var(--gutter)] md:py-[6vh]">
-            <div className="a1p-cake relative h-[58%] overflow-hidden md:col-span-7 md:h-full">
+          <div className="relative mx-auto h-full max-w-[1440px] lg:grid lg:grid-cols-12 lg:gap-6 lg:px-[var(--gutter)] lg:py-[6vh]">
+            <div className="a1p-cake relative h-[58%] overflow-hidden lg:col-span-7 lg:h-full">
               <div className="a1p-cake-inner absolute inset-0">
-                <Photo id="cake-full" sizes="(min-width: 768px) 58vw, 100vw" />
+                <Photo id="cake-full" sizes="(min-width: 1024px) 58vw, 100vw" />
               </div>
-              <div className="a1p-m1 absolute bottom-0 right-0 h-[46%] w-[56%] overflow-hidden border-l-4 border-t-4 border-cream md:hidden">
+              <div className="a1p-m1 absolute bottom-0 right-0 h-[46%] w-[56%] overflow-hidden border-l-4 border-t-4 border-cream lg:hidden">
                 <Photo id="macro-frosting" sizes="56vw" compact />
               </div>
-              <div className="a1p-m2 absolute bottom-0 left-0 h-[34%] w-[40%] overflow-hidden border-r-4 border-t-4 border-cream md:hidden">
+              <div className="a1p-m2 absolute bottom-0 left-0 h-[34%] w-[40%] overflow-hidden border-r-4 border-t-4 border-cream lg:hidden">
                 <Photo id="macro-icing-flower" sizes="40vw" compact />
               </div>
             </div>
-            <div className="a1p-text px-[var(--gutter)] pt-6 text-choc md:col-span-5 md:flex md:flex-col md:justify-end md:px-0">
-              <div className="mb-6 hidden gap-4 md:grid md:grid-cols-2">
+            <div className="a1p-text px-[var(--gutter)] pt-6 text-choc lg:col-span-5 lg:flex lg:flex-col lg:justify-end lg:px-0">
+              <div className="mb-6 hidden gap-4 lg:grid lg:grid-cols-2">
                 <div className="relative aspect-[4/5] overflow-hidden"><Photo id="macro-frosting" sizes="20vw" compact /></div>
                 <div className="relative aspect-[4/5] overflow-hidden"><Photo id="macro-icing-flower" sizes="20vw" compact /></div>
               </div>
               <p className="eyebrow mb-3 text-red">The cake</p>
-              <MaskLines id="a1p-title" lines={PORTRAIT} className="display text-[2rem] leading-[1.05] md:h-md" />
+              <MaskLines id="a1p-title" lines={PORTRAIT} className="display text-[2rem] leading-[1.05] lg:h-md" />
             </div>
           </div>
         </div>

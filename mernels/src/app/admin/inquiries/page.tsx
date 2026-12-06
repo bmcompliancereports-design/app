@@ -23,11 +23,11 @@ export default async function Inquiries({ searchParams }: { searchParams: Promis
       {items.map((i) => (
         <article key={i.ref} className="grid gap-4 rounded-lg border border-choc/15 bg-white p-5 lg:grid-cols-[1fr_360px]">
           <div>
-            <p className="text-[0.8125rem] text-choc/60"><span className="font-mono">{i.ref}</span> · {i.created_at} · {TOPIC[i.topic] ?? i.topic}{i.branch_id ? ` · ${i.branch_id}` : ""}</p>
+            <p className="text-[0.8125rem] text-choc/75"><span className="font-mono">{i.ref}</span> · {i.created_at} · {TOPIC[i.topic] ?? i.topic}{i.branch_id ? ` · ${i.branch_id}` : ""}</p>
             <p className="mt-1 font-bold">{i.name} <span className="font-normal text-choc/70">· {i.contact}</span></p>
             <p className="mt-2 whitespace-pre-wrap text-[0.9375rem]">{i.message}</p>
           </div>
-          <ActionForm key={`${i.status}-${i.reply_note}`} action={updateInquiry} className="grid gap-2">
+          <ActionForm resetKey={`${i.status}-${i.reply_note}`} action={updateInquiry} className="grid gap-2">
             <input type="hidden" name="ref" value={i.ref} />
             <label className="field"><span>Status</span>
               <select name="status" defaultValue={i.status} className="input !min-h-9 !py-1">

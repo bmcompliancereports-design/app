@@ -11,9 +11,23 @@ if (typeof window !== "undefined") {
 
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+/** One debounced global refresh after fonts and images settle, shared by every scene. */
+let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+let settleHooked = false;
+function scheduleRefresh() {
+  clearTimeout(refreshTimer);
+  refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 120);
+}
+function hookSettle() {
+  if (settleHooked || typeof window === "undefined") return;
+  settleHooked = true;
+  document.fonts?.ready.then(scheduleRefresh);
+  if (document.readyState !== "complete") window.addEventListener("load", scheduleRefresh, { once: true });
+}
+
 export const MQ = {
-  desktop: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-  mobile: "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+  desktop: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+  mobile: "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
   reduce: "(prefers-reduced-motion: reduce)",
 } as const;
 
@@ -39,14 +53,8 @@ export function useScene<T extends HTMLElement>(
       });
     }, root);
     // Fonts and images change layout; recalc pin positions once they settle.
-    const refresh = () => ScrollTrigger.refresh();
-    document.fonts?.ready.then(refresh);
-    window.addEventListener("load", refresh);
-    return () => {
-      window.removeEventListener("load", refresh);
-      ctx.revert();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    hookSettle();
+    return () => ctx.revert();
   }, []);
   return ref;
 }

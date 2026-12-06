@@ -42,7 +42,7 @@ export default async function Track({ searchParams }: { searchParams: Promise<Re
           <h2 className="display text-[1.75rem]">Inquiry {inquiry.ref}</h2>
           <p className="mt-2">Status: <strong>{inquiry.status === "new" ? "Received" : inquiry.status === "replied" ? "Replied" : "Closed"}</strong> · sent {inquiry.created_at}</p>
           {inquiry.reply_note && <p className="mt-3 rounded bg-cream-deep p-3">{inquiry.reply_note}</p>}
-          <p className="mt-4 text-[0.875rem] text-choc/65">Demonstration inquiry. It was not sent to Mer-Nel’s.</p>
+          <p className="mt-4 text-[0.875rem] text-choc/75">Demonstration inquiry. It was not sent to Mer-Nel’s.</p>
         </section>
       )}
 
@@ -69,7 +69,7 @@ export default async function Track({ searchParams }: { searchParams: Promise<Re
                     <li key={s} className={`flex items-center gap-3 ${done ? "text-choc" : "text-choc/40"}`} aria-current={s === order.status ? "step" : undefined}>
                       <IcingFlower className={`h-7 w-7 ${done ? "text-red" : ""}`} />
                       <span className="font-semibold">{STATUS_LABEL[s]}</span>
-                      {ev && <span className="ml-auto text-[0.8125rem] text-choc/60">{ev.at}</span>}
+                      {ev && <span className="ml-auto text-[0.8125rem] text-choc/75">{ev.at}</span>}
                     </li>
                   );
                 })}

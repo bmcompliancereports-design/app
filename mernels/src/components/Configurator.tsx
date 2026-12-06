@@ -196,7 +196,7 @@ export function Configurator({
               onChange={(e) => setGreeting(e.target.value.replace(/[<>]/g, ""))}
               aria-describedby="greet-count"
             />
-            <small id="greet-count" className="text-[0.8125rem] text-choc/60">{greeting.length}/{GREETING_MAX} characters</small>
+            <small id="greet-count" className="text-[0.8125rem] text-choc/75">{greeting.length}/{GREETING_MAX} characters</small>
           </label>
         )}
 
@@ -209,9 +209,9 @@ export function Configurator({
               ))}
             </select>
           </label>
-          <dl className="ml-auto text-right text-[0.875rem] text-choc/75">
-            <div>{peso(variant.priceCents)} × {qty} = {peso(totals.base)}</div>
-            {totals.g > 0 && <div>Greeting: {peso(totals.g)}</div>}
+          <dl className="ml-auto text-right text-[0.875rem] text-choc/80">
+            <div><dt className="sr-only">Cakes</dt><dd>{peso(variant.priceCents)} × {qty} = {peso(totals.base)}</dd></div>
+            {totals.g > 0 && <div><dt className="inline">Greeting: </dt><dd className="inline">{peso(totals.g)}</dd></div>}
             <div className="display mt-1 text-[1.75rem] text-choc" aria-live="polite">
               <dt className="sr-only">Total</dt>
               <dd>{peso(totals.total)}</dd>
@@ -227,7 +227,7 @@ export function Configurator({
               <Link href="/cart" className="font-bold underline underline-offset-4">View cart</Link>
             </p>
           )}
-          <p className="text-[0.8125rem] text-choc/65">Demonstration prices. Totals are re-checked by the server at checkout. No payment is taken.</p>
+          <p className="text-[0.8125rem] text-choc/75">Demonstration prices. Totals are re-checked by the server at checkout. No payment is taken.</p>
         </div>
       </form>
     </div>

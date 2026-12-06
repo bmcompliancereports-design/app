@@ -76,7 +76,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<Rec
                   <h2 className="display text-[1.5rem] text-choc group-hover:underline group-hover:underline-offset-4">{p.name}</h2>
                   <p className="shrink-0 text-choc/80">from {peso(Math.min(...p.variants.map((v) => v.price_cents)))}</p>
                 </div>
-                <p className="mt-1 text-[0.875rem] text-choc/65">
+                <p className="mt-1 text-[0.875rem] text-choc/75">
                   {p.category} · {p.occasions.map((o) => OCCASIONS[o] ?? o).join(", ")}
                 </p>
               </Link>

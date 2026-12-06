@@ -55,11 +55,12 @@ export const assets: Asset[] = [
   {
     id: "box-closed",
     subject: "Closed red Mer-Nel's cake box, straight-on, edges visible",
-    requirement: "Packaging proportions readable. Drives the red-box aperture mask.",
+    requirement:
+      "Packaging proportions readable. Used to calibrate the aperture's proportions, and as a separate layer if hero-box-cake cannot show box and cake together.",
     aspect: [4, 5],
     focal: "50% 50%",
-    critical: true,
-    usedIn: ["Opening aperture"],
+    critical: false,
+    usedIn: ["Aperture proportion reference", "Optional opening layer"],
     rights: "unsourced",
     candidateSource: "Commission on site, or official page with permission",
     alt: "The closed red Mer-Nel's cake box",

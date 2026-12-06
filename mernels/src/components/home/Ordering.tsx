@@ -110,14 +110,14 @@ export function ClosingAct() {
       .from(q(".cs-cta"), { y: 20, autoAlpha: 0, duration: 0.3 }, 0.7);
   });
   return (
-    <section ref={ref} aria-labelledby="cs-title" className="on-red relative h-[115svh] overflow-hidden bg-red text-cream md:h-[130svh]">
+    <section ref={ref} aria-labelledby="cs-title" className="on-red relative h-[115svh] overflow-hidden bg-red text-cream lg:h-[130svh]">
       <div className="sticky top-[var(--header-h)] h-[calc(100svh-var(--header-h))] overflow-hidden">
         <div className="cs-frame absolute inset-0">
           <div className="cs-inner absolute inset-0">
             <Photo id="hero-box-cake" sizes="100vw" tone="dark" />
           </div>
         </div>
-        <div className="cs-copy absolute bottom-[8%] left-[var(--gutter)] z-10 w-[88%] md:bottom-[10%] md:w-[40%]">
+        <div className="cs-copy absolute bottom-[8%] left-[var(--gutter)] z-10 w-[88%] lg:bottom-[10%] lg:w-[40%]">
           <MaskLines id="cs-title" lines={["Take a Mer-Nel’s cake", "home from Los Baños."]} className="display h-lg" />
           <div className="cs-cta mt-7 flex flex-wrap gap-3">
             <Link href="/shop" className="btn btn-cream">Order for pickup</Link>

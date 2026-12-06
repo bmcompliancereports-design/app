@@ -132,6 +132,9 @@ await row.locator("select").selectOption("ready");
 await row.locator('button:has-text("Update")').click();
 await row.locator(`text=Saved ${ref}.`).waitFor();
 await page.screenshot({ path: `${out}/04-dashboard-orders.png`, fullPage: true });
+check("Dashboard select keeps the saved status", (await row.locator("select").inputValue()) === "ready");
+await page.reload({ waitUntil: "networkidle" });
+check("Saved status persists after reload", (await page.locator("tr", { hasText: ref }).locator("select").inputValue()) === "ready");
 await page.goto(base + `/track?ref=${ref}`, { waitUntil: "networkidle" });
 check("Status change visible on tracking page", (await page.locator('[aria-current="step"]').textContent())?.includes("Ready for pickup"));
 
