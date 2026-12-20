@@ -1,14 +1,27 @@
 {
   "extraKnownMarketplaces": {
     "21st": {
-      "source": { "source": "github", "repo": "21st-dev/claude-code-plugin" }
+      "source": {
+        "source": "github",
+        "repo": "21st-dev/claude-code-plugin"
+      }
     },
     "animate": {
-      "source": { "source": "github", "repo": "cth9191/animate" }
+      "source": {
+        "source": "github",
+        "repo": "cth9191/animate"
+      }
+    },
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
     }
   },
   "enabledPlugins": {
     "21st@21st": true,
-    "animate@animate": true
+    "animate@animate": true,
+    "example-skills@anthropic-agent-skills": true
   }
 }
