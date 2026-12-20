@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "21st": {
+      "source": { "source": "github", "repo": "21st-dev/claude-code-plugin" }
+    },
+    "animate": {
+      "source": { "source": "github", "repo": "cth9191/animate" }
+    }
+  },
+  "enabledPlugins": {
+    "21st@21st": true,
+    "animate@animate": true
+  }
+}
