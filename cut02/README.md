@@ -2,8 +2,7 @@
 
 **Status: review cut, not a release master.** Bons's new VO recording is not in the package, so
 this is the timing preview the brief asks for: phrase captions on estimated VO timing, picture
-locked to that timing, SFX and room tone. **No music yet**: the music host is blocked in this
-session. **No VO.** Three heroes are labelled placeholders. Cut 01 is untouched.
+locked to that timing, music, SFX and room tone. **No VO.** Three heroes are labelled placeholders. Cut 01 is untouched.
 
 ## Files
 | File | What |
@@ -48,8 +47,16 @@ Needed to turn this into the release master:
 3. **Ang Saligan / Ang Lunduyan pages** and the **Timbangan ng Katarungan flowchart**, to replace the typeset fallback at 32.7–37.4.
 4. **A sharp founder portrait.** The current ones come from 720p reel frames.
 5. **The 28EA0C91… reference reel** (not in the package; the stacked-panel move was not borrowed).
-6. **Music:** allow `assets.mixkit.co` in this environment, or send a licensed track.
 
 Cardboard could not be used: the plan has no credits left (create_project and list_projects both refused).
 The HyperFrames CLI refused to start (its plugin manifest has no release version), so the film was built
 with the same render principle (a deterministic `seek(t)` page rendered frame by frame).
+
+## Sound (measured on the encoded MP4)
+- Music: Mixkit #419 "Pilates and Yoga" (Arulo). Its low tone (spectral centroid ~750 Hz) leaves room for consonants. Dips 8 dB from "may kulang kang dala" (47.2) through the breath (55.6), then returns by 57.0. Hard cut at 96.8.
+- Integrated −16.3 LUFS, true peak −4.8 dBFS (stereo and mono). The 96.85–97.15 black is digital silence (−91 dB). The hit at 97.2 peaks at −6 dB.
+- Licence: mixkit.co still lists the "Stock Music Free License", but the terms load by script and could not be read here. Open https://mixkit.co/license/#musicFree and confirm before publishing. Credits are in `CREDITS.txt`.
+- Re-mix to −16 LUFS once the VO is in: VO first, SFX next, music ducked 8–12 dB under the voice.
+
+## Headphone checks
+00:00.30 opening tap · 00:15.20 paint-to-paper cut · 00:54.40–00:55.60 day-off pause · 01:31.20 callback stop · 01:37.20 final impact
