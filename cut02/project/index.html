@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>G. Studio — Backwards — Cut 02 (timing preview)</title>
+<style>
+@font-face{font-family:Fraunces;src:url(assets/fonts/fraunces-latin-opsz-normal.woff2) format('woff2');font-weight:100 900;font-style:normal}
+@font-face{font-family:Fraunces;src:url(assets/fonts/fraunces-latin-opsz-italic.woff2) format('woff2');font-weight:100 900;font-style:italic}
+@font-face{font-family:InterL;src:url(assets/fonts/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:InterL;src:url(assets/fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:InterL;src:url(assets/fonts/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:JBM;src:url(assets/fonts/JetBrainsMono-Regular.ttf);font-weight:400}
+@font-face{font-family:JBM;src:url(assets/fonts/JetBrainsMono-Medium.ttf);font-weight:500}
+:root{--ivory:#F0EBE5;--paper:#EFE6D8;--ink:#1E1D1B;--maroon:#7A1F24;--muted:#6B655E}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#111;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--ivory);transform-origin:0 0}
+.layer{position:absolute;inset:0;display:none;overflow:hidden}
+.abs{position:absolute;left:0;top:0;transform-origin:0 0}
+img{display:block}
+.mono{font-family:JBM,monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.serif{font-family:Fraunces,serif}
+.sans{font-family:InterL,sans-serif}
+.frame{position:absolute;overflow:hidden}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 80px}
+.ph .tag{font-size:22px;opacity:.75;margin-bottom:28px}
+.ph .name{font-size:86px;line-height:1.02;font-style:italic;font-weight:400}
+.ph .need{font-size:24px;margin-top:30px;opacity:.6}
+#cap{position:absolute;left:80px;right:80px;top:1330px;height:240px;display:flex;align-items:flex-start;justify-content:center;text-align:center;font-family:InterL,sans-serif;font-weight:500;font-size:44px;line-height:1.24;color:var(--ink);white-space:pre-line;pointer-events:none}
+#cap.light{color:#F4EFE8}
+#stamp{position:absolute;left:44px;top:44px;font-size:19px;color:#fff;mix-blend-mode:difference;opacity:.55}
+.rule{position:absolute;height:2px;background:var(--maroon)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- A / T2 / U : GABAY card camera (hook, callback, retrace) -->
+  <div class="layer" id="L_gabay">
+    <div class="abs" id="gab_cam">
+      <img src="assets/img/gabay-card.jpg" style="width:984px;height:460px;position:absolute;left:0;top:0;border-radius:6px;box-shadow:0 30px 60px rgba(30,29,27,.10)">
+      <img id="gab_phone" src="assets/img/gabay-phone.jpg" style="width:126px;height:254px;position:absolute;left:742px;top:138px">
+      <div id="gab_tap" style="position:absolute;left:805px;top:314px;width:0;height:0">
+        <div id="gab_ring" style="position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;border:1.2px solid var(--maroon);opacity:0"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B / P : portrait (red) -->
+  <div class="layer" id="L_red">
+    <div class="frame" id="red_frame"><img id="red_img" class="abs" src="assets/img/bons-red-crop.jpg" style="width:1080px;height:1140px"></div>
+    <div class="mono" id="red_label" style="position:absolute;left:60px;top:1238px;font-size:22px;color:var(--ink)">Bons <span style="color:var(--maroon)">—</span> founder, G. Studio</div>
+  </div>
+
+  <!-- C : graphite -->
+  <div class="layer" id="L_graphite"><img id="gr_img" class="abs" src="assets/seq/graphite/001.jpg" style="width:1080px;height:1920px"></div>
+
+  <!-- D : screen at working distance -->
+  <div class="layer" id="L_screen">
+    <div class="frame" style="left:110px;top:180px;width:860px;height:1060px;border-radius:14px;background:#0f1114">
+      <img id="sc_img" class="abs" src="assets/img/written-word.jpg" style="width:860px;height:1529px">
+    </div>
+  </div>
+
+  <!-- E : painter (3:4 matte) -->
+  <div class="layer" id="L_painter">
+    <div class="frame" style="left:120px;top:140px;width:840px;height:1120px"><img id="pa_img" class="abs" src="assets/seq/painter/001.jpg" style="width:840px;height:1120px"></div>
+    <div class="mono" style="position:absolute;left:120px;top:1276px;font-size:18px;color:var(--muted)">Process illustration</div>
+  </div>
+
+  <!-- F : watercolor (3:4 matte) -->
+  <div class="layer" id="L_water">
+    <div class="frame" style="left:120px;top:140px;width:840px;height:1120px"><img id="wa_img" class="abs" src="assets/seq/water/001.jpg" style="width:840px;height:1120px"></div>
+    <div class="mono" style="position:absolute;left:120px;top:1276px;font-size:18px;color:var(--muted)">Process illustration</div>
+  </div>
+
+  <!-- G : AtelierBook placeholder -->
+  <div class="layer" id="L_atelier" style="background:#1F3A93;color:#F4EFE8">
+    <div class="ph"><div class="mono tag">Placeholder · review only</div><div class="serif name">AtelierBook</div><div class="mono need">Cover art not in package</div></div>
+  </div>
+
+  <!-- H / I : award -->
+  <div class="layer" id="L_award">
+    <div class="mono" style="position:absolute;left:40px;top:196px;font-size:20px;color:var(--muted)">Editorial recreation</div>
+    <div class="frame" id="aw_frame" style="left:40px;top:250px;width:1000px;height:506px"><img id="aw_img" class="abs" src="assets/img/award-photo.jpg" style="width:1000px;height:506px"></div>
+    <div class="rule" style="left:40px;top:800px;width:1000px"></div>
+    <div id="aw_t1" class="sans" style="position:absolute;left:40px;top:836px;font-size:30px;font-weight:500;color:var(--ink);white-space:nowrap">First place · Installation art · UP Painters’ Club</div>
+    <div id="aw_t2" class="serif" style="position:absolute;left:40px;top:892px;font-size:62px;font-style:italic;color:var(--ink);white-space:nowrap">‘No Matter What I Wear’ Roulette</div>
+    <div id="aw_t3" class="serif" style="position:absolute;left:40px;top:1000px;font-size:38px;color:var(--maroon);white-space:nowrap;opacity:0">A work about victim-blaming.</div>
+    <svg id="aw_grid" width="1080" height="1920" style="position:absolute;left:0;top:0;opacity:0"></svg>
+  </div>
+
+  <!-- J : BuildQuote placeholder on grid -->
+  <div class="layer" id="L_bq">
+    <svg id="bq_grid" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+    <div id="bq_card" style="position:absolute;left:90px;top:330px;width:810px;height:900px;background:#14161A;color:#F4EFE8;border-radius:6px">
+      <div class="ph"><div class="mono tag">Placeholder · review only</div><div class="serif name">BuildQuote</div><div class="mono need">Hero art not in package</div></div>
+    </div>
+  </div>
+
+  <!-- K : Written Word scroll -->
+  <div class="layer" id="L_ww">
+    <div class="frame" style="left:90px;top:160px;width:900px;height:1100px;background:#0f1114;border-radius:6px"><img id="ww_img" class="abs" src="assets/img/written-word.jpg" style="width:900px;height:1600px"></div>
+    <div class="mono" style="position:absolute;left:90px;top:1272px;font-size:18px;color:var(--muted)">The Written Word</div>
+  </div>
+
+  <!-- L : typeset uses + flowchart -->
+  <div class="layer" id="L_uses" style="background:var(--paper)">
+    <div id="u1" class="serif" style="position:absolute;left:80px;top:300px;font-size:100px;color:var(--ink);white-space:nowrap">Newsletters.</div>
+    <div id="u2" class="serif" style="position:absolute;left:80px;top:420px;font-size:100px;color:var(--ink);white-space:nowrap">Infographics.</div>
+    <div id="u3" class="serif" style="position:absolute;left:80px;top:540px;font-size:100px;font-style:italic;color:var(--maroon);white-space:nowrap">Even flowcharts.</div>
+    <svg id="flow" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+  </div>
+
+  <!-- M : GABAY whole + search detail -->
+  <div class="layer" id="L_gabwhole">
+    <img id="gw_card" src="assets/img/gabay-card.jpg" class="abs" style="width:984px;height:460px;border-radius:6px;box-shadow:0 30px 60px rgba(30,29,27,.10)">
+    <div class="mono" id="gw_label" style="position:absolute;left:48px;top:1010px;font-size:20px;color:var(--muted)">Project GABAY · Barangay Batong Malake</div>
+  </div>
+  <div class="layer" id="L_search" style="background:#fff">
+    <img id="se_img" src="assets/img/gabay-search.jpg" class="abs" style="width:1182px;height:222px">
+  </div>
+  <div class="layer" id="L_phoneedge">
+    <img id="pe_img" src="assets/img/gabay-phone.jpg" class="abs" style="width:630px;height:1270px">
+  </div>
+
+  <!-- N : printed guide -->
+  <div class="layer" id="L_charter">
+    <div class="frame" style="left:150px;top:170px;width:780px;height:1100px;background:#fff"><img id="ch_img" class="abs" src="assets/img/charter.jpg" style="width:780px;height:1132px"></div>
+  </div>
+
+  <!-- P2 : Find a Service at thumb scale -->
+  <div class="layer" id="L_find">
+    <img id="fi_img" src="assets/img/gabay-phone.jpg" class="abs" style="width:542px;height:1093px;left:269px;top:170px">
+    <div id="fi_ring" style="position:absolute;left:332px;top:735px;width:212px;height:66px;border:4px solid var(--maroon);border-radius:10px;opacity:0"></div>
+    
+  </div>
+
+  <!-- Q : yellow portrait -->
+  <div class="layer" id="L_yellow">
+    <div class="frame" style="left:150px;top:160px;width:780px;height:1000px;border-radius:6px"><img id="ye_img" class="abs" src="assets/img/bons-yellow.jpg" style="width:780px;height:1000px"></div>
+  </div>
+
+  <!-- R : Villa Solara -->
+  <div class="layer" id="L_villa" style="background:rgb(10,13,19)">
+    <img id="vi_img" src="assets/img/villa.jpg" class="abs" style="width:1000px;height:581px">
+  </div>
+
+  <!-- S : LaundryLane -->
+  <div class="layer" id="L_laundry" style="background:rgb(250,115,145)">
+    <img id="la_img" src="assets/img/laundry.jpg" class="abs" style="width:1000px;height:673px">
+  </div>
+
+  <!-- T1 : BANTAY placeholder -->
+  <div class="layer" id="L_bantay" style="background:#111A2E;color:#F4EFE8">
+    <div style="position:absolute;left:0;top:0;bottom:0;width:14px;background:#C9A54A"></div>
+    <div class="ph"><div class="mono tag" style="color:#C9A54A">Placeholder · review only</div><div class="serif name">Project BANTAY</div><div class="mono need">Legislative portal hero not in package</div></div>
+  </div>
+
+  <!-- V : warm paper -->
+  <div class="layer" id="L_paper" style="background:var(--paper)"></div>
+
+  <!-- W : black -->
+  <div class="layer" id="L_black" style="background:#000"></div>
+
+  <!-- X : Mer-Nel's -->
+  <div class="layer" id="L_mernels" style="background:#fff">
+    <div style="position:absolute;left:0;top:0;width:1080px;height:600px;background:#fff"></div>
+    <img src="assets/img/mernels-wordmark.webp" style="position:absolute;left:150px;top:120px;width:780px;height:437px">
+    <div style="position:absolute;left:0;top:600px;width:1080px;height:1320px;overflow:hidden"><img src="assets/img/mernels-cakes.jpg" style="position:absolute;left:-120px;top:0;width:1320px;height:1320px"></div>
+  </div>
+
+  <!-- Y : lockup -->
+  <div class="layer" id="L_lockup" style="background:rgb(240,235,229)">
+    <img src="assets/img/lockup.jpg" style="position:absolute;left:0;top:700px;width:1080px;height:500px">
+  </div>
+
+  <div id="cap"></div>
+  <div id="stamp" class="mono">Cut 02 · timing preview · VO pending</div>
+</div>
+
+<script>
+/* ===== TIMING (seconds, 30 fps). Conform these to Bons's real VO word times. =====
+   One row per beat: [start, end, text]. Captions are phrase-level, max 2 lines. */
+const CAPS = [
+ [0.60, 2.45, "I build websites backwards."],
+ [3.40, 4.30, "I’m Bons."],
+ [5.40, 6.95, "I’ve always been into art."],
+ [7.40, 10.20,"And I sometimes catch myself\nstepping back from a screen"],
+ [10.30,12.35,"the same way I do from a canvas."],
+ [13.20,16.85,"Most people see traditional and\ndigital art as two different talents."],
+ [17.20,20.25,"I think they’re the same habit,\njust with different tools."],
+ [20.90,23.95,"You learn to recognize patterns,\nmake calculated moves,"],
+ [24.20,27.40,"and climb a few ladders\nwithout getting bitten by snakes."],
+ [28.40,30.20,"And over the years,\nI’ve found different ways"],
+ [30.20,32.25,"to put those things to use."],
+ [32.80,36.45,"I’ve made newsletters, infographics,\neven flowcharts."],
+ [37.60,39.50,"Sa public service,\nmay nakakausap akong"],
+ [39.50,41.65,"hindi alam kung\nano’ng itatanong,"],
+ [41.80,43.65,"lalo na kung saan magsisimula."],
+ [44.60,47.05,"Minsan, nakapila ka na nang isang oras,"],
+ [47.20,50.25,"saka mo pa lang malalaman\nna may kulang kang dala."],
+ [50.90,54.40,"And for some people, that means\ntaking another day off work."],
+ [55.80,59.20,"I guess being in public service\nmade me a little more mindful"],
+ [59.30,60.85,"of who I’m designing for."],
+ [61.80,63.70,"So when I build a website,"],
+ [63.70,66.05,"I try to picture the person\nwho’s going to use it."],
+ [66.80,69.25,"Someone planning a weekend\nwith their family."],
+ [72.80,75.05,"Someone trying to run\na small business."],
+ [78.60,81.05,"Or someone who just needs\na straight answer."],
+ [84.60,86.80,"I think about what\nthey’re trying to get done,"],
+ [86.80,89.05,"and what might get in the way."],
+ [89.60,91.25,"Then I work backwards."],
+ [93.20,94.35,"And this next one?"],
+ [94.80,96.80,"Chances are, you’ve had a slice of it."],
+];
+const T = { hit: 97.2, end: 101.2 };
+window.VIDEO = { w:1080, h:1920, duration:T.end, fps:30 };
+
+/* ===== helpers ===== */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const io3=x=>(x=clamp(x),x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const out3=x=>1-Math.pow(1-clamp(x),3);
+const in3=x=>Math.pow(clamp(x),3);
+const out4=x=>1-Math.pow(1-clamp(x),4);
+const lin=x=>clamp(x);
+function spring(t,w=14,z=.82){if(t<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+(z*w/wd)*Math.sin(wd*t));}
+const $=id=>document.getElementById(id);
+const tf=(el,x,y,s=1)=>{el.style.transform=`translate(${x}px,${y}px) scale(${s})`;};
+// camera that maps content point (px,py) to screen point (sx,sy) at scale s
+const cam=(el,px,py,s,sx,sy)=>tf(el,sx-px*s,sy-py*s,s);
+const pad3=n=>String(n).padStart(3,'0');
+function seq(img,dir,n,lt){const f=clamp(Math.floor(lt*30)+1,1,n);const src=`assets/seq/${dir}/${pad3(f)}.jpg`;if(img.getAttribute('src')!==src)img.setAttribute('src',src);}
+
+/* GABAY camera states. Content coords are card px (984x460). */
+const PHONE_Q={px:805,py:265,s:3.4,sx:540,sy:760};      // frame one: the phone question
+const CARD_W ={px:492,py:230,s:1.0,sx:540,sy:760};      // complete design
+function gabCam(k){ // k:0 = phone question, 1 = complete card
+  const s=Math.exp(lerp(Math.log(PHONE_Q.s),Math.log(CARD_W.s),k));
+  // keep motion coherent: interpolate the content focus point
+  const px=lerp(PHONE_Q.px,CARD_W.px,k), py=lerp(PHONE_Q.py,CARD_W.py,k);
+  cam($('gab_cam'),px,py,s,540,760); return s;
+}
+
+/* ===== scenes: [id, start, end, update(localT, t)] ===== */
+const S=[];
+const add=(id,a,b,fn)=>S.push({id,a,b,fn});
+
+// A — hook: phone question, dry tap, pull out on "backwards" (still moving at the cut)
+add('L_gabay',0,3.0,(lt)=>{
+  const k=io3(seg(lt,1.55,3.45)); // ends after the cut: still moving at 3.0
+  const s=gabCam(k);
+  $('gab_phone').style.opacity = s>1.9?1:clamp((s-1.4)/0.5);
+  const r=seg(lt,0.30,0.85); $('gab_ring').style.opacity=r>0&&r<1?(1-r)*.9:0; $('gab_ring').style.transform=`scale(${1+r*1.6})`;
+});
+// B — portrait: rectangle matches the card at the cut, opens into the frame; slow pullback
+const CARD_RECT_AT=(s)=>({w:984*s,h:460*s});
+add('L_red',3.0,7.3,(lt)=>{
+  const s0=Math.exp(Math.log(3.4)*(1-io3(seg(3.0,1.55,3.45)))); // card scale at the cut, from A's curve
+  const r0=CARD_RECT_AT(s0), k=out4(seg(lt,0,0.9));
+  const W=lerp(r0.w,960,k), H=lerp(r0.h,1012,k), cx=540, cy=lerp(760,700,k);
+  const f=$('red_frame'); Object.assign(f.style,{left:(cx-W/2)+'px',top:(cy-H/2)+'px',width:W+'px',height:H+'px'});
+  const s=lerp(1.22,1.0,out3(seg(lt,0,4.6)));
+  // image scaled about frame centre; base fit 960/1080
+  const base=960/1080, is=base*s;
+  tf($('red_img'),W/2-540*is,H/2-570*is,is);
+  $('red_label').style.opacity=seg(lt,1.2,1.6);
+});
+// eye position of portrait at 7.3 (for the graphite match)
+function redEyeAt73(){const s=lerp(1.22,1.0,out3(seg(4.3,0,4.6)));const is=(960/1080)*s;const W=960,H=1012;const fx=540-W/2,fy=700-H/2;return {x:fx+W/2+(635-540)*is,y:fy+H/2+(412-570)*is};}
+// C — graphite: drawn iris lands where Bons's eye was; pullback continues
+add('L_graphite',7.3,10.1,(lt)=>{
+  seq($('gr_img'),'graphite',86,lt);
+  const e=redEyeAt73(), eye={x:760,y:632};
+  const k=out3(seg(lt,0,2.8)), s=lerp(1.4,1.0,k);
+  let x=lerp(e.x-eye.x*1.4,0,k), y=lerp(e.y-eye.y*1.4,0,k);
+  x=clamp(x,1080-1080*s,0); y=clamp(y,1920-1920*s,0);
+  tf($('gr_img'),x,y,s);
+});
+// D — interface at working distance
+add('L_screen',10.1,11.1,(lt)=>{const s=lerp(1.16,1.0,out3(seg(lt,0,1.3)));tf($('sc_img'),430-430*s,-40*(s-1)*10,s);});
+// E — painter from behind, same slow pullback
+add('L_painter',11.1,15.2,(lt)=>{seq($('pa_img'),'painter',123,lt);const s=lerp(1.10,1.0,out3(seg(lt,0,4.3)));tf($('pa_img'),420-420*s,560-560*s,s);});
+// F — watercolor
+add('L_water',15.2,18.2,(lt)=>{seq($('wa_img'),'water',90,lt);const s=lerp(1.08,1.0,out3(seg(lt,0,3.2)));tf($('wa_img'),420-420*s,560-560*s,s);});
+// G — AtelierBook placeholder (cut on the same diagonal)
+add('L_atelier',18.2,20.4,()=>{});
+// H/I — award, slow push to the work; quiet beat; wheel curve into a circular crop; grid
+add('L_award',20.4,25.8,(lt,t)=>{
+  const s=lerp(1.0,1.12,io3(seg(lt,0,3.4)));
+  cam($('aw_img'),270,250,s,270,250);
+  $('aw_t3').style.opacity=seg(lt,2.7,3.1);
+  // circle crop 24.4 -> 25.8
+  const c=seg(t,24.4,25.5), f=$('aw_frame');
+  if(c>0){const R=lerp(760,170,io3(c)); f.style.clipPath=`circle(${R}px at 270px 250px)`; f.style.transform=`translateX(${-io3(c)*0}px)`;
+    ['aw_t1','aw_t2','aw_t3'].forEach(i=>$(i).style.opacity=Math.min(+$(i).style.opacity||1,1-seg(t,24.4,24.8)));}
+  else {f.style.clipPath='none';}
+  const g=seg(t,25.1,25.8); const svg=$('aw_grid'); svg.style.opacity=g>0?1:0;
+  if(g>0){let h='';for(let i=0;i<=12;i++){const x=80+i*(920/12);h+=`<line x1="${x}" y1="0" x2="${x}" y2="${1920*io3(g)}" stroke="#7A1F24" stroke-opacity=".22" stroke-width="1"/>`;}svg.innerHTML=h;}
+});
+// J — BuildQuote placeholder on the grid; one sideways shift skips a grid space on "snakes"
+add('L_bq',25.8,28.4,(lt,t)=>{
+  let h='';for(let i=0;i<=12;i++){const x=80+i*(920/12);h+=`<line x1="${x}" y1="0" x2="${x}" y2="1920" stroke="#7A1F24" stroke-opacity=".22" stroke-width="1"/>`;}$('bq_grid').innerHTML=h;
+  const col=920/12; const sh=spring(t-27.05,16,.78)*(-2*col); // skip one column to the left (the current)
+  $('bq_card').style.transform=`translateX(${sh}px)`;
+});
+// K — Written Word: scroll accelerates, brakes
+add('L_ww',28.4,32.7,(lt)=>{const y=-500*io3(seg(lt,0.3,3.4));tf($('ww_img'),0,y,1);});
+// L — typeset uses + one traced branch to the GABAY button
+const END={x:480,y:879};
+add('L_uses',32.7,37.4,(lt,t)=>{
+  [['u1',33.15],['u2',34.35],['u3',35.35]].forEach(([id,a])=>{const k=out3(seg(t,a,a+.45));const e=$(id);e.style.opacity=k;e.style.transform=`translateX(${(1-k)*60}px)`;});
+  const g=seg(t,35.9,37.3), pts=[[120,700],[120,780],[480,780],[480,END.y]];
+  const alt=[[120,780],[120,860]];
+  let svg='';
+  const L=[80,360,99]; let rem=io3(g)*(80+360+99); let d=`M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];const len=Math.hypot(x1-x0,y1-y0);const k=clamp(rem/len);d+=` L${lerp(x0,x1,k)} ${lerp(y0,y1,k)}`;rem-=len;if(rem<=0)break;}
+  if(g>0){svg+=`<path d="M${alt[0][0]} ${alt[0][1]} L${alt[1][0]} ${alt[1][1]}" stroke="#1E1D1B" stroke-opacity=".25" stroke-width="3" fill="none"/>`;
+    svg+=`<circle cx="120" cy="700" r="9" fill="#1E1D1B"/><path d="${d}" stroke="#7A1F24" stroke-width="4" fill="none"/>`;
+    if(g>.98)svg+=`<circle cx="${END.x}" cy="${END.y}" r="12" fill="#7A1F24"/>`;}
+  $('flow').innerHTML=svg;
+});
+// M — GABAY complete (button lands where the branch ended), then the search detail, then the phone edge
+const HANAPIN={x:432,y:359};
+add('L_gabwhole',37.4,40.4,(lt)=>{tf($('gw_card'),END.x-HANAPIN.x,END.y-HANAPIN.y,1);});
+add('L_search',40.4,43.0,(lt)=>{const s=lerp(0.86,0.83,lin(seg(lt,0,2.6)));tf($('se_img'),540-591*s,820-111*s,s);});
+add('L_phoneedge',43.0,44.4,(lt)=>{const x=lerp(1080-260,1080-300,out3(seg(lt,0,1.4)));tf($('pe_img'),x,-180,1);});
+// N — printed guide: reading drift that stops dead on "may kulang kang dala"; long hold through the breath
+add('L_charter',44.4,55.6,(lt,t)=>{const y=-32*lin(seg(t,44.4,48.45));tf($('ch_img'),0,y,1);});
+// P — back to Bons
+add('L_red',55.6,60.4,(lt)=>{
+  const f=$('red_frame');Object.assign(f.style,{left:'60px',top:'194px',width:'960px',height:'1012px'});
+  const s=lerp(1.12,1.0,out3(seg(lt,0,5)));const is=(960/1080)*s;tf($('red_img'),480-540*is,506-570*is,is);$('red_label').style.opacity=1;
+});
+// P2 — Find a Service at thumb scale
+add('L_find',60.4,63.0,(lt)=>{const k=out3(seg(lt,0.35,0.8));$('fi_ring').style.opacity=k;});
+// Q — picture the person
+add('L_yellow',63.0,66.6,(lt)=>{const s=lerp(1.08,1.0,out3(seg(lt,0,3.8)));tf($('ye_img'),390-390*s,500-500*s,s);});
+// R — Villa Solara: whole, then the legible title crop
+add('L_villa',66.6,72.6,(lt,t)=>{
+  if(t<69.2){tf($('vi_img'),40,670,1);} else {const s=lerp(1.9,1.75,out3(seg(t,69.2,72.6)));cam($('vi_img'),150,230,s,470,820);}
+});
+// S — LaundryLane: whole, then the headline
+add('L_laundry',72.6,78.6,(lt,t)=>{
+  if(t<75.1){tf($('la_img'),40,600,1);} else {const s=lerp(2.05,1.9,out3(seg(t,75.1,78.6)));cam($('la_img'),330,480,s,560,780);}
+});
+// T1 — BANTAY placeholder
+add('L_bantay',78.6,81.0,()=>{});
+// T2/U — GABAY: frame-one coordinates, pull back to the complete design, retrace into the question, stop dead
+add('L_gabay',81.0,92.6,(lt,t)=>{
+  let k;
+  if(t<84.4)k=0; else if(t<86.2)k=io3(seg(t,84.4,86.2)); else if(t<89.6)k=1; else k=1-io3(seg(t,89.6,91.2));
+  const s=gabCam(k); $('gab_phone').style.opacity=s>1.9?1:clamp((s-1.4)/0.5); $('gab_ring').style.opacity=0;
+});
+// V — warm paper, no copy
+add('L_paper',92.6,96.8,()=>{});
+// W — 12 frames of black, no sound
+add('L_black',96.8,T.hit,()=>{});
+// X — the hit: Mer-Nel's, 75 frames
+add('L_mernels',T.hit,T.hit+2.5,()=>{});
+// Y — lockup, 45 frames
+add('L_lockup',T.hit+2.5,T.end+0.01,()=>{});
+
+/* ===== captions ===== */
+const DARK=new Set(['L_atelier','L_bantay','L_black','L_villa']);
+function caption(t,layerId){
+  const c=CAPS.find(([a,b])=>t>=a&&t<b); const el=$('cap');
+  const txt=c?c[2]:''; if(el.textContent!==txt){el.textContent=txt;el.style.fontSize='44px';let fs=44;while(el.scrollWidth>el.clientWidth+1&&fs>32){fs-=2;el.style.fontSize=fs+'px';}}
+  el.classList.toggle('light',DARK.has(layerId));
+}
+
+/* ===== seek: a pure function of time ===== */
+const layers=[...document.querySelectorAll('.layer')];
+window.seek=function(t){
+  t=clamp(t,0,T.end-1e-6);
+  const sc=S.find(s=>t>=s.a&&t<s.b);
+  layers.forEach(l=>l.style.display=(sc&&l.id===sc.id)?'block':'none');
+  if(sc)sc.fn(t-sc.a,t);
+  caption(t,sc?sc.id:'');
+};
+window.ready=async function(){const imgs=[...document.querySelectorAll('.layer img')].filter(i=>i.offsetParent!==null);await Promise.all(imgs.map(i=>i.decode().catch(()=>{})));};
+
+/* preview scaling */
+if(!location.search.includes('render')){const st=$('stage');const f=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);st.style.transform=`scale(${k})`;};addEventListener('resize',f);f();
+  let t0=performance.now();(function loop(){seek(((performance.now()-t0)/1000)%T.end);requestAnimationFrame(loop);})();}
+else seek(0);
+</script>
+</body>
+</html>
