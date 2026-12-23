@@ -1,5 +1,5 @@
 {
- "file": "work/v20/GSTUDIO_BACKWARDS_MASTER_V20_9x16_60FPS.mp4",
+ "file": "work/v20/GSTUDIO_BACKWARDS_MASTER_V21_9x16_60FPS.mp4",
  "pass": true,
  "checks": {
   "size": true,
@@ -17,8 +17,8 @@
   "frames": 4920,
   "videoSeconds": 82,
   "containerSeconds": 82,
-  "bytes": 91849783,
-  "LUFS": -16.35,
+  "bytes": 113581020,
+  "LUFS": -16.39,
   "truePeak": -1.11
  },
  "decodeErrors": null
