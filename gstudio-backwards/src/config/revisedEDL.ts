@@ -28,10 +28,10 @@ export const EDL: Shot[] = [
   {id: "villa", act: "Application", from: A.villa, to: A.water, source: "villa", src: [[A.villa, 0], [A.water, 0]], why: "From the open gate to the whole page."},
   {id: "water", act: "Application", from: A.water, to: A.batch, source: "water", src: real(A.water, A.batch, 60, 24), why: "Warm diagonal on deep blue."},
   {id: "batch", act: "Application", from: A.batch, to: A.kp, source: "batch", src: [[A.batch, 4], [A.kp, 192]], why: "The same warm diagonal on deep blue, now a plate; then the name it belongs to."},
-  {id: "kp", act: "Application", from: A.kp, to: A.turtle, source: "kp", src: [[A.kp, 196], [A.turtle, 416]], why: "The hall parts along its own centre line and the room comes to rest."},
+  {id: "kp", act: "Application", from: A.kp, to: A.turtle, source: "kp", src: [[A.kp, 196], [A.turtle, 392]], why: "The hall parts along its own centre line and the room comes to rest."},
   {id: "turtle", act: "Application", from: A.turtle, to: A.light, source: "pulo", src: [[A.turtle, 646], [A.light, 800]], why: "One nearly still hold."},
   {id: "light", act: "Application", from: A.light, to: A.dark, source: "studio", src: real(A.light, A.dark, 0, 30), why: "Back to the painted figure, close, while the knife adds light."},
-  {id: "dark", act: "Resolution", from: A.dark, to: A.cake, source: "laptop", src: [[A.dark, 432], [A.dark + 12, 444], [A.dark + 24, 456], [A.dark + 36, 466], [A.cake, 466]], why: "The screen from the opening, switched off. Nothing gives the next work away."},
+  {id: "dark", act: "Resolution", from: A.dark, to: A.cake, source: "laptop", src: [[A.dark, 466], [A.cake, 466]], why: "The screen from the opening, switched off. Nothing gives the next work away."},
   {id: "finale", act: "Resolution", from: A.cake, to: A.end, why: "Cake, storefront and closing, kept from V22."},
 ];
 export const shotAt = (f: number) => EDL.find((s) => f >= s.from && f < s.to)!;
