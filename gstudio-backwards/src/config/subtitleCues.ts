@@ -1,6 +1,6 @@
 // Built by scripts/quiet-cues.py from word timings of the V22 narration. Film frames, `to` exclusive. *stars* mark the vermilion italic.
 export const CUES: {from: number; to: number; text: string}[] = [
-  {from: 21, to: 155, text: "I build websites *backwards.*"},
+  {from: 21, to: 155, text: "I build websites backwards."},
   {from: 155, to: 219, text: "I’m Bons."},
   {from: 219, to: 321, text: "I’ve always been into art,"},
   {from: 321, to: 418, text: "and I sometimes catch myself"},
