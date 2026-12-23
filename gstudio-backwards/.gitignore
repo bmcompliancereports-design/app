@@ -3,6 +3,8 @@ node_modules/
 public/assets/**
 !public/assets/fonts/
 !public/assets/fonts/**
+# Microsoft Georgia may be used but not redistributed here.
+public/assets/fonts/Georgia*.ttf
 !public/assets/brand/
 !public/assets/brand/**
 public/intermediates/
