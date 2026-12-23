@@ -1,6 +1,6 @@
 {
  "fps": 60,
- "frames": 4920,
+ "frames": 4020,
  "size": "1080x1920",
  "note": "In = first frame, out = exclusive.",
  "events": [
@@ -125,286 +125,151 @@
    "n": 14,
    "act": "III",
    "in": 1706,
-   "out": 2040,
-   "frames": 334,
-   "name": "Editorial planes, PATTERNS. and STRUCTURE.",
-   "source": "Cover-Ang-Saligan.jpg, CLIP_06.mov, two written-word films"
+   "out": 2015,
+   "frames": 309,
+   "name": "Newsletters, infographic, flowchart, each while it is named",
+   "source": "ARTWORKS.mov, Cover-Ang-Saligan.jpg, ICYMI.jpg, infographic-approved.png, flowchart-approved.png"
   },
   {
    "n": 15,
    "act": "III",
-   "in": 2040,
-   "out": 2265,
-   "frames": 225,
-   "name": "Infographic, print standing off its panel",
-   "source": "infographic-approved.png"
-  },
-  {
-   "n": 16,
-   "act": "III",
-   "in": 2265,
-   "out": 2490,
-   "frames": 225,
-   "name": "Flowchart track",
-   "source": "flowchart-approved.png"
-  },
-  {
-   "n": 17,
-   "act": "III",
-   "in": 2490,
-   "out": 2790,
-   "frames": 300,
-   "name": "Corridor of his essays",
-   "source": "writings.json"
-  },
-  {
-   "n": 18,
-   "act": "III",
-   "in": 2790,
-   "out": 3035,
-   "frames": 245,
-   "name": "Crane into the gallery",
-   "source": "same world"
-  },
-  {
-   "n": 19,
-   "act": "IV-A",
-   "in": 3035,
-   "out": 3107,
-   "frames": 72,
-   "name": "AtelierBook",
-   "source": "Cover-AtelierBook.jpg"
-  },
-  {
-   "n": 20,
-   "act": "IV-A",
-   "in": 3107,
-   "out": 3179,
-   "frames": 72,
-   "name": "MemberCircle",
-   "source": "Cover-MemberCircle.jpg"
-  },
-  {
-   "n": 21,
-   "act": "IV-A",
-   "in": 3179,
-   "out": 3257,
-   "frames": 78,
-   "name": "KP Quest in motion",
-   "source": "KP-Quest-Showcase.mp4"
-  },
-  {
-   "n": 22,
-   "act": "IV-A",
-   "in": 3257,
-   "out": 3329,
-   "frames": 72,
-   "name": "Jukebox",
-   "source": "Cover-Jukebox.jpg"
-  },
-  {
-   "n": 23,
-   "act": "IV-A",
-   "in": 3329,
-   "out": 3427,
-   "frames": 98,
-   "name": "KP Quest",
-   "source": "Cover-KP-Quest.png"
-  },
-  {
-   "n": 24,
-   "act": "IV-B",
-   "in": 3427,
-   "out": 3528,
-   "frames": 101,
-   "name": "Villa Solara",
-   "source": "Cover-Villa-Solara-StayDirect.png"
-  },
-  {
-   "n": 25,
-   "act": "IV-B",
-   "in": 3528,
-   "out": 3600,
-   "frames": 72,
-   "name": "Pulo Sereno",
-   "source": "Cover-Pulo-Sereno.png"
-  },
-  {
-   "n": 26,
-   "act": "IV-B",
-   "in": 3600,
-   "out": 3684,
-   "frames": 84,
-   "name": "Pulo Sereno in motion",
-   "source": "Pulo-Sereno-Showcase.mp4"
-  },
-  {
-   "n": 27,
-   "act": "IV-C",
-   "in": 3684,
-   "out": 3749,
-   "frames": 65,
-   "name": "BuildQuote",
-   "source": "Cover-BuildQuote.png"
-  },
-  {
-   "n": 28,
-   "act": "IV-C",
-   "in": 3749,
-   "out": 3792,
-   "frames": 43,
-   "name": "BatchCraft in motion",
-   "source": "CLIP_09.mov"
-  },
-  {
-   "n": 29,
-   "act": "IV-C",
-   "in": 3792,
-   "out": 3822,
-   "frames": 30,
-   "name": "LaundryLane in motion",
-   "source": "LaundryLane-Showcase.mp4"
-  },
-  {
-   "n": 30,
-   "act": "IV-C",
-   "in": 3822,
-   "out": 3858,
-   "frames": 36,
-   "name": "Project GABAY",
-   "source": "Cover-Project-GABAY.jpg"
-  },
-  {
-   "n": 31,
-   "act": "IV-C",
-   "in": 3858,
-   "out": 3894,
-   "frames": 36,
-   "name": "Project BANTAY",
-   "source": "Cover-Project-BANTAY.jpg"
-  },
-  {
-   "n": 32,
-   "act": "IV-C",
-   "in": 3894,
-   "out": 3942,
-   "frames": 48,
-   "name": "Ang Saligan",
-   "source": "Cover-Ang-Saligan.jpg"
-  },
-  {
-   "n": 33,
-   "act": "IV-C",
-   "in": 3942,
-   "out": 4026,
-   "frames": 84,
-   "name": "Wall of moving work, portrait 1",
-   "source": "showcase films, covers, essay titles, site portraits"
-  },
-  {
-   "n": 34,
-   "act": "IV-C",
-   "in": 4026,
-   "out": 4111,
-   "frames": 85,
-   "name": "Wall of moving work, portrait 2",
-   "source": "showcase films, covers, essay titles, site portraits"
-  },
-  {
-   "n": 35,
-   "act": "IV-C",
-   "in": 4111,
-   "out": 4195,
-   "frames": 84,
-   "name": "Wall of moving work, portrait 3",
-   "source": "showcase films, covers, essay titles, site portraits"
-  },
-  {
-   "n": 36,
-   "act": "IV-D",
-   "in": 4195,
-   "out": 4220,
-   "frames": 25,
-   "name": "Cascade",
-   "source": "covers"
-  },
-  {
-   "n": 37,
-   "act": "IV-D",
-   "in": 4220,
-   "out": 4268,
-   "frames": 48,
-   "name": "BACKWARDS.",
-   "source": "type between planes"
-  },
-  {
-   "n": 38,
-   "act": "IV-D",
-   "in": 4268,
-   "out": 4295,
-   "frames": 27,
-   "name": "Breath",
-   "source": "black, no music or effects"
-  },
-  {
-   "n": 39,
-   "act": "IV-D",
-   "in": 4295,
-   "out": 4434,
-   "frames": 139,
-   "name": "The cut line",
+   "in": 2015,
+   "out": 2297,
+   "frames": 282,
+   "name": "A blank page becomes the red dot: what someone needs",
    "source": "drawn"
   },
   {
-   "n": 40,
+   "n": 16,
+   "act": "IV",
+   "in": 2297,
+   "out": 2395,
+   "frames": 98,
+   "name": "Escape: Villa Solara, type off its picture",
+   "source": "Cover-Villa-Solara-StayDirect.png"
+  },
+  {
+   "n": 17,
+   "act": "IV",
+   "in": 2395,
+   "out": 2465,
+   "frames": 70,
+   "name": "Escape: Pulo Sereno",
+   "source": "Cover-Pulo-Sereno.png, Pulo-Sereno-Showcase.mp4"
+  },
+  {
+   "n": 18,
+   "act": "IV",
+   "in": 2465,
+   "out": 2690,
+   "frames": 225,
+   "name": "Kitchen: the dot is a plate",
+   "source": "Cover-BatchCraft.jpg, BatchCraft-Showcase.mp4"
+  },
+  {
+   "n": 19,
+   "act": "IV",
+   "in": 2690,
+   "out": 2943,
+   "frames": 253,
+   "name": "Bago ka pa pumila: Project GABAY and a line of dots",
+   "source": "Cover-Project-GABAY.jpg"
+  },
+  {
+   "n": 20,
+   "act": "IV",
+   "in": 2943,
+   "out": 3014,
+   "frames": 71,
+   "name": "Different problems: BuildQuote taken apart",
+   "source": "Cover-BuildQuote.png"
+  },
+  {
+   "n": 21,
+   "act": "IV",
+   "in": 3014,
+   "out": 3225,
+   "frames": 211,
+   "name": "Scattered works form G. from one viewpoint",
+   "source": "ten covers"
+  },
+  {
+   "n": 22,
+   "act": "IV",
+   "in": 3225,
+   "out": 3368,
+   "frames": 143,
+   "name": "The question, over his portrait; closes into the dot",
+   "source": "site portrait"
+  },
+  {
+   "n": 23,
+   "act": "IV",
+   "in": 3368,
+   "out": 3395,
+   "frames": 27,
+   "name": "Breath: the dot alone, no music or effects",
+   "source": "drawn"
+  },
+  {
+   "n": 24,
+   "act": "IV",
+   "in": 3395,
+   "out": 3534,
+   "frames": 139,
+   "name": "The cut line, drawn out of the dot",
+   "source": "drawn"
+  },
+  {
+   "n": 25,
    "act": "V",
-   "in": 4434,
-   "out": 4446,
+   "in": 3534,
+   "out": 3546,
    "frames": 12,
    "name": "Ganache, framing 1",
    "source": "Ganache-Macro.mp4"
   },
   {
-   "n": 41,
+   "n": 26,
    "act": "V",
-   "in": 4446,
-   "out": 4458,
+   "in": 3546,
+   "out": 3558,
    "frames": 12,
    "name": "Ganache, framing 2",
    "source": "Ganache-Macro.mp4"
   },
   {
-   "n": 42,
+   "n": 27,
    "act": "V",
-   "in": 4458,
-   "out": 4470,
+   "in": 3558,
+   "out": 3570,
    "frames": 12,
    "name": "Ganache, framing 3",
    "source": "Ganache-Macro.mp4"
   },
   {
-   "n": 43,
+   "n": 28,
    "act": "V",
-   "in": 4470,
-   "out": 4482,
+   "in": 3570,
+   "out": 3582,
    "frames": 12,
    "name": "Ganache, framing 4",
    "source": "Ganache-Macro.mp4"
   },
   {
-   "n": 44,
+   "n": 29,
    "act": "V",
-   "in": 4482,
-   "out": 4770,
+   "in": 3582,
+   "out": 3870,
    "frames": 288,
    "name": "Mer-Nel's storefront",
    "source": "CLIP_10.mp4"
   },
   {
-   "n": 45,
+   "n": 30,
    "act": "V",
-   "in": 4770,
-   "out": 4920,
+   "in": 3870,
+   "out": 4020,
    "frames": 150,
    "name": "Lockup",
    "source": "gstudio-wordmark.svg"
@@ -413,11 +278,27 @@
  "voice": [
   {
    "file": "voE_smirk_2.mp3",
-   "from": 18
+   "fromFrame": 18,
+   "usedSeconds": [
+    0,
+    32.78
+   ]
+  },
+  {
+   "file": "voF_before.mp3",
+   "fromFrame": 2022,
+   "usedSeconds": [
+    0,
+    22.24
+   ]
   },
   {
    "file": "voD1rest.mp3",
-   "from": 2490
+   "fromFrame": 3390,
+   "usedSeconds": [
+    30,
+    33.2
+   ]
   }
  ]
 }

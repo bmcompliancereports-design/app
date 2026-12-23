@@ -1,11 +1,9 @@
-// Original score, synthesised from scratch. 128 BPM, downbeat locked to the "slice" cut at frame 4434.
+// Original score, synthesised from scratch. 128 BPM, downbeat locked to the "slice" cut (ANCHOR).
 // Every step is placed from its absolute time, so rounding never accumulates.
 import {mkdirSync, writeFileSync} from "node:fs";
-import {ANCHOR, BEAT} from "../../src/v20/grid.ts";
-import {BACK, LANDINGS} from "../../src/v20/path.ts";
-import {CUTS, on} from "../../src/v20/grid.ts";
+import {ANCHOR, BEAT, BREATH, CUTS, END, LOCKUP, on, STORE} from "../../src/v20/grid.ts";
 import {HITS} from "../../src/v20/scene.ts";
-const SR = 48000, SPF = 800, N = 4920 * SPF, TAU = Math.PI * 2;
+const SR = 48000, SPF = 800, N = END * SPF, TAU = Math.PI * 2;
 let seed = 2128;
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2147483648 - 1; };
 const db = (v) => 10 ** (v / 20);
@@ -48,8 +46,8 @@ const PADS = CH.map((c) => pad(c.map((h) => h / 2), 2.25)), KEYS = CH.map(keys),
 
 // ---- arrangement: [from, to, energy, gain dB]
 export const SECTIONS = [
-  [0, on(74), 3, -9], [on(74), on(328), 1, -10], [on(328), CUTS.painter, 2, -9], [CUTS.painter, CUTS.art, 1, -10], [CUTS.art, CUTS.papers, 2, -9], [CUTS.papers, on(1368), 3, -8], [on(1368), CUTS.man, 2, -9.5], [CUTS.man, on(1621), 1, -8.5], [on(1621), CUTS.planes, 2, -8.5], [CUTS.planes, 2040, 3, -8], [2040, 2490, 2, -9.5], [2490, 3035, 2, -9.5],
-  [3035, 3427, 3, -8], [3427, 3684, 2, -9], [3684, BACK.in, 3, -7.5], [BACK.in, 4268, 0, -7], [4268, 4295, null, null], [4295, 4434, -1, -9], [4434, 4770, 4, -2], [4770, 4920, -2, -4],
+  [0, on(74), 3, -9], [on(74), on(328), 1, -10], [on(328), CUTS.painter, 2, -9], [CUTS.painter, CUTS.art, 1, -10], [CUTS.art, CUTS.papers, 2, -9], [CUTS.papers, on(1368), 3, -8], [on(1368), CUTS.man, 2, -9.5], [CUTS.man, on(1621), 1, -8.5], [on(1621), CUTS.planes, 2, -8.5], [CUTS.planes, CUTS.start, 3, -8], [CUTS.start, CUTS.escape, 1, -10],
+  [CUTS.escape, CUTS.queue, 2, -9], [CUTS.queue, CUTS.problems, 1, -9], [CUTS.problems, CUTS.question, 3, -7.5], [CUTS.question, BREATH[0], 2, -8.5], [...BREATH, null, null], [BREATH[1], ANCHOR, -1, -9], [ANCHOR, LOCKUP, 4, -2], [LOCKUP, END, -2, -4],
 ];
 const music = buf(N), drums = buf(N), pump = new Float32Array(N).fill(1), S16 = BEAT / 4, hits = [];
 const at = (n) => Math.round((ANCHOR + n * S16) * SPF), first = Math.ceil(-ANCHOR / S16);
@@ -57,8 +55,8 @@ const K = {1: [0, 8], 2: [0, 6, 8], 3: [0, 4, 8, 12], 4: [0, 4, 8, 12]};
 for (let n = first; at(n) < N; n++) {
   const f = ANCHOR + n * S16, sec = SECTIONS.find(([a, b]) => f >= a - 0.5 && f < b - 0.5); if (!sec) continue;
   const e = sec[2], s = ((n % 16) + 16) % 16, bar = Math.floor(n / 16), c = ((bar % 4) + 4) % 4, p = at(n), left = (sec[1] - f) / S16; if (e === null || p < 0) continue;
-  const fill = e > 0 && left <= 4 && sec[1] !== 4770;
-  if (e === -1) { const u = (f - 4295) / 139; if (s % 4 === 0) add(drums, wood, p, 0.16 + 0.12 * u, -0.2); if (u > 0.5 && s % 2 === 0) add(drums, hat, p, 0.05 + 0.14 * u, 0.3); if (u > 0.78) add(drums, clap, p, 0.04 + 0.3 * (u - 0.78)); continue; }
+  const fill = e > 0 && left <= 4 && sec[1] !== LOCKUP;
+  if (e === -1) { const u = (f - BREATH[1]) / 139; if (s % 4 === 0) add(drums, wood, p, 0.16 + 0.12 * u, -0.2); if (u > 0.5 && s % 2 === 0) add(drums, hat, p, 0.05 + 0.14 * u, 0.3); if (u > 0.78) add(drums, clap, p, 0.04 + 0.3 * (u - 0.78)); continue; }
   if (e < 1) continue;
   if (s === 0) add(music, PADS[c], p, e > 3 ? 0.2 : 0.15);
   if (K[e].includes(s)) { add(drums, kick, p, e > 3 ? 0.78 : e === 1 ? 0.5 : 0.62); hits.push(p); for (let i = 0; i < 9600 && p + i < N; i++) pump[p + i] = Math.min(pump[p + i], 0.32 + 0.68 * (i / 9600)); }
@@ -69,20 +67,19 @@ for (let n = first; at(n) < N; n++) {
   if (e > 1 && [2, 7, 10].includes(s)) add(music, KEYS[c], p, e > 2 ? 0.17 : 0.12, s === 7 ? 0.25 : -0.2);
   if (fill) add(drums, clap, p, 0.1 + 0.05 * (4 - left));
 }
-for (const f of [...LANDINGS, ...HITS]) add(drums, land, Math.round(f * SPF), 0.42);
-for (const f of [BACK.in, BACK.dot]) { add(drums, kick, Math.round(f * SPF), 0.8); add(drums, land, Math.round(f * SPF), 0.5); }
+for (const f of HITS) add(drums, land, Math.round(f * SPF), 0.42);
 // The cake: one hit on each 12-frame cut, on top of the beat.
-for (const f of [4434, 4446, 4458, 4470, 4482]) add(drums, f % 4434 ? clap : land, f * SPF, f === 4434 ? 0.9 : 0.42);
-const riser = hp(make(139 / 60, (t) => rnd() * (t / 2.317) ** 2.4), 1400); add(music, riser, 4295 * SPF, 0.16);
-const last = finish(make(2.5, (t) => [73.42, 146.83, 220, 293.66, 369.99].reduce((v, h, i) => v + (Math.sin(TAU * h * t) + 0.3 * Math.sin(TAU * h * 2.002 * t)) / (i + 1.4), 0) * Math.min(1, t * 60) * Math.exp(-t * 1.3))); add(music, last, 4770 * SPF, 0.6); add(drums, kick, 4770 * SPF, 0.7);
+for (const f of [0, 12, 24, 36, 48].map((d) => ANCHOR + d)) add(drums, f === ANCHOR ? land : clap, f * SPF, f === ANCHOR ? 0.9 : 0.42);
+const riser = hp(make(139 / 60, (t) => rnd() * (t / 2.317) ** 2.4), 1400); add(music, riser, BREATH[1] * SPF, 0.16);
+const last = finish(make(2.5, (t) => [73.42, 146.83, 220, 293.66, 369.99].reduce((v, h, i) => v + (Math.sin(TAU * h * t) + 0.3 * Math.sin(TAU * h * 2.002 * t)) / (i + 1.4), 0) * Math.min(1, t * 60) * Math.exp(-t * 1.3))); add(music, last, LOCKUP * SPF, 0.6); add(drums, kick, LOCKUP * SPF, 0.7);
 const bed = buf(N); let q = 0, m = 0;
 for (const c of [0, 1]) for (let i = 0; i < N; i++) bed[c][i] = music[c][i] * pump[i] + drums[c][i];
-for (let i = 677 * SPF; i < 4190 * SPF; i++) { q += bed[0][i] ** 2 + bed[1][i] ** 2; m += 2; }
+for (let i = 677 * SPF; i < 3290 * SPF; i++) { q += bed[0][i] ** 2 + bed[1][i] ** 2; m += 2; }
 const norm = db(-16) / Math.sqrt(q / m); for (const c of bed) for (let i = 0; i < N; i++) c[i] = Math.tanh(c[i] * norm * 0.8) / 0.8;
 mkdirSync("work/v20/audio", {recursive: true});
 const g = new Float32Array(N);
-SECTIONS.forEach(([a, b, , dB], i) => { const now = dB === null ? 0 : db(dB), prev = i && SECTIONS[i - 1][3] !== null ? db(SECTIONS[i - 1][3]) : 0, r = a === 4434 || !i ? 1 : 3 * SPF; for (let k = Math.round(a * SPF); k < Math.min(N, Math.round(b * SPF)); k++) g[k] = now === 0 ? 0 : prev + (now - prev) * Math.min(1, (k - a * SPF) / r); });
-for (let k = 0; k < 2 * SPF; k++) g[4266 * SPF + k] *= 1 - k / (2 * SPF); for (let k = 0; k < 40 * SPF; k++) g[N - 40 * SPF + k] *= 1 - k / (40 * SPF);
+SECTIONS.forEach(([a, b, , dB], i) => { const now = dB === null ? 0 : db(dB), prev = i && SECTIONS[i - 1][3] !== null ? db(SECTIONS[i - 1][3]) : 0, r = a === ANCHOR || !i ? 1 : 3 * SPF; for (let k = Math.round(a * SPF); k < Math.min(N, Math.round(b * SPF)); k++) g[k] = now === 0 ? 0 : prev + (now - prev) * Math.min(1, (k - a * SPF) / r); });
+for (let k = 0; k < 2 * SPF; k++) g[(BREATH[0] - 2) * SPF + k] *= 1 - k / (2 * SPF); for (let k = 0; k < 40 * SPF; k++) g[N - 40 * SPF + k] *= 1 - k / (40 * SPF);
 for (const c of bed) for (let i = 0; i < N; i++) c[i] *= g[i];
 wav("work/v20/audio/music.wav", bed);
 writeFileSync("work/v20/audio/kicks.json", JSON.stringify(hits));
@@ -99,6 +96,6 @@ const sfx = {
   "ganache-pour": finish(lp(make(1.6, (t) => rnd() * swell(t, 1.6) * lfo(t, 5.3) + 0.12 * Math.sin(TAU * (190 + 40 * Math.sin(TAU * 3.1 * t)) * t) * swell(t, 1.6)), 620)),
   "resolve-chord": finish(make(2.5, (t) => [73.42, 146.83, 185, 220, 293.66].reduce((v, h, i) => v + (Math.sin(TAU * h * t) + 0.3 * Math.sin(TAU * h * 2.002 * t)) / (i + 1.4), 0) * Math.min(1, t * 14) * Math.exp(-t * 1.25))),
 };
-const SFX = [[62, "mechanical-click", -22, 10], [CUTS.painter, "brush-drag", -22, 90], ...[1088, 1108, 1131, 1150, 1174, 1196, 1334].map((f) => [f, "paper-rustle", -23, 20]), [1799, "paper-rustle", -23, 20], [2076, "paper-rustle", -24, 20], [2272, "paper-rustle", -24, 20], [3196, "ui-click", -26, 8], [3773, "ui-click", -26, 8], [4434, "ganache-pour", -21, 48]];
+const SFX = [[62, "mechanical-click", -22, 10], [CUTS.painter, "brush-drag", -22, 90], ...[1088, 1108, 1131, 1150, 1174, 1196, 1334].map((f) => [f, "paper-rustle", -23, 20]), [1796, "paper-rustle", -23, 20], [1852, "paper-rustle", -24, 20], [1932, "paper-rustle", -24, 20], [CUTS.start, "paper-rustle", -23, 20], [2148, "paper-rustle", -23, 20], ...[CUTS.escape, CUTS.kitchen, CUTS.queue, CUTS.problems, CUTS.question].map((f) => [f - 1, "sub-thud", -20, 30]), [2885, "ui-click", -25, 8], [ANCHOR, "ganache-pour", -21, 48]];
 const out = buf(N); for (const [f, name, gain, max] of SFX) { const a = sfx[name].slice(0, max * SPF), rel = Math.min(1200, a.length); for (let i = 0; i < rel; i++) a[a.length - rel + i] *= 1 - i / rel; add(out, a, f * SPF, db(gain)); }
 wav("work/v20/audio/sfx.wav", out);

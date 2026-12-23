@@ -1,12 +1,26 @@
 {
- "kicks": 132,
- "attacksFound": 131,
- "attacksMasked": 1,
+ "kicks": 101,
+ "attacksFound": 98,
+ "attacksMasked": 3,
  "worstGridErrorMs": 0.0,
  "onsetSpreadMs": 1.0,
  "onsetLatencyMs": -1.0,
  "duckingDb": 11.0,
  "silencePeak": 0.0,
- "voiceInSilenceDb": -44.7,
+ "voiceInSilenceDb": -47.7,
+ "voiceEndsDb": {
+  "E": [
+   -120.0,
+   -88.2
+  ],
+  "F": [
+   -84.8,
+   -86.5
+  ],
+  "D": [
+   -61.8,
+   -119.9
+  ]
+ },
  "pass": true
 }

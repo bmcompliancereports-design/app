@@ -1,10 +1,11 @@
-// Which scene a frame belongs to, and the scenes built around the founder: opening, painter, artworks, papers, portrait, wall.
+// Which scene a frame belongs to, and the scenes built around the founder: opening, painter, artworks, papers, portrait. The rest is in needs.ts.
 import * as THREE from "three";
-import {CUTS, on} from "./grid.ts";
-import {breath, cameraAt, dockDistance, dockPose, FOV, finaleCam, finalePlanes, full, lookPose, pchip, planesAt, v, yaw} from "./path.ts";
+import {ANCHOR, BREATH, CUTS, LOCKUP, on} from "./grid.ts";
+import {NEED_HITS, needsAt} from "./needs.ts";
+import type {Scene} from "./needs.ts";
+import {breath, dockDistance, dockPose, FOV, finaleCam, finalePlanes, full, lookPose, pchip, v, yaw} from "./path.ts";
 import type {Plane} from "./path.ts";
 
-type Scene = {planes: Plane[]; cam: {fov: number; p: THREE.Vector3; q: THREE.Quaternion}};
 const mix = THREE.MathUtils.lerp, sm = (x: number) => THREE.MathUtils.smootherstep(x, 0, 1), rnd = (i: number, k: number) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 const eu = (x: number, y: number, z: number) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z));
 const still = (z: number, y = 0) => ({fov: FOV, p: v(0, y, full * z), q: yaw(0)});
@@ -86,19 +87,7 @@ const man = (f: number): Scene => ({
   cam: manCam(f),
 });
 
-// ---------- the wall: every site in motion over three portraits, a new one every three beats ----------
-const W0 = CUTS.wall, BG = [0, 3, 6].map((k) => Math.round(on(3942) + k * 28.125));
-export const WALL_CUTS = BG;
-const SETS: Cell[][] = [
-  ["wpulo", null, "t:MABAIT NAMAN ’YAN", "Atelier", null, "wbc"], [null, "wkp", "MemberCircle", null, "t:TASTE IS A PRACTICE", "wll"], ["Villa", "t:PROOF OF WORK", null, "wbc", "GABAY", null],
-  [null, "wll", "Jukebox", null, "wpulo", "t:ANG MAHAL NG LIBRE"], ["bq-cover", null, "wkp", "BANTAY", null, "Pulo"],
-];
-const wall = (f: number): Scene => {
-  const i = BG.filter((b) => f >= b).length - 1, t = (f - BG[Math.max(0, i)]) / 85, x = mix(-0.16, 0.16, i % 2 ? 1 - t : t);
-  return {planes: [{id: "bg", tex: `bg${Math.max(0, i)}`, w: 2.95, h: 5.244, pos: v(0, 0, -0.9), quat: yaw(0)}, ...rows(f, W0, SETS, 0.6, W0 - 26)], cam: {fov: FOV, ...lookPose(v(x * 2.2, 0.06, full * mix(1.03, 0.97, t)), v(0, 0, 0))}};
-};
-
-/** Everything outside the travelling camera that needs its own hit in the score. */
-export const HITS = [18, 46, 74].map((f) => on(f, 1)).concat(on(356), on(440), ART_AT.slice(1), PAPER_HITS, on(1537), on(1621, 1), BG);
+/** Every arrival that needs its own hit in the score. */
+export const HITS = [18, 46, 74].map((f) => on(f, 1)).concat(on(356), on(440), ART_AT.slice(1), PAPER_HITS, on(1537), on(1621, 1), NEED_HITS);
 export const sceneAt = (f: number): Scene => f < CUTS.painter ? opening() : f < CUTS.art ? painter(f) : f < CUTS.papers ? artworks(f) : f < CUTS.man ? papers(f) : f < CUTS.planes ? man(f)
-  : f >= CUTS.wall && f < CUTS.quiet ? wall(f) : f >= 4434 ? {planes: f < 4770 ? finalePlanes(f) : [], cam: finaleCam(f)} : f >= 4268 ? breath(f) : {planes: planesAt(f), cam: cameraAt(f)};
+  : f < BREATH[0] ? needsAt(f) : f < ANCHOR ? breath(f) : {planes: f < LOCKUP ? finalePlanes(f) : [], cam: finaleCam(f)};

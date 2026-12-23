@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
-# Voice is laid in at 1:1: no trim, stretch, pitch, EQ or compression. Only the music ducks.
+# Voice is cut only in silence and placed at 1:1: no stretch, pitch, EQ or compression. Only the music ducks.
 set -euo pipefail
 cd "$(dirname "$0")/../.."; mkdir -p qc/v20
-N=3936000; VOICE=public/assets/audio; FF="ffmpeg -v error -y"
-$FF -i $VOICE/voE_smirk_2.mp3 -ar 48000 -ac 2 -c:a pcm_s24le work/voE.wav
-$FF -i $VOICE/voD1rest.mp3 -ar 48000 -ac 2 -c:a pcm_s24le work/voD.wav
+FF="ffmpeg -v error -y"; VOICE=public/assets/audio
 len() { ffprobe -v error -show_entries stream=duration_ts -of csv=p=0 "$1"; }
-E_END=$((14400 + $(len work/voE.wav))); D_END=$((1992000 + $(len work/voD.wav)))
-[ "$E_END" -le 1992000 ] || { echo "voE runs into voD ($E_END)"; exit 1; }
-[ "$D_END" -le $N ] || { echo "voD runs past the end ($D_END)"; exit 1; }
-$FF -i work/voE.wav -i work/voD.wav -filter_complex "[0]adelay=14400S:all=1[a];[1]adelay=1992000S:all=1[b];[a][b]amix=inputs=2:normalize=0:duration=longest,apad=whole_len=$N,atrim=end_sample=$N" -c:a pcm_s24le work/voiceover.wav
+# Three recordings, placed from grid.ts. Each is used from `in` to `out`; both ends must already be silent there.
+eval "$(node --experimental-strip-types --no-warnings -e 'import("./src/v20/grid.ts").then(({VO, END}) => { console.log(`N=${END * 800}`); for (const [k, v] of Object.entries(VO)) console.log(`${k}_FILE=${v.file} ${k}_AT=${Math.round(v.from * 800)} ${k}_IN=${Math.round(v.in * 48000)} ${k}_OUT=${Math.round(v.out * 48000)}`); })')"
+part() { $FF -i "$VOICE/$2" -ac 2 -af "aresample=48000,atrim=start_sample=$3:end_sample=$4,asetpts=PTS-STARTPTS" -c:a pcm_s24le "work/vo$1.wav"; }
+part E "$E_FILE" "$E_IN" "$E_OUT"; part F "$F_FILE" "$F_IN" "$F_OUT"; part D "$D_FILE" "$D_IN" "$D_OUT"
+E_END=$((E_AT + $(len work/voE.wav))); F_END=$((F_AT + $(len work/voF.wav))); D_END=$((D_AT + $(len work/voD.wav)))
+[ "$E_END" -le "$F_AT" ] && [ "$F_END" -le "$D_AT" ] && [ "$D_END" -le "$N" ] || { echo "recordings overlap: $E_END $F_AT / $F_END $D_AT / $D_END $N"; exit 1; }
+# The new take is matched to the old recordings by level only: one constant gain.
+lufs() { ffmpeg -hide_banner -nostats -i "$1" -af loudnorm=print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p' | node -pe "+JSON.parse(require('fs').readFileSync(0,'utf8')).input_i"; }
+FG=$(node -pe "($(lufs work/voE.wav) - $(lufs work/voF.wav)).toFixed(2)"); echo "new take gain $FG dB"
+$FF -i work/voE.wav -i work/voF.wav -i work/voD.wav -filter_complex "[0]adelay=${E_AT}S:all=1[a];[1]volume=${FG}dB,adelay=${F_AT}S:all=1[b];[2]adelay=${D_AT}S:all=1[c];[a][b][c]amix=inputs=3:normalize=0:duration=longest,apad=whole_len=$N,atrim=end_sample=$N" -c:a pcm_s24le work/voiceover.wav
 meter() { ffmpeg -hide_banner -nostats -i "$1" -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p'; }
 val() { node -pe "JSON.parse(require('fs').readFileSync(0,'utf8')).$1"; }
 V=$(meter work/voiceover.wav)
@@ -25,4 +29,4 @@ MG=$(echo "$M1" | node -pe "const j=JSON.parse(require('fs').readFileSync(0,'utf
 $FF -i work/v20/audio/master-mix.wav -af "volume=${MG}dB,apad=whole_len=$N,atrim=end_sample=$N" -ar 48000 -ac 2 -c:a pcm_s24le work/v20/audio/master-audio.wav
 meter work/v20/audio/master-audio.wav > qc/v20/loudnorm-pass2.json
 [ "$(len work/v20/audio/master-audio.wav)" = "$N" ] || { echo "master audio is not $N samples"; exit 1; }
-echo "voice gain $GAIN dB, master gain $MG dB, voice ends at samples $E_END and $D_END"
+echo "voice gain $GAIN dB, master gain $MG dB, voice ends at samples $E_END, $F_END, $D_END"

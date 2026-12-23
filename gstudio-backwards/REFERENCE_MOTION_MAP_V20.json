@@ -7,19 +7,9 @@
    "frames": "0-595"
   },
   {
-   "ref": "REF_06_red_wall",
-   "used": "Portrait changing by hard cut, five rows of 16:9 cells stepping sideways in alternating directions, words in empty cells",
-   "frames": "1607-1706, 3942-4195"
-  },
-  {
-   "ref": "REF_04",
-   "used": "Diagonal 3D cascade",
-   "frames": "3427-3684, 4195-4268"
-  },
-  {
-   "ref": "REF_05",
-   "used": "Elliptical and cylindrical gallery",
-   "frames": "2790-3427, 3822-3941"
+   "ref": "founder doc reel",
+   "used": "One project per spoken line, a new background colour for each, sans captions with one italic word, works forming a G, red portrait for the question",
+   "frames": "2015-3368"
   }
  ]
 }

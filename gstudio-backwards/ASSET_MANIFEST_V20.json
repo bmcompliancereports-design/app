@@ -1,8 +1,8 @@
 {
  "complete": false,
  "counts": {
-  "onDisk": 51,
-  "retained": 41,
+  "onDisk": 52,
+  "retained": 42,
   "notReceived": 1
  },
  "notReceived": [
@@ -29,13 +29,19 @@
    "name": "Essay pages",
    "status": "GENERATE",
    "method": "The founder's published text, typeset by scripts/v20/build-sheets.cjs",
-   "frames": "1087-1706, 2490-2790"
+   "frames": "1087-1706"
   },
   {
    "name": "Soundtrack",
    "status": "GENERATE",
    "method": "Original 128 BPM score synthesised by scripts/v20/generate-music.mjs",
-   "frames": "0-4920, silent 4268-4295"
+   "frames": "0-4020, silent 3368-3395"
+  },
+  {
+   "name": "voF_before.mp3",
+   "status": "GENERATE",
+   "method": "New narration take, approved by the founder",
+   "frames": "2022-3356"
   }
  ],
  "assets": [
@@ -45,7 +51,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "1690-2040, gallery 2960-3427",
+   "assignedFrames": "1087-1368, 1706-2015",
    "sha256": "11c0f89551a64d7f4b0100c83f54c54bf5aaf5094bf4c598b409b6c824ee9837"
   },
   {
@@ -54,7 +60,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "3035-3107",
+   "assignedFrames": null,
    "sha256": "332a2a78be02dcd19ca50585ae6a6c78a65e7ee7cd6aafeecbe74e2552541ace"
   },
   {
@@ -63,7 +69,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "cascade 3427-3684, 4195-4268",
+   "assignedFrames": "2465-2690",
    "sha256": "d9321a845c4ec041e8d7fb7a9219e441277119b35117ae554ece9e335f519509"
   },
   {
@@ -72,7 +78,7 @@
    "status": "RETAIN",
    "width": 1672,
    "height": 941,
-   "assignedFrames": "3684-3749, 3942-4195, cascade 4195-4268",
+   "assignedFrames": "2943-3014",
    "sha256": "87d3c0905800752351074c746d6e0c7e305b98432f8735e20aae7268361581c5"
   },
   {
@@ -81,7 +87,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "3257-3329",
+   "assignedFrames": null,
    "sha256": "9e824cc480ca9b7f0e406fd22e6c71dfdea9bfceb930727f097ad2a3b7dddc2a"
   },
   {
@@ -90,7 +96,7 @@
    "status": "RETAIN",
    "width": 1672,
    "height": 941,
-   "assignedFrames": "3329-3427",
+   "assignedFrames": null,
    "sha256": "e4768529ee4560221e39ecbb37dede1793cb12992e926c7d6862c0a251a33df3"
   },
   {
@@ -99,7 +105,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "cascade 3427-3684, 4195-4268",
+   "assignedFrames": null,
    "sha256": "4d7596d643e025dbf7f17f33f21550213115f49f01c6ea91cbc83cc944aaaf56"
   },
   {
@@ -108,7 +114,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "3107-3179",
+   "assignedFrames": null,
    "sha256": "f63c8a8b2d3edb05e129058b1c2ea90ad8256b45aeff78c4b5e21d2e6dfffe65"
   },
   {
@@ -117,7 +123,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "3858-3894, cascade 4195-4268",
+   "assignedFrames": null,
    "sha256": "6c25f34c1376a57a98a42b1a5b78dacbb8bd154386845d51d2ae47c6faa3ac72"
   },
   {
@@ -126,7 +132,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "3822-3858",
+   "assignedFrames": "2690-2943",
    "sha256": "a27b73cee0a2efc0c5cba3794daf3db8e98ce7d3d254808146743e154e89c445"
   },
   {
@@ -135,7 +141,7 @@
    "status": "RETAIN",
    "width": 1672,
    "height": 941,
-   "assignedFrames": "3528-3600",
+   "assignedFrames": "2395-2465",
    "sha256": "e8264348910665bf0d61f23697427f8295fb762bb849da39cd7774d5898fd135"
   },
   {
@@ -144,7 +150,7 @@
    "status": "RETAIN",
    "width": 1672,
    "height": 941,
-   "assignedFrames": "3427-3528",
+   "assignedFrames": "2297-2395",
    "sha256": "671be7fd68579c23817e1476d08bb1ea25d93f17185496ea7c5550aa3a6c15fb"
   },
   {
@@ -153,7 +159,7 @@
    "status": "RETAIN",
    "width": 1750,
    "height": 2336,
-   "assignedFrames": "2265-2490",
+   "assignedFrames": "1706-2015",
    "sha256": "621bfe06f77cbea182d20d9c74a57460fe92be022c4103cea3014dafe02e2bd0"
   },
   {
@@ -162,7 +168,7 @@
    "status": "RETAIN",
    "width": 1695,
    "height": 2398,
-   "assignedFrames": "2040-2265",
+   "assignedFrames": "1706-2015",
    "sha256": "23e50392e359f1a55276c76a6c73e62b46efa00e110e54dc0119d41866167b87"
   },
   {
@@ -173,7 +179,7 @@
    "height": 512,
    "fps": "30/1",
    "seconds": 30.767,
-   "assignedFrames": null,
+   "assignedFrames": "2465-2690",
    "sha256": "0ed5754ec19646983cd3a2de36088d5b9b05ecd47c9b002eaceaaa2cc2992edc"
   },
   {
@@ -184,7 +190,7 @@
    "height": 1080,
    "fps": "2304/97",
    "seconds": 8,
-   "assignedFrames": "1690-2040",
+   "assignedFrames": null,
    "sha256": "5354937e73611c9feb9a2b97281d7492339073634fee096ebfc0528d2458e13a"
   },
   {
@@ -206,7 +212,7 @@
    "height": 1920,
    "fps": "30/1",
    "seconds": 1,
-   "assignedFrames": "4434-4482 (four 12-frame moments, four framings of one shot)",
+   "assignedFrames": "3534-3546, 3546-3558, 3558-3570, 3570-3582",
    "sha256": "cfe9047048035b83ee06142f4452b4086c888f2a9a73209ad0e5a6d811816147"
   },
   {
@@ -217,7 +223,7 @@
    "height": 512,
    "fps": "30/1",
    "seconds": 25.6,
-   "assignedFrames": "3179-3257",
+   "assignedFrames": null,
    "sha256": "3ea9518c59249cd697af35d033c8db3ce95924ebf9425f10695bcea15f52eb79"
   },
   {
@@ -228,7 +234,7 @@
    "height": 512,
    "fps": "30/1",
    "seconds": 27.067,
-   "assignedFrames": "3792-3822 (in 15.000 s)",
+   "assignedFrames": null,
    "sha256": "99b7150886d952d7440753a9c367d9be0f94f0843ad5e25904db303409ee647b"
   },
   {
@@ -239,7 +245,7 @@
    "height": 512,
    "fps": "30/1",
    "seconds": 32.2,
-   "assignedFrames": "3600-3684",
+   "assignedFrames": "2395-2465",
    "sha256": "1f798dee81dcfe7a5000c4f8b7778f710e053a8ea10330b209fd8438980f7c3b"
   },
   {
@@ -250,7 +256,7 @@
    "height": 1920,
    "fps": "10080/421",
    "seconds": 35,
-   "assignedFrames": "1690-2040",
+   "assignedFrames": null,
    "sha256": "c1a060bedb3475e262ddc79811a41e2bfdb1dc88a3e6371f7ca1164ee5cfee31"
   },
   {
@@ -258,7 +264,7 @@
    "path": "public/assets/audio/voD1rest.mp3",
    "status": "RETAIN",
    "seconds": 33.202,
-   "assignedFrames": "from 2490, untouched",
+   "assignedFrames": "from 3390, last line only",
    "sha256": "06fc94a2c9b208c218e77dd4c0316e08a898898e1b3a0408531910c513c7b243"
   },
   {
@@ -266,8 +272,16 @@
    "path": "public/assets/audio/voE_smirk_2.mp3",
    "status": "RETAIN",
    "seconds": 40.986,
-   "assignedFrames": "from 18, untouched",
+   "assignedFrames": "from 18, cut in silence after \"even flowcharts\"",
    "sha256": "79828a94b76c30d9d9e25505ed4d08f92b535aa15c14496e5b6912afa9a3849d"
+  },
+  {
+   "file": "voF_before.mp3",
+   "path": "public/assets/audio/voF_before.mp3",
+   "status": "RETAIN",
+   "seconds": 22.282,
+   "assignedFrames": "from 2022, new take",
+   "sha256": "22abde9abc33cf80d919d2f5daf02ed9309b613d36d7a4b7a1b74a5eef7a675b"
   },
   {
    "file": "REF_01.mp4",
@@ -339,7 +353,7 @@
    "height": 1280,
    "fps": "80000/3361",
    "seconds": 7.363,
-   "assignedFrames": "595-717 (in 0.000 s)",
+   "assignedFrames": "595-722",
    "sha256": "13e176fbcb342a91d40cf461c98751ac6a8ae15a86d30b00e1598327c04db29e"
   },
   {
@@ -350,7 +364,7 @@
    "height": 1280,
    "fps": "24/1",
    "seconds": 10.027,
-   "assignedFrames": "717-834 (in 0.000 s)",
+   "assignedFrames": "722-834",
    "sha256": "7f0d25c2d7fc51af042e7630c15fb4269d73866c2d45853d1b3ead6a296add0c"
   },
   {
@@ -361,7 +375,7 @@
    "height": 1920,
    "fps": "2807808/46889",
    "seconds": 15.23,
-   "assignedFrames": "74-595, screen flattened",
+   "assignedFrames": "74-595",
    "sha256": "e291d7fdf0b8005a2e52063f7c2c117a9ae67c4b8bdb964d6fbba61467997538"
   },
   {
@@ -383,7 +397,7 @@
    "height": 1920,
    "fps": "2472960/41221",
    "seconds": 2.669,
-   "assignedFrames": "1800-2040, plane beside STRUCTURE.",
+   "assignedFrames": null,
    "sha256": "36cd012c13645f735429708a6a2875ed93cec8b7535b06d826ec9c20b75222d9"
   },
   {
@@ -405,7 +419,7 @@
    "height": 606,
    "fps": "24/1",
    "seconds": 10,
-   "assignedFrames": "3752-3792 (in 1.600 s, 24 source frames extracted)",
+   "assignedFrames": null,
    "sha256": "fab0c09e94c6dcdaa8a994ddd00a0de6ddabb2db5a2b4bb39339717ace101f4e"
   },
   {
@@ -416,7 +430,7 @@
    "height": 448,
    "fps": "24/1",
    "seconds": 6.042,
-   "assignedFrames": "4482-4770 (in 0.000 s)",
+   "assignedFrames": "3582-3870",
    "sha256": "c8e2b07ad0ccc9d015cf6b9fb55e2aa39c0726c8886aed38b44e17fcb981b0ac"
   },
   {
@@ -427,7 +441,7 @@
    "height": 1654,
    "fps": "53100/887",
    "seconds": 5.945,
-   "assignedFrames": "834-1087, 1607-2040 (four of five works)",
+   "assignedFrames": "834-890, 890-947, 947-1003, 1003-1087, 1706-2015",
    "sha256": "470c3992941570a8ded07923d63835a71619b83d5538867052b80a2972e3e63d"
   },
   {
@@ -436,7 +450,7 @@
    "status": "RETAIN",
    "width": 1122,
    "height": 1402,
-   "assignedFrames": "1087-1706",
+   "assignedFrames": "1087-1368, 1368-1537",
    "sha256": "8f5e66641ef46d6bba092ed02e35517546d6f4b1a0cff8d1b7a88655e78d8427"
   },
   {
@@ -447,7 +461,7 @@
    "height": 1920,
    "fps": "30/1",
    "seconds": 11.27,
-   "assignedFrames": "0-74, and the room behind the window 74-595",
+   "assignedFrames": "0-18, 18-46, 46-74, 74-595",
    "sha256": "bd1b5f73864cefd87ae93925ce3ea744be682064abf6bbc0d1ce47c9e9bab8b6"
   },
   {
@@ -456,7 +470,7 @@
    "status": "RETAIN",
    "width": 853,
    "height": 1280,
-   "assignedFrames": "1087-1706",
+   "assignedFrames": "1087-1368, 1706-2015",
    "sha256": "c74cccb686ae1987ef682e5eaa64e9b6bf4c7ddf6e58f77b01776afd7ac69ba0"
   },
   {
