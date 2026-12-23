@@ -2,7 +2,7 @@
 # Final film. Every check must pass before a frame is rendered, and the finished file is measured before it reaches out/.
 set -euo pipefail
 cd "$(dirname "$0")/../.."; export NODE_NO_WARNINGS=1; mkdir -p out work/v20
-NAME=GSTUDIO_BACKWARDS_MASTER_V20_9x16_60FPS.mp4; X="node --experimental-strip-types"
+NAME=GSTUDIO_BACKWARDS_MASTER_V21_9x16_60FPS.mp4; X="node --experimental-strip-types"
 npx tsc --noEmit
 $X scripts/v20/generate-music.mjs; bash scripts/v20/mix.sh; python3 scripts/v20/verify-beats.py
 $X scripts/v20/verify-camera.mjs > work/v20/camera.log; $X scripts/v20/check-wordmark.mjs; $X scripts/v20/build-docs.mjs; node scripts/v20/build-manifest.mjs

@@ -720,9 +720,6 @@
   3829.3125,
   3871.5,
   3899.625,
-  3969.9375,
-  4068.375,
-  4152.75,
   1790.25,
   1888.6875,
   2071.5,
@@ -748,8 +745,8 @@
   "note": "12-frame cuts are faster than the grid; each has its own hit."
  },
  "measured": {
-  "kicks": 129,
-  "attacksFound": 128,
+  "kicks": 132,
+  "attacksFound": 131,
   "attacksMasked": 1,
   "worstGridErrorMs": 0,
   "onsetSpreadMs": 1,
@@ -760,15 +757,15 @@
   "pass": true
  },
  "loudness": {
-  "input_i": "-16.34",
+  "input_i": "-16.39",
   "input_tp": "-1.10",
-  "input_lra": "4.00",
-  "input_thresh": "-26.59",
-  "output_i": "-14.05",
+  "input_lra": "3.90",
+  "input_thresh": "-26.63",
+  "output_i": "-14.10",
   "output_tp": "-1.00",
   "output_lra": "3.70",
-  "output_thresh": "-24.23",
+  "output_thresh": "-24.31",
   "normalization_type": "dynamic",
-  "target_offset": "0.05"
+  "target_offset": "0.10"
  }
 }

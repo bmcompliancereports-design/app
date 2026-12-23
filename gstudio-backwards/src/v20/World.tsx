@@ -1,10 +1,14 @@
 import {useEffect, useRef, useState} from "react";
 import {AbsoluteFill, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame} from "remotion";
 import * as THREE from "three";
-import {BACK, LIFTED, sceneAt, SEQ, VIEW, WORD_H, WORD_W} from "./path";
+import {BACK, LIFTED, SEQ, VIEW, WORD_H, WORD_W} from "./path";
+import type {Plane} from "./path";
+import {sceneAt} from "./scene";
 
 const FILES: Record<string, string> = {
   ...Object.fromEntries(LIFTED.flatMap((n) => [[`${n}-base`, `intermediates/layers/${n}-base.jpg`], [`${n}-type`, `intermediates/layers/${n}-type.png`]])),
+  ...Object.fromEntries(["art0", "art1", "art2", "art3", "award", "icymi", "saligan", "redwall", "bg0", "bg1", "bg2"].map((n) => [n, `intermediates/v20b/${n}.jpg`])), ...Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [`w${i}`, `intermediates/v20b/w${i}.png`])), man: "intermediates/v20b/man.png",
+  Villa: "assets/covers/Cover-Villa-Solara-StayDirect.png", Pulo: "assets/covers/Cover-Pulo-Sereno.png", Jukebox: "assets/covers/Cover-Jukebox.jpg", Atelier: "assets/covers/Cover-AtelierBook.jpg", MemberCircle: "assets/covers/Cover-MemberCircle.jpg", BatchCraft: "assets/covers/Cover-BatchCraft.jpg", GABAY: "assets/covers/Cover-Project-GABAY.jpg", BANTAY: "assets/covers/Cover-Project-BANTAY.jpg",
   flow: "assets/editorial/flowchart-approved.png", "bq-cover": "assets/covers/Cover-BuildQuote.png",
   "bq-base": "intermediates/layers/bq-base.png", "bq-house": "intermediates/layers/bq-house.png", "bq-type": "intermediates/layers/bq-type.png",
 };
@@ -22,6 +26,27 @@ const word = async (text: string, w0 = WORD_W, h0 = WORD_H, part = "all") => {
   const w = g.measureText(`${text}.`).width; g.setTransform(2040 / w, 0, 0, 1, 0, 0); g.fillStyle = "#F1EDE5"; if (part !== "dot") g.fillText(text, 0, c.height * 0.9);
   g.fillStyle = "#DB2E29"; if (part !== "text") g.fillText(".", g.measureText(text).width, c.height * 0.9);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
+};
+/** Archivo, as on the site. `fit` stretches nothing: the size is chosen so the line fills the width. */
+const title = async (text: string, w: number, h: number) => {
+  const c = document.createElement("canvas"); c.width = 2048; c.height = Math.round((2048 * h) / w); const g = c.getContext("2d")!, cap = 0.7;
+  await document.fonts.load('600 100px "Archivo"', text); g.font = '600 100px "Archivo"'; g.letterSpacing = "-4px";
+  const s = Math.min((2030 / g.measureText(text).width) * 100, (c.height * 0.94) / cap); g.font = `600 ${s}px "Archivo"`; g.letterSpacing = `${-0.04 * s}px`; g.fillStyle = "#F1EDE5"; g.fillText(text, 8, c.height / 2 + (cap * s) / 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
+};
+/** A cell title: two lines, set small, ivory on the picture. */
+const cell = async (text: string) => {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 576; const g = c.getContext("2d")!; await document.fonts.load('600 100px "Archivo"', text); g.font = '600 104px "Archivo"'; g.letterSpacing = "-4px"; g.fillStyle = "#F1EDE5";
+  const lines = [""]; for (const w of text.split(" ")) { const n = `${lines[lines.length - 1]} ${w}`.trim(); if (g.measureText(n).width > 900) lines.push(w); else lines[lines.length - 1] = n; }
+  lines.forEach((l, i) => g.fillText(l, 56, 288 + 36 + (i - (lines.length - 1) / 2) * 104)); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
+};
+const CELLS = ["MABAIT NAMAN ’YAN", "TASTE IS A PRACTICE", "PROOF OF WORK", "ANG MAHAL NG LIBRE"];
+/** A sheet of paper: bowed and twisted, with light taken from the slope so the bend can be read. */
+const paper = (p: Plane) => {
+  const {curl, twist, phase} = p.bend!, g = new THREE.PlaneGeometry(p.w, p.h, 18, 22), a = g.attributes.position, z = (x: number, y: number) => curl * 0.32 * Math.sin((x / p.w) * 3.4 + phase) * p.w + curl * 0.16 * Math.sin((y / p.h) * 4.6 - phase * 0.7) * p.h + twist * x * y;
+  const col = new Float32Array(a.count * 3), n = new THREE.Vector3(), light = new THREE.Vector3(-0.35, 0.55, 0.76).normalize(), d = 0.01;
+  for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i); a.setZ(i, z(x, y)); n.set(-(z(x + d, y) - z(x - d, y)) / (2 * d), -(z(x, y + d) - z(x, y - d)) / (2 * d), 1).normalize().applyQuaternion(p.quat); const flat = Math.min(1, curl * 4), k = 1 - flat + flat * (0.34 + 0.72 * Math.abs(n.dot(light))); col.fill(Math.min(1, k), i * 3, i * 3 + 3); }
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3)); return g;
 };
 const ivory = () => { const t = new THREE.DataTexture(new Uint8Array([241, 237, 229, 255]), 1, 1); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
 type Kit = {gl: THREE.WebGLRenderer; aniso: number; tex: Record<string, THREE.Texture>};
@@ -43,7 +68,7 @@ export const World: React.FC<{offset?: number}> = ({offset = 0}) => {
     gl.outputColorSpace = THREE.SRGBColorSpace; gl.toneMapping = THREE.NoToneMapping; gl.setClearColor("#050505", 1); gl.sortObjects = true;
     const aniso = gl.capabilities.getMaxAnisotropy();
     Promise.all(Object.entries(FILES).map(async ([k, f]) => [k, await load(f, aniso)] as const))
-      .then(async (e) => { setKit({gl, aniso, tex: {...Object.fromEntries(e), PATTERNS: await word("PATTERNS"), STRUCTURE: await word("STRUCTURE"), BACKWARDS: await word("BACKWARDS", BACK.w, BACK.h, "text"), DOT: await word("BACKWARDS", BACK.w, BACK.h, "dot"), WHITE: ivory()}}); continueRender(boot); })
+      .then(async (e) => { setKit({gl, aniso, tex: {...Object.fromEntries(e), PATTERNS: await word("PATTERNS"), STRUCTURE: await word("STRUCTURE"), BACKWARDS: await word("BACKWARDS", BACK.w, BACK.h, "text"), DOT: await word("BACKWARDS", BACK.w, BACK.h, "dot"), WHITE: ivory(), "THE MAN": await title("THE MAN", 2.02, 0.62), BEHIND: await title("BEHIND", 2.02, 0.7), "G. STUDIO": await title("G. STUDIO", 1.6, 0.345), ...Object.fromEntries(await Promise.all(CELLS.map(async (c) => [`t:${c}`, await cell(c)] as const)))}}); continueRender(boot); })
       .catch(cancelRender);
     return () => gl.dispose();
   }, [boot]);
@@ -63,15 +88,19 @@ export const World: React.FC<{offset?: number}> = ({offset = 0}) => {
         const camera = new THREE.PerspectiveCamera(cam.fov, VIEW.aspect, 0.1, 80), scene = new THREE.Scene(), trash: {dispose: () => void}[] = [];
         camera.position.copy(cam.p); camera.quaternion.copy(cam.q);
         for (const p of planes) {
-          const g = new THREE.PlaneGeometry(p.w, p.h), l = lit(p.pos.distanceTo(cam.p)) * (p.shade ?? 1);
+          const g = p.bend ? paper(p) : new THREE.PlaneGeometry(p.w, p.h), l = (p.id === "redwall" || p.id === "bg" ? 1 : lit(p.pos.distanceTo(cam.p))) * (p.shade ?? 1);
           if (p.crop) { const [a, b, c, d] = p.crop; g.setAttribute("uv", new THREE.Float32BufferAttribute([a, d, c, d, a, b, c, b], 2)); }
-          const m = new THREE.MeshBasicMaterial({map: tex[p.tex], toneMapped: false, side: THREE.FrontSide, transparent: !!p.transparent || p.dim !== undefined, opacity: p.dim ?? 1, depthWrite: !p.transparent});
+          const m = new THREE.MeshBasicMaterial({map: tex[p.tex], toneMapped: false, side: THREE.FrontSide, vertexColors: !!p.bend, transparent: !!p.transparent || p.dim !== undefined, opacity: p.dim ?? 1, depthWrite: !p.transparent});
           if (l <= 0) { g.dispose(); m.dispose(); continue; }
           m.color.setRGB(l, l, l);
           // Works fall away into the room's own #050505, never to a blacker silhouette.
           m.onBeforeCompile = (s) => { s.uniforms.away = {value: (1 - l) * 0.0015176}; s.fragmentShader = "uniform float away;\n" + s.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb += away;"); };
           const mesh = new THREE.Mesh(g, m); mesh.position.copy(p.pos); mesh.quaternion.copy(p.quat); mesh.renderOrder = p.order ?? 0;
           scene.add(mesh); trash.push(g, m);
+          if (p.bend?.back) {
+            const b = g.clone(), uv = b.attributes.uv, bm = m.clone(); for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
+            bm.map = tex[p.bend.back]; bm.side = THREE.BackSide; bm.onBeforeCompile = m.onBeforeCompile; const back = new THREE.Mesh(b, bm); back.position.copy(p.pos); back.quaternion.copy(p.quat); scene.add(back); trash.push(b, bm);
+          }
         }
         kit.gl.render(scene, camera);
         trash.forEach((t) => t.dispose());

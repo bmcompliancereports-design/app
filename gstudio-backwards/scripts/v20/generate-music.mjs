@@ -3,7 +3,8 @@
 import {mkdirSync, writeFileSync} from "node:fs";
 import {ANCHOR, BEAT} from "../../src/v20/grid.ts";
 import {BACK, LANDINGS} from "../../src/v20/path.ts";
-import {CUTS} from "../../src/v20/grid.ts";
+import {CUTS, on} from "../../src/v20/grid.ts";
+import {HITS} from "../../src/v20/scene.ts";
 const SR = 48000, SPF = 800, N = 4920 * SPF, TAU = Math.PI * 2;
 let seed = 2128;
 const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2147483648 - 1; };
@@ -47,7 +48,7 @@ const PADS = CH.map((c) => pad(c.map((h) => h / 2), 2.25)), KEYS = CH.map(keys),
 
 // ---- arrangement: [from, to, energy, gain dB]
 export const SECTIONS = [
-  [0, CUTS.man, 1, -10], [CUTS.man, CUTS.painter, 2, -9], [CUTS.painter, CUTS.painterBack, 1, -10], [CUTS.painterBack, 1718, 2, -9], [1718, 2040, 3, -8], [2040, 2490, 2, -9.5], [2490, 3035, 2, -9.5],
+  [0, on(74), 3, -9], [on(74), on(328), 1, -10], [on(328), CUTS.painter, 2, -9], [CUTS.painter, CUTS.art, 1, -10], [CUTS.art, CUTS.papers, 2, -9], [CUTS.papers, on(1368), 3, -8], [on(1368), CUTS.man, 2, -9.5], [CUTS.man, on(1621), 1, -8.5], [on(1621), CUTS.planes, 2, -8.5], [CUTS.planes, 2040, 3, -8], [2040, 2490, 2, -9.5], [2490, 3035, 2, -9.5],
   [3035, 3427, 3, -8], [3427, 3684, 2, -9], [3684, BACK.in, 3, -7.5], [BACK.in, 4268, 0, -7], [4268, 4295, null, null], [4295, 4434, -1, -9], [4434, 4770, 4, -2], [4770, 4920, -2, -4],
 ];
 const music = buf(N), drums = buf(N), pump = new Float32Array(N).fill(1), S16 = BEAT / 4, hits = [];
@@ -68,7 +69,7 @@ for (let n = first; at(n) < N; n++) {
   if (e > 1 && [2, 7, 10].includes(s)) add(music, KEYS[c], p, e > 2 ? 0.17 : 0.12, s === 7 ? 0.25 : -0.2);
   if (fill) add(drums, clap, p, 0.1 + 0.05 * (4 - left));
 }
-for (const f of LANDINGS) add(drums, land, Math.round(f * SPF), 0.42);
+for (const f of [...LANDINGS, ...HITS]) add(drums, land, Math.round(f * SPF), 0.42);
 for (const f of [BACK.in, BACK.dot]) { add(drums, kick, Math.round(f * SPF), 0.8); add(drums, land, Math.round(f * SPF), 0.5); }
 // The cake: one hit on each 12-frame cut, on top of the beat.
 for (const f of [4434, 4446, 4458, 4470, 4482]) add(drums, f % 4434 ? clap : land, f * SPF, f === 4434 ? 0.9 : 0.42);
@@ -98,6 +99,6 @@ const sfx = {
   "ganache-pour": finish(lp(make(1.6, (t) => rnd() * swell(t, 1.6) * lfo(t, 5.3) + 0.12 * Math.sin(TAU * (190 + 40 * Math.sin(TAU * 3.1 * t)) * t) * swell(t, 1.6)), 620)),
   "resolve-chord": finish(make(2.5, (t) => [73.42, 146.83, 185, 220, 293.66].reduce((v, h, i) => v + (Math.sin(TAU * h * t) + 0.3 * Math.sin(TAU * h * 2.002 * t)) / (i + 1.4), 0) * Math.min(1, t * 14) * Math.exp(-t * 1.25))),
 };
-const SFX = [[29, "mechanical-click", -22, 10], [CUTS.painter, "brush-drag", -22, 90], [1799, "paper-rustle", -23, 20], [2076, "paper-rustle", -24, 20], [2272, "paper-rustle", -24, 20], [3196, "ui-click", -26, 8], [3773, "ui-click", -26, 8], [4434, "ganache-pour", -21, 48]];
+const SFX = [[62, "mechanical-click", -22, 10], [CUTS.painter, "brush-drag", -22, 90], ...[1088, 1108, 1131, 1150, 1174, 1196, 1334].map((f) => [f, "paper-rustle", -23, 20]), [1799, "paper-rustle", -23, 20], [2076, "paper-rustle", -24, 20], [2272, "paper-rustle", -24, 20], [3196, "ui-click", -26, 8], [3773, "ui-click", -26, 8], [4434, "ganache-pour", -21, 48]];
 const out = buf(N); for (const [f, name, gain, max] of SFX) { const a = sfx[name].slice(0, max * SPF), rel = Math.min(1200, a.length); for (let i = 0; i < rel; i++) a[a.length - rel + i] *= 1 - i / rel; add(out, a, f * SPF, db(gain)); }
 wav("work/v20/audio/sfx.wav", out);

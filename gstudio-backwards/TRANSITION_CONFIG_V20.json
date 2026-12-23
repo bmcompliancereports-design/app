@@ -1,25 +1,57 @@
 {
- "rule": "One continuous camera from the painter to BACKWARDS.; hard cuts only where listed.",
+ "rule": "One continuous camera inside each act; hard cuts only where listed.",
  "hardCuts": [
   {
-   "frame": 159,
-   "beat": -152
+   "frame": 18,
+   "beat": -157.0133
   },
   {
-   "frame": 215,
-   "beat": -150.0089
+   "frame": 46,
+   "beat": -156.0178
   },
   {
-   "frame": 328,
-   "beat": -145.9911
+   "frame": 74,
+   "beat": -155.0222
   },
   {
-   "frame": 679,
-   "beat": -133.5111
+   "frame": 595,
+   "beat": -136.4978
   },
   {
-   "frame": 1115,
-   "beat": -118.0089
+   "frame": 722,
+   "beat": -131.9822
+  },
+  {
+   "frame": 834,
+   "beat": -128
+  },
+  {
+   "frame": 1087,
+   "beat": -119.0044
+  },
+  {
+   "frame": 1537,
+   "beat": -103.0044
+  },
+  {
+   "frame": 1706,
+   "beat": -96.9956
+  },
+  {
+   "frame": 3942,
+   "beat": -17.4933
+  },
+  {
+   "frame": 4026,
+   "beat": -14.5067
+  },
+  {
+   "frame": 4111,
+   "beat": -11.4844
+  },
+  {
+   "frame": 4195,
+   "beat": -8.4978
   },
   {
    "frame": 4268,
@@ -66,9 +98,6 @@
   3822,
   3858,
   3894,
-  3941,
-  4050,
-  4134,
   4220
  ],
  "measured": {
@@ -349,72 +378,6 @@
     "bottomPx": 1288,
     "inside": true,
     "pass": true
-   },
-   {
-    "name": "BuildQuote, long look",
-    "plane": "bq2-base",
-    "from": 4048,
-    "to": 4048,
-    "fill": 0.95,
-    "measuredFill": 0.95,
-    "keystoneNDC": 0,
-    "ndc": {
-     "x": [
-      -0.95,
-      0.95
-     ],
-     "y": [
-      -0.301,
-      0.301
-     ]
-    },
-    "bottomPx": 1249,
-    "inside": true,
-    "pass": true
-   },
-   {
-    "name": "BatchCraft",
-    "plane": "op-BatchCraft",
-    "from": 4122,
-    "to": 4122,
-    "fill": 0.94,
-    "measuredFill": 0.94,
-    "keystoneNDC": 0,
-    "ndc": {
-     "x": [
-      -0.94,
-      0.94
-     ],
-     "y": [
-      -0.397,
-      0.198
-     ]
-    },
-    "bottomPx": 1341,
-    "inside": true,
-    "pass": true
-   },
-   {
-    "name": "LaundryLane",
-    "plane": "op-LaundryLane",
-    "from": 4190,
-    "to": 4190,
-    "fill": 0.82,
-    "measuredFill": 0.82,
-    "keystoneNDC": 0,
-    "ndc": {
-     "x": [
-      -0.82,
-      0.82
-     ],
-     "y": [
-      -0.346,
-      0.173
-     ]
-    },
-    "bottomPx": 1292,
-    "inside": true,
-    "pass": true
    }
   ],
   "boundaries": [
@@ -539,44 +502,23 @@
    },
    {
     "frame": 3858,
-    "velocityJump": 3.24e-7,
+    "velocityJump": 2.73e-7,
     "angularJump": 6.9e-15,
-    "speed": 0.0088,
+    "speed": 0.0099,
     "pass": true
    },
    {
     "frame": 3894,
-    "velocityJump": 3.15e-8,
+    "velocityJump": 3.18e-8,
     "angularJump": 6.94e-15,
-    "speed": 0.0035,
-    "pass": true
-   },
-   {
-    "frame": 3941,
-    "velocityJump": 0.0000151,
-    "angularJump": 0.00000252,
-    "speed": 0.0979,
-    "pass": true
-   },
-   {
-    "frame": 4050,
-    "velocityJump": 0.0000324,
-    "angularJump": 0.0000088,
-    "speed": 0.2645,
-    "pass": true
-   },
-   {
-    "frame": 4134,
-    "velocityJump": 0.00000201,
-    "angularJump": 1.19e-13,
-    "speed": 0.0685,
+    "speed": 0.0044,
     "pass": true
    },
    {
     "frame": 4220,
-    "velocityJump": 0.0000199,
+    "velocityJump": 0.00000213,
     "angularJump": 0,
-    "speed": 0.1127,
+    "speed": 0.0378,
     "pass": true
    }
   ]

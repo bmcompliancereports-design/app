@@ -11,7 +11,9 @@ export const dockDistance = (w: number, h: number, fovDeg: number, fill: number,
   return Math.max(w / (2 * VIEW.aspect * fill * t), h / (2 * fillY * t));
 };
 
-export type Plane = {id: string; tex: string; w: number; h: number; pos: THREE.Vector3; quat: THREE.Quaternion; keepLit?: boolean; transparent?: boolean; order?: number; crop?: [number, number, number, number]; dim?: number; shade?: number; lift?: number};
+/** Paper: `curl` bows the sheet, `twist` warps its corners, `back` is what is printed on the other side. */
+export type Bend = {curl: number; twist: number; phase: number; back?: string};
+export type Plane = {bend?: Bend; alpha?: boolean; id: string; tex: string; w: number; h: number; pos: THREE.Vector3; quat: THREE.Quaternion; keepLit?: boolean; transparent?: boolean; order?: number; crop?: [number, number, number, number]; dim?: number; shade?: number; lift?: number};
 
 /** Piecewise cubic Hermite with Fritsch-Carlson slopes: first derivative is continuous at every key and it never overshoots a hold. */
 export const pchip = (xs: number[], ys: number[]) => {
@@ -30,7 +32,7 @@ export const pchip = (xs: number[], ys: number[]) => {
 };
 
 const W = 3.2, H = 1.8;
-const FOV = 42;
+export const FOV = 42;
 
 // ---------- type that comes away from its picture ----------
 export const LIFTED = ["AtelierBook", "MemberCircle", "Jukebox", "KP-Quest", "Ang-Saligan", "Project-GABAY", "Project-BANTAY", "Villa-Solara-StayDirect", "Pulo-Sereno", "BatchCraft", "LaundryLane", "info"];
@@ -113,10 +115,6 @@ const drumPlanes = (f: number): Plane[] => DRUM_WORKS.map(({tex, w, h}, i) => {
   return {id: `drum-${tex}`, tex, w, h, pos: new THREE.Vector3(0, k * -0.5, DRUM.R).applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a, 0))).applyQuaternion(BQ_Q).add(DRUM.c), quat: q};
 });
 
-// ---------- BuildQuote again, the long look ----------
-const BQ2_POS = local(3.4, 14.9, -6);
-export const bq2Open = pchip([3938, on(3968), 4010, 4040], [0, 1, 1.03, 0]);
-
 // ---------- operational cascade and the word ----------
 const C2 = local(9.6, 18, -8), OP_IDS = ["BatchCraft", "LaundryLane", "bq-cover", "Project-BANTAY", "KP-Quest"];
 export const BACK = {in: on(4220), dot: on(4252), out: 4268, w: 5.3, h: 1.15};
@@ -129,8 +127,8 @@ const opPlanes = (f: number): Plane[] => {
 };
 
 // ---------- Act II-III: the painting becomes one of the works ----------
-const full = 2 / Math.tan(rad(FOV) / 2);
-const yaw = (d: number, x = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(rad(x), rad(d), 0, "YXZ"));
+export const full = 2 / Math.tan(rad(FOV) / 2);
+export const yaw = (d: number, x = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(rad(x), rad(d), 0, "YXZ"));
 const wordIn = (a: number) => pchip([on(a) - 8, on(a) + 6], [0, 1]);
 const WORDS = [{id: "PATTERNS", at: wordIn(1786), pos: [1.2, -2.1, 0.34]}, {id: "STRUCTURE", at: wordIn(1894), pos: [1.2, -4.4, 0.2]}] as const;
 export const WORD_W = 4.05, WORD_H = 0.9;
@@ -138,10 +136,10 @@ export const WORD_W = 4.05, WORD_H = 0.9;
 const HALL_X = 14.4, SHIFT = new THREE.Vector3(-HALL_X, 1.6, 41);
 const INFO_POS = new THREE.Vector3(6.4, -4.7, 0.9), INFO_Q = yaw(-6), FLOW_POS = new THREE.Vector3(10.5, -6.2, -1.3), FLOW_Q = yaw(-18, -6);
 const nextRoom = pchip([2206, 2248], [0, 1]);
-const HALL: {tex: string; w: number; h: number; crop?: [number, number, number, number]}[] = [{tex: "Project-GABAY", w: 2.75, h: 1.547}, {tex: "Project-BANTAY", w: 2.75, h: 1.547}, {tex: "info", w: 1.8, h: 2.3}, {tex: "Ang-Saligan", w: 2.75, h: 1.547}, {tex: "flow", w: 1.8, h: 2.4}, {tex: "KP-Quest", w: 2.75, h: 1.547}];
+/** The corridor is hung with the founder's own essays. The first one is about paying for "free" service with your time, as the voice says the same. */
+const HALL: {tex: string; w: number; h: number; crop?: [number, number, number, number]}[] = ["w4", "w1", "w5", "w2", "w0", "w3"].map((tex) => ({tex, w: 1.95, h: 2.6}));
 const act2Planes = (f: number): Plane[] => {
-  const out: Plane[] = [{id: "painting", tex: f < CUTS.painterBack ? "c1" : "c2", w: 2.25, h: 4, pos: new THREE.Vector3(), quat: yaw(0)}];
-  if (f < 1680) { out[0].pos.add(SHIFT); return out; }
+  const out: Plane[] = [{id: "painting", tex: "art2", w: 2.25, h: 4, crop: [0.1057, 0, 0.8943, 1], pos: new THREE.Vector3(), quat: yaw(0)}];
   out.push({id: "doom", tex: "doom", w: 2.25, h: 4, pos: new THREE.Vector3(2.75, 0.45, -1.3), quat: yaw(-14)});
   out.push(...lift([{id: "saligan", tex: "Ang-Saligan", w: W, h: H, pos: new THREE.Vector3(0.45, -3.42, 0.75), quat: yaw(12)}], f));
   out.push({id: "ww", tex: "ww", w: W, h: H, pos: new THREE.Vector3(2.3, -5.5, -0.5), quat: yaw(-10)});
@@ -151,18 +149,18 @@ const act2Planes = (f: number): Plane[] => {
     out.push(...lift([{id: "info", tex: "info", w: 2.7, h: 3.45, pos: INFO_POS.clone(), quat: INFO_Q.clone()}], f));
     const up = nextRoom(f);
     out.push({id: "flow", tex: "flow", w: 2.9, h: 3.87, pos: FLOW_POS.clone(), quat: FLOW_Q.clone(), shade: up});
-    out.push(...lift(HALL.map(({tex, w, h, crop}, i) => ({id: `hall-${tex}`, tex, w, h, crop, lift: tex === "Ang-Saligan" || tex === "Project-GABAY" ? 0.1 : 0.42, shade: up, pos: new THREE.Vector3(HALL_X + (i % 2 ? 1.32 : -1.32), -5.4 + (i % 2 ? -1.05 : 1.0), -4.6 - 2.4 * i), quat: yaw(i % 2 ? -44 : 44)})), f));
+    out.push(...lift(HALL.map(({tex, w, h, crop}, i) => ({id: `hall-${tex}`, tex, w, h, crop, shade: up, pos: new THREE.Vector3(HALL_X + (i % 2 ? 1.12 : -1.12), -5.4 + (i % 2 ? -0.75 : 0.7), -4.6 - 2.4 * i), quat: yaw(i % 2 ? -40 : 40)})), f));
   }
   for (const p of out) p.pos.add(SHIFT);
   return out;
 };
-const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+export const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 const house = pchip([3730, 3752], [0, 1]);
 export const planesAt = (f: number): Plane[] => [
   ...(f < 2830 ? act2Planes(f) : []),
   ...(f >= 2560 && f < 3764 ? lift([...ringPlanes(f), ...cascadePlanes()], f) : []),
-  ...(f >= 3560 ? [...buildQuotePlanes(bqOpen(f)), ...[{id: "bc", tex: "bc", w: W, h: BC_H, pos: BC_POS.clone(), quat: BC_Q.clone()}, {id: "ll", tex: "ll", w: W, h: H, pos: LL_POS.clone(), quat: LL_Q.clone()}, ...lift([...drumPlanes(f), ...opPlanes(f)], f), ...buildQuotePlanes(bq2Open(f), BQ2_POS, "bq2")].map((p) => ({...p, shade: (p.shade ?? 1) * house(f)}))] : []),
+  ...(f >= 3560 ? [...buildQuotePlanes(bqOpen(f)), ...[{id: "bc", tex: "bc", w: W, h: BC_H, pos: BC_POS.clone(), quat: BC_Q.clone()}, {id: "ll", tex: "ll", w: W, h: H, pos: LL_POS.clone(), quat: LL_Q.clone()}, ...lift(f < 4100 ? drumPlanes(f) : opPlanes(f), f)].map((p) => ({...p, shade: (p.shade ?? 1) * house(f)}))] : []),
 ];
 
 // ---------- camera ----------
@@ -170,11 +168,11 @@ type Key = {fov?: number; f: number; p: THREE.Vector3; q: THREE.Quaternion; labe
 export type Dock = {name: string; plane: string; from: number; to: number; fill: number};
 
 /** Perpendicular pose in front of a plane. `up` slides the camera along the plane, so the work sits lower in frame with no keystone. */
-const dockPose = (pos: THREE.Vector3, quat: THREE.Quaternion, w: number, h: number, fill: number, up = 0) => {
+export const dockPose = (pos: THREE.Vector3, quat: THREE.Quaternion, w: number, h: number, fill: number, up = 0) => {
   const d = dockDistance(w, h, FOV, fill);
   return {p: new THREE.Vector3(0, up, d).applyQuaternion(quat).add(pos), q: quat.clone()};
 };
-const lookPose = (p: THREE.Vector3, target: THREE.Vector3) => {
+export const lookPose = (p: THREE.Vector3, target: THREE.Vector3) => {
   const m = new THREE.Matrix4().lookAt(p, target, new THREE.Vector3(0, 1, 0));
   return {p, q: new THREE.Quaternion().setFromRotationMatrix(m)};
 };
@@ -182,8 +180,8 @@ const front = new THREE.Vector3(0, 0, RING.rz), flat = new THREE.Quaternion();
 const ringDock = (fill: number) => dockPose(front, flat, W, H, fill, 0.95);
 const ringWide = (x: number) => lookPose(new THREE.Vector3(x, 1.9, 14.6), new THREE.Vector3(0, 1.35, 1));
 const cas = (i: number, fill: number, up = 0) => dockPose(C0.clone().addScaledVector(STEP, i), CQ, W, H, fill, up);
-const bq = (x: number, y: number, z: number, T: [number, number, number] = [0.05, 0.1, 1.1], at = BQ_POS) => {
-  const p = new THREE.Vector3(x, y, z).applyQuaternion(BQ_Q).add(at), t = new THREE.Vector3(...T).applyQuaternion(BQ_Q).add(at);
+const bq = (x: number, y: number, z: number, T: [number, number, number] = [0.05, 0.1, 1.1]) => {
+  const p = new THREE.Vector3(x, y, z).applyQuaternion(BQ_Q).add(BQ_POS), t = new THREE.Vector3(...T).applyQuaternion(BQ_Q).add(BQ_POS);
   return lookPose(p, t);
 };
 const op = (i: number, fill: number, up = 0) => dockPose(C2.clone().addScaledVector(STEP, i), CQ, W, H, fill, up);
@@ -193,7 +191,7 @@ const cascadeView = lookPose(new THREE.Vector3(3.3, 6.5, 7.4), C0.clone().addSca
 const infoAt = (x: number, y: number, z: number) => lookPose(v(x, y, z).applyQuaternion(INFO_Q).add(INFO_POS), v(0.12, 0.05, 0.4).applyQuaternion(INFO_Q).add(INFO_POS));
 const flowAt = (x: number, y: number, z: number, tx: number, ty: number) => lookPose(v(x, y, z).applyQuaternion(FLOW_Q).add(FLOW_POS), v(tx, ty, 0).applyQuaternion(FLOW_Q).add(FLOW_POS));
 const A2: Key[] = [
-  {f: CUTS.painter, p: v(0, 0, full * 0.99), q: yaw(0)}, {f: CUTS.painterBack, p: v(0, 0, full * 0.965), q: yaw(0)}, {f: 1684, p: v(0, 0, full * 0.965), q: yaw(0)},
+  {f: 1684, p: v(0, 0, full * 0.965), q: yaw(0)},
   {f: 1748, ...lookPose(v(3.4, -1.2, 13.0), v(1.15, -1.75, -0.2))}, {f: 1778, ...lookPose(v(3.1, -1.3, 12.7), v(1.15, -1.8, -0.2))},
   {f: 1804, ...lookPose(v(1.9, -2.0, 11.7), v(1.12, -1.95, 0))}, {f: 1874, ...lookPose(v(0.9, -2.2, 11.3), v(1.12, -2.05, 0))},
   {f: 1908, ...lookPose(v(0.5, -4.6, 11.6), v(1.05, -4.1, 0))},   {f: 2024, ...lookPose(v(1.6, -4.9, 11.4), v(1.15, -4.2, 0))},
@@ -225,9 +223,7 @@ const KEYS: Key[] = [
   {f: on(3768), ...dockPose(BC_POS, BC_Q, W, BC_H, 0.93)}, {f: 3790, ...dockPose(BC_POS, BC_Q, W, BC_H, 0.98)},
   {f: on(3806), ...dockPose(LL_POS, LL_Q, W, H, 0.95)}, {f: 3819, ...dockPose(LL_POS, LL_Q, W, H, 0.98)},
   {f: on(3838), ...drumFront(0.86)}, {f: 3936, ...drumFront(0.93)},
-  {f: on(3964), ...bq(-3.1, -3.7, 7.1, [0.05, 0.1, 1.1], BQ2_POS)}, {f: 4012, ...bq(-0.9, -4.0, 7.7, [0.05, 0.1, 1.1], BQ2_POS)},
-  {f: 4036, ...bq(-0.4, -1.4, 8.9, [-0.1, 0.1, 0.4], BQ2_POS)}, {f: 4048, ...dockPose(BQ2_POS, BQ_Q, W, H, 0.95)},
-  {f: on(4070), ...op(0, 0.88, 0.35)}, {f: 4122, ...op(0, 0.94, 0.3)}, {f: on(4152), ...op(1, 0.78, 0.35)}, {f: 4190, ...op(1, 0.82, 0.3)},
+  {f: 4180, ...op(0.6, 0.62, 0.15)},
   {f: on(4222), ...op(0.6, 0.54, 0.1)}, {f: 4268, ...op(0.6, 0.5, 0.05)},
 ].map((k) => k as Key);
 for (let i = 1; i < KEYS.length; i++) if (KEYS[i].q.dot(KEYS[i - 1].q) < 0) { const q = KEYS[i].q; q.set(-q.x, -q.y, -q.z, -q.w); }
@@ -256,51 +252,36 @@ export const DOCKS: Dock[] = [
   {name: "BatchCraft in motion", plane: "bc", from: 3774, to: 3790, fill: 0.98},
   {name: "LaundryLane in motion", plane: "ll", from: 3806, to: 3819, fill: 0.98},
   {name: "Public work, Saligan", plane: "drum-Ang-Saligan", from: 3936, to: 3936, fill: 0.93},
-  {name: "BuildQuote, long look", plane: "bq2-base", from: 4048, to: 4048, fill: 0.95},
-  {name: "BatchCraft", plane: "op-BatchCraft", from: 4122, to: 4122, fill: 0.94},
-  {name: "LaundryLane", plane: "op-LaundryLane", from: 4190, to: 4190, fill: 0.82},
 ];
-export const BOUNDARIES = [1718, 2040, 2265, 2490, 2790, 3035, 3107, 3179, 3257, 3329, 3427, 3528, 3600, 3684, 3749, 3792, 3822, 3858, 3894, 3941, 4050, 4134, 4220];
-export const WORLD = {from: CUTS.painterBack, to: 4268};
+export const BOUNDARIES = [1718, 2040, 2265, 2490, 2790, 3035, 3107, 3179, 3257, 3329, 3427, 3528, 3600, 3684, 3749, 3792, 3822, 3858, 3894, 4220];
+export const WORLD = {from: CUTS.planes, to: 4268};
 
 // ---------- Mer-Nel's: four framings of the ganache, then the storefront ----------
 const CAKE: [number, number, number, number][] = [[0, 0, 1, 1], [0.02, 0.56, 0.4, 0.94], [0.18, 0.12, 0.76, 0.7], [0.46, 0.44, 0.96, 0.94]];
 const recede = pchip([4482, 4500, 4722, 4770], [1.05, 1.01, 0.97, 0.5]), dim = pchip([4722, 4764], [1, 0]);
-const finalePlanes = (f: number): Plane[] => {
+export const finalePlanes = (f: number): Plane[] => {
   if (f < 4482) { const i = Math.floor((f - 4434) / 12); return [{id: `cake-${i + 1}`, tex: "cake", w: 2.25, h: 4, pos: v(0, 0, 0), quat: yaw(0), crop: CAKE[i]}]; }
   return [{id: "store", tex: "store", w: W, h: W, pos: v(0, 0.1, 0), quat: yaw(0), crop: [0.145, 0, 0.8117, 1], dim: dim(f)}];
 };
-const finaleCam = (f: number) => ({fov: FOV, q: yaw(0), p: v(0, 0, f < 4482 ? full * (0.985 - 0.0025 * ((f - 4434) % 12)) : dockDistance(W, W, FOV, recede(f), 2))});
-
-// ---------- Act I: the laptop. Each shot moves back from the screen, never toward it. ----------
-const SHOTS = [
-  {from: 0, to: CUTS.man, tex: "c4", z: [0.68, 0.88], y: 0.1}, {from: CUTS.man, to: CUTS.words, tex: "c7", z: [0.88, 0.97], y: 0.02},
-  {from: CUTS.words, to: CUTS.back, tex: "c5", z: [0.86, 0.97], y: 0.02}, {from: CUTS.back, to: CUTS.painter, tex: "c4", z: [0.72, 0.97], y: 0.08},
-] as const;
-const opening1 = (f: number) => {
-  const s = SHOTS.find((x) => f < x.to)!, m = pchip([s.from, s.to], [s.z[0], s.z[1]])(f), y = pchip([s.from, s.to], [s.y, 0])(f);
-  return {planes: [{id: `laptop-${s.tex}`, tex: s.tex, w: 2.25, h: 4, pos: v(0, 0, 0), quat: yaw(0)}] as Plane[], cam: {fov: FOV, p: v(0, y, full * m), q: yaw(0)}};
-};
+export const finaleCam = (f: number) => ({fov: FOV, q: yaw(0), p: v(0, 0, f < 4482 ? full * (0.985 - 0.0025 * ((f - 4434) % 12)) : dockDistance(W, W, FOV, recede(f), 2))});
 
 // ---------- the breath, then one clean cut line drawn across the dark ----------
 const SLICE = pchip([4296, on(4320, 1), on(4377, 1), on(4406, 1), 4434], [0, 0.08, 0.42, 0.7, 1]);
-const breath = (f: number) => {
+export const breath = (f: number) => {
   const k = f < 4296 ? 0 : SLICE(f), w = 2.25 * k;
   return {planes: (k > 0.002 ? [{id: "slice", tex: "WHITE", w, h: 0.0075, pos: v(-1.125 + w / 2, 0.02, 0), quat: yaw(0)}] : []) as Plane[], cam: {fov: FOV, p: v(0, 0, full), q: yaw(0)}};
 };
 
-export const sceneAt = (f: number) => f < CUTS.painter ? opening1(f) : f >= 4434 ? {planes: f < 4770 ? finalePlanes(f) : [], cam: finaleCam(f)} : f >= 4268 ? breath(f) : {planes: planesAt(f), cam: cameraAt(f)};
-
 /** Camera landings that the score answers with a hit. */
-export const LANDINGS = [...[3052, 3124, 3196, 3274, 3348, 3447, 3536, 3611, 3706, 3768, 3806, 3830, 3872, 3906, 3968, 4070, 4152].map((f) => on(f)), on(1786), on(1894), on(2076), on(2272)];
+export const LANDINGS = [...[3052, 3124, 3196, 3274, 3348, 3447, 3536, 3611, 3706, 3768, 3806, 3830, 3872, 3906].map((f) => on(f)), on(1786), on(1894), on(2076), on(2272)];
 
 /** Frame-indexed stills for everything that moves: source frame = in + (film frame - start) * fps / 60. */
 export const SEQ: Record<string, {start: number; count: number; fps: number; index?: (f: number) => number}> = {
   kp: {start: 3176, count: 90, fps: 60}, pulo: {start: 3590, count: 100, fps: 60},
-  c1: {start: CUTS.painter, count: 176, fps: 80000 / 3361}, c2: {start: CUTS.painterBack, count: 240, fps: 24}, bc: {start: 3752, count: 24, fps: 24},
+  c1: {start: CUTS.painter, count: 176, fps: 80000 / 3361}, c2: {start: CUTS.painterBack, count: 240, fps: 24}, open: {start: 0, count: 600, fps: 60},
+  ...Object.fromEntries(["wkp", "wpulo", "wbc", "wll"].map((k) => [k, {start: CUTS.wall, count: 130, fps: 30}])), bc: {start: 3752, count: 24, fps: 24},
   store: {start: 4482, count: 145, fps: 24}, doom: {start: 1690, count: 420, fps: 60}, ww: {start: 1690, count: 150, fps: 2304 / 97},
-  c4: {start: 0, count: 914, fps: 60, index: (f) => (f < CUTS.man ? f : Math.min(766, 474 + f - CUTS.back))}, c5: {start: CUTS.words, count: 294, fps: 60, index: (f) => 126 + f - CUTS.words},
-  c6: {start: 1800, count: 161, fps: 60}, c7: {start: CUTS.man, count: 197, fps: 60, index: (f) => Math.max(0, f - CUTS.man - 34)}, ll: {start: 3792, count: 40, fps: 30},
+  c6: {start: 1800, count: 161, fps: 60}, ll: {start: 3792, count: 40, fps: 30},
   // Four different moments of the pour, 12 film frames each at the clip's own 30 fps.
   cake: {start: 4434, count: 30, fps: 30, index: (f) => [0, 24, 8, 16][Math.floor((f - 4434) / 12)] + Math.floor(((f - 4434) % 12) / 2)},
 };

@@ -2,14 +2,19 @@
  "disclosure": "References set framing, hierarchy and spatial arrangement. Stills cannot prove motion, so no fidelity to reference motion is claimed.",
  "map": [
   {
-   "ref": "REF_01-03",
-   "used": "Viewport framing, one focal work at a time, in-screen reveals",
-   "frames": "0-677, 3035-3792"
+   "ref": "REF_01",
+   "used": "Cut order and tempo: tilted close-up, opposite tilt, hand, zoom through the keys, then a locked rounded window over its own darkened room",
+   "frames": "0-595"
+  },
+  {
+   "ref": "REF_06_red_wall",
+   "used": "Portrait changing by hard cut, five rows of 16:9 cells stepping sideways in alternating directions, words in empty cells",
+   "frames": "1607-1706, 3942-4195"
   },
   {
    "ref": "REF_04",
    "used": "Diagonal 3D cascade",
-   "frames": "3427-3684, 4050-4268"
+   "frames": "3427-3684, 4195-4268"
   },
   {
    "ref": "REF_05",

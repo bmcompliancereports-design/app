@@ -1,8 +1,8 @@
 {
  "complete": false,
  "counts": {
-  "onDisk": 41,
-  "retained": 32,
+  "onDisk": 51,
+  "retained": 41,
   "notReceived": 1
  },
  "notReceived": [
@@ -26,10 +26,10 @@
  ],
  "generated": [
   {
-   "name": "Clip 03",
+   "name": "Essay pages",
    "status": "GENERATE",
-   "method": "Deterministic camera move over Clip 04 footage. Not AI-generated video.",
-   "frames": "0-159"
+   "method": "The founder's published text, typeset by scripts/v20/build-sheets.cjs",
+   "frames": "1087-1706, 2490-2790"
   },
   {
    "name": "Soundtrack",
@@ -63,7 +63,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "cascade 3427-3684, 4050-4268",
+   "assignedFrames": "cascade 3427-3684, 4195-4268",
    "sha256": "d9321a845c4ec041e8d7fb7a9219e441277119b35117ae554ece9e335f519509"
   },
   {
@@ -72,7 +72,7 @@
    "status": "RETAIN",
    "width": 1672,
    "height": 941,
-   "assignedFrames": "3684-3749, 3941-4050, cascade 4050-4268",
+   "assignedFrames": "3684-3749, 3942-4195, cascade 4195-4268",
    "sha256": "87d3c0905800752351074c746d6e0c7e305b98432f8735e20aae7268361581c5"
   },
   {
@@ -99,7 +99,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "cascade 3427-3684, 4050-4268",
+   "assignedFrames": "cascade 3427-3684, 4195-4268",
    "sha256": "4d7596d643e025dbf7f17f33f21550213115f49f01c6ea91cbc83cc944aaaf56"
   },
   {
@@ -117,7 +117,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "corridor 2490-2790, 3858-3894, cascade 4050-4268",
+   "assignedFrames": "3858-3894, cascade 4195-4268",
    "sha256": "6c25f34c1376a57a98a42b1a5b78dacbb8bd154386845d51d2ae47c6faa3ac72"
   },
   {
@@ -126,7 +126,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "corridor 2490-2790, 3822-3858",
+   "assignedFrames": "3822-3858",
    "sha256": "a27b73cee0a2efc0c5cba3794daf3db8e98ce7d3d254808146743e154e89c445"
   },
   {
@@ -153,7 +153,7 @@
    "status": "RETAIN",
    "width": 1750,
    "height": 2336,
-   "assignedFrames": "2265-2490, corridor",
+   "assignedFrames": "2265-2490",
    "sha256": "621bfe06f77cbea182d20d9c74a57460fe92be022c4103cea3014dafe02e2bd0"
   },
   {
@@ -162,7 +162,7 @@
    "status": "RETAIN",
    "width": 1695,
    "height": 2398,
-   "assignedFrames": "2040-2265, corridor",
+   "assignedFrames": "2040-2265",
    "sha256": "23e50392e359f1a55276c76a6c73e62b46efa00e110e54dc0119d41866167b87"
   },
   {
@@ -321,6 +321,17 @@
    "sha256": "f414a186d5e677a50942a9c16d3421ca3f64b9a10692b5ebc706d8761d0769be"
   },
   {
+   "file": "REF_06_red_wall.mov",
+   "path": "public/assets/references/REF_06_red_wall.mov",
+   "status": "REFERENCE_ONLY",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30/1",
+   "seconds": 14,
+   "assignedFrames": null,
+   "sha256": "25ebacdea09b69179e990f39faba6977f311d3345f71fe21df5fc3e27f75ae21"
+  },
+  {
    "file": "CLIP_01.mov",
    "path": "public/assets/v20/CLIP_01.mov",
    "status": "RETAIN",
@@ -328,7 +339,7 @@
    "height": 1280,
    "fps": "80000/3361",
    "seconds": 7.363,
-   "assignedFrames": "679-1118 (in 0.000 s)",
+   "assignedFrames": "595-717 (in 0.000 s)",
    "sha256": "13e176fbcb342a91d40cf461c98751ac6a8ae15a86d30b00e1598327c04db29e"
   },
   {
@@ -339,7 +350,7 @@
    "height": 1280,
    "fps": "24/1",
    "seconds": 10.027,
-   "assignedFrames": "1118-2040 (in 0.000 s; last frame holds once the clip ends)",
+   "assignedFrames": "717-834 (in 0.000 s)",
    "sha256": "7f0d25c2d7fc51af042e7630c15fb4269d73866c2d45853d1b3ead6a296add0c"
   },
   {
@@ -350,7 +361,7 @@
    "height": 1920,
    "fps": "2807808/46889",
    "seconds": 15.23,
-   "assignedFrames": "0-159 (in 0.000 s), 328-679 (in 7.900 s, last frame holds)",
+   "assignedFrames": "74-595, screen flattened",
    "sha256": "e291d7fdf0b8005a2e52063f7c2c117a9ae67c4b8bdb964d6fbba61467997538"
   },
   {
@@ -361,7 +372,7 @@
    "height": 1920,
    "fps": "27648/463",
    "seconds": 4.902,
-   "assignedFrames": "215-328 (in 2.100 s)",
+   "assignedFrames": null,
    "sha256": "363a48115974deea083e7058894af06447da48ed8aa17e74556ca86cac1551e0"
   },
   {
@@ -383,7 +394,7 @@
    "height": 1920,
    "fps": "1653760/27479",
    "seconds": 3.282,
-   "assignedFrames": "159-215 (first frame held 34 frames, then plays)",
+   "assignedFrames": null,
    "sha256": "c0fd74df82e77dad8d1a98bb1386c4d4601e587dd55be09019e1026e6d7b81c1"
   },
   {
@@ -407,6 +418,91 @@
    "seconds": 6.042,
    "assignedFrames": "4482-4770 (in 0.000 s)",
    "sha256": "c8e2b07ad0ccc9d015cf6b9fb55e2aa39c0726c8886aed38b44e17fcb981b0ac"
+  },
+  {
+   "file": "ARTWORKS.mov",
+   "path": "public/assets/v20b/ARTWORKS.mov",
+   "status": "RETAIN",
+   "width": 1180,
+   "height": 1654,
+   "fps": "53100/887",
+   "seconds": 5.945,
+   "assignedFrames": "834-1087, 1607-2040 (four of five works)",
+   "sha256": "470c3992941570a8ded07923d63835a71619b83d5538867052b80a2972e3e63d"
+  },
+  {
+   "file": "AWARD.png",
+   "path": "public/assets/v20b/AWARD.png",
+   "status": "RETAIN",
+   "width": 1122,
+   "height": 1402,
+   "assignedFrames": "1087-1706",
+   "sha256": "8f5e66641ef46d6bba092ed02e35517546d6f4b1a0cff8d1b7a88655e78d8427"
+  },
+  {
+   "file": "GSTUDIO_v3.mp4",
+   "path": "public/assets/v20b/GSTUDIO_v3.mp4",
+   "status": "RETAIN",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30/1",
+   "seconds": 11.27,
+   "assignedFrames": "0-74, and the room behind the window 74-595",
+   "sha256": "bd1b5f73864cefd87ae93925ce3ea744be682064abf6bbc0d1ce47c9e9bab8b6"
+  },
+  {
+   "file": "ICYMI.jpg",
+   "path": "public/assets/v20b/ICYMI.jpg",
+   "status": "RETAIN",
+   "width": 853,
+   "height": 1280,
+   "assignedFrames": "1087-1706",
+   "sha256": "c74cccb686ae1987ef682e5eaa64e9b6bf4c7ddf6e58f77b01776afd7ac69ba0"
+  },
+  {
+   "file": "p1-vermilion-identity-Hlgfj_1g.jpg",
+   "path": "public/assets/v20b/p1-vermilion-identity-Hlgfj_1g.jpg",
+   "status": "RETAIN",
+   "width": 1448,
+   "height": 1086,
+   "assignedFrames": null,
+   "sha256": "5d00716c22fe0db59f19dad37bb497e3a3a7c7dec3d3c09cda7957a406f3ed95"
+  },
+  {
+   "file": "p2-introduction-Bc_Tnqp5.jpg",
+   "path": "public/assets/v20b/p2-introduction-Bc_Tnqp5.jpg",
+   "status": "RETAIN",
+   "width": 1707,
+   "height": 1280,
+   "assignedFrames": null,
+   "sha256": "d15ed98a50e585f0628bb948e1a5c0ace16223b9f9cd07b621de7e3857969876"
+  },
+  {
+   "file": "p3-perspective-Czv_lvg5.jpg",
+   "path": "public/assets/v20b/p3-perspective-Czv_lvg5.jpg",
+   "status": "RETAIN",
+   "width": 1448,
+   "height": 1086,
+   "assignedFrames": null,
+   "sha256": "ac216d6912bf0835aae0dcc81e52b9ce626b58ee43e43d7424b13214a850ca99"
+  },
+  {
+   "file": "p4-vision-C8UDTAKI.jpg",
+   "path": "public/assets/v20b/p4-vision-C8UDTAKI.jpg",
+   "status": "RETAIN",
+   "width": 1448,
+   "height": 1086,
+   "assignedFrames": null,
+   "sha256": "c8f1820525a86f004e97acf1ed35c42729b82cb4ff314eb2eed60a39d9476907"
+  },
+  {
+   "file": "p5-reflection-3akkQ-44.jpg",
+   "path": "public/assets/v20b/p5-reflection-3akkQ-44.jpg",
+   "status": "RETAIN",
+   "width": 1448,
+   "height": 1086,
+   "assignedFrames": null,
+   "sha256": "fdcdc41857df6f12c946754566d18b49affd058c1d64d5ecdebc139262b94077"
   },
   {
    "file": "Cover-Mer-Nels.jpg",
