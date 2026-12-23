@@ -12,5 +12,5 @@ const checks = {
   aac48k: a?.codec_name === "aac" && a.sample_rate === "48000", duration82: Math.abs(+v.duration - 82) < 0.001, decodesCleanly: dec === "", truePeak: +L.input_tp <= -1,
 };
 const report = {file: f, pass: Object.values(checks).every(Boolean), checks, measured: {frames: +v.nb_read_frames, videoSeconds: +v.duration, containerSeconds: +p.format.duration, bytes: +p.format.size, LUFS: +L.input_i, truePeak: +L.input_tp}, decodeErrors: dec || null};
-writeFileSync(f.startsWith("out/") ? "qc/final-report.json" : "qc/draft-report.json", JSON.stringify(report, null, 1) + "\n");
+writeFileSync(process.argv[3] ?? (f.startsWith("out/") ? "qc/final-report.json" : "qc/draft-report.json"), JSON.stringify(report, null, 1) + "\n");
 console.log(report); if (!report.pass) process.exit(1);

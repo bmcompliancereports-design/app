@@ -371,7 +371,7 @@
    "height": 1280,
    "fps": "80000/3361",
    "seconds": 7.363,
-   "assignedFrames": "677-1118 (in 0.000 s)",
+   "assignedFrames": "679-1118 (in 0.000 s)",
    "sha256": "13e176fbcb342a91d40cf461c98751ac6a8ae15a86d30b00e1598327c04db29e"
   },
   {
@@ -393,7 +393,7 @@
    "height": 1920,
    "fps": "2807808/46889",
    "seconds": 15.23,
-   "assignedFrames": "0-159 (in 0.000 s), 328-677 (in 7.350 s)",
+   "assignedFrames": "0-159 (in 0.000 s), 328-679 (in 7.900 s, last frame holds)",
    "sha256": "e291d7fdf0b8005a2e52063f7c2c117a9ae67c4b8bdb964d6fbba61467997538"
   },
   {

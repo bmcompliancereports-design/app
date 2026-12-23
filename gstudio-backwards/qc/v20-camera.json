@@ -262,7 +262,7 @@
    "to": 3936,
    "fill": 0.93,
    "measuredFill": 0.9299,
-   "keystoneNDC": 0.00144,
+   "keystoneNDC": 0.00101,
    "ndc": {
     "x": [
      -0.95,
@@ -273,7 +273,7 @@
      0.247
     ]
    },
-   "bottomPx": 1289,
+   "bottomPx": 1288,
    "inside": true,
    "pass": true
   },
@@ -326,20 +326,20 @@
    "plane": "op-LaundryLane",
    "from": 4190,
    "to": 4190,
-   "fill": 0.94,
-   "measuredFill": 0.94,
+   "fill": 0.82,
+   "measuredFill": 0.82,
    "keystoneNDC": 0,
    "ndc": {
     "x": [
-     -0.94,
-     0.94
+     -0.82,
+     0.82
     ],
     "y": [
-     -0.397,
-     0.198
+     -0.346,
+     0.173
     ]
    },
-   "bottomPx": 1341,
+   "bottomPx": 1292,
    "inside": true,
    "pass": true
   }
@@ -494,16 +494,16 @@
   },
   {
    "frame": 4134,
-   "velocityJump": 0.00000231,
+   "velocityJump": 0.00000201,
    "angularJump": 1.19e-13,
-   "speed": 0.086,
+   "speed": 0.0685,
    "pass": true
   },
   {
    "frame": 4220,
-   "velocityJump": 0.0000249,
+   "velocityJump": 0.0000199,
    "angularJump": 0,
-   "speed": 0.1309,
+   "speed": 0.1127,
    "pass": true
   }
  ]

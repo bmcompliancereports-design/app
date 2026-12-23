@@ -37,7 +37,7 @@ export const LIFTED = ["AtelierBook", "MemberCircle", "Jukebox", "KP-Quest", "An
 const IDLE = 0.4;
 /** Holds during which a work opens, then closes flat so the approved cover is seen whole before the camera leaves. */
 const OPENINGS: Record<string, [number, number]> = {"ring-AtelierBook": [on(3052), 3092], "ring-MemberCircle": [on(3124), 3164], "ring-Jukebox": [on(3274), 3314], "ring-KP-Quest": [on(3348), 3392], "cas-Villa-Solara-StayDirect": [on(3447), 3508], "cas-Pulo-Sereno": [on(3536), 3586],
-  "drum-Project-GABAY": [on(3830), 3857], "drum-Project-BANTAY": [on(3872), 3893], "drum-Ang-Saligan": [on(3906), 3936], "info": [on(2090), 2222], "op-BatchCraft": [on(4070), 4122], "op-LaundryLane": [on(4152), 4190]};
+  "drum-Project-GABAY": [on(3830), 3853], "drum-Project-BANTAY": [on(3872), 3886], "drum-Ang-Saligan": [on(3906), 3936], "info": [on(2090), 2222], "op-BatchCraft": [on(4070), 4122], "op-LaundryLane": [on(4152), 4190]};
 /** How far the type travels and which way the cover tips. Dark ink stays over its own cover, because it would vanish against the black room. */
 const POSE: Record<string, {far: number; pitch: number; yaw: number}> = {
   "ring-AtelierBook": {far: 1.15, pitch: -13, yaw: 23}, "ring-MemberCircle": {far: 2.0, pitch: -25, yaw: 13}, "ring-Jukebox": {far: 2.0, pitch: -25, yaw: 13}, "ring-KP-Quest": {far: 2.0, pitch: -25, yaw: 13},
@@ -105,11 +105,11 @@ const turned = (deg: number) => BQ_Q.clone().multiply(new THREE.Quaternion().set
 const LL_POS = local(3.1, 3.7, -2.6), LL_Q = turned(9);
 
 // ---------- cylindrical gallery of public work ----------
-const DRUM = {R: 3.6, c: local(3.4, 8.8, -8.6)};
+const DRUM = {R: 5, step: 0.733, c: local(3.4, 8.8, -10)};
 const DRUM_WORKS = [{tex: "Project-GABAY", w: W, h: H}, {tex: "Project-BANTAY", w: W, h: H}, {tex: "Ang-Saligan", w: W, h: H}, {tex: "KP-Quest", w: W, h: H}, {tex: "flow", w: 1.55, h: 2.07}, {tex: "info", w: 1.6, h: 2.04}];
-const drumTurn = pchip([3790, on(3830), 3857, on(3872), 3893, on(3906), 3936, 3975], [-1.2, 0, 0.01, 1, 1.01, 2, 2.01, 2.5]);
+const drumTurn = pchip([3790, on(3830), 3853, on(3872), 3886, on(3906), 3936, 3975], [-1.2, 0, 0.01, 1, 1.01, 2, 2.01, 2.5]);
 const drumPlanes = (f: number): Plane[] => DRUM_WORKS.map(({tex, w, h}, i) => {
-  let k = i - drumTurn(f); k = ((((k + 3) % 6) + 6) % 6) - 3; const a = (k * Math.PI) / 3, q = BQ_Q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a, 0)));
+  let k = i - drumTurn(f); k = ((((k + 3) % 6) + 6) % 6) - 3; const a = k * DRUM.step, q = BQ_Q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a, 0)));
   return {id: `drum-${tex}`, tex, w, h, pos: new THREE.Vector3(0, k * -0.5, DRUM.R).applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a, 0))).applyQuaternion(BQ_Q).add(DRUM.c), quat: q};
 });
 
@@ -151,7 +151,7 @@ const act2Planes = (f: number): Plane[] => {
     out.push(...lift([{id: "info", tex: "info", w: 2.7, h: 3.45, pos: INFO_POS.clone(), quat: INFO_Q.clone()}], f));
     const up = nextRoom(f);
     out.push({id: "flow", tex: "flow", w: 2.9, h: 3.87, pos: FLOW_POS.clone(), quat: FLOW_Q.clone(), shade: up});
-    out.push(...lift(HALL.map(({tex, w, h, crop}, i) => ({id: `hall-${tex}`, tex, w, h, crop, lift: 0.42, shade: up, pos: new THREE.Vector3(HALL_X + (i % 2 ? 1.32 : -1.32), -5.4 + (i % 2 ? -1.05 : 1.0), -4.6 - 2.4 * i), quat: yaw(i % 2 ? -44 : 44)})), f));
+    out.push(...lift(HALL.map(({tex, w, h, crop}, i) => ({id: `hall-${tex}`, tex, w, h, crop, lift: tex === "Ang-Saligan" || tex === "Project-GABAY" ? 0.1 : 0.42, shade: up, pos: new THREE.Vector3(HALL_X + (i % 2 ? 1.32 : -1.32), -5.4 + (i % 2 ? -1.05 : 1.0), -4.6 - 2.4 * i), quat: yaw(i % 2 ? -44 : 44)})), f));
   }
   for (const p of out) p.pos.add(SHIFT);
   return out;
@@ -227,7 +227,7 @@ const KEYS: Key[] = [
   {f: on(3838), ...drumFront(0.86)}, {f: 3936, ...drumFront(0.93)},
   {f: on(3964), ...bq(-3.1, -3.7, 7.1, [0.05, 0.1, 1.1], BQ2_POS)}, {f: 4012, ...bq(-0.9, -4.0, 7.7, [0.05, 0.1, 1.1], BQ2_POS)},
   {f: 4036, ...bq(-0.4, -1.4, 8.9, [-0.1, 0.1, 0.4], BQ2_POS)}, {f: 4048, ...dockPose(BQ2_POS, BQ_Q, W, H, 0.95)},
-  {f: on(4070), ...op(0, 0.88, 0.35)}, {f: 4122, ...op(0, 0.94, 0.3)}, {f: on(4152), ...op(1, 0.88, 0.35)}, {f: 4190, ...op(1, 0.94, 0.3)},
+  {f: on(4070), ...op(0, 0.88, 0.35)}, {f: 4122, ...op(0, 0.94, 0.3)}, {f: on(4152), ...op(1, 0.78, 0.35)}, {f: 4190, ...op(1, 0.82, 0.3)},
   {f: on(4222), ...op(0.6, 0.54, 0.1)}, {f: 4268, ...op(0.6, 0.5, 0.05)},
 ].map((k) => k as Key);
 for (let i = 1; i < KEYS.length; i++) if (KEYS[i].q.dot(KEYS[i - 1].q) < 0) { const q = KEYS[i].q; q.set(-q.x, -q.y, -q.z, -q.w); }
@@ -258,7 +258,7 @@ export const DOCKS: Dock[] = [
   {name: "Public work, Saligan", plane: "drum-Ang-Saligan", from: 3936, to: 3936, fill: 0.93},
   {name: "BuildQuote, long look", plane: "bq2-base", from: 4048, to: 4048, fill: 0.95},
   {name: "BatchCraft", plane: "op-BatchCraft", from: 4122, to: 4122, fill: 0.94},
-  {name: "LaundryLane", plane: "op-LaundryLane", from: 4190, to: 4190, fill: 0.94},
+  {name: "LaundryLane", plane: "op-LaundryLane", from: 4190, to: 4190, fill: 0.82},
 ];
 export const BOUNDARIES = [1718, 2040, 2265, 2490, 2790, 3035, 3107, 3179, 3257, 3329, 3427, 3528, 3600, 3684, 3749, 3792, 3822, 3858, 3894, 3941, 4050, 4134, 4220];
 export const WORLD = {from: CUTS.painterBack, to: 4268};
@@ -299,7 +299,7 @@ export const SEQ: Record<string, {start: number; count: number; fps: number; ind
   kp: {start: 3176, count: 90, fps: 60}, pulo: {start: 3590, count: 100, fps: 60},
   c1: {start: CUTS.painter, count: 176, fps: 80000 / 3361}, c2: {start: CUTS.painterBack, count: 240, fps: 24}, bc: {start: 3752, count: 24, fps: 24},
   store: {start: 4482, count: 145, fps: 24}, doom: {start: 1690, count: 420, fps: 60}, ww: {start: 1690, count: 150, fps: 2304 / 97},
-  c4: {start: 0, count: 914, fps: 60, index: (f) => (f < CUTS.man ? f : 441 + f - CUTS.back)}, c5: {start: CUTS.words, count: 294, fps: 60, index: (f) => 126 + f - CUTS.words},
+  c4: {start: 0, count: 914, fps: 60, index: (f) => (f < CUTS.man ? f : Math.min(766, 474 + f - CUTS.back))}, c5: {start: CUTS.words, count: 294, fps: 60, index: (f) => 126 + f - CUTS.words},
   c6: {start: 1800, count: 161, fps: 60}, c7: {start: CUTS.man, count: 197, fps: 60, index: (f) => Math.max(0, f - CUTS.man - 34)}, ll: {start: 3792, count: 40, fps: 30},
   // Four different moments of the pour, 12 film frames each at the clip's own 30 fps.
   cake: {start: 4434, count: 30, fps: 30, index: (f) => [0, 24, 8, 16][Math.floor((f - 4434) / 12)] + Math.floor(((f - 4434) % 12) / 2)},
