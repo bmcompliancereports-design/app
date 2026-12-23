@@ -1,0 +1,351 @@
+{
+ "fps": 60,
+ "frames": 4920,
+ "size": "1080x1920",
+ "note": "In = first frame, out = exclusive.",
+ "events": [
+  {
+   "n": 1,
+   "act": "I",
+   "in": 0,
+   "out": 159,
+   "frames": 159,
+   "name": "Laptop, studio homepage",
+   "source": "CLIP_04.mov"
+  },
+  {
+   "n": 2,
+   "act": "I",
+   "in": 159,
+   "out": 215,
+   "frames": 56,
+   "name": "The Man Behind G. Studio",
+   "source": "CLIP_07.mov"
+  },
+  {
+   "n": 3,
+   "act": "I",
+   "in": 215,
+   "out": 328,
+   "frames": 113,
+   "name": "First came words. Then paint.",
+   "source": "CLIP_05.mov"
+  },
+  {
+   "n": 4,
+   "act": "I",
+   "in": 328,
+   "out": 679,
+   "frames": 351,
+   "name": "Templates are everywhere. Taste isn't.",
+   "source": "CLIP_04.mov"
+  },
+  {
+   "n": 5,
+   "act": "II",
+   "in": 679,
+   "out": 1115,
+   "frames": 436,
+   "name": "Painter, side",
+   "source": "CLIP_01.mov"
+  },
+  {
+   "n": 6,
+   "act": "II",
+   "in": 1115,
+   "out": 1718,
+   "frames": 603,
+   "name": "Painter, back",
+   "source": "CLIP_02.mp4"
+  },
+  {
+   "n": 7,
+   "act": "III",
+   "in": 1718,
+   "out": 2040,
+   "frames": 322,
+   "name": "Editorial planes, PATTERNS. and STRUCTURE.",
+   "source": "Cover-Ang-Saligan.jpg, CLIP_06.mov, two written-word films"
+  },
+  {
+   "n": 8,
+   "act": "III",
+   "in": 2040,
+   "out": 2265,
+   "frames": 225,
+   "name": "Infographic, print standing off its panel",
+   "source": "infographic-approved.png"
+  },
+  {
+   "n": 9,
+   "act": "III",
+   "in": 2265,
+   "out": 2490,
+   "frames": 225,
+   "name": "Flowchart track",
+   "source": "flowchart-approved.png"
+  },
+  {
+   "n": 10,
+   "act": "III",
+   "in": 2490,
+   "out": 2790,
+   "frames": 300,
+   "name": "Corridor of public work",
+   "source": "GABAY, BANTAY, Saligan, KP Quest covers, infographic, flowchart"
+  },
+  {
+   "n": 11,
+   "act": "III",
+   "in": 2790,
+   "out": 3035,
+   "frames": 245,
+   "name": "Crane into the gallery",
+   "source": "same world"
+  },
+  {
+   "n": 12,
+   "act": "IV-A",
+   "in": 3035,
+   "out": 3107,
+   "frames": 72,
+   "name": "AtelierBook",
+   "source": "Cover-AtelierBook.jpg"
+  },
+  {
+   "n": 13,
+   "act": "IV-A",
+   "in": 3107,
+   "out": 3179,
+   "frames": 72,
+   "name": "MemberCircle",
+   "source": "Cover-MemberCircle.jpg"
+  },
+  {
+   "n": 14,
+   "act": "IV-A",
+   "in": 3179,
+   "out": 3257,
+   "frames": 78,
+   "name": "KP Quest in motion",
+   "source": "KP-Quest-Showcase.mp4"
+  },
+  {
+   "n": 15,
+   "act": "IV-A",
+   "in": 3257,
+   "out": 3329,
+   "frames": 72,
+   "name": "Jukebox",
+   "source": "Cover-Jukebox.jpg"
+  },
+  {
+   "n": 16,
+   "act": "IV-A",
+   "in": 3329,
+   "out": 3427,
+   "frames": 98,
+   "name": "KP Quest",
+   "source": "Cover-KP-Quest.png"
+  },
+  {
+   "n": 17,
+   "act": "IV-B",
+   "in": 3427,
+   "out": 3528,
+   "frames": 101,
+   "name": "Villa Solara",
+   "source": "Cover-Villa-Solara-StayDirect.png"
+  },
+  {
+   "n": 18,
+   "act": "IV-B",
+   "in": 3528,
+   "out": 3600,
+   "frames": 72,
+   "name": "Pulo Sereno",
+   "source": "Cover-Pulo-Sereno.png"
+  },
+  {
+   "n": 19,
+   "act": "IV-B",
+   "in": 3600,
+   "out": 3684,
+   "frames": 84,
+   "name": "Pulo Sereno in motion",
+   "source": "Pulo-Sereno-Showcase.mp4"
+  },
+  {
+   "n": 20,
+   "act": "IV-C",
+   "in": 3684,
+   "out": 3749,
+   "frames": 65,
+   "name": "BuildQuote",
+   "source": "Cover-BuildQuote.png"
+  },
+  {
+   "n": 21,
+   "act": "IV-C",
+   "in": 3749,
+   "out": 3792,
+   "frames": 43,
+   "name": "BatchCraft in motion",
+   "source": "CLIP_09.mov"
+  },
+  {
+   "n": 22,
+   "act": "IV-C",
+   "in": 3792,
+   "out": 3822,
+   "frames": 30,
+   "name": "LaundryLane in motion",
+   "source": "LaundryLane-Showcase.mp4"
+  },
+  {
+   "n": 23,
+   "act": "IV-C",
+   "in": 3822,
+   "out": 3858,
+   "frames": 36,
+   "name": "Project GABAY",
+   "source": "Cover-Project-GABAY.jpg"
+  },
+  {
+   "n": 24,
+   "act": "IV-C",
+   "in": 3858,
+   "out": 3894,
+   "frames": 36,
+   "name": "Project BANTAY",
+   "source": "Cover-Project-BANTAY.jpg"
+  },
+  {
+   "n": 25,
+   "act": "IV-C",
+   "in": 3894,
+   "out": 3941,
+   "frames": 47,
+   "name": "Ang Saligan",
+   "source": "Cover-Ang-Saligan.jpg"
+  },
+  {
+   "n": 26,
+   "act": "IV-C",
+   "in": 3941,
+   "out": 4050,
+   "frames": 109,
+   "name": "BuildQuote, long look",
+   "source": "Cover-BuildQuote.png"
+  },
+  {
+   "n": 27,
+   "act": "IV-C",
+   "in": 4050,
+   "out": 4134,
+   "frames": 84,
+   "name": "BatchCraft",
+   "source": "Cover-BatchCraft.jpg"
+  },
+  {
+   "n": 28,
+   "act": "IV-C",
+   "in": 4134,
+   "out": 4220,
+   "frames": 86,
+   "name": "LaundryLane",
+   "source": "Cover-LaundryLane.jpg"
+  },
+  {
+   "n": 29,
+   "act": "IV-D",
+   "in": 4220,
+   "out": 4268,
+   "frames": 48,
+   "name": "BACKWARDS.",
+   "source": "type between planes"
+  },
+  {
+   "n": 30,
+   "act": "IV-D",
+   "in": 4268,
+   "out": 4295,
+   "frames": 27,
+   "name": "Breath",
+   "source": "black, no music or effects"
+  },
+  {
+   "n": 31,
+   "act": "IV-D",
+   "in": 4295,
+   "out": 4434,
+   "frames": 139,
+   "name": "The cut line",
+   "source": "drawn"
+  },
+  {
+   "n": 32,
+   "act": "V",
+   "in": 4434,
+   "out": 4446,
+   "frames": 12,
+   "name": "Ganache, framing 1",
+   "source": "Ganache-Macro.mp4"
+  },
+  {
+   "n": 33,
+   "act": "V",
+   "in": 4446,
+   "out": 4458,
+   "frames": 12,
+   "name": "Ganache, framing 2",
+   "source": "Ganache-Macro.mp4"
+  },
+  {
+   "n": 34,
+   "act": "V",
+   "in": 4458,
+   "out": 4470,
+   "frames": 12,
+   "name": "Ganache, framing 3",
+   "source": "Ganache-Macro.mp4"
+  },
+  {
+   "n": 35,
+   "act": "V",
+   "in": 4470,
+   "out": 4482,
+   "frames": 12,
+   "name": "Ganache, framing 4",
+   "source": "Ganache-Macro.mp4"
+  },
+  {
+   "n": 36,
+   "act": "V",
+   "in": 4482,
+   "out": 4770,
+   "frames": 288,
+   "name": "Mer-Nel's storefront",
+   "source": "CLIP_10.mp4"
+  },
+  {
+   "n": 37,
+   "act": "V",
+   "in": 4770,
+   "out": 4920,
+   "frames": 150,
+   "name": "Lockup",
+   "source": "gstudio-wordmark.svg"
+  }
+ ],
+ "voice": [
+  {
+   "file": "voE_smirk_2.mp3",
+   "from": 18
+  },
+  {
+   "file": "voD1rest.mp3",
+   "from": 2490
+  }
+ ]
+}

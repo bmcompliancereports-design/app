@@ -1,101 +1,41 @@
 {
  "complete": false,
  "counts": {
-  "onDisk": 37,
-  "retained": 28,
-  "notReceived": 7
+  "onDisk": 41,
+  "retained": 32,
+  "notReceived": 1
  },
  "notReceived": [
   {
-   "name": "Clip 03",
-   "use": "opening, to be generated from Clip 04",
-   "status": "GENERATE",
-   "received": false,
-   "expectedFolder": "public/assets/v20/",
-   "inFolder": [
-    "CLIP_01.mov",
-    "CLIP_02.mp4",
-    "CLIP_09.mov",
-    "CLIP_10.mp4"
-   ]
-  },
-  {
-   "name": "Clip 04",
-   "use": "opening reference",
-   "status": "REPLACE",
-   "received": false,
-   "expectedFolder": "public/assets/v20/",
-   "inFolder": [
-    "CLIP_01.mov",
-    "CLIP_02.mp4",
-    "CLIP_09.mov",
-    "CLIP_10.mp4"
-   ]
-  },
-  {
-   "name": "Clip 05",
-   "use": "creative identity",
-   "status": "REPLACE",
-   "received": false,
-   "expectedFolder": "public/assets/v20/",
-   "inFolder": [
-    "CLIP_01.mov",
-    "CLIP_02.mp4",
-    "CLIP_09.mov",
-    "CLIP_10.mp4"
-   ]
-  },
-  {
-   "name": "Clip 06",
-   "use": "creative identity",
-   "status": "REPLACE",
-   "received": false,
-   "expectedFolder": "public/assets/v20/",
-   "inFolder": [
-    "CLIP_01.mov",
-    "CLIP_02.mp4",
-    "CLIP_09.mov",
-    "CLIP_10.mp4"
-   ]
-  },
-  {
-   "name": "Clip 07",
-   "use": "creative identity",
-   "status": "REPLACE",
-   "received": false,
-   "expectedFolder": "public/assets/v20/",
-   "inFolder": [
-    "CLIP_01.mov",
-    "CLIP_02.mp4",
-    "CLIP_09.mov",
-    "CLIP_10.mp4"
-   ]
-  },
-  {
    "name": "Clip 08",
-   "use": "creative identity",
+   "use": "creative identity: the message named Clips 4-8 but carried four files",
    "status": "REPLACE",
    "received": false,
    "expectedFolder": "public/assets/v20/",
    "inFolder": [
     "CLIP_01.mov",
     "CLIP_02.mp4",
+    "CLIP_04.mov",
+    "CLIP_05.mov",
+    "CLIP_06.mov",
+    "CLIP_07.mov",
     "CLIP_09.mov",
     "CLIP_10.mp4"
    ]
+  }
+ ],
+ "generated": [
+  {
+   "name": "Clip 03",
+   "status": "GENERATE",
+   "method": "Deterministic camera move over Clip 04 footage. Not AI-generated video.",
+   "frames": "0-159"
   },
   {
    "name": "Soundtrack",
-   "use": "V2.0 names a 128 BPM music-bed.wav",
-   "status": "REPLACE",
-   "received": false,
-   "expectedFolder": "public/assets/audio/",
-   "inFolder": [
-    "CLIP_01.mov",
-    "CLIP_02.mp4",
-    "CLIP_09.mov",
-    "CLIP_10.mp4"
-   ]
+   "status": "GENERATE",
+   "method": "Original 128 BPM score synthesised by scripts/v20/generate-music.mjs",
+   "frames": "0-4920, silent 4268-4295"
   }
  ],
  "assets": [
@@ -147,7 +87,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "cascade 3427-3684",
+   "assignedFrames": "cascade 3427-3684, 4050-4268",
    "sha256": "d9321a845c4ec041e8d7fb7a9219e441277119b35117ae554ece9e335f519509"
   },
   {
@@ -156,7 +96,7 @@
    "status": "RETAIN",
    "width": 1672,
    "height": 941,
-   "assignedFrames": "3684-3749",
+   "assignedFrames": "3684-3749, 3941-4050, cascade 4050-4268",
    "sha256": "87d3c0905800752351074c746d6e0c7e305b98432f8735e20aae7268361581c5"
   },
   {
@@ -183,7 +123,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": "cascade 3427-3684",
+   "assignedFrames": "cascade 3427-3684, 4050-4268",
    "sha256": "4d7596d643e025dbf7f17f33f21550213115f49f01c6ea91cbc83cc944aaaf56"
   },
   {
@@ -211,7 +151,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": null,
+   "assignedFrames": "corridor 2490-2790, 3858-3894, cascade 4050-4268",
    "sha256": "6c25f34c1376a57a98a42b1a5b78dacbb8bd154386845d51d2ae47c6faa3ac72"
   },
   {
@@ -220,7 +160,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": null,
+   "assignedFrames": "corridor 2490-2790, 3822-3858",
    "sha256": "a27b73cee0a2efc0c5cba3794daf3db8e98ce7d3d254808146743e154e89c445"
   },
   {
@@ -247,7 +187,7 @@
    "status": "RETAIN",
    "width": 1750,
    "height": 2336,
-   "assignedFrames": null,
+   "assignedFrames": "2265-2490, corridor",
    "sha256": "621bfe06f77cbea182d20d9c74a57460fe92be022c4103cea3014dafe02e2bd0"
   },
   {
@@ -256,7 +196,7 @@
    "status": "RETAIN",
    "width": 1695,
    "height": 2398,
-   "assignedFrames": null,
+   "assignedFrames": "2040-2265, corridor",
    "sha256": "23e50392e359f1a55276c76a6c73e62b46efa00e110e54dc0119d41866167b87"
   },
   {
@@ -322,7 +262,7 @@
    "height": 512,
    "fps": "30/1",
    "seconds": 27.067,
-   "assignedFrames": null,
+   "assignedFrames": "3792-3822 (in 15.000 s)",
    "sha256": "99b7150886d952d7440753a9c367d9be0f94f0843ad5e25904db303409ee647b"
   },
   {
@@ -361,7 +301,7 @@
    "path": "public/assets/audio/voD1rest.mp3",
    "status": "RETAIN",
    "seconds": 33.202,
-   "assignedFrames": null,
+   "assignedFrames": "from 2490, untouched",
    "sha256": "06fc94a2c9b208c218e77dd4c0316e08a898898e1b3a0408531910c513c7b243"
   },
   {
@@ -369,7 +309,7 @@
    "path": "public/assets/audio/voE_smirk_2.mp3",
    "status": "RETAIN",
    "seconds": 40.986,
-   "assignedFrames": null,
+   "assignedFrames": "from 18, untouched",
    "sha256": "79828a94b76c30d9d9e25505ed4d08f92b535aa15c14496e5b6912afa9a3849d"
   },
   {
@@ -431,7 +371,7 @@
    "height": 1280,
    "fps": "80000/3361",
    "seconds": 7.363,
-   "assignedFrames": "676-1118 (in 0.000 s, 442 frames)",
+   "assignedFrames": "677-1118 (in 0.000 s)",
    "sha256": "13e176fbcb342a91d40cf461c98751ac6a8ae15a86d30b00e1598327c04db29e"
   },
   {
@@ -442,8 +382,52 @@
    "height": 1280,
    "fps": "24/1",
    "seconds": 10.027,
-   "assignedFrames": "1118-1748 (in 0.000 s; last frame holds once the clip ends)",
+   "assignedFrames": "1118-2040 (in 0.000 s; last frame holds once the clip ends)",
    "sha256": "7f0d25c2d7fc51af042e7630c15fb4269d73866c2d45853d1b3ead6a296add0c"
+  },
+  {
+   "file": "CLIP_04.mov",
+   "path": "public/assets/v20/CLIP_04.mov",
+   "status": "RETAIN",
+   "width": 1080,
+   "height": 1920,
+   "fps": "2807808/46889",
+   "seconds": 15.23,
+   "assignedFrames": "0-159 (in 0.000 s), 328-677 (in 7.350 s)",
+   "sha256": "e291d7fdf0b8005a2e52063f7c2c117a9ae67c4b8bdb964d6fbba61467997538"
+  },
+  {
+   "file": "CLIP_05.mov",
+   "path": "public/assets/v20/CLIP_05.mov",
+   "status": "RETAIN",
+   "width": 1080,
+   "height": 1920,
+   "fps": "27648/463",
+   "seconds": 4.902,
+   "assignedFrames": "215-328 (in 2.100 s)",
+   "sha256": "363a48115974deea083e7058894af06447da48ed8aa17e74556ca86cac1551e0"
+  },
+  {
+   "file": "CLIP_06.mov",
+   "path": "public/assets/v20/CLIP_06.mov",
+   "status": "RETAIN",
+   "width": 1080,
+   "height": 1920,
+   "fps": "2472960/41221",
+   "seconds": 2.669,
+   "assignedFrames": "1800-2040, plane beside STRUCTURE.",
+   "sha256": "36cd012c13645f735429708a6a2875ed93cec8b7535b06d826ec9c20b75222d9"
+  },
+  {
+   "file": "CLIP_07.mov",
+   "path": "public/assets/v20/CLIP_07.mov",
+   "status": "RETAIN",
+   "width": 1080,
+   "height": 1920,
+   "fps": "1653760/27479",
+   "seconds": 3.282,
+   "assignedFrames": "159-215 (first frame held 34 frames, then plays)",
+   "sha256": "c0fd74df82e77dad8d1a98bb1386c4d4601e587dd55be09019e1026e6d7b81c1"
   },
   {
    "file": "CLIP_09.mov",

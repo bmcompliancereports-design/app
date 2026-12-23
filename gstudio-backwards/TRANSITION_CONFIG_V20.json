@@ -1,0 +1,584 @@
+{
+ "rule": "One continuous camera from the painter to BACKWARDS.; hard cuts only where listed.",
+ "hardCuts": [
+  {
+   "frame": 159,
+   "beat": -152
+  },
+  {
+   "frame": 215,
+   "beat": -150.0089
+  },
+  {
+   "frame": 328,
+   "beat": -145.9911
+  },
+  {
+   "frame": 679,
+   "beat": -133.5111
+  },
+  {
+   "frame": 1115,
+   "beat": -118.0089
+  },
+  {
+   "frame": 4268,
+   "beat": -5.9022
+  },
+  {
+   "frame": 4434,
+   "beat": 0
+  },
+  {
+   "frame": 4446,
+   "beat": 0.4267
+  },
+  {
+   "frame": 4458,
+   "beat": 0.8533
+  },
+  {
+   "frame": 4470,
+   "beat": 1.28
+  },
+  {
+   "frame": 4482,
+   "beat": 1.7067
+  }
+ ],
+ "continuous": [
+  1718,
+  2040,
+  2265,
+  2490,
+  2790,
+  3035,
+  3107,
+  3179,
+  3257,
+  3329,
+  3427,
+  3528,
+  3600,
+  3684,
+  3749,
+  3792,
+  3822,
+  3858,
+  3894,
+  3941,
+  4050,
+  4134,
+  4220
+ ],
+ "measured": {
+  "flyThrough": [],
+  "planeCrossings": 0,
+  "pass": true,
+  "dockDistanceAt92": 8.054381649294845,
+  "worstVelocityJumpAnyFrame": {
+   "v": 0.0003182281742695562,
+   "a": 0.000018475976061144942,
+   "f": 3801
+  },
+  "fastestTurnDegPerFrame": {
+   "turnDeg": 3.7967982366686077,
+   "f": 3732
+  },
+  "docks": [
+   {
+    "name": "AtelierBook",
+    "plane": "ring-AtelierBook",
+    "from": 3052,
+    "to": 3092,
+    "fill": 0.92,
+    "measuredFill": 0.92,
+    "keystoneNDC": 0.00119,
+    "ndc": {
+     "x": [
+      -0.94,
+      0.9
+     ],
+     "y": [
+      -0.599,
+      -0.016
+     ]
+    },
+    "bottomPx": 1535,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "MemberCircle",
+    "plane": "ring-MemberCircle",
+    "from": 3124,
+    "to": 3164,
+    "fill": 0.92,
+    "measuredFill": 0.92,
+    "keystoneNDC": 0.0012,
+    "ndc": {
+     "x": [
+      -0.94,
+      0.9
+     ],
+     "y": [
+      -0.599,
+      -0.016
+     ]
+    },
+    "bottomPx": 1535,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "KP Quest showcase",
+    "plane": "ring-kp",
+    "from": 3196,
+    "to": 3242,
+    "fill": 0.98,
+    "measuredFill": 0.9799,
+    "keystoneNDC": 0.00139,
+    "ndc": {
+     "x": [
+      -1.002,
+      0.958
+     ],
+     "y": [
+      -0.638,
+      -0.017
+     ]
+    },
+    "bottomPx": 1573,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "Jukebox",
+    "plane": "ring-Jukebox",
+    "from": 3282,
+    "to": 3314,
+    "fill": 0.92,
+    "measuredFill": 0.92,
+    "keystoneNDC": 0.00119,
+    "ndc": {
+     "x": [
+      -0.94,
+      0.9
+     ],
+     "y": [
+      -0.599,
+      -0.016
+     ]
+    },
+    "bottomPx": 1535,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "KP Quest",
+    "plane": "ring-KP-Quest",
+    "from": 3348,
+    "to": 3392,
+    "fill": 0.9,
+    "measuredFill": 0.8999,
+    "keystoneNDC": 0.00183,
+    "ndc": {
+     "x": [
+      -0.931,
+      0.868
+     ],
+     "y": [
+      -0.586,
+      -0.016
+     ]
+    },
+    "bottomPx": 1523,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "Villa Solara",
+    "plane": "cas-Villa-Solara-StayDirect",
+    "from": 3447,
+    "to": 3508,
+    "fill": 0.94,
+    "measuredFill": 0.94,
+    "keystoneNDC": 0,
+    "ndc": {
+     "x": [
+      -0.94,
+      0.94
+     ],
+     "y": [
+      -0.397,
+      0.198
+     ]
+    },
+    "bottomPx": 1341,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "Pulo Sereno",
+    "plane": "cas-Pulo-Sereno",
+    "from": 3536,
+    "to": 3586,
+    "fill": 0.94,
+    "measuredFill": 0.94,
+    "keystoneNDC": 0,
+    "ndc": {
+     "x": [
+      -0.94,
+      0.94
+     ],
+     "y": [
+      -0.397,
+      0.198
+     ]
+    },
+    "bottomPx": 1341,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "Pulo Sereno showcase",
+    "plane": "cas-pulo",
+    "from": 3611,
+    "to": 3668,
+    "fill": 1,
+    "measuredFill": 1,
+    "keystoneNDC": 0,
+    "ndc": {
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -0.316,
+      0.316
+     ]
+    },
+    "bottomPx": 1264,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "BuildQuote",
+    "plane": "bq-base",
+    "from": 3749,
+    "to": 3749,
+    "fill": 0.95,
+    "measuredFill": 0.95,
+    "keystoneNDC": 0,
+    "ndc": {
+     "x": [
+      -0.95,
+      0.95
+     ],
+     "y": [
+      -0.301,
+      0.301
+     ]
+    },
+    "bottomPx": 1249,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "BatchCraft in motion",
+    "plane": "bc",
+    "from": 3774,
+    "to": 3790,
+    "fill": 0.98,
+    "measuredFill": 0.98,
+    "keystoneNDC": 0,
+    "ndc": {
+     "x": [
+      -0.98,
+      0.98
+     ],
+     "y": [
+      -0.31,
+      0.31
+     ]
+    },
+    "bottomPx": 1257,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "LaundryLane in motion",
+    "plane": "ll",
+    "from": 3806,
+    "to": 3819,
+    "fill": 0.98,
+    "measuredFill": 0.98,
+    "keystoneNDC": 0,
+    "ndc": {
+     "x": [
+      -0.98,
+      0.98
+     ],
+     "y": [
+      -0.31,
+      0.31
+     ]
+    },
+    "bottomPx": 1258,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "Public work, Saligan",
+    "plane": "drum-Ang-Saligan",
+    "from": 3936,
+    "to": 3936,
+    "fill": 0.93,
+    "measuredFill": 0.9299,
+    "keystoneNDC": 0.00144,
+    "ndc": {
+     "x": [
+      -0.95,
+      0.91
+     ],
+     "y": [
+      -0.342,
+      0.247
+     ]
+    },
+    "bottomPx": 1289,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "BuildQuote, long look",
+    "plane": "bq2-base",
+    "from": 4048,
+    "to": 4048,
+    "fill": 0.95,
+    "measuredFill": 0.95,
+    "keystoneNDC": 0,
+    "ndc": {
+     "x": [
+      -0.95,
+      0.95
+     ],
+     "y": [
+      -0.301,
+      0.301
+     ]
+    },
+    "bottomPx": 1249,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "BatchCraft",
+    "plane": "op-BatchCraft",
+    "from": 4122,
+    "to": 4122,
+    "fill": 0.94,
+    "measuredFill": 0.94,
+    "keystoneNDC": 0,
+    "ndc": {
+     "x": [
+      -0.94,
+      0.94
+     ],
+     "y": [
+      -0.397,
+      0.198
+     ]
+    },
+    "bottomPx": 1341,
+    "inside": true,
+    "pass": true
+   },
+   {
+    "name": "LaundryLane",
+    "plane": "op-LaundryLane",
+    "from": 4190,
+    "to": 4190,
+    "fill": 0.94,
+    "measuredFill": 0.94,
+    "keystoneNDC": 0,
+    "ndc": {
+     "x": [
+      -0.94,
+      0.94
+     ],
+     "y": [
+      -0.397,
+      0.198
+     ]
+    },
+    "bottomPx": 1341,
+    "inside": true,
+    "pass": true
+   }
+  ],
+  "boundaries": [
+   {
+    "frame": 1718,
+    "velocityJump": 7.94e-7,
+    "angularJump": 1.6e-8,
+    "speed": 0.2041,
+    "pass": true
+   },
+   {
+    "frame": 2040,
+    "velocityJump": 0.00000338,
+    "angularJump": 5.8e-7,
+    "speed": 0.1168,
+    "pass": true
+   },
+   {
+    "frame": 2265,
+    "velocityJump": 0.00000339,
+    "angularJump": 2.18e-7,
+    "speed": 0.1127,
+    "pass": true
+   },
+   {
+    "frame": 2490,
+    "velocityJump": 0.00000355,
+    "angularJump": 2.13e-7,
+    "speed": 0.0553,
+    "pass": true
+   },
+   {
+    "frame": 2790,
+    "velocityJump": 6.25e-7,
+    "angularJump": 1.71e-8,
+    "speed": 0.0598,
+    "pass": true
+   },
+   {
+    "frame": 3035,
+    "velocityJump": 7e-7,
+    "angularJump": 4.56e-8,
+    "speed": 0.0253,
+    "pass": true
+   },
+   {
+    "frame": 3107,
+    "velocityJump": 0.0000221,
+    "angularJump": 0,
+    "speed": 0,
+    "pass": true
+   },
+   {
+    "frame": 3179,
+    "velocityJump": 0.0000288,
+    "angularJump": 0,
+    "speed": 0,
+    "pass": true
+   },
+   {
+    "frame": 3257,
+    "velocityJump": 0.0000264,
+    "angularJump": 0,
+    "speed": 0,
+    "pass": true
+   },
+   {
+    "frame": 3329,
+    "velocityJump": 0.0000338,
+    "angularJump": 0,
+    "speed": 0,
+    "pass": true
+   },
+   {
+    "frame": 3427,
+    "velocityJump": 0.000011,
+    "angularJump": 0.0000015,
+    "speed": 0.133,
+    "pass": true
+   },
+   {
+    "frame": 3528,
+    "velocityJump": 0.00000797,
+    "angularJump": 0,
+    "speed": 0.0811,
+    "pass": true
+   },
+   {
+    "frame": 3600,
+    "velocityJump": 0.000021,
+    "angularJump": 0,
+    "speed": 0.1372,
+    "pass": true
+   },
+   {
+    "frame": 3684,
+    "velocityJump": 0.0000314,
+    "angularJump": 0.00000456,
+    "speed": 0.2103,
+    "pass": true
+   },
+   {
+    "frame": 3749,
+    "velocityJump": 0.0000285,
+    "angularJump": 0.00000319,
+    "speed": 0.1425,
+    "pass": true
+   },
+   {
+    "frame": 3792,
+    "velocityJump": 0.00021,
+    "angularJump": 0.0000124,
+    "speed": 0.5527,
+    "pass": true
+   },
+   {
+    "frame": 3822,
+    "velocityJump": 0.0000408,
+    "angularJump": 0.0000012,
+    "speed": 0.1482,
+    "pass": true
+   },
+   {
+    "frame": 3858,
+    "velocityJump": 3.24e-7,
+    "angularJump": 6.9e-15,
+    "speed": 0.0088,
+    "pass": true
+   },
+   {
+    "frame": 3894,
+    "velocityJump": 3.15e-8,
+    "angularJump": 6.94e-15,
+    "speed": 0.0035,
+    "pass": true
+   },
+   {
+    "frame": 3941,
+    "velocityJump": 0.0000151,
+    "angularJump": 0.00000252,
+    "speed": 0.0979,
+    "pass": true
+   },
+   {
+    "frame": 4050,
+    "velocityJump": 0.0000324,
+    "angularJump": 0.0000088,
+    "speed": 0.2645,
+    "pass": true
+   },
+   {
+    "frame": 4134,
+    "velocityJump": 0.00000231,
+    "angularJump": 1.19e-13,
+    "speed": 0.086,
+    "pass": true
+   },
+   {
+    "frame": 4220,
+    "velocityJump": 0.0000249,
+    "angularJump": 0,
+    "speed": 0.1309,
+    "pass": true
+   }
+  ]
+ }
+}

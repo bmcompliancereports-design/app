@@ -1,0 +1,20 @@
+{
+ "disclosure": "References set framing, hierarchy and spatial arrangement. Stills cannot prove motion, so no fidelity to reference motion is claimed.",
+ "map": [
+  {
+   "ref": "REF_01-03",
+   "used": "Viewport framing, one focal work at a time, in-screen reveals",
+   "frames": "0-677, 3035-3792"
+  },
+  {
+   "ref": "REF_04",
+   "used": "Diagonal 3D cascade",
+   "frames": "3427-3684, 4050-4268"
+  },
+  {
+   "ref": "REF_05",
+   "used": "Elliptical and cylindrical gallery",
+   "frames": "2790-3427, 3822-3941"
+  }
+ ]
+}

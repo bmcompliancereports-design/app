@@ -1,0 +1,12 @@
+{
+ "kicks": 129,
+ "attacksFound": 128,
+ "attacksMasked": 1,
+ "worstGridErrorMs": 0.0,
+ "onsetSpreadMs": 1.0,
+ "onsetLatencyMs": -1.0,
+ "duckingDb": 11.0,
+ "silencePeak": 0.0,
+ "voiceInSilenceDb": -44.7,
+ "pass": true
+}
