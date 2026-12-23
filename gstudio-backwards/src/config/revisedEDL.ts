@@ -6,7 +6,7 @@ const beat = (f: number) => Math.round(ANCHOR + (Math.round(((f - ANCHOR) * 2) /
 /** The cut that carries the film: mid-turn, on "different tools". Placed by the body, not by the beat. */
 export const TURN = 977;
 const A = {
-  painterFront: 595, painterBack: 717, easel: 834, pulo: TURN, figures: beat(1194), graphite: beat(1351), laundry: beat(1543), marquee: beat(1768), steps: beat(1900),
+  painterFront: 595, painterBack: beat(717), easel: 834, pulo: TURN, figures: beat(1194), graphite: beat(1351), laundry: beat(1543), marquee: beat(1768), steps: beat(1900),
   stillness: beat(2016), villa: beat(2200), water: beat(2444), batch: beat(2540), kp: beat(2740), turtle: beat(2944), light: beat(3105), dark: beat(3380), cake: 3534, store: 3582, lockup: 3870, end: 4020,
 };
 export const AT = A;
