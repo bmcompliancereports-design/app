@@ -2,7 +2,7 @@
 import subprocess,sys,json,numpy as np
 f,off=sys.argv[1],int(sys.argv[2]); W,H=90,160
 p=subprocess.run(["ffmpeg","-v","error","-i",f,"-an","-vf",f"scale={W}:{H}:flags=area","-f","rawvideo","-pix_fmt","gray","-"],capture_output=True)
-a=np.frombuffer(p.stdout,np.uint8).reshape(-1,H,W).astype(float); d=np.abs(np.diff(a,axis=0)).mean((1,2)); hard={c["frame"] for c in json.load(open("TRANSITION_CONFIG_V20.json"))["hardCuts"]}
+a=np.frombuffer(p.stdout,np.uint8).reshape(-1,H,W).astype(float); d=np.abs(np.diff(a,axis=0)).mean((1,2)); hard=set(json.load(open("EDL_V23.json"))["cuts"])
 j=[]
 for i in range(1,len(d)-1):
     n=np.median(d[max(0,i-6):i+7])

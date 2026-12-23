@@ -1,13 +1,313 @@
 {
+ "flyThrough": [],
+ "planeCrossings": 0,
  "pass": true,
- "problems": [],
- "gridErrorPx": 0,
- "works": 38,
- "words": 57,
- "shortestWordFrames": 19,
- "largestCameraStep": {
-  "d": 0.0603,
-  "f": 1840
+ "dockDistanceAt92": 8.054381649294845,
+ "worstVelocityJumpAnyFrame": {
+  "v": 0.0001242909183568358,
+  "a": 0.00001689018868393725,
+  "f": 3727
  },
- "flyThrough": []
+ "fastestTurnDegPerFrame": {
+  "turnDeg": 3.7967982366686077,
+  "f": 3732
+ },
+ "docks": [
+  {
+   "name": "AtelierBook",
+   "plane": "ring-AtelierBook",
+   "from": 3052,
+   "to": 3092,
+   "fill": 0.92,
+   "measuredFill": 0.92,
+   "keystoneNDC": 0.00119,
+   "ndc": {
+    "x": [
+     -0.94,
+     0.9
+    ],
+    "y": [
+     -0.599,
+     -0.016
+    ]
+   },
+   "bottomPx": 1535,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "MemberCircle",
+   "plane": "ring-MemberCircle",
+   "from": 3124,
+   "to": 3164,
+   "fill": 0.92,
+   "measuredFill": 0.92,
+   "keystoneNDC": 0.0012,
+   "ndc": {
+    "x": [
+     -0.94,
+     0.9
+    ],
+    "y": [
+     -0.599,
+     -0.016
+    ]
+   },
+   "bottomPx": 1535,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "Jukebox",
+   "plane": "ring-Jukebox",
+   "from": 3204,
+   "to": 3242,
+   "fill": 0.98,
+   "measuredFill": 0.9799,
+   "keystoneNDC": 0.00139,
+   "ndc": {
+    "x": [
+     -1.002,
+     0.958
+    ],
+    "y": [
+     -0.638,
+     -0.017
+    ]
+   },
+   "bottomPx": 1573,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "KP Quest",
+   "plane": "ring-KP-Quest",
+   "from": 3282,
+   "to": 3314,
+   "fill": 0.92,
+   "measuredFill": 0.92,
+   "keystoneNDC": 0.00114,
+   "ndc": {
+    "x": [
+     -0.939,
+     0.901
+    ],
+    "y": [
+     -0.599,
+     -0.016
+    ]
+   },
+   "bottomPx": 1535,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "Villa Solara",
+   "plane": "cas-Villa-Solara-StayDirect",
+   "from": 3447,
+   "to": 3508,
+   "fill": 0.94,
+   "measuredFill": 0.94,
+   "keystoneNDC": 0,
+   "ndc": {
+    "x": [
+     -0.94,
+     0.94
+    ],
+    "y": [
+     -0.397,
+     0.198
+    ]
+   },
+   "bottomPx": 1341,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "BuildQuote",
+   "plane": "bq-base",
+   "from": 3749,
+   "to": 3749,
+   "fill": 0.95,
+   "measuredFill": 0.95,
+   "keystoneNDC": 0,
+   "ndc": {
+    "x": [
+     -0.95,
+     0.95
+    ],
+    "y": [
+     -0.301,
+     0.301
+    ]
+   },
+   "bottomPx": 1249,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "Public work, Saligan",
+   "plane": "drum-Ang-Saligan",
+   "from": 3936,
+   "to": 3936,
+   "fill": 0.93,
+   "measuredFill": 0.9299,
+   "keystoneNDC": 0.00101,
+   "ndc": {
+    "x": [
+     -0.95,
+     0.91
+    ],
+    "y": [
+     -0.342,
+     0.247
+    ]
+   },
+   "bottomPx": 1288,
+   "inside": true,
+   "pass": true
+  }
+ ],
+ "boundaries": [
+  {
+   "frame": 1718,
+   "velocityJump": 0,
+   "angularJump": 0,
+   "speed": 0,
+   "pass": true
+  },
+  {
+   "frame": 2040,
+   "velocityJump": 0.00000416,
+   "angularJump": 0.00000139,
+   "speed": 0.0658,
+   "pass": true
+  },
+  {
+   "frame": 2265,
+   "velocityJump": 0.00000339,
+   "angularJump": 2.18e-7,
+   "speed": 0.1127,
+   "pass": true
+  },
+  {
+   "frame": 2490,
+   "velocityJump": 0.00000355,
+   "angularJump": 2.13e-7,
+   "speed": 0.0553,
+   "pass": true
+  },
+  {
+   "frame": 2790,
+   "velocityJump": 6.25e-7,
+   "angularJump": 1.71e-8,
+   "speed": 0.0598,
+   "pass": true
+  },
+  {
+   "frame": 3035,
+   "velocityJump": 7e-7,
+   "angularJump": 4.56e-8,
+   "speed": 0.0253,
+   "pass": true
+  },
+  {
+   "frame": 3107,
+   "velocityJump": 0.0000221,
+   "angularJump": 0,
+   "speed": 0,
+   "pass": true
+  },
+  {
+   "frame": 3179,
+   "velocityJump": 0.0000288,
+   "angularJump": 0,
+   "speed": 0,
+   "pass": true
+  },
+  {
+   "frame": 3257,
+   "velocityJump": 0.0000264,
+   "angularJump": 0,
+   "speed": 0,
+   "pass": true
+  },
+  {
+   "frame": 3329,
+   "velocityJump": 0.0000314,
+   "angularJump": 0,
+   "speed": 0,
+   "pass": true
+  },
+  {
+   "frame": 3427,
+   "velocityJump": 0.0000116,
+   "angularJump": 0.00000165,
+   "speed": 0.1158,
+   "pass": true
+  },
+  {
+   "frame": 3528,
+   "velocityJump": 1.77e-7,
+   "angularJump": 0,
+   "speed": 0.0026,
+   "pass": true
+  },
+  {
+   "frame": 3600,
+   "velocityJump": 2.62e-7,
+   "angularJump": 3.92e-8,
+   "speed": 0.0606,
+   "pass": true
+  },
+  {
+   "frame": 3684,
+   "velocityJump": 0.00000143,
+   "angularJump": 9.37e-8,
+   "speed": 0.0124,
+   "pass": true
+  },
+  {
+   "frame": 3749,
+   "velocityJump": 0.0000145,
+   "angularJump": 0.00000254,
+   "speed": 0.1476,
+   "pass": true
+  },
+  {
+   "frame": 3792,
+   "velocityJump": 0.00000131,
+   "angularJump": 4.37e-16,
+   "speed": 0.1338,
+   "pass": true
+  },
+  {
+   "frame": 3822,
+   "velocityJump": 0.00000271,
+   "angularJump": 0,
+   "speed": 0.0739,
+   "pass": true
+  },
+  {
+   "frame": 3858,
+   "velocityJump": 1.1e-7,
+   "angularJump": 6.9e-15,
+   "speed": 0.0109,
+   "pass": true
+  },
+  {
+   "frame": 3894,
+   "velocityJump": 1.36e-7,
+   "angularJump": 6.94e-15,
+   "speed": 0.007,
+   "pass": true
+  },
+  {
+   "frame": 4220,
+   "velocityJump": 0,
+   "angularJump": 0,
+   "speed": 0,
+   "pass": true
+  }
+ ]
 }

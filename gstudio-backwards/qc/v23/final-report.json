@@ -1,0 +1,25 @@
+{
+ "file": "work/v20/GSTUDIO_BACKWARDS_MASTER_V23_9x16_60FPS.mp4",
+ "pass": true,
+ "checks": {
+  "size": true,
+  "constant60": true,
+  "frameCount": true,
+  "h264": true,
+  "yuv420p": true,
+  "bt709": true,
+  "aac48k": true,
+  "duration": true,
+  "decodesCleanly": true,
+  "truePeak": true
+ },
+ "measured": {
+  "frames": 4920,
+  "videoSeconds": 82,
+  "containerSeconds": 82,
+  "bytes": 64906018,
+  "LUFS": -16.39,
+  "truePeak": -1.11
+ },
+ "decodeErrors": null
+}

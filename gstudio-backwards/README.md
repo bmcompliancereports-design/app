@@ -1,6 +1,6 @@
 # G. STUDIO. BACKWARDS: Master V1.1
 
-**Current film: V22** (scripts and config keep the `v20` folder name). Before the first render, run `node scripts/v20/build-sheets.cjs` and `python3 scripts/v20/build-acts.py`. Then run `bash scripts/v20/render-final.sh`; it stops if any check fails. See `QC_REPORT_V22.md` for results and known limits. The sections below describe V1.1, whose superseded footage now sits in `work/superseded/`, so V1.1 no longer renders without restoring it.
+**Current film: V23**, 82 s (scripts and config keep the `v20` folder name). Before the first render, run `bash scripts/v20/extract-showcase.sh`, `node scripts/v20/build-sheets.cjs` and `python3 scripts/v20/build-acts.py`. Then run `bash scripts/v20/render-final.sh`; it stops if any check fails. It copies the approved V21 sound from `work/v23/approved-audio.m4a` without re-encoding; the scripts that made that score are in commit `aa2cbee`, and the 67-second V22 is in `5de1347`. See `EDL_V23.json` for the cut and `QC_REPORT_V23.md` for results and known limits. The `*_V20.json` files describe older cuts. The sections below describe V1.1, whose superseded footage now sits in `work/superseded/`, so V1.1 no longer renders without restoring it.
 
 
 Deterministic Remotion + FFmpeg build. 1080x1920, 60 fps, 4,920 frames, 82.000 s.

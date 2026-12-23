@@ -15,7 +15,7 @@ const picked = arg("frames=")?.split("=")[1].split(",").map(Number);
 const frames = [...new Set(picked ?? (arg("mid") ? mids : [...mids, ...PROTECTED, ...masks]))].sort((a, b) => a - b);
 
 const comp = arg("comp=")?.split("=")[1] ?? M.id;
-const dir = comp === M.id ? "qc/stills" : `qc/stills-${comp.toLowerCase()}`;
+const dir = arg("dir=")?.split("=")[1] ?? (comp === M.id ? "qc/stills" : `qc/stills-${comp.toLowerCase()}`);
 if (!picked) rmSync(dir, {recursive: true, force: true});
 mkdirSync(dir, {recursive: true});
 const exe = process.env.REMOTION_BROWSER ?? "/opt/pw-browsers/chromium_headless_shell";

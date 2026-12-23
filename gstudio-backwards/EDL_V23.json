@@ -1,0 +1,257 @@
+{
+ "frames": 4920,
+ "fps": 60,
+ "cuts": [
+  215,
+  454,
+  637,
+  890,
+  1186,
+  1284,
+  1368,
+  1439,
+  1523,
+  1664,
+  1762,
+  1903,
+  1987,
+  3323,
+  3422,
+  3534,
+  3689,
+  3745,
+  3815,
+  3942,
+  4026,
+  4195,
+  4268,
+  4434,
+  4446,
+  4458,
+  4470,
+  4482
+ ],
+ "named": {
+  "art": 215,
+  "curtain": 454,
+  "marquee": 637,
+  "iris": 890,
+  "moves": 1186,
+  "door": 1284,
+  "plaza": 1368,
+  "desk": 1439,
+  "print": 1523,
+  "bars": 1664,
+  "list": 1762,
+  "corridor": 1903,
+  "world": 1987,
+  "person": 3323,
+  "villa": 3422,
+  "weekend": 3534,
+  "build": 3689,
+  "business": 3745,
+  "answer": 3815,
+  "think": 3942,
+  "done": 4026,
+  "back": 4195,
+  "dark": 4268
+ },
+ "showcase": [
+  {
+   "id": "pulo3A",
+   "source": "Pulo-Sereno-Showcase.mp4",
+   "film": [
+    454,
+    637
+   ],
+   "sourceFrames": [
+    445,
+    561.5
+   ],
+   "peakSpeed": 1.02
+  },
+  {
+   "id": "laundry2B",
+   "source": "LaundryLane-Showcase.mp4",
+   "film": [
+    637,
+    906
+   ],
+   "sourceFrames": [
+    1118,
+    1282.3
+   ],
+   "peakSpeed": 0.7
+  },
+  {
+   "id": "batch1A",
+   "source": "BatchCraft-Showcase.mp4",
+   "film": [
+    890,
+    1202
+   ],
+   "sourceFrames": [
+    217,
+    565.5
+   ],
+   "peakSpeed": 2.44
+  },
+  {
+   "id": "laundry2Ab",
+   "source": "LaundryLane-Showcase.mp4",
+   "film": [
+    1186,
+    1284
+   ],
+   "sourceFrames": [
+    829,
+    955.6
+   ],
+   "peakSpeed": 1.79
+  },
+  {
+   "id": "kpA",
+   "source": "KP-Quest-Showcase.mp4",
+   "film": [
+    1284,
+    1368
+   ],
+   "sourceFrames": [
+    146,
+    310
+   ],
+   "peakSpeed": 1.98
+  },
+  {
+   "id": "kpB",
+   "source": "KP-Quest-Showcase.mp4",
+   "film": [
+    1368,
+    1439
+   ],
+   "sourceFrames": [
+    890,
+    1043.8
+   ],
+   "peakSpeed": 2.2
+  },
+  {
+   "id": "kpC1",
+   "source": "KP-Quest-Showcase.mp4",
+   "film": [
+    1439,
+    1523
+   ],
+   "sourceFrames": [
+    1081,
+    1171.3
+   ],
+   "peakSpeed": 1.91
+  },
+  {
+   "id": "batch1Ba",
+   "source": "BatchCraft-Showcase.mp4",
+   "film": [
+    1664,
+    1762
+   ],
+   "sourceFrames": [
+    986,
+    1141.3
+   ],
+   "peakSpeed": 2.1
+  },
+  {
+   "id": "laundry2Aa",
+   "source": "LaundryLane-Showcase.mp4",
+   "film": [
+    1762,
+    1903
+   ],
+   "sourceFrames": [
+    505,
+    688.7
+   ],
+   "peakSpeed": 1.31
+  },
+  {
+   "id": "pulo3B1",
+   "source": "Pulo-Sereno-Showcase.mp4",
+   "film": [
+    1903,
+    1987
+   ],
+   "sourceFrames": [
+    1141,
+    1260.6
+   ],
+   "peakSpeed": 1.44
+  },
+  {
+   "id": "kpC2",
+   "source": "KP-Quest-Showcase.mp4",
+   "film": [
+    3323,
+    3422
+   ],
+   "sourceFrames": [
+    1174,
+    1294
+   ],
+   "peakSpeed": 1.43
+  },
+  {
+   "id": "pulo3B2",
+   "source": "Pulo-Sereno-Showcase.mp4",
+   "film": [
+    3534,
+    3689
+   ],
+   "sourceFrames": [
+    1262,
+    1401.2
+   ],
+   "peakSpeed": 0.99
+  },
+  {
+   "id": "batch1Bb",
+   "source": "BatchCraft-Showcase.mp4",
+   "film": [
+    3745,
+    3815
+   ],
+   "sourceFrames": [
+    1213,
+    1316.5
+   ],
+   "peakSpeed": 1.5
+  },
+  {
+   "id": "batch1Bc",
+   "source": "BatchCraft-Showcase.mp4",
+   "film": [
+    4026,
+    4195
+   ],
+   "sourceFrames": [
+    1320,
+    1438.5
+   ],
+   "peakSpeed": 0.81
+  },
+  {
+   "id": "batchBack",
+   "source": "BatchCraft-Showcase.mp4",
+   "film": [
+    4195,
+    4268
+   ],
+   "sourceFrames": [
+    1439,
+    1333.7
+   ],
+   "peakSpeed": 1.93
+  }
+ ],
+ "subtitles": 45
+}
