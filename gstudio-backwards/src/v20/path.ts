@@ -55,7 +55,7 @@ const cascadePlanes = (): Plane[] => CASCADE_IDS.map((id, i) => ({id: `cas-${id}
 // ---------- BuildQuote, taken apart ----------
 const BQ_POS = new THREE.Vector3(3.2, 15.6, -7.2);
 const BQ_Q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rad(-2), rad(10), 0, "YXZ"));
-export const bqOpen = pchip([3676, 3706, 3728, 3749], [0, 1, 1.04, 0]);
+export const bqOpen = pchip([3676, 3706, 3716, 3738], [0, 1, 1.04, 0]);
 const buildQuotePlanes = (frame: number): Plane[] => {
   const o = bqOpen(frame), at = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).applyQuaternion(BQ_Q).add(BQ_POS);
   const hx = (690 + 1672) / 2 / 1672 - 0.5, hw = (982 / 1672) * W;
@@ -107,6 +107,7 @@ const KEYS: Key[] = [
   {f: 3536, ...cas(1, 0.88, 0.35)}, {f: 3586, ...cas(1, 0.94, 0.3)},
   {f: 3611, ...cas(2, 0.97)}, {f: 3668, ...cas(2, 1.0)},
   {f: 3694, ...bq(-3.5, -4.0, 6.6)}, {f: 3726, ...bq(-2.5, -4.3, 6.6)},
+  {f: 3737, ...bq(-1.0, -1.7, 8.9, [-0.25, 0.1, 0.5])},
   {f: 3749, ...dockPose(BQ_POS, BQ_Q, W, H, 0.95)},
 ].map((k) => k as Key);
 for (let i = 1; i < KEYS.length; i++) if (KEYS[i].q.dot(KEYS[i - 1].q) < 0) { const q = KEYS[i].q; q.set(-q.x, -q.y, -q.z, -q.w); }
