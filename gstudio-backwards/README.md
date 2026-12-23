@@ -40,6 +40,7 @@ Run `node scripts/preflight.mjs` for the current list of missing or short files.
 - **Wordmark:** the mark on screen in clip 01 is `G. STUDIO`, with the vermilion dot after the G and none at the end. The lockup follows it.
 - **BACKWARDS.:** 168 px, fitted inside the 888 px limit.
 - **Loudness:** straight gain only. The narration's peaks reach the -1 dBTP ceiling before the mix reaches -14 LUFS, and going further would need limiting or loudnorm's dynamic mode, which reshapes the voice.
+- **Showcase recordings:** 910x512 sources, so they run as full-width bands. Filling the frame height would enlarge them 3.75x.
 - **Rim light:** off. Over full-width crops it reads as a scan line.
 - **Clip 03 sparkle:** still visible after the specified 1.07 crop. Not patched.
 - **Masked entrances** open from the background colour, as the layer stacks specify, so each starts with a few near-black frames.

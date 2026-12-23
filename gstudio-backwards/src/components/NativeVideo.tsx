@@ -9,7 +9,7 @@ type Entry = {file: string | null; frames: number; width: number; height: number
 export const NativeVideo: React.FC<{shot: ShotSpec; draft: boolean}> = ({shot, draft}) => {
   const f = useCurrentFrame();
   const m = (media as Record<string, Entry>)[shot.id];
-  const range = ranges[shot.id as keyof typeof ranges] as {start: number | null; crop?: {x: number}};
+  const range = ranges[shot.id as keyof typeof ranges] as {start: number | null; crop?: {x: number; width?: number}};
   if (!m?.file || range.start === null) {
     if (!draft) throw new Error(`Missing footage for ${shot.id}: public/assets/${shot.asset}`);
     return (
@@ -24,7 +24,9 @@ export const NativeVideo: React.FC<{shot: ShotSpec; draft: boolean}> = ({shot, d
   const short = shot.durationInFrames - 1 - last;
   if (short > 1 && !draft) throw new Error(`${shot.id} is ${short} frames short of its slot`);
 
-  const scale = Math.max(M.width / m.width, M.height / m.height);
+  // Low-resolution screen recordings run as a full-width band. Filling the height would enlarge them 3.75x.
+  const band = range.crop?.width;
+  const scale = band ? M.width / (band * m.width) : Math.max(M.width / m.width, M.height / m.height);
   const w = m.width * scale;
   const h = m.height * scale;
   const video = (
@@ -35,7 +37,7 @@ export const NativeVideo: React.FC<{shot: ShotSpec; draft: boolean}> = ({shot, d
       style={{
         position: "absolute", width: w, height: h, maxWidth: "none",
         left: range.crop ? -range.crop.x * w : (M.width - w) / 2,
-        top: (M.height - h) / 2,
+        top: band ? 900 - h / 2 : (M.height - h) / 2,
       }}
     />
   );

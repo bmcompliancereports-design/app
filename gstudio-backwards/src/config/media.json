@@ -31,32 +31,28 @@
   "height": 1080
  },
  "A17_KP_MOTION": {
-  "file": null,
-  "frames": 0,
-  "width": 0,
-  "height": 0,
-  "missing": "public/assets/showcase/KP-Quest-Showcase.mp4"
+  "file": "intermediates/A17_KP_MOTION.mp4",
+  "frames": 1536,
+  "width": 910,
+  "height": 512
  },
  "A22_PULO_MOTION": {
-  "file": null,
-  "frames": 0,
-  "width": 0,
-  "height": 0,
-  "missing": "public/assets/showcase/Pulo-Sereno-Showcase.mp4"
+  "file": "intermediates/A22_PULO_MOTION.mp4",
+  "frames": 1932,
+  "width": 910,
+  "height": 512
  },
  "A24_BATCHCRAFT_MOTION": {
-  "file": null,
-  "frames": 0,
-  "width": 0,
-  "height": 0,
-  "missing": "public/assets/showcase/BatchCraft-Showcase.mp4"
+  "file": "intermediates/A24_BATCHCRAFT_MOTION.mp4",
+  "frames": 1846,
+  "width": 910,
+  "height": 512
  },
  "A25_LAUNDRY_MOTION": {
-  "file": null,
-  "frames": 0,
-  "width": 0,
-  "height": 0,
-  "missing": "public/assets/showcase/LaundryLane-Showcase.mp4"
+  "file": "intermediates/A25_LAUNDRY_MOTION.mp4",
+  "frames": 1624,
+  "width": 910,
+  "height": 512
  },
  "A35_GANACHE_MACRO": {
   "file": "intermediates/A35_GANACHE_MACRO.mp4",

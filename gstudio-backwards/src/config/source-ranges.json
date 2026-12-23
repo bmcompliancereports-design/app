@@ -1,13 +1,62 @@
 {
-  "A01_OPENING": {"start": 0},
-  "A02_PAINTER_SIDE": {"start": 0},
-  "A03_PAINTER_BACK": {"start": 0},
-  "A04_WRITTEN_WORD_FAST": {"start": 654, "why": "scroll from the contents list into the first article; photo and headline both land"},
-  "A11_WRITTEN_WORD": {"start": 148, "crop": {"x": 0.3541}, "why": "G. STUDIO letters open as windows on the portrait and finish on the full face"},
-  "A17_KP_MOTION": {"start": null},
-  "A22_PULO_MOTION": {"start": null},
-  "A24_BATCHCRAFT_MOTION": {"start": null},
-  "A25_LAUNDRY_MOTION": {"start": null},
-  "A35_GANACHE_MACRO": {"start": 0, "why": "whole clip; first frame is already glossy ganache and drip"},
-  "A36_GANACHE_FLASH": {"start": 0, "why": "whole clip"}
+ "A01_OPENING": {
+  "start": 0
+ },
+ "A02_PAINTER_SIDE": {
+  "start": 0
+ },
+ "A03_PAINTER_BACK": {
+  "start": 0
+ },
+ "A04_WRITTEN_WORD_FAST": {
+  "start": 654,
+  "why": "scroll from the contents list into the first article; photo and headline both land"
+ },
+ "A11_WRITTEN_WORD": {
+  "start": 148,
+  "crop": {
+   "x": 0.3541
+  },
+  "why": "G. STUDIO letters open as windows on the portrait and finish on the full face"
+ },
+ "A17_KP_MOTION": {
+  "start": 198,
+  "crop": {
+   "x": 0.22,
+   "width": 0.5626
+  },
+  "why": "hall doors part from the exterior into the session hall that the next cover shows"
+ },
+ "A22_PULO_MOTION": {
+  "start": 568,
+  "crop": {
+   "x": 0.0,
+   "width": 0.5626
+  },
+  "why": "waterline rises over the turtle and the headline settles"
+ },
+ "A24_BATCHCRAFT_MOTION": {
+  "start": 1238,
+  "crop": {
+   "x": 0.105,
+   "width": 0.5626
+  },
+  "why": "portion slider moves and the gram figure rolls"
+ },
+ "A25_LAUNDRY_MOTION": {
+  "start": 896,
+  "crop": {
+   "x": 0.17,
+   "width": 0.675
+  },
+  "why": "weight slider moves and the booking price updates"
+ },
+ "A35_GANACHE_MACRO": {
+  "start": 0,
+  "why": "whole clip; first frame is already glossy ganache and drip"
+ },
+ "A36_GANACHE_FLASH": {
+  "start": 0,
+  "why": "whole clip"
+ }
 }

@@ -48,34 +48,42 @@
  {
   "shot": "A17_KP_MOTION",
   "asset": "showcase/KP-Quest-Showcase.mp4",
-  "sourceStartFrame": null,
-  "sourceEndFrame": null,
+  "sourceStartFrame": 198,
+  "sourceEndFrame": 276,
   "framesNeeded": 78,
-  "framesSupplied": 0
+  "framesSupplied": 1536,
+  "note": "hall doors part from the exterior into the session hall that the next cover shows",
+  "shortBy": 0
  },
  {
   "shot": "A22_PULO_MOTION",
   "asset": "showcase/Pulo-Sereno-Showcase.mp4",
-  "sourceStartFrame": null,
-  "sourceEndFrame": null,
+  "sourceStartFrame": 568,
+  "sourceEndFrame": 652,
   "framesNeeded": 84,
-  "framesSupplied": 0
+  "framesSupplied": 1932,
+  "note": "waterline rises over the turtle and the headline settles",
+  "shortBy": 0
  },
  {
   "shot": "A24_BATCHCRAFT_MOTION",
   "asset": "showcase/BatchCraft-Showcase.mp4",
-  "sourceStartFrame": null,
-  "sourceEndFrame": null,
+  "sourceStartFrame": 1238,
+  "sourceEndFrame": 1281,
   "framesNeeded": 43,
-  "framesSupplied": 0
+  "framesSupplied": 1846,
+  "note": "portion slider moves and the gram figure rolls",
+  "shortBy": 0
  },
  {
   "shot": "A25_LAUNDRY_MOTION",
   "asset": "showcase/LaundryLane-Showcase.mp4",
-  "sourceStartFrame": null,
-  "sourceEndFrame": null,
+  "sourceStartFrame": 896,
+  "sourceEndFrame": 926,
   "framesNeeded": 30,
-  "framesSupplied": 0
+  "framesSupplied": 1624,
+  "note": "weight slider moves and the booking price updates",
+  "shortBy": 0
  },
  {
   "shot": "A35_GANACHE_MACRO",

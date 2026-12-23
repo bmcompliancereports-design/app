@@ -2,10 +2,6 @@
  "renderAllowed": false,
  "errors": [
   "MISSING public/assets/opening/clip02_painter_side.mov",
-  "MISSING public/assets/showcase/KP-Quest-Showcase.mp4",
-  "MISSING public/assets/showcase/Pulo-Sereno-Showcase.mp4",
-  "MISSING public/assets/showcase/BatchCraft-Showcase.mp4",
-  "MISSING public/assets/showcase/LaundryLane-Showcase.mp4",
   "TOO SHORT showcase/Ganache-Macro.mp4: A35_GANACHE_MACRO needs 96 frames, 60 supplied",
   "TOO SHORT showcase/Ganache-Flash.mp4: A36_GANACHE_FLASH needs 72 frames, 24 supplied"
  ],
@@ -139,7 +135,16 @@
   },
   {
    "path": "showcase/KP-Quest-Showcase.mp4",
-   "status": "missing"
+   "status": "ok",
+   "bytes": 15130909,
+   "sha256": "3ea9518c59249cd697af35d033c8db3ce95924ebf9425f10695bcea15f52eb79",
+   "width": 910,
+   "height": 512,
+   "codec": "h264",
+   "orientation": "landscape",
+   "durationSeconds": 25.6,
+   "audio": null,
+   "fps": "30/1"
   },
   {
    "path": "covers/Cover-Jukebox.jpg",
@@ -183,7 +188,16 @@
   },
   {
    "path": "showcase/Pulo-Sereno-Showcase.mp4",
-   "status": "missing"
+   "status": "ok",
+   "bytes": 19412510,
+   "sha256": "1f798dee81dcfe7a5000c4f8b7778f710e053a8ea10330b209fd8438980f7c3b",
+   "width": 910,
+   "height": 512,
+   "codec": "h264",
+   "orientation": "landscape",
+   "durationSeconds": 32.2,
+   "audio": null,
+   "fps": "30/1"
   },
   {
    "path": "covers/Cover-BuildQuote.png",
@@ -197,11 +211,29 @@
   },
   {
    "path": "showcase/BatchCraft-Showcase.mp4",
-   "status": "missing"
+   "status": "ok",
+   "bytes": 18376817,
+   "sha256": "0ed5754ec19646983cd3a2de36088d5b9b05ecd47c9b002eaceaaa2cc2992edc",
+   "width": 910,
+   "height": 512,
+   "codec": "h264",
+   "orientation": "landscape",
+   "durationSeconds": 30.767,
+   "audio": null,
+   "fps": "30/1"
   },
   {
    "path": "showcase/LaundryLane-Showcase.mp4",
-   "status": "missing"
+   "status": "ok",
+   "bytes": 15498678,
+   "sha256": "99b7150886d952d7440753a9c367d9be0f94f0843ad5e25904db303409ee647b",
+   "width": 910,
+   "height": 512,
+   "codec": "h264",
+   "orientation": "landscape",
+   "durationSeconds": 27.067,
+   "audio": null,
+   "fps": "30/1"
   },
   {
    "path": "covers/Cover-BatchCraft.jpg",
