@@ -1,0 +1,29 @@
+{
+ "REF_01": {
+  "durationSeconds": 11.267,
+  "hardCuts": [
+   0.3,
+   1.16667
+  ],
+  "medianShotSeconds": 0.87,
+  "cutsPerSecond": 0.18
+ },
+ "REF_02": {
+  "durationSeconds": 7,
+  "hardCuts": [],
+  "medianShotSeconds": 7,
+  "cutsPerSecond": 0
+ },
+ "REF_03": {
+  "durationSeconds": 14,
+  "hardCuts": [
+   2.33333,
+   4.66667,
+   7,
+   9.33333,
+   11.6667
+  ],
+  "medianShotSeconds": 2.33,
+  "cutsPerSecond": 0.36
+ }
+}

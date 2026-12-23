@@ -1,0 +1,73 @@
+{
+ "A01_OPENING": {
+  "file": "intermediates/A01_OPENING.mp4",
+  "frames": 676,
+  "width": 512,
+  "height": 910
+ },
+ "A02_PAINTER_SIDE": {
+  "file": null,
+  "frames": 0,
+  "width": 0,
+  "height": 0,
+  "missing": "public/assets/opening/clip02_painter_side.mov"
+ },
+ "A03_PAINTER_BACK": {
+  "file": "intermediates/A03_PAINTER_BACK.mp4",
+  "frames": 600,
+  "width": 512,
+  "height": 910
+ },
+ "A04_WRITTEN_WORD_FAST": {
+  "file": "intermediates/A04_WRITTEN_WORD_FAST.mp4",
+  "frames": 2100,
+  "width": 1080,
+  "height": 1920
+ },
+ "A11_WRITTEN_WORD": {
+  "file": "intermediates/A11_WRITTEN_WORD.mp4",
+  "frames": 480,
+  "width": 1920,
+  "height": 1080
+ },
+ "A17_KP_MOTION": {
+  "file": null,
+  "frames": 0,
+  "width": 0,
+  "height": 0,
+  "missing": "public/assets/showcase/KP-Quest-Showcase.mp4"
+ },
+ "A22_PULO_MOTION": {
+  "file": null,
+  "frames": 0,
+  "width": 0,
+  "height": 0,
+  "missing": "public/assets/showcase/Pulo-Sereno-Showcase.mp4"
+ },
+ "A24_BATCHCRAFT_MOTION": {
+  "file": null,
+  "frames": 0,
+  "width": 0,
+  "height": 0,
+  "missing": "public/assets/showcase/BatchCraft-Showcase.mp4"
+ },
+ "A25_LAUNDRY_MOTION": {
+  "file": null,
+  "frames": 0,
+  "width": 0,
+  "height": 0,
+  "missing": "public/assets/showcase/LaundryLane-Showcase.mp4"
+ },
+ "A35_GANACHE_MACRO": {
+  "file": "intermediates/A35_GANACHE_MACRO.mp4",
+  "frames": 60,
+  "width": 1080,
+  "height": 1920
+ },
+ "A36_GANACHE_FLASH": {
+  "file": "intermediates/A36_GANACHE_FLASH.mp4",
+  "frames": 24,
+  "width": 1080,
+  "height": 1920
+ }
+}

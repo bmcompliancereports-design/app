@@ -1,0 +1,416 @@
+{
+ "renderAllowed": false,
+ "errors": [
+  "MISSING public/assets/opening/clip02_painter_side.mov",
+  "MISSING public/assets/showcase/KP-Quest-Showcase.mp4",
+  "MISSING public/assets/showcase/Pulo-Sereno-Showcase.mp4",
+  "MISSING public/assets/showcase/BatchCraft-Showcase.mp4",
+  "MISSING public/assets/showcase/LaundryLane-Showcase.mp4",
+  "TOO SHORT showcase/Ganache-Macro.mp4: A35_GANACHE_MACRO needs 96 frames, 60 supplied",
+  "TOO SHORT showcase/Ganache-Flash.mp4: A36_GANACHE_FLASH needs 72 frames, 24 supplied"
+ ],
+ "warnings": [],
+ "assets": [
+  {
+   "path": "opening/clip01_gstudio_v3.mp4",
+   "status": "ok",
+   "bytes": 4216492,
+   "sha256": "f0eeb60b6fb55dd6985eacee23a50ed62bf2b7bb9e808dc4724d542adcf91acd",
+   "width": 512,
+   "height": 910,
+   "codec": "h264",
+   "orientation": "portrait",
+   "durationSeconds": 11.267,
+   "audio": "aac 48000 Hz 1 ch",
+   "fps": "30/1"
+  },
+  {
+   "path": "opening/clip02_painter_side.mov",
+   "status": "missing"
+  },
+  {
+   "path": "opening/clip03_painter_back.mp4",
+   "status": "ok",
+   "bytes": 6287594,
+   "sha256": "29aae8107bb2f8cf949ec0f0c0fadd30ab13ee216889e70f4b91b9a037c63d53",
+   "width": 512,
+   "height": 910,
+   "codec": "h264",
+   "orientation": "portrait",
+   "durationSeconds": 10,
+   "audio": "aac 48000 Hz 2 ch",
+   "fps": "30/1"
+  },
+  {
+   "path": "showcase/WRITTEN_WORD_Doomsday_Fast_Cut.mov",
+   "status": "ok",
+   "bytes": 1973006,
+   "sha256": "c1a060bedb3475e262ddc79811a41e2bfdb1dc88a3e6371f7ca1164ee5cfee31",
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "orientation": "portrait",
+   "durationSeconds": 35,
+   "audio": null,
+   "fps": "10080/421"
+  },
+  {
+   "path": "covers/Cover-Ang-Saligan.jpg",
+   "status": "ok",
+   "bytes": 1119419,
+   "sha256": "11c0f89551a64d7f4b0100c83f54c54bf5aaf5094bf4c598b409b6c824ee9837",
+   "width": 2880,
+   "height": 1620,
+   "codec": "mjpeg",
+   "orientation": "landscape"
+  },
+  {
+   "path": "editorial/infographic-approved.png",
+   "status": "ok",
+   "bytes": 3980383,
+   "sha256": "23e50392e359f1a55276c76a6c73e62b46efa00e110e54dc0119d41866167b87",
+   "width": 1695,
+   "height": 2398,
+   "codec": "png",
+   "orientation": "portrait"
+  },
+  {
+   "path": "editorial/flowchart-approved.png",
+   "status": "ok",
+   "bytes": 6085140,
+   "sha256": "621bfe06f77cbea182d20d9c74a57460fe92be022c4103cea3014dafe02e2bd0",
+   "width": 1750,
+   "height": 2336,
+   "codec": "png",
+   "orientation": "portrait"
+  },
+  {
+   "path": "covers/Cover-Project-GABAY.jpg",
+   "status": "ok",
+   "bytes": 614099,
+   "sha256": "a27b73cee0a2efc0c5cba3794daf3db8e98ce7d3d254808146743e154e89c445",
+   "width": 2880,
+   "height": 1620,
+   "codec": "mjpeg",
+   "orientation": "landscape"
+  },
+  {
+   "path": "covers/Cover-Project-BANTAY.jpg",
+   "status": "ok",
+   "bytes": 1297509,
+   "sha256": "6c25f34c1376a57a98a42b1a5b78dacbb8bd154386845d51d2ae47c6faa3ac72",
+   "width": 2880,
+   "height": 1620,
+   "codec": "mjpeg",
+   "orientation": "landscape"
+  },
+  {
+   "path": "showcase/G_STUDIO_WRITTEN_WORD_V3.mov",
+   "status": "ok",
+   "bytes": 2085114,
+   "sha256": "5354937e73611c9feb9a2b97281d7492339073634fee096ebfc0528d2458e13a",
+   "width": 1920,
+   "height": 1080,
+   "codec": "h264",
+   "orientation": "landscape",
+   "durationSeconds": 8,
+   "audio": "aac 48000 Hz 2 ch",
+   "fps": "2304/97"
+  },
+  {
+   "path": "covers/Cover-AtelierBook.jpg",
+   "status": "ok",
+   "bytes": 750286,
+   "sha256": "332a2a78be02dcd19ca50585ae6a6c78a65e7ee7cd6aafeecbe74e2552541ace",
+   "width": 2880,
+   "height": 1620,
+   "codec": "mjpeg",
+   "orientation": "landscape"
+  },
+  {
+   "path": "covers/Cover-MemberCircle.jpg",
+   "status": "ok",
+   "bytes": 667226,
+   "sha256": "f63c8a8b2d3edb05e129058b1c2ea90ad8256b45aeff78c4b5e21d2e6dfffe65",
+   "width": 2880,
+   "height": 1620,
+   "codec": "mjpeg",
+   "orientation": "landscape"
+  },
+  {
+   "path": "showcase/KP-Quest-Showcase.mp4",
+   "status": "missing"
+  },
+  {
+   "path": "covers/Cover-Jukebox.jpg",
+   "status": "ok",
+   "bytes": 1221627,
+   "sha256": "9e824cc480ca9b7f0e406fd22e6c71dfdea9bfceb930727f097ad2a3b7dddc2a",
+   "width": 2880,
+   "height": 1620,
+   "codec": "mjpeg",
+   "orientation": "landscape"
+  },
+  {
+   "path": "covers/Cover-KP-Quest.png",
+   "status": "ok",
+   "bytes": 1967265,
+   "sha256": "e4768529ee4560221e39ecbb37dede1793cb12992e926c7d6862c0a251a33df3",
+   "width": 1672,
+   "height": 941,
+   "codec": "png",
+   "orientation": "landscape"
+  },
+  {
+   "path": "covers/Cover-Villa-Solara-StayDirect.png",
+   "status": "ok",
+   "bytes": 2778973,
+   "sha256": "671be7fd68579c23817e1476d08bb1ea25d93f17185496ea7c5550aa3a6c15fb",
+   "width": 1672,
+   "height": 941,
+   "codec": "png",
+   "orientation": "landscape"
+  },
+  {
+   "path": "covers/Cover-Pulo-Sereno.png",
+   "status": "ok",
+   "bytes": 2697567,
+   "sha256": "e8264348910665bf0d61f23697427f8295fb762bb849da39cd7774d5898fd135",
+   "width": 1672,
+   "height": 941,
+   "codec": "png",
+   "orientation": "landscape"
+  },
+  {
+   "path": "showcase/Pulo-Sereno-Showcase.mp4",
+   "status": "missing"
+  },
+  {
+   "path": "covers/Cover-BuildQuote.png",
+   "status": "ok",
+   "bytes": 2276834,
+   "sha256": "87d3c0905800752351074c746d6e0c7e305b98432f8735e20aae7268361581c5",
+   "width": 1672,
+   "height": 941,
+   "codec": "png",
+   "orientation": "landscape"
+  },
+  {
+   "path": "showcase/BatchCraft-Showcase.mp4",
+   "status": "missing"
+  },
+  {
+   "path": "showcase/LaundryLane-Showcase.mp4",
+   "status": "missing"
+  },
+  {
+   "path": "covers/Cover-BatchCraft.jpg",
+   "status": "ok",
+   "bytes": 1218144,
+   "sha256": "d9321a845c4ec041e8d7fb7a9219e441277119b35117ae554ece9e335f519509",
+   "width": 2880,
+   "height": 1620,
+   "codec": "mjpeg",
+   "orientation": "landscape"
+  },
+  {
+   "path": "covers/Cover-LaundryLane.jpg",
+   "status": "ok",
+   "bytes": 654307,
+   "sha256": "4d7596d643e025dbf7f17f33f21550213115f49f01c6ea91cbc83cc944aaaf56",
+   "width": 2880,
+   "height": 1620,
+   "codec": "mjpeg",
+   "orientation": "landscape"
+  },
+  {
+   "path": "showcase/Ganache-Macro.mp4",
+   "status": "ok",
+   "bytes": 3753213,
+   "sha256": "cfe9047048035b83ee06142f4452b4086c888f2a9a73209ad0e5a6d811816147",
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "orientation": "portrait",
+   "durationSeconds": 1,
+   "audio": null,
+   "fps": "30/1"
+  },
+  {
+   "path": "showcase/Ganache-Flash.mp4",
+   "status": "ok",
+   "bytes": 1877492,
+   "sha256": "2feb0e879b0f2ee36dafe6ef649504ba58f529a93ac368a95124ab4b53427222",
+   "width": 1080,
+   "height": 1920,
+   "codec": "h264",
+   "orientation": "portrait",
+   "durationSeconds": 0.4,
+   "audio": null,
+   "fps": "60/1"
+  },
+  {
+   "path": "covers/Cover-Mer-Nels.jpg",
+   "status": "ok",
+   "bytes": 930020,
+   "sha256": "20fc1467443387b32847812b1673e2fec30a93448fa8df6cf3fd0f1da5197fd2",
+   "width": 2880,
+   "height": 1620,
+   "codec": "mjpeg",
+   "orientation": "landscape"
+  },
+  {
+   "path": "brand/gstudio-wordmark.svg",
+   "status": "ok",
+   "bytes": 3666,
+   "sha256": "b0661759632d5e652b0ab42157a35517d938450b4f63092773c70ffd48b87399"
+  },
+  {
+   "path": "audio/voE_smirk_2.mp3",
+   "status": "ok",
+   "bytes": 984337,
+   "sha256": "79828a94b76c30d9d9e25505ed4d08f92b535aa15c14496e5b6912afa9a3849d",
+   "durationSeconds": 40.986,
+   "audio": "mp3 44100 Hz 1 ch"
+  },
+  {
+   "path": "audio/voD1rest.mp3",
+   "status": "ok",
+   "bytes": 797510,
+   "sha256": "06fc94a2c9b208c218e77dd4c0316e08a898898e1b3a0408531910c513c7b243",
+   "durationSeconds": 33.202,
+   "audio": "mp3 44100 Hz 1 ch"
+  },
+  {
+   "path": "audio/music-bed.wav",
+   "status": "ok",
+   "bytes": 23616044,
+   "sha256": "1b39df8dbee5a18e438a981cfe8a1ef1c329ef38626479a500c65ae4babb0d0b",
+   "durationSeconds": 82,
+   "audio": "pcm_s24le 48000 Hz 2 ch"
+  },
+  {
+   "path": "audio/sfx/mechanical-click.wav",
+   "status": "ok",
+   "bytes": 46124,
+   "sha256": "17dbae62b363d38aeeaa0f3b96d427fc9c26134987b79268e012079fcac692ec",
+   "durationSeconds": 0.16,
+   "audio": "pcm_s24le 48000 Hz 2 ch"
+  },
+  {
+   "path": "audio/sfx/brush-drag.wav",
+   "status": "ok",
+   "bytes": 432044,
+   "sha256": "2bf732ee49191830b1ce12c0fc6659ade45cce2747b768bbef24a7dd2022df7a",
+   "durationSeconds": 1.5,
+   "audio": "pcm_s24le 48000 Hz 2 ch"
+  },
+  {
+   "path": "audio/sfx/paper-rustle.wav",
+   "status": "ok",
+   "bytes": 95084,
+   "sha256": "86a6eafb909ee0a00220793ec9e0ffbc5c168d06d55ed2f2db61a838492f8e07",
+   "durationSeconds": 0.33,
+   "audio": "pcm_s24le 48000 Hz 2 ch"
+  },
+  {
+   "path": "audio/sfx/ui-click.wav",
+   "status": "ok",
+   "bytes": 28844,
+   "sha256": "0bfc11725b757fddf14c922728570754edd930ca89e7f08fd6c591236d40aa55",
+   "durationSeconds": 0.1,
+   "audio": "pcm_s24le 48000 Hz 2 ch"
+  },
+  {
+   "path": "audio/sfx/sub-thud.wav",
+   "status": "ok",
+   "bytes": 144044,
+   "sha256": "ac549fb46864b94eb3f19235cae615478275826aeff4458efef60eac5148443b",
+   "durationSeconds": 0.5,
+   "audio": "pcm_s24le 48000 Hz 2 ch"
+  },
+  {
+   "path": "audio/sfx/ganache-pour.wav",
+   "status": "ok",
+   "bytes": 460844,
+   "sha256": "45ae2811d8874d567d9f6e8ad28268f41d7bd5300d07619415b1019204bdc0ee",
+   "durationSeconds": 1.6,
+   "audio": "pcm_s24le 48000 Hz 2 ch"
+  },
+  {
+   "path": "audio/sfx/resolve-chord.wav",
+   "status": "ok",
+   "bytes": 720044,
+   "sha256": "aaa4d0043a427672fdf4f2c14f7b35b22959b178cb962767bc3f8ca2cd51e380",
+   "durationSeconds": 2.5,
+   "audio": "pcm_s24le 48000 Hz 2 ch"
+  },
+  {
+   "path": "references/REF_01.mp4",
+   "status": "ok",
+   "bytes": 4602126,
+   "sha256": "5013b5330fa2986809f3401c98e61f9698ff1da1864506b1c8b6ca65824d2438",
+   "width": 512,
+   "height": 910,
+   "codec": "h264",
+   "orientation": "portrait",
+   "durationSeconds": 11.267,
+   "audio": "aac 44100 Hz 2 ch",
+   "fps": "30/1"
+  },
+  {
+   "path": "references/REF_02.mp4",
+   "status": "ok",
+   "bytes": 1676967,
+   "sha256": "8dea5913a77134430f08c92b771b48334f912e73e2fabfc86b3c6f5ad2103059",
+   "width": 512,
+   "height": 910,
+   "codec": "h264",
+   "orientation": "portrait",
+   "durationSeconds": 7,
+   "audio": null,
+   "fps": "30/1"
+  },
+  {
+   "path": "references/REF_03.mp4",
+   "status": "ok",
+   "bytes": 8665247,
+   "sha256": "d72a7b65226bda063ee3f098cede5cdfe43731ca9eb9d8df0355a088da1f9752",
+   "width": 512,
+   "height": 910,
+   "codec": "h264",
+   "orientation": "portrait",
+   "durationSeconds": 14,
+   "audio": "aac 44100 Hz 2 ch",
+   "fps": "30/1"
+  },
+  {
+   "path": "brand/grain.png",
+   "status": "ok",
+   "bytes": 768003,
+   "sha256": "264f229dcefdb466db23c9dfbdfbd3c786d53ff51f33c8840518a3b8c5ae9d11",
+   "width": 512,
+   "height": 512,
+   "codec": "png",
+   "orientation": "portrait"
+  },
+  {
+   "path": "fonts/ArchivoNarrow-Regular.woff2",
+   "status": "ok",
+   "bytes": 23740,
+   "sha256": "1953989e270927acb39af03ae1ac083e47d08aea09d630dece807fa4b9ebfa9f"
+  },
+  {
+   "path": "fonts/ArchivoNarrow-Bold.woff2",
+   "status": "ok",
+   "bytes": 23872,
+   "sha256": "ed65de3c0c2221fb1925ee154e4f6a5dce4f9a9592392379775ad1c7640bcd68"
+  },
+  {
+   "path": "fonts/BodoniModa-Regular.woff2",
+   "status": "ok",
+   "bytes": 25332,
+   "sha256": "158843fb676a61cf1fb6b8a3f602ac8a40d55a5b55d8ee0e3a6a9264e300275a"
+  }
+ ]
+}

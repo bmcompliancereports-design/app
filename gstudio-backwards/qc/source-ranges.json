@@ -1,0 +1,100 @@
+[
+ {
+  "shot": "A01_OPENING",
+  "asset": "opening/clip01_gstudio_v3.mp4",
+  "sourceStartFrame": 0,
+  "sourceEndFrame": 676,
+  "framesNeeded": 676,
+  "framesSupplied": 676,
+  "shortBy": 0
+ },
+ {
+  "shot": "A02_PAINTER_SIDE",
+  "asset": "opening/clip02_painter_side.mov",
+  "sourceStartFrame": 0,
+  "sourceEndFrame": 442,
+  "framesNeeded": 442,
+  "framesSupplied": 0
+ },
+ {
+  "shot": "A03_PAINTER_BACK",
+  "asset": "opening/clip03_painter_back.mp4",
+  "sourceStartFrame": 0,
+  "sourceEndFrame": 600,
+  "framesNeeded": 600,
+  "framesSupplied": 600,
+  "shortBy": 0
+ },
+ {
+  "shot": "A04_WRITTEN_WORD_FAST",
+  "asset": "showcase/WRITTEN_WORD_Doomsday_Fast_Cut.mov",
+  "sourceStartFrame": 654,
+  "sourceEndFrame": 735,
+  "framesNeeded": 81,
+  "framesSupplied": 2100,
+  "note": "scroll from the contents list into the first article; photo and headline both land",
+  "shortBy": 0
+ },
+ {
+  "shot": "A11_WRITTEN_WORD",
+  "asset": "showcase/G_STUDIO_WRITTEN_WORD_V3.mov",
+  "sourceStartFrame": 148,
+  "sourceEndFrame": 286,
+  "framesNeeded": 138,
+  "framesSupplied": 480,
+  "note": "G. STUDIO letters open as windows on the portrait and finish on the full face",
+  "shortBy": 0
+ },
+ {
+  "shot": "A17_KP_MOTION",
+  "asset": "showcase/KP-Quest-Showcase.mp4",
+  "sourceStartFrame": null,
+  "sourceEndFrame": null,
+  "framesNeeded": 78,
+  "framesSupplied": 0
+ },
+ {
+  "shot": "A22_PULO_MOTION",
+  "asset": "showcase/Pulo-Sereno-Showcase.mp4",
+  "sourceStartFrame": null,
+  "sourceEndFrame": null,
+  "framesNeeded": 84,
+  "framesSupplied": 0
+ },
+ {
+  "shot": "A24_BATCHCRAFT_MOTION",
+  "asset": "showcase/BatchCraft-Showcase.mp4",
+  "sourceStartFrame": null,
+  "sourceEndFrame": null,
+  "framesNeeded": 43,
+  "framesSupplied": 0
+ },
+ {
+  "shot": "A25_LAUNDRY_MOTION",
+  "asset": "showcase/LaundryLane-Showcase.mp4",
+  "sourceStartFrame": null,
+  "sourceEndFrame": null,
+  "framesNeeded": 30,
+  "framesSupplied": 0
+ },
+ {
+  "shot": "A35_GANACHE_MACRO",
+  "asset": "showcase/Ganache-Macro.mp4",
+  "sourceStartFrame": 0,
+  "sourceEndFrame": 96,
+  "framesNeeded": 96,
+  "framesSupplied": 60,
+  "note": "whole clip; first frame is already glossy ganache and drip",
+  "shortBy": 36
+ },
+ {
+  "shot": "A36_GANACHE_FLASH",
+  "asset": "showcase/Ganache-Flash.mp4",
+  "sourceStartFrame": 0,
+  "sourceEndFrame": 72,
+  "framesNeeded": 72,
+  "framesSupplied": 24,
+  "note": "whole clip",
+  "shortBy": 48
+ }
+]

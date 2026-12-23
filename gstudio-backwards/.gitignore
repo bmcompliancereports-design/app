@@ -1,0 +1,12 @@
+node_modules/
+# This repository is public: client media, founder footage and voice-over stay out of it.
+public/assets/**
+!public/assets/fonts/
+!public/assets/fonts/**
+!public/assets/brand/
+!public/assets/brand/**
+public/intermediates/
+work/
+out/
+qc/**/*.jpg
+qc/**/*.png

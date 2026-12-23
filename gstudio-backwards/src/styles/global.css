@@ -1,0 +1,4 @@
+@font-face{font-family:"Archivo Narrow";font-weight:400;src:url("../../public/assets/fonts/ArchivoNarrow-Regular.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Archivo Narrow";font-weight:700;src:url("../../public/assets/fonts/ArchivoNarrow-Bold.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Bodoni Moda";font-weight:400;src:url("../../public/assets/fonts/BodoniModa-Regular.woff2") format("woff2");font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}

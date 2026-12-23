@@ -1,0 +1,18 @@
+{
+ "voiceGainDb": 2.49,
+ "voEEndSample": 1980003,
+ "voDEndSample": 3583222,
+ "medianDuckingDb": 12,
+ "musicAndSfxSilent4268to4434": true,
+ "beforeNormalise": {
+  "LUFS": -17.36,
+  "truePeak": -2
+ },
+ "master": {
+  "LUFS": -16.46,
+  "truePeak": -1.1,
+  "LRA": 6.2,
+  "linearGainDb": 0.9,
+  "loudnessTargetMissedBy": 2.5
+ }
+}

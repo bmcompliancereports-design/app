@@ -1,0 +1,703 @@
+{
+ "A05_NEWSLETTER": {
+  "asset": "covers/Cover-Ang-Saligan.jpg",
+  "layout": "full-bleed detail",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 1728,
+     "y": 0,
+     "width": 911.23,
+     "height": 1619.97
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 1920
+    },
+    "upscale": 1.185
+   }
+  ]
+ },
+ "A06_INFOGRAPHIC": {
+  "asset": "editorial/infographic-approved.png",
+  "layout": "whole page",
+  "sourceWidth": 1695,
+  "sourceHeight": 2398,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 47.46,
+     "y": 105.51,
+     "width": 1596.69,
+     "height": 2064.52
+    },
+    "destinationRect": {
+     "x": 40,
+     "y": 190,
+     "width": 1000,
+     "height": 1293
+    },
+    "upscale": 0.626
+   }
+  ]
+ },
+ "A07_FLOWCHART": {
+  "asset": "editorial/flowchart-approved.png",
+  "layout": "whole page",
+  "sourceWidth": 1750,
+  "sourceHeight": 2336,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1750,
+     "height": 2334.95
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 160,
+     "width": 1080,
+     "height": 1441
+    },
+    "upscale": 0.617
+   }
+  ]
+ },
+ "A08_GABAY_PUBLIC": {
+  "asset": "covers/Cover-Project-GABAY.jpg",
+  "layout": "title over hero",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 86.4,
+     "y": 324,
+     "width": 1238.4,
+     "height": 1100.8
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 960
+    },
+    "upscale": 0.872
+   },
+   {
+    "sourceRect": {
+     "x": 1454.4,
+     "y": 226.8,
+     "width": 1296,
+     "height": 1152
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 960,
+     "width": 1080,
+     "height": 960
+    },
+    "upscale": 0.833
+   }
+  ]
+ },
+ "A09_BANTAY_PUBLIC": {
+  "asset": "covers/Cover-Project-BANTAY.jpg",
+  "layout": "hero over title",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 1267.2,
+     "y": 0,
+     "width": 1612.8,
+     "height": 1620.27
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 1085
+    },
+    "upscale": 0.67
+   },
+   {
+    "sourceRect": {
+     "x": 86.4,
+     "y": 518.4,
+     "width": 1180.8,
+     "height": 912.93
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 1085,
+     "width": 1080,
+     "height": 835
+    },
+    "upscale": 0.915
+   }
+  ]
+ },
+ "A10_GABAY_NAV": {
+  "asset": "covers/Cover-Project-GABAY.jpg",
+  "layout": "phone detail",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 2194.56,
+     "y": 380.7,
+     "width": 590.4,
+     "height": 1049.6
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 1920
+    },
+    "upscale": 1.829
+   }
+  ]
+ },
+ "A12_GABAY_SERVICE": {
+  "asset": "covers/Cover-Project-GABAY.jpg",
+  "layout": "charter detail",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 1483.2,
+     "y": 129.6,
+     "width": 777.6,
+     "height": 1382.4
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 1920
+    },
+    "upscale": 1.389
+   }
+  ]
+ },
+ "A13_BANTAY_SERVICE": {
+  "asset": "covers/Cover-Project-BANTAY.jpg",
+  "layout": "gavel detail",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 1440,
+     "y": 0,
+     "width": 911.23,
+     "height": 1619.97
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 1920
+    },
+    "upscale": 1.185
+   }
+  ]
+ },
+ "A15_ATELIER": {
+  "asset": "covers/Cover-AtelierBook.jpg",
+  "layout": "title over hero",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 57.6,
+     "y": 267.3,
+     "width": 1065.6,
+     "height": 789.33
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 800
+    },
+    "upscale": 1.014
+   },
+   {
+    "sourceRect": {
+     "x": 1166.4,
+     "y": 0,
+     "width": 1562.11,
+     "height": 1619.97
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 800,
+     "width": 1080,
+     "height": 1120
+    },
+    "upscale": 0.691
+   }
+  ]
+ },
+ "A16_MEMBER_CIRCLE": {
+  "asset": "covers/Cover-MemberCircle.jpg",
+  "layout": "positioned window",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 86.4,
+     "y": 0,
+     "width": 1728,
+     "height": 1619.2
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 330,
+     "width": 1080,
+     "height": 1012
+    },
+    "upscale": 0.625
+   }
+  ]
+ },
+ "A18_JUKEBOX": {
+  "asset": "covers/Cover-Jukebox.jpg",
+  "layout": "full-bleed detail",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 1843.2,
+     "y": 0,
+     "width": 911.23,
+     "height": 1619.97
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 1920
+    },
+    "upscale": 1.185
+   }
+  ]
+ },
+ "A19_KP_HERO": {
+  "asset": "covers/Cover-KP-Quest.png",
+  "layout": "hero over title",
+  "sourceWidth": 1672,
+  "sourceHeight": 941,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 718.96,
+     "y": 0,
+     "width": 919.6,
+     "height": 940.04
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 1104
+    },
+    "upscale": 1.174
+   },
+   {
+    "sourceRect": {
+     "x": 0,
+     "y": 197.61,
+     "width": 668.8,
+     "height": 505.32
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 1104,
+     "width": 1080,
+     "height": 816
+    },
+    "upscale": 1.615
+   }
+  ]
+ },
+ "A20_VILLA_SOLARA": {
+  "asset": "covers/Cover-Villa-Solara-StayDirect.png",
+  "layout": "title over hero",
+  "sourceWidth": 1672,
+  "sourceHeight": 941,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 50.16,
+     "y": 145.85,
+     "width": 735.68,
+     "height": 653.94
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 960
+    },
+    "upscale": 1.468
+   },
+   {
+    "sourceRect": {
+     "x": 836,
+     "y": 122.33,
+     "width": 802.56,
+     "height": 713.39
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 960,
+     "width": 1080,
+     "height": 960
+    },
+    "upscale": 1.346
+   }
+  ]
+ },
+ "A21_PULO_HERO": {
+  "asset": "covers/Cover-Pulo-Sereno.png",
+  "layout": "title over hero",
+  "sourceWidth": 1672,
+  "sourceHeight": 941,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 56.85,
+     "y": 159.97,
+     "width": 735.68,
+     "height": 653.94
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 960
+    },
+    "upscale": 1.468
+   },
+   {
+    "sourceRect": {
+     "x": 702.24,
+     "y": 138.33,
+     "width": 802.56,
+     "height": 713.39
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 960,
+     "width": 1080,
+     "height": 960
+    },
+    "upscale": 1.346
+   }
+  ]
+ },
+ "A23_BUILDQUOTE_01": {
+  "asset": "covers/Cover-BuildQuote.png",
+  "layout": "title over hero",
+  "sourceWidth": 1672,
+  "sourceHeight": 941,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 50.16,
+     "y": 0,
+     "width": 668.8,
+     "height": 532.56
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 860
+    },
+    "upscale": 1.615
+   },
+   {
+    "sourceRect": {
+     "x": 702.24,
+     "y": 0,
+     "width": 958.06,
+     "height": 940.31
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 860,
+     "width": 1080,
+     "height": 1060
+    },
+    "upscale": 1.127
+   }
+  ]
+ },
+ "A26_GABAY_ANSWER": {
+  "asset": "covers/Cover-Project-GABAY.jpg",
+  "layout": "phone question detail",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 2232,
+     "y": 599.4,
+     "width": 518.4,
+     "height": 921.6
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 1920
+    },
+    "upscale": 2.083
+   }
+  ]
+ },
+ "A27_BANTAY_ANSWER": {
+  "asset": "covers/Cover-Project-BANTAY.jpg",
+  "layout": "title over hero",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 86.4,
+     "y": 340.2,
+     "width": 1209.6,
+     "height": 1008
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 900
+    },
+    "upscale": 0.893
+   },
+   {
+    "sourceRect": {
+     "x": 1267.2,
+     "y": 96.8,
+     "width": 1612.8,
+     "height": 1523.2
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 900,
+     "width": 1080,
+     "height": 1020
+    },
+    "upscale": 0.67
+   }
+  ]
+ },
+ "A28_SALIGAN_ANSWER": {
+  "asset": "covers/Cover-Ang-Saligan.jpg",
+  "layout": "title over hero",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 86.4,
+     "y": 437.4,
+     "width": 1382.4,
+     "height": 972.8
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 760
+    },
+    "upscale": 0.781
+   },
+   {
+    "sourceRect": {
+     "x": 1612.8,
+     "y": 0,
+     "width": 1209.6,
+     "height": 1299.2
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 760,
+     "width": 1080,
+     "height": 1160
+    },
+    "upscale": 0.893
+   }
+  ]
+ },
+ "A29_BUILDQUOTE_02": {
+  "asset": "covers/Cover-BuildQuote.png",
+  "layout": "hero over title",
+  "sourceWidth": 1672,
+  "sourceHeight": 941,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 769.12,
+     "y": 0,
+     "width": 860.75,
+     "height": 940.44
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 1180
+    },
+    "upscale": 1.255
+   },
+   {
+    "sourceRect": {
+     "x": 50.16,
+     "y": 263.48,
+     "width": 668.8,
+     "height": 458.25
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 1180,
+     "width": 1080,
+     "height": 740
+    },
+    "upscale": 1.615
+   }
+  ]
+ },
+ "A30_BATCHCRAFT_HERO": {
+  "asset": "covers/Cover-BatchCraft.jpg",
+  "layout": "title over hero",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 57.6,
+     "y": 259.2,
+     "width": 1238.4,
+     "height": 963.2
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 840
+    },
+    "upscale": 0.872
+   },
+   {
+    "sourceRect": {
+     "x": 1260,
+     "y": 0,
+     "width": 1620,
+     "height": 1620
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 840,
+     "width": 1080,
+     "height": 1080
+    },
+    "upscale": 0.667
+   }
+  ]
+ },
+ "A31_LAUNDRY_HERO": {
+  "asset": "covers/Cover-LaundryLane.jpg",
+  "layout": "title over hero",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 86.4,
+     "y": 162,
+     "width": 1152,
+     "height": 981.33
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 920
+    },
+    "upscale": 0.938
+   },
+   {
+    "sourceRect": {
+     "x": 1317.89,
+     "y": 0,
+     "width": 1562.11,
+     "height": 1446.4
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 920,
+     "width": 1080,
+     "height": 1000
+    },
+    "upscale": 0.691
+   }
+  ]
+ },
+ "A37_MERNELS_HERO": {
+  "asset": "covers/Cover-Mer-Nels.jpg",
+  "layout": "title over hero",
+  "sourceWidth": 2880,
+  "sourceHeight": 1620,
+  "panels": [
+   {
+    "sourceRect": {
+     "x": 57.6,
+     "y": 324,
+     "width": 1324.8,
+     "height": 1177.6
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 0,
+     "width": 1080,
+     "height": 960
+    },
+    "upscale": 0.815
+   },
+   {
+    "sourceRect": {
+     "x": 1396.8,
+     "y": 97.2,
+     "width": 1440,
+     "height": 1280
+    },
+    "destinationRect": {
+     "x": 0,
+     "y": 960,
+     "width": 1080,
+     "height": 960
+    },
+    "upscale": 0.75
+   }
+  ]
+ }
+}
