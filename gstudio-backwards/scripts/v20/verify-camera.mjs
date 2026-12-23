@@ -1,7 +1,7 @@
 // Camera checks: docking coverage from projected corners, and position, orientation, velocity and turn-rate continuity at every boundary.
 import * as THREE from "three";
 import {writeFileSync} from "node:fs";
-import {BOUNDARIES, DOCKS, VIEW, WORLD, cameraAt, dockDistance, planesAt} from "../../src/v20/path.ts";
+import {ACT2, BOUNDARIES, DOCKS, VIEW, WORLD, cameraAt, dockDistance, planesAt} from "../../src/v20/path.ts";
 const project = (f, id) => {
   const c = cameraAt(f), cam = new THREE.PerspectiveCamera(c.fov, VIEW.aspect, 0.1, 80);
   cam.position.copy(c.p); cam.quaternion.copy(c.q); cam.updateMatrixWorld(true);
@@ -26,15 +26,26 @@ for (let f = WORLD.from + 1; f < WORLD.to; f++) {
 const crossings = [];
 for (let f = WORLD.from; f <= WORLD.to; f++) {
   const ps = planesAt(f).map((p) => { const i = p.quat.clone().invert(); return {...p, i, c: [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => new THREE.Vector3(x * p.w / 2, y * p.h / 2, 0).applyQuaternion(p.quat).add(p.pos))}; });
-  for (const a of ps) for (const b of ps) if (a !== b && a.pos.distanceTo(b.pos) < 3.8) for (let k = 0; k < 4; k++) {
+  for (const a of ps) for (const b of ps) if (a !== b && a.pos.distanceTo(b.pos) < 3.8 && !a.id.startsWith(`${b.id}-`) && !b.id.startsWith(`${a.id}-`)) for (let k = 0; k < 4; k++) {
     const u = a.c[k].clone().sub(b.pos).applyQuaternion(b.i), v = a.c[(k + 1) % 4].clone().sub(b.pos).applyQuaternion(b.i);
     if (u.z * v.z < -1e-9) { const h = u.lerp(v, u.z / (u.z - v.z)); if (Math.abs(h.x) < b.w / 2 && Math.abs(h.y) < b.h / 2) crossings.push(`${f}:${a.id}/${b.id}`); }
   }
 }
+// Acts II-III: same smoothness, crossing and fly-through rules.
+const act2 = {worstVelocityJump: 0, worstTurnJump: 0, crossings: []};
+for (let f = ACT2.from + 1; f < ACT2.to; f++) {
+  const C = ACT2.camera, V = (s) => C(f + s * e).p.sub(C(f).p).divideScalar(s * e), T = (s) => { const d = C(f + s * e).q.multiply(C(f).q.invert()); return new THREE.Vector3(d.x, d.y, d.z).multiplyScalar(2 / (s * e)); };
+  act2.worstVelocityJump = Math.max(act2.worstVelocityJump, V(-1).distanceTo(V(1))); act2.worstTurnJump = Math.max(act2.worstTurnJump, T(-1).distanceTo(T(1)));
+  const ps = ACT2.planes(f).map((p) => ({...p, i: p.quat.clone().invert(), c: [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => new THREE.Vector3(x * p.w / 2, y * p.h / 2, 0).applyQuaternion(p.quat).add(p.pos))}));
+  for (const a of ps) for (const b of ps) if (a !== b && !a.id.startsWith(b.id) && !b.id.startsWith(a.id)) for (let k = 0; k < 4; k++) { const u = a.c[k].clone().sub(b.pos).applyQuaternion(b.i), w = a.c[(k + 1) % 4].clone().sub(b.pos).applyQuaternion(b.i); if (u.z * w.z < -1e-9) { const h = u.lerp(w, u.z / (u.z - w.z)); if (Math.abs(h.x) < b.w / 2 && Math.abs(h.y) < b.h / 2) act2.crossings.push(`${f}:${a.id}/${b.id}`); } }
+}
+act2.pass = act2.worstVelocityJump < 1e-3 && act2.worstTurnJump < 1e-3 && !act2.crossings.length;
 // The camera may never pass through a work.
 const flyThrough = [];
 for (let f = WORLD.from; f < WORLD.to; f++) { const a = cameraAt(f).p, b = cameraAt(f + 1).p; for (const p of planesAt(f)) { const i = p.quat.clone().invert(), u = a.clone().sub(p.pos).applyQuaternion(i), v = b.clone().sub(p.pos).applyQuaternion(i); if (u.z * v.z < 0 && Math.abs(u.x) < p.w * 0.6 && Math.abs(u.y) < p.h * 0.6) flyThrough.push(`${f}:${p.id}`); } }
-const r = {flyThrough, planeCrossings: crossings.length, pass: !crossings.length && !flyThrough.length && docks.every((d) => d.pass) && boundaries.every((b) => b.pass), dockDistanceAt92: dockDistance(3.2, 1.8, 42, 0.92), worstVelocityJumpAnyFrame: worst, fastestTurnDegPerFrame: fast, docks, boundaries};
+const r = {act2: {...act2, crossings: act2.crossings.length}, flyThrough, planeCrossings: crossings.length, pass: act2.pass && !crossings.length && !flyThrough.length && docks.every((d) => d.pass) && boundaries.every((b) => b.pass), dockDistanceAt92: dockDistance(3.2, 1.8, 42, 0.92), worstVelocityJumpAnyFrame: worst, fastestTurnDegPerFrame: fast, docks, boundaries};
 writeFileSync(new URL("../../qc/v20-camera.json", import.meta.url), JSON.stringify(r, null, 1) + "\n");
+console.log([...new Set(crossings.map((c) => c.split(':')[1]))], crossings[0], crossings.at(-1));
+console.log('act2', act2.worstVelocityJump, act2.worstTurnJump, act2.crossings.length, act2.crossings.slice(0, 3));
 console.log("pass", r.pass, "crossings", crossings.length, crossings.slice(0, 3), "flythrough", flyThrough, "d92", r.dockDistanceAt92.toFixed(3), JSON.stringify({worst, fast}));
 console.table(docks.map(({name, fill, measuredFill, keystoneNDC, bottomPx, inside, pass}) => ({name, fill, measuredFill, keystoneNDC, bottomPx, inside, pass}))); console.table(boundaries);

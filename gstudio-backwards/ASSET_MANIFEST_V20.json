@@ -1,34 +1,23 @@
 {
  "complete": false,
  "counts": {
-  "onDisk": 31,
-  "retained": 24,
-  "notReceived": 13
+  "onDisk": 37,
+  "retained": 28,
+  "notReceived": 7
  },
  "notReceived": [
-  {
-   "name": "Clip 01",
-   "use": "traditional art",
-   "status": "REPLACE",
-   "received": false,
-   "expectedFolder": "public/assets/v20/",
-   "inFolder": []
-  },
-  {
-   "name": "Clip 02",
-   "use": "traditional art",
-   "status": "REPLACE",
-   "received": false,
-   "expectedFolder": "public/assets/v20/",
-   "inFolder": []
-  },
   {
    "name": "Clip 03",
    "use": "opening, to be generated from Clip 04",
    "status": "GENERATE",
    "received": false,
    "expectedFolder": "public/assets/v20/",
-   "inFolder": []
+   "inFolder": [
+    "CLIP_01.mov",
+    "CLIP_02.mp4",
+    "CLIP_09.mov",
+    "CLIP_10.mp4"
+   ]
   },
   {
    "name": "Clip 04",
@@ -36,7 +25,12 @@
    "status": "REPLACE",
    "received": false,
    "expectedFolder": "public/assets/v20/",
-   "inFolder": []
+   "inFolder": [
+    "CLIP_01.mov",
+    "CLIP_02.mp4",
+    "CLIP_09.mov",
+    "CLIP_10.mp4"
+   ]
   },
   {
    "name": "Clip 05",
@@ -44,7 +38,12 @@
    "status": "REPLACE",
    "received": false,
    "expectedFolder": "public/assets/v20/",
-   "inFolder": []
+   "inFolder": [
+    "CLIP_01.mov",
+    "CLIP_02.mp4",
+    "CLIP_09.mov",
+    "CLIP_10.mp4"
+   ]
   },
   {
    "name": "Clip 06",
@@ -52,7 +51,12 @@
    "status": "REPLACE",
    "received": false,
    "expectedFolder": "public/assets/v20/",
-   "inFolder": []
+   "inFolder": [
+    "CLIP_01.mov",
+    "CLIP_02.mp4",
+    "CLIP_09.mov",
+    "CLIP_10.mp4"
+   ]
   },
   {
    "name": "Clip 07",
@@ -60,7 +64,12 @@
    "status": "REPLACE",
    "received": false,
    "expectedFolder": "public/assets/v20/",
-   "inFolder": []
+   "inFolder": [
+    "CLIP_01.mov",
+    "CLIP_02.mp4",
+    "CLIP_09.mov",
+    "CLIP_10.mp4"
+   ]
   },
   {
    "name": "Clip 08",
@@ -68,39 +77,12 @@
    "status": "REPLACE",
    "received": false,
    "expectedFolder": "public/assets/v20/",
-   "inFolder": []
-  },
-  {
-   "name": "Clip 09",
-   "use": "BatchCraft animated texture",
-   "status": "REPLACE",
-   "received": false,
-   "expectedFolder": "public/assets/v20/",
-   "inFolder": []
-  },
-  {
-   "name": "Clip 10",
-   "use": "Mer-Nel's storefront",
-   "status": "REPLACE",
-   "received": false,
-   "expectedFolder": "public/assets/v20/",
-   "inFolder": []
-  },
-  {
-   "name": "REF_04",
-   "use": "cascade screenshot",
-   "status": "REFERENCE_ONLY",
-   "received": false,
-   "expectedFolder": "public/assets/references/",
-   "inFolder": []
-  },
-  {
-   "name": "REF_05",
-   "use": "gallery screenshot",
-   "status": "REFERENCE_ONLY",
-   "received": false,
-   "expectedFolder": "public/assets/references/",
-   "inFolder": []
+   "inFolder": [
+    "CLIP_01.mov",
+    "CLIP_02.mp4",
+    "CLIP_09.mov",
+    "CLIP_10.mp4"
+   ]
   },
   {
    "name": "Soundtrack",
@@ -108,7 +90,12 @@
    "status": "REPLACE",
    "received": false,
    "expectedFolder": "public/assets/audio/",
-   "inFolder": []
+   "inFolder": [
+    "CLIP_01.mov",
+    "CLIP_02.mp4",
+    "CLIP_09.mov",
+    "CLIP_10.mp4"
+   ]
   }
  ],
  "assets": [
@@ -142,7 +129,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": null,
+   "assignedFrames": "1690-2040, gallery 2960-3427",
    "sha256": "11c0f89551a64d7f4b0100c83f54c54bf5aaf5094bf4c598b409b6c824ee9837"
   },
   {
@@ -160,7 +147,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": null,
+   "assignedFrames": "cascade 3427-3684",
    "sha256": "d9321a845c4ec041e8d7fb7a9219e441277119b35117ae554ece9e335f519509"
   },
   {
@@ -196,7 +183,7 @@
    "status": "RETAIN",
    "width": 2880,
    "height": 1620,
-   "assignedFrames": null,
+   "assignedFrames": "cascade 3427-3684",
    "sha256": "4d7596d643e025dbf7f17f33f21550213115f49f01c6ea91cbc83cc944aaaf56"
   },
   {
@@ -291,7 +278,7 @@
    "height": 1080,
    "fps": "2304/97",
    "seconds": 8,
-   "assignedFrames": null,
+   "assignedFrames": "1690-2040",
    "sha256": "5354937e73611c9feb9a2b97281d7492339073634fee096ebfc0528d2458e13a"
   },
   {
@@ -313,7 +300,7 @@
    "height": 1920,
    "fps": "30/1",
    "seconds": 1,
-   "assignedFrames": null,
+   "assignedFrames": "4434-4482 (four 12-frame moments, four framings of one shot)",
    "sha256": "cfe9047048035b83ee06142f4452b4086c888f2a9a73209ad0e5a6d811816147"
   },
   {
@@ -357,7 +344,7 @@
    "height": 1920,
    "fps": "10080/421",
    "seconds": 35,
-   "assignedFrames": null,
+   "assignedFrames": "1690-2040",
    "sha256": "c1a060bedb3475e262ddc79811a41e2bfdb1dc88a3e6371f7ca1164ee5cfee31"
   },
   {
@@ -417,6 +404,68 @@
    "seconds": 14,
    "assignedFrames": null,
    "sha256": "d72a7b65226bda063ee3f098cede5cdfe43731ca9eb9d8df0355a088da1f9752"
+  },
+  {
+   "file": "REF_04.jpg",
+   "path": "public/assets/references/REF_04.jpg",
+   "status": "REFERENCE_ONLY",
+   "width": 1147,
+   "height": 860,
+   "assignedFrames": null,
+   "sha256": "8d6150c838a45fa5c41a2068300cced043ef477afab167baea2a78678a2e0983"
+  },
+  {
+   "file": "REF_05.jpg",
+   "path": "public/assets/references/REF_05.jpg",
+   "status": "REFERENCE_ONLY",
+   "width": 1024,
+   "height": 1013,
+   "assignedFrames": null,
+   "sha256": "f414a186d5e677a50942a9c16d3421ca3f64b9a10692b5ebc706d8761d0769be"
+  },
+  {
+   "file": "CLIP_01.mov",
+   "path": "public/assets/v20/CLIP_01.mov",
+   "status": "RETAIN",
+   "width": 720,
+   "height": 1280,
+   "fps": "80000/3361",
+   "seconds": 7.363,
+   "assignedFrames": "676-1118 (in 0.000 s, 442 frames)",
+   "sha256": "13e176fbcb342a91d40cf461c98751ac6a8ae15a86d30b00e1598327c04db29e"
+  },
+  {
+   "file": "CLIP_02.mp4",
+   "path": "public/assets/v20/CLIP_02.mp4",
+   "status": "RETAIN",
+   "width": 720,
+   "height": 1280,
+   "fps": "24/1",
+   "seconds": 10.027,
+   "assignedFrames": "1118-1748 (in 0.000 s; last frame holds once the clip ends)",
+   "sha256": "7f0d25c2d7fc51af042e7630c15fb4269d73866c2d45853d1b3ead6a296add0c"
+  },
+  {
+   "file": "CLIP_09.mov",
+   "path": "public/assets/v20/CLIP_09.mov",
+   "status": "RETAIN",
+   "width": 1078,
+   "height": 606,
+   "fps": "24/1",
+   "seconds": 10,
+   "assignedFrames": "3752-3792 (in 1.600 s, 24 source frames extracted)",
+   "sha256": "fab0c09e94c6dcdaa8a994ddd00a0de6ddabb2db5a2b4bb39339717ace101f4e"
+  },
+  {
+   "file": "CLIP_10.mp4",
+   "path": "public/assets/v20/CLIP_10.mp4",
+   "status": "RETAIN",
+   "width": 672,
+   "height": 448,
+   "fps": "24/1",
+   "seconds": 6.042,
+   "assignedFrames": "4482-4770 (in 0.000 s)",
+   "sha256": "c8e2b07ad0ccc9d015cf6b9fb55e2aa39c0726c8886aed38b44e17fcb981b0ac"
   }
  ]
 }

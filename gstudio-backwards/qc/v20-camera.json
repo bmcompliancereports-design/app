@@ -1,4 +1,10 @@
 {
+ "act2": {
+  "worstVelocityJump": 0.000012395911672796077,
+  "worstTurnJump": 5.023335920299289e-7,
+  "crossings": 0,
+  "pass": true
+ },
  "flyThrough": [],
  "planeCrossings": 0,
  "pass": true,
@@ -210,6 +216,28 @@
    "bottomPx": 1249,
    "inside": true,
    "pass": true
+  },
+  {
+   "name": "BatchCraft in motion",
+   "plane": "bc",
+   "from": 3768,
+   "to": 3792,
+   "fill": 0.98,
+   "measuredFill": 0.98,
+   "keystoneNDC": 0,
+   "ndc": {
+    "x": [
+     -0.98,
+     0.98
+    ],
+    "y": [
+     -0.31,
+     0.31
+    ]
+   },
+   "bottomPx": 1257,
+   "inside": true,
+   "pass": true
   }
  ],
  "boundaries": [
@@ -267,6 +295,13 @@
    "velocityJump": 0.00000837,
    "angularJump": 0.0000011,
    "speed": 0.2253,
+   "pass": true
+  },
+  {
+   "frame": 3749,
+   "velocityJump": 0.0000363,
+   "angularJump": 0.00000374,
+   "speed": 0.1604,
    "pass": true
   }
  ]
