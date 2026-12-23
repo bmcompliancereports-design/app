@@ -1,5 +1,8 @@
 # G. STUDIO. BACKWARDS: Master V1.1
 
+**Current film: V20.** Run `bash scripts/v20/render-final.sh`; it stops if any check fails. See `QC_REPORT_V20.md` for results and known limits. The sections below describe V1.1, whose superseded footage now sits in `work/superseded/`, so V1.1 no longer renders without restoring it.
+
+
 Deterministic Remotion + FFmpeg build. 1080x1920, 60 fps, 4,920 frames, 82.000 s.
 
 **The idea:** person first, screen last. No cover floats as a landscape card. Each is re-cut for a phone held upright: its real headline and its real hero image as full-width bands.

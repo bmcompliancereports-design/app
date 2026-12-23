@@ -40,30 +40,6 @@
  ],
  "assets": [
   {
-   "file": "clip01_gstudio_v3.mp4",
-   "path": "public/assets/opening/clip01_gstudio_v3.mp4",
-   "status": "EXCLUDE",
-   "reason": "V2.0.1 s01: superseded opening",
-   "width": 512,
-   "height": 910,
-   "fps": "30/1",
-   "seconds": 11.267,
-   "assignedFrames": null,
-   "sha256": "f0eeb60b6fb55dd6985eacee23a50ed62bf2b7bb9e808dc4724d542adcf91acd"
-  },
-  {
-   "file": "clip03_painter_back.mp4",
-   "path": "public/assets/opening/clip03_painter_back.mp4",
-   "status": "EXCLUDE",
-   "reason": "V2.0.1 s01: superseded painter footage",
-   "width": 512,
-   "height": 910,
-   "fps": "30/1",
-   "seconds": 10,
-   "assignedFrames": null,
-   "sha256": "29aae8107bb2f8cf949ec0f0c0fadd30ab13ee216889e70f4b91b9a037c63d53"
-  },
-  {
    "file": "Cover-Ang-Saligan.jpg",
    "path": "public/assets/covers/Cover-Ang-Saligan.jpg",
    "status": "RETAIN",
@@ -134,16 +110,6 @@
    "height": 1620,
    "assignedFrames": "3107-3179",
    "sha256": "f63c8a8b2d3edb05e129058b1c2ea90ad8256b45aeff78c4b5e21d2e6dfffe65"
-  },
-  {
-   "file": "Cover-Mer-Nels.jpg",
-   "path": "public/assets/covers/Cover-Mer-Nels.jpg",
-   "status": "EXCLUDE",
-   "reason": "V2.0.1 s01: static cover may not stand in for Clip 10",
-   "width": 2880,
-   "height": 1620,
-   "assignedFrames": null,
-   "sha256": "20fc1467443387b32847812b1673e2fec30a93448fa8df6cf3fd0f1da5197fd2"
   },
   {
    "file": "Cover-Project-BANTAY.jpg",
@@ -286,15 +252,6 @@
    "seconds": 35,
    "assignedFrames": "1690-2040",
    "sha256": "c1a060bedb3475e262ddc79811a41e2bfdb1dc88a3e6371f7ca1164ee5cfee31"
-  },
-  {
-   "file": "music-bed.wav",
-   "path": "public/assets/audio/music-bed.wav",
-   "status": "REPLACE",
-   "reason": "Synthesised for V1.1 at 120 BPM; V2.0 specifies 128",
-   "seconds": 82,
-   "assignedFrames": null,
-   "sha256": "1b39df8dbee5a18e438a981cfe8a1ef1c329ef38626479a500c65ae4babb0d0b"
   },
   {
    "file": "voD1rest.mp3",
@@ -450,6 +407,48 @@
    "seconds": 6.042,
    "assignedFrames": "4482-4770 (in 0.000 s)",
    "sha256": "c8e2b07ad0ccc9d015cf6b9fb55e2aa39c0726c8886aed38b44e17fcb981b0ac"
+  },
+  {
+   "file": "Cover-Mer-Nels.jpg",
+   "path": "public/assets/../../work/superseded/Cover-Mer-Nels.jpg",
+   "status": "EXCLUDE",
+   "reason": "V2.0.1 s01: static cover may not stand in for Clip 10",
+   "width": 2880,
+   "height": 1620,
+   "assignedFrames": null,
+   "sha256": "20fc1467443387b32847812b1673e2fec30a93448fa8df6cf3fd0f1da5197fd2"
+  },
+  {
+   "file": "clip01_gstudio_v3.mp4",
+   "path": "public/assets/../../work/superseded/clip01_gstudio_v3.mp4",
+   "status": "EXCLUDE",
+   "reason": "V2.0.1 s01: superseded opening",
+   "width": 512,
+   "height": 910,
+   "fps": "30/1",
+   "seconds": 11.267,
+   "assignedFrames": null,
+   "sha256": "f0eeb60b6fb55dd6985eacee23a50ed62bf2b7bb9e808dc4724d542adcf91acd"
+  },
+  {
+   "file": "clip03_painter_back.mp4",
+   "path": "public/assets/../../work/superseded/clip03_painter_back.mp4",
+   "status": "EXCLUDE",
+   "reason": "V2.0.1 s01: superseded painter footage",
+   "width": 512,
+   "height": 910,
+   "fps": "30/1",
+   "seconds": 10,
+   "assignedFrames": null,
+   "sha256": "29aae8107bb2f8cf949ec0f0c0fadd30ab13ee216889e70f4b91b9a037c63d53"
+  },
+  {
+   "file": "music-bed.wav",
+   "path": "public/assets/../../work/superseded/music-bed.wav",
+   "status": "REPLACE",
+   "reason": "Synthesised for V1.1 at 120 BPM; V2.0 specifies 128",
+   "assignedFrames": null,
+   "sha256": "1b39df8dbee5a18e438a981cfe8a1ef1c329ef38626479a500c65ae4babb0d0b"
   }
  ]
 }
