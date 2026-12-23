@@ -1,0 +1,422 @@
+{
+ "complete": false,
+ "counts": {
+  "onDisk": 31,
+  "retained": 24,
+  "notReceived": 13
+ },
+ "notReceived": [
+  {
+   "name": "Clip 01",
+   "use": "traditional art",
+   "status": "REPLACE",
+   "received": false,
+   "expectedFolder": "public/assets/v20/",
+   "inFolder": []
+  },
+  {
+   "name": "Clip 02",
+   "use": "traditional art",
+   "status": "REPLACE",
+   "received": false,
+   "expectedFolder": "public/assets/v20/",
+   "inFolder": []
+  },
+  {
+   "name": "Clip 03",
+   "use": "opening, to be generated from Clip 04",
+   "status": "GENERATE",
+   "received": false,
+   "expectedFolder": "public/assets/v20/",
+   "inFolder": []
+  },
+  {
+   "name": "Clip 04",
+   "use": "opening reference",
+   "status": "REPLACE",
+   "received": false,
+   "expectedFolder": "public/assets/v20/",
+   "inFolder": []
+  },
+  {
+   "name": "Clip 05",
+   "use": "creative identity",
+   "status": "REPLACE",
+   "received": false,
+   "expectedFolder": "public/assets/v20/",
+   "inFolder": []
+  },
+  {
+   "name": "Clip 06",
+   "use": "creative identity",
+   "status": "REPLACE",
+   "received": false,
+   "expectedFolder": "public/assets/v20/",
+   "inFolder": []
+  },
+  {
+   "name": "Clip 07",
+   "use": "creative identity",
+   "status": "REPLACE",
+   "received": false,
+   "expectedFolder": "public/assets/v20/",
+   "inFolder": []
+  },
+  {
+   "name": "Clip 08",
+   "use": "creative identity",
+   "status": "REPLACE",
+   "received": false,
+   "expectedFolder": "public/assets/v20/",
+   "inFolder": []
+  },
+  {
+   "name": "Clip 09",
+   "use": "BatchCraft animated texture",
+   "status": "REPLACE",
+   "received": false,
+   "expectedFolder": "public/assets/v20/",
+   "inFolder": []
+  },
+  {
+   "name": "Clip 10",
+   "use": "Mer-Nel's storefront",
+   "status": "REPLACE",
+   "received": false,
+   "expectedFolder": "public/assets/v20/",
+   "inFolder": []
+  },
+  {
+   "name": "REF_04",
+   "use": "cascade screenshot",
+   "status": "REFERENCE_ONLY",
+   "received": false,
+   "expectedFolder": "public/assets/references/",
+   "inFolder": []
+  },
+  {
+   "name": "REF_05",
+   "use": "gallery screenshot",
+   "status": "REFERENCE_ONLY",
+   "received": false,
+   "expectedFolder": "public/assets/references/",
+   "inFolder": []
+  },
+  {
+   "name": "Soundtrack",
+   "use": "V2.0 names a 128 BPM music-bed.wav",
+   "status": "REPLACE",
+   "received": false,
+   "expectedFolder": "public/assets/audio/",
+   "inFolder": []
+  }
+ ],
+ "assets": [
+  {
+   "file": "clip01_gstudio_v3.mp4",
+   "path": "public/assets/opening/clip01_gstudio_v3.mp4",
+   "status": "EXCLUDE",
+   "reason": "V2.0.1 s01: superseded opening",
+   "width": 512,
+   "height": 910,
+   "fps": "30/1",
+   "seconds": 11.267,
+   "assignedFrames": null,
+   "sha256": "f0eeb60b6fb55dd6985eacee23a50ed62bf2b7bb9e808dc4724d542adcf91acd"
+  },
+  {
+   "file": "clip03_painter_back.mp4",
+   "path": "public/assets/opening/clip03_painter_back.mp4",
+   "status": "EXCLUDE",
+   "reason": "V2.0.1 s01: superseded painter footage",
+   "width": 512,
+   "height": 910,
+   "fps": "30/1",
+   "seconds": 10,
+   "assignedFrames": null,
+   "sha256": "29aae8107bb2f8cf949ec0f0c0fadd30ab13ee216889e70f4b91b9a037c63d53"
+  },
+  {
+   "file": "Cover-Ang-Saligan.jpg",
+   "path": "public/assets/covers/Cover-Ang-Saligan.jpg",
+   "status": "RETAIN",
+   "width": 2880,
+   "height": 1620,
+   "assignedFrames": null,
+   "sha256": "11c0f89551a64d7f4b0100c83f54c54bf5aaf5094bf4c598b409b6c824ee9837"
+  },
+  {
+   "file": "Cover-AtelierBook.jpg",
+   "path": "public/assets/covers/Cover-AtelierBook.jpg",
+   "status": "RETAIN",
+   "width": 2880,
+   "height": 1620,
+   "assignedFrames": "3035-3107",
+   "sha256": "332a2a78be02dcd19ca50585ae6a6c78a65e7ee7cd6aafeecbe74e2552541ace"
+  },
+  {
+   "file": "Cover-BatchCraft.jpg",
+   "path": "public/assets/covers/Cover-BatchCraft.jpg",
+   "status": "RETAIN",
+   "width": 2880,
+   "height": 1620,
+   "assignedFrames": null,
+   "sha256": "d9321a845c4ec041e8d7fb7a9219e441277119b35117ae554ece9e335f519509"
+  },
+  {
+   "file": "Cover-BuildQuote.png",
+   "path": "public/assets/covers/Cover-BuildQuote.png",
+   "status": "RETAIN",
+   "width": 1672,
+   "height": 941,
+   "assignedFrames": "3684-3749",
+   "sha256": "87d3c0905800752351074c746d6e0c7e305b98432f8735e20aae7268361581c5"
+  },
+  {
+   "file": "Cover-Jukebox.jpg",
+   "path": "public/assets/covers/Cover-Jukebox.jpg",
+   "status": "RETAIN",
+   "width": 2880,
+   "height": 1620,
+   "assignedFrames": "3257-3329",
+   "sha256": "9e824cc480ca9b7f0e406fd22e6c71dfdea9bfceb930727f097ad2a3b7dddc2a"
+  },
+  {
+   "file": "Cover-KP-Quest.png",
+   "path": "public/assets/covers/Cover-KP-Quest.png",
+   "status": "RETAIN",
+   "width": 1672,
+   "height": 941,
+   "assignedFrames": "3329-3427",
+   "sha256": "e4768529ee4560221e39ecbb37dede1793cb12992e926c7d6862c0a251a33df3"
+  },
+  {
+   "file": "Cover-LaundryLane.jpg",
+   "path": "public/assets/covers/Cover-LaundryLane.jpg",
+   "status": "RETAIN",
+   "width": 2880,
+   "height": 1620,
+   "assignedFrames": null,
+   "sha256": "4d7596d643e025dbf7f17f33f21550213115f49f01c6ea91cbc83cc944aaaf56"
+  },
+  {
+   "file": "Cover-MemberCircle.jpg",
+   "path": "public/assets/covers/Cover-MemberCircle.jpg",
+   "status": "RETAIN",
+   "width": 2880,
+   "height": 1620,
+   "assignedFrames": "3107-3179",
+   "sha256": "f63c8a8b2d3edb05e129058b1c2ea90ad8256b45aeff78c4b5e21d2e6dfffe65"
+  },
+  {
+   "file": "Cover-Mer-Nels.jpg",
+   "path": "public/assets/covers/Cover-Mer-Nels.jpg",
+   "status": "EXCLUDE",
+   "reason": "V2.0.1 s01: static cover may not stand in for Clip 10",
+   "width": 2880,
+   "height": 1620,
+   "assignedFrames": null,
+   "sha256": "20fc1467443387b32847812b1673e2fec30a93448fa8df6cf3fd0f1da5197fd2"
+  },
+  {
+   "file": "Cover-Project-BANTAY.jpg",
+   "path": "public/assets/covers/Cover-Project-BANTAY.jpg",
+   "status": "RETAIN",
+   "width": 2880,
+   "height": 1620,
+   "assignedFrames": null,
+   "sha256": "6c25f34c1376a57a98a42b1a5b78dacbb8bd154386845d51d2ae47c6faa3ac72"
+  },
+  {
+   "file": "Cover-Project-GABAY.jpg",
+   "path": "public/assets/covers/Cover-Project-GABAY.jpg",
+   "status": "RETAIN",
+   "width": 2880,
+   "height": 1620,
+   "assignedFrames": null,
+   "sha256": "a27b73cee0a2efc0c5cba3794daf3db8e98ce7d3d254808146743e154e89c445"
+  },
+  {
+   "file": "Cover-Pulo-Sereno.png",
+   "path": "public/assets/covers/Cover-Pulo-Sereno.png",
+   "status": "RETAIN",
+   "width": 1672,
+   "height": 941,
+   "assignedFrames": "3528-3600",
+   "sha256": "e8264348910665bf0d61f23697427f8295fb762bb849da39cd7774d5898fd135"
+  },
+  {
+   "file": "Cover-Villa-Solara-StayDirect.png",
+   "path": "public/assets/covers/Cover-Villa-Solara-StayDirect.png",
+   "status": "RETAIN",
+   "width": 1672,
+   "height": 941,
+   "assignedFrames": "3427-3528",
+   "sha256": "671be7fd68579c23817e1476d08bb1ea25d93f17185496ea7c5550aa3a6c15fb"
+  },
+  {
+   "file": "flowchart-approved.png",
+   "path": "public/assets/editorial/flowchart-approved.png",
+   "status": "RETAIN",
+   "width": 1750,
+   "height": 2336,
+   "assignedFrames": null,
+   "sha256": "621bfe06f77cbea182d20d9c74a57460fe92be022c4103cea3014dafe02e2bd0"
+  },
+  {
+   "file": "infographic-approved.png",
+   "path": "public/assets/editorial/infographic-approved.png",
+   "status": "RETAIN",
+   "width": 1695,
+   "height": 2398,
+   "assignedFrames": null,
+   "sha256": "23e50392e359f1a55276c76a6c73e62b46efa00e110e54dc0119d41866167b87"
+  },
+  {
+   "file": "BatchCraft-Showcase.mp4",
+   "path": "public/assets/showcase/BatchCraft-Showcase.mp4",
+   "status": "RETAIN",
+   "width": 910,
+   "height": 512,
+   "fps": "30/1",
+   "seconds": 30.767,
+   "assignedFrames": null,
+   "sha256": "0ed5754ec19646983cd3a2de36088d5b9b05ecd47c9b002eaceaaa2cc2992edc"
+  },
+  {
+   "file": "G_STUDIO_WRITTEN_WORD_V3.mov",
+   "path": "public/assets/showcase/G_STUDIO_WRITTEN_WORD_V3.mov",
+   "status": "RETAIN",
+   "width": 1920,
+   "height": 1080,
+   "fps": "2304/97",
+   "seconds": 8,
+   "assignedFrames": null,
+   "sha256": "5354937e73611c9feb9a2b97281d7492339073634fee096ebfc0528d2458e13a"
+  },
+  {
+   "file": "Ganache-Flash.mp4",
+   "path": "public/assets/showcase/Ganache-Flash.mp4",
+   "status": "RETAIN",
+   "width": 1080,
+   "height": 1920,
+   "fps": "60/1",
+   "seconds": 0.4,
+   "assignedFrames": null,
+   "sha256": "2feb0e879b0f2ee36dafe6ef649504ba58f529a93ac368a95124ab4b53427222"
+  },
+  {
+   "file": "Ganache-Macro.mp4",
+   "path": "public/assets/showcase/Ganache-Macro.mp4",
+   "status": "RETAIN",
+   "width": 1080,
+   "height": 1920,
+   "fps": "30/1",
+   "seconds": 1,
+   "assignedFrames": null,
+   "sha256": "cfe9047048035b83ee06142f4452b4086c888f2a9a73209ad0e5a6d811816147"
+  },
+  {
+   "file": "KP-Quest-Showcase.mp4",
+   "path": "public/assets/showcase/KP-Quest-Showcase.mp4",
+   "status": "RETAIN",
+   "width": 910,
+   "height": 512,
+   "fps": "30/1",
+   "seconds": 25.6,
+   "assignedFrames": "3179-3257",
+   "sha256": "3ea9518c59249cd697af35d033c8db3ce95924ebf9425f10695bcea15f52eb79"
+  },
+  {
+   "file": "LaundryLane-Showcase.mp4",
+   "path": "public/assets/showcase/LaundryLane-Showcase.mp4",
+   "status": "RETAIN",
+   "width": 910,
+   "height": 512,
+   "fps": "30/1",
+   "seconds": 27.067,
+   "assignedFrames": null,
+   "sha256": "99b7150886d952d7440753a9c367d9be0f94f0843ad5e25904db303409ee647b"
+  },
+  {
+   "file": "Pulo-Sereno-Showcase.mp4",
+   "path": "public/assets/showcase/Pulo-Sereno-Showcase.mp4",
+   "status": "RETAIN",
+   "width": 910,
+   "height": 512,
+   "fps": "30/1",
+   "seconds": 32.2,
+   "assignedFrames": "3600-3684",
+   "sha256": "1f798dee81dcfe7a5000c4f8b7778f710e053a8ea10330b209fd8438980f7c3b"
+  },
+  {
+   "file": "WRITTEN_WORD_Doomsday_Fast_Cut.mov",
+   "path": "public/assets/showcase/WRITTEN_WORD_Doomsday_Fast_Cut.mov",
+   "status": "RETAIN",
+   "width": 1080,
+   "height": 1920,
+   "fps": "10080/421",
+   "seconds": 35,
+   "assignedFrames": null,
+   "sha256": "c1a060bedb3475e262ddc79811a41e2bfdb1dc88a3e6371f7ca1164ee5cfee31"
+  },
+  {
+   "file": "music-bed.wav",
+   "path": "public/assets/audio/music-bed.wav",
+   "status": "REPLACE",
+   "reason": "Synthesised for V1.1 at 120 BPM; V2.0 specifies 128",
+   "seconds": 82,
+   "assignedFrames": null,
+   "sha256": "1b39df8dbee5a18e438a981cfe8a1ef1c329ef38626479a500c65ae4babb0d0b"
+  },
+  {
+   "file": "voD1rest.mp3",
+   "path": "public/assets/audio/voD1rest.mp3",
+   "status": "RETAIN",
+   "seconds": 33.202,
+   "assignedFrames": null,
+   "sha256": "06fc94a2c9b208c218e77dd4c0316e08a898898e1b3a0408531910c513c7b243"
+  },
+  {
+   "file": "voE_smirk_2.mp3",
+   "path": "public/assets/audio/voE_smirk_2.mp3",
+   "status": "RETAIN",
+   "seconds": 40.986,
+   "assignedFrames": null,
+   "sha256": "79828a94b76c30d9d9e25505ed4d08f92b535aa15c14496e5b6912afa9a3849d"
+  },
+  {
+   "file": "REF_01.mp4",
+   "path": "public/assets/references/REF_01.mp4",
+   "status": "REFERENCE_ONLY",
+   "width": 512,
+   "height": 910,
+   "fps": "30/1",
+   "seconds": 11.267,
+   "assignedFrames": null,
+   "sha256": "5013b5330fa2986809f3401c98e61f9698ff1da1864506b1c8b6ca65824d2438"
+  },
+  {
+   "file": "REF_02.mp4",
+   "path": "public/assets/references/REF_02.mp4",
+   "status": "REFERENCE_ONLY",
+   "width": 512,
+   "height": 910,
+   "fps": "30/1",
+   "seconds": 7,
+   "assignedFrames": null,
+   "sha256": "8dea5913a77134430f08c92b771b48334f912e73e2fabfc86b3c6f5ad2103059"
+  },
+  {
+   "file": "REF_03.mp4",
+   "path": "public/assets/references/REF_03.mp4",
+   "status": "REFERENCE_ONLY",
+   "width": 512,
+   "height": 910,
+   "fps": "30/1",
+   "seconds": 14,
+   "assignedFrames": null,
+   "sha256": "d72a7b65226bda063ee3f098cede5cdfe43731ca9eb9d8df0355a088da1f9752"
+  }
+ ]
+}

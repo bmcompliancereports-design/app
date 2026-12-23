@@ -1,0 +1,273 @@
+{
+ "flyThrough": [],
+ "planeCrossings": 0,
+ "pass": true,
+ "dockDistanceAt92": 8.054381649294845,
+ "worstVelocityJumpAnyFrame": {
+  "v": 0.000051128976961944404,
+  "a": 0.000007380101889864755,
+  "f": 3748
+ },
+ "fastestTurnDegPerFrame": {
+  "turnDeg": 2.8022487774883245,
+  "f": 3737
+ },
+ "docks": [
+  {
+   "name": "AtelierBook",
+   "plane": "ring-AtelierBook",
+   "from": 3052,
+   "to": 3092,
+   "fill": 0.92,
+   "measuredFill": 0.92,
+   "keystoneNDC": 0.00121,
+   "ndc": {
+    "x": [
+     -0.94,
+     0.9
+    ],
+    "y": [
+     -0.599,
+     -0.016
+    ]
+   },
+   "bottomPx": 1535,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "MemberCircle",
+   "plane": "ring-MemberCircle",
+   "from": 3124,
+   "to": 3164,
+   "fill": 0.92,
+   "measuredFill": 0.92,
+   "keystoneNDC": 0.00121,
+   "ndc": {
+    "x": [
+     -0.94,
+     0.9
+    ],
+    "y": [
+     -0.599,
+     -0.016
+    ]
+   },
+   "bottomPx": 1535,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "KP Quest showcase",
+   "plane": "ring-kp",
+   "from": 3196,
+   "to": 3242,
+   "fill": 0.98,
+   "measuredFill": 0.9799,
+   "keystoneNDC": 0.00139,
+   "ndc": {
+    "x": [
+     -1.002,
+     0.958
+    ],
+    "y": [
+     -0.638,
+     -0.017
+    ]
+   },
+   "bottomPx": 1573,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "Jukebox",
+   "plane": "ring-Jukebox",
+   "from": 3274,
+   "to": 3314,
+   "fill": 0.92,
+   "measuredFill": 0.92,
+   "keystoneNDC": 0.00121,
+   "ndc": {
+    "x": [
+     -0.94,
+     0.9
+    ],
+    "y": [
+     -0.599,
+     -0.016
+    ]
+   },
+   "bottomPx": 1535,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "KP Quest",
+   "plane": "ring-KP-Quest",
+   "from": 3348,
+   "to": 3392,
+   "fill": 0.9,
+   "measuredFill": 0.8999,
+   "keystoneNDC": 0.00193,
+   "ndc": {
+    "x": [
+     -0.933,
+     0.867
+    ],
+    "y": [
+     -0.586,
+     -0.016
+    ]
+   },
+   "bottomPx": 1523,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "Villa Solara",
+   "plane": "cas-Villa-Solara-StayDirect",
+   "from": 3447,
+   "to": 3508,
+   "fill": 0.94,
+   "measuredFill": 0.94,
+   "keystoneNDC": 0,
+   "ndc": {
+    "x": [
+     -0.94,
+     0.94
+    ],
+    "y": [
+     -0.397,
+     0.198
+    ]
+   },
+   "bottomPx": 1341,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "Pulo Sereno",
+   "plane": "cas-Pulo-Sereno",
+   "from": 3536,
+   "to": 3586,
+   "fill": 0.94,
+   "measuredFill": 0.94,
+   "keystoneNDC": 0,
+   "ndc": {
+    "x": [
+     -0.94,
+     0.94
+    ],
+    "y": [
+     -0.397,
+     0.198
+    ]
+   },
+   "bottomPx": 1341,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "Pulo Sereno showcase",
+   "plane": "cas-pulo",
+   "from": 3611,
+   "to": 3668,
+   "fill": 1,
+   "measuredFill": 1,
+   "keystoneNDC": 0,
+   "ndc": {
+    "x": [
+     -1,
+     1
+    ],
+    "y": [
+     -0.316,
+     0.316
+    ]
+   },
+   "bottomPx": 1264,
+   "inside": true,
+   "pass": true
+  },
+  {
+   "name": "BuildQuote",
+   "plane": "bq-base",
+   "from": 3749,
+   "to": 3749,
+   "fill": 0.95,
+   "measuredFill": 0.95,
+   "keystoneNDC": 0,
+   "ndc": {
+    "x": [
+     -0.95,
+     0.95
+    ],
+    "y": [
+     -0.301,
+     0.301
+    ]
+   },
+   "bottomPx": 1249,
+   "inside": true,
+   "pass": true
+  }
+ ],
+ "boundaries": [
+  {
+   "frame": 3107,
+   "velocityJump": 0.0000238,
+   "angularJump": 0,
+   "speed": 0,
+   "pass": true
+  },
+  {
+   "frame": 3179,
+   "velocityJump": 0.0000296,
+   "angularJump": 0,
+   "speed": 0,
+   "pass": true
+  },
+  {
+   "frame": 3257,
+   "velocityJump": 0.0000304,
+   "angularJump": 0,
+   "speed": 0,
+   "pass": true
+  },
+  {
+   "frame": 3329,
+   "velocityJump": 0.0000368,
+   "angularJump": 0,
+   "speed": 0,
+   "pass": true
+  },
+  {
+   "frame": 3427,
+   "velocityJump": 0.0000132,
+   "angularJump": 0.00000181,
+   "speed": 0.1469,
+   "pass": true
+  },
+  {
+   "frame": 3528,
+   "velocityJump": 0.00000539,
+   "angularJump": 0,
+   "speed": 0.0847,
+   "pass": true
+  },
+  {
+   "frame": 3600,
+   "velocityJump": 0.00000282,
+   "angularJump": 0,
+   "speed": 0.1348,
+   "pass": true
+  },
+  {
+   "frame": 3684,
+   "velocityJump": 0.00000837,
+   "angularJump": 0.0000011,
+   "speed": 0.2253,
+   "pass": true
+  }
+ ]
+}

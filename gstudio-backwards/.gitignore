@@ -10,3 +10,4 @@ work/
 out/
 qc/**/*.jpg
 qc/**/*.png
+qc/stills-*/

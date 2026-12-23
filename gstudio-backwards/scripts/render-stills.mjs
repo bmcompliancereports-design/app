@@ -14,15 +14,17 @@ const masks = SHOTS.filter((s) => s.transitionFrames).flatMap((s) => [s.fromFram
 const picked = arg("frames=")?.split("=")[1].split(",").map(Number);
 const frames = [...new Set(picked ?? (arg("mid") ? mids : [...mids, ...PROTECTED, ...masks]))].sort((a, b) => a - b);
 
-const dir = "qc/stills";
+const comp = arg("comp=")?.split("=")[1] ?? M.id;
+const dir = comp === M.id ? "qc/stills" : `qc/stills-${comp.toLowerCase()}`;
 if (!picked) rmSync(dir, {recursive: true, force: true});
 mkdirSync(dir, {recursive: true});
 const exe = process.env.REMOTION_BROWSER ?? "/opt/pw-browsers/chromium_headless_shell";
 const browserExecutable = existsSync(exe) ? exe : null;
 const serveUrl = await bundle({entryPoint: "src/index.ts"});
 const inputProps = {draft};
-const composition = await selectComposition({serveUrl, id: M.id, inputProps, browserExecutable});
-const browser = await openBrowser("chrome", {browserExecutable});
+const composition = await selectComposition({serveUrl, id: comp, inputProps, browserExecutable});
+const chromiumOptions = {gl: "swangle"};
+const browser = await openBrowser("chrome", {browserExecutable, chromiumOptions});
 const still = (frame, output) => renderStill({serveUrl, composition, inputProps, frame, output, imageFormat: "png", puppeteerInstance: browser, browserExecutable});
 const pool = async (items, fn) => { const q = [...items]; await Promise.all([1, 2, 3, 4].map(async () => { while (q.length) await fn(q.shift()); })); };
 const path = (f) => `${dir}/f${String(f).padStart(4, "0")}.png`;
