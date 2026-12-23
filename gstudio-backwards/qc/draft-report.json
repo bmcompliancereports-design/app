@@ -1,0 +1,25 @@
+{
+ "file": "work/GSTUDIO_BACKWARDS_REVIEW_DRAFT.mp4",
+ "pass": true,
+ "checks": {
+  "size": true,
+  "constant60": true,
+  "frames4920": true,
+  "h264": true,
+  "yuv420p": true,
+  "bt709": true,
+  "aac48k": true,
+  "duration82": true,
+  "decodesCleanly": true,
+  "truePeak": true
+ },
+ "measured": {
+  "frames": 4920,
+  "videoSeconds": 82,
+  "containerSeconds": 82,
+  "bytes": 79264950,
+  "LUFS": -16.47,
+  "truePeak": -1.09
+ },
+ "decodeErrors": null
+}
