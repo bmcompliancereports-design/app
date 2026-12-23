@@ -57,7 +57,7 @@ const made = (f: number): Scene => {
 // ---------- a blank page, reduced to the one thing it has to do ----------
 const DOT = {x: -0.87, y: -0.95, d: 0.17}, AWAY = 2146;
 const start = (f: number): Scene => {
-  const s = CUTS.start, fall = out3((f - s) / 46), k = sm((f - AWAY) / 24), sway = (1 - fall) * 1.4 + 0.05, end = CUTS.escape;
+  const s = CUTS.start, fall = out3((f - s + 9) / 52), k = sm((f - AWAY) / 24), sway = (1 - fall) * 1.4 + 0.05, end = CUTS.escape;
   const sheet: Plane = {id: "sheet", tex: "", color: PAPER, flat: true, w: 1.72 * (1 - k) + 0.01, h: 2.3 * (1 - k) + 0.01, pos: v(mix(0.16, DOT.x, k), mix(mix(4.2, -0.72, fall), DOT.y, k), mix(-0.3, 0, k)), quat: eu(-0.25 * (1 - fall) - 0.12, Math.sin(f / 37) * 0.12 + sway * 0.5, 0.1 + sway * 0.4 + k * 2.2), bend: {curl: 0.34 + sway * 0.3, twist: 0.05, phase: f / 26}};
   return {bg: CREAM, cam: still(mix(1.0, 0.965, (f - s) / (end - s))), planes: [
     ...(k < 1 ? [sheet] : []),
@@ -127,14 +127,15 @@ export const CARDS = G.flatMap((r, j) => [...r].flatMap((c, i) => (c === "X" ? [
 const GDOT = {x: 0.91, y: GY - 5 * (GH + GAP) + 0.02, d: 0.23, s: 0.7};
 const away = (x: number, y: number, s: number) => v(x, y, 0).sub(EYE).multiplyScalar(s).add(EYE);
 export const oneCam = track([
-  {f: CUTS.experiences, ...lookPose(v(-2.5, -0.5, 1.7), v(0.7, 0.45, -1.9))}, {f: 3062, ...lookPose(v(-2.3, 0.0, 2.5), v(0.4, 0.4, -1.4))}, {f: 3104, ...lookPose(v(-1.7, 0.1, 3.9), v(0.1, 0.25, -0.8))}, {f: LAND, p: EYE.clone(), q: yaw(0)}, {f: CUTS.question, p: EYE.clone(), q: yaw(0)},
+  {f: CUTS.experiences, ...lookPose(v(-2.5, -0.9, 1.7), v(0.7, -0.75, -1.9))}, {f: 3062, ...lookPose(v(-2.3, -0.7, 2.5), v(0.4, -0.75, -1.4))}, {f: 3104, ...lookPose(v(-1.7, -0.5, 3.9), v(0.1, -0.5, -0.8))}, {f: LAND, p: EYE.clone(), q: yaw(0)}, {f: CUTS.question, p: EYE.clone(), q: yaw(0)},
 ]);
 export const onePlanes = (f: number): Plane[] => {
   const k = 1 - sm((f - 3100) / (LAND - 3100));
   return [...CARDS.map(({tex, s, x, y, n}) => ({id: `card-${n}`, tex, flat: true, w: GW * s, h: GH * s, pos: away(x, y, s), quat: eu(mix(-0.3, 0.3, rnd(n, 2)) * k, (mix(-0.5, 0.2, rnd(n, 3)) - 0.45) * k, mix(-0.16, 0.16, rnd(n, 4)) * k)})), {...disc("g-dot", GDOT.d * GDOT.s, 0, 0, 0, RED), pos: away(GDOT.x, GDOT.y, GDOT.s)}];
 };
 const one = (f: number): Scene => {
-  const cam = oneCam(f), end = CUTS.question;
+  const end = CUTS.question, cam = {...oneCam(f), fov: FOV - 1.6 * cl((f - LAND + 12) / (end - LAND + 12)) ** 1.5}; // a zoom, not a move: moving would break the alignment
+ 
   return {bg: CREAM, cam, planes: [...onePlanes(f), ...hud(cam, [
     line([S("Different", t(16.72))], 0.34, -0.93, -1.16, INK, {out: 3096, z: 3.6}), line([I("experiences.", t(17.02))], 0.62, -0.96, -1.62, INK, {out: 3096, z: 3.6}),
     line([S("One", t(18.12)), S("creative", t(18.54))], 0.34, -0.93, -1.16, INK, {z: 3.6}), line([I("perspective.", t(18.96))], 0.62, -0.96, -1.62, INK, {z: 3.6}),

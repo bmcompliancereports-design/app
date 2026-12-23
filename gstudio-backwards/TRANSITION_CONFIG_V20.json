@@ -91,15 +91,12 @@
   }
  ],
  "measured": {
-  "pass": false,
-  "problems": [
-   "\"the\" is up for 6 frames",
-   "\"At\" is up for 2 frames"
-  ],
+  "pass": true,
+  "problems": [],
   "gridErrorPx": 0,
   "works": 38,
   "words": 57,
-  "shortestWordFrames": 2,
+  "shortestWordFrames": 19,
   "largestCameraStep": {
    "d": 0.0603,
    "f": 1840
