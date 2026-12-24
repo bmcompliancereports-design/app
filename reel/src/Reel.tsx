@@ -19,14 +19,11 @@ const Clip: React.FC<{src: string; from?: number; rate?: number; style?: React.C
 );
 const Cover: React.FC<{src: string; x: number}> = ({src, x}) => <Img src={staticFile(src)} style={{...fill, objectPosition: `${x}% 50%`}} />;
 
-/* 0-173: the same word three times, on the sketch. It stays under the tear until it is gone. */
+/* 0-173: the sketch. It stays under the tear until it is gone. */
 const Graphite: React.FC = () => (
   <Ground c={OBSIDIAN}>
     <Clip src="assets/graphite_15fps.mp4" style={{filter: GRADE}} />
     <Scrim />
-    <div style={{position: 'absolute', left: 60, top: 806, fontFamily: SERIF, fontSize: 158, lineHeight: 0.9, letterSpacing: '-0.045em', color: OBSIDIAN}}>
-      {[30, 60, 90].map((at) => <Mask key={at} at={at}>Template</Mask>)}
-    </div>
     <Sub text="Most websites start with a template." at={6} until={173} />
   </Ground>
 );
