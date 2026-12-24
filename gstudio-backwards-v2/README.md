@@ -56,3 +56,7 @@ Source assets (by name): Graphite-Study, laptop_red, laptop_vision, written_word
 - Render: `tools/render.sh CUT png Cut 2076`, `tools/render.sh SUB jpeg Sub 3008` (both with `CRF=8`), then `tools/blur.py CUT SUB OUT`
 - Compositions of earlier versions are in the git history
 - Results: `GSTUDIO_BACKWARDS_V27_QA.md`
+
+## V2.8
+- V2.7 picture; voice after one ElevenLabs Voice Isolator pass, then `tools/music.py`
+- Results: `GSTUDIO_BACKWARDS_V28_QA.md`
