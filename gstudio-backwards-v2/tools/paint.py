@@ -20,7 +20,7 @@ STROKES = [(10, 22, .80, (.30, .85, .60), (4, 20), (4, 0)),      # drags left al
            (22, 26, 1.00, (.75, 1.0, .10), (19, 5), (10, 1)),    # first pull down
            (28, 32, .78, (.55, .95, .12), (18, 5), (10, 1)),     # second, drier
            (34, 36, .50, (.40, .70, .20), (17, 5), (10, 1))]     # third, almost empty
-PIGMENT = np.array([[138, 148, 149], [116, 127, 129], [164, 169, 165], [96, 107, 112]], float)   # BGR: greys mixed on his palette, cool to warm
+PIGMENT = np.array([[158, 159, 154], [134, 136, 133], [186, 184, 175], [112, 116, 115]], float)   # BGR: greys mixed on his palette, cool to warm
 CANVAS = np.array([[182, 250], [686, 318], [700, 1000], [560, 1010], [236, 1010]], np.int32)       # visible canvas above the palette
 
 def noise(rng, h, w, s):
