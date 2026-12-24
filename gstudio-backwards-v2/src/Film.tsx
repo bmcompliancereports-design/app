@@ -35,7 +35,7 @@ const Laptop = () => { const f = useCurrentFrame(), n = WORDS.filter(s => s[1] <
   </div></Win></Page>; };
 
 /** One camera path for the painting: from the laptop's glass, to the full page, to the newspaper's photograph */
-const TIP = {x: 432, y: 849};      // last tracked brush tip, in painting pixels
+const TIP = {x: 440, y: 800};      // brush tip in the last picture, in painting pixels
 const Painting = () => { const f = useCurrentFrame(), rise = prog(f, 235, 11), p = prog(f, 240, 20, GEO), q = prog(f, 486, 17, GEO), open: Rect = [0, Y0, 1080, H], photo: Rect = [PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h];
   const win = q > 0 ? mixRect(open, photo, q) : mixRect(GLASS, open, p), page = mixRect(GLASS, FRAME, p);
   const k0 = GLASS[2] / 1080, k = k0 * Math.pow(1 / k0, p), x = mix(GLASS[0], 0, p) + mix(0, NEWS_X + HUB.x * NEWS_K - TIP.x, q), y = mix(GLASS[1] + GLASS[3] / 2 - 640 * k0, Y0 - 83, p) + mix(0, NEWS_Y + HUB.y * NEWS_K - TIP.y - (Y0 - 83), q);

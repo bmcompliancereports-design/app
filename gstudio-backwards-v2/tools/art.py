@@ -3,7 +3,7 @@ Every letter and photograph comes from the two supplied images. Only blank paper
 import sys, os, json, cv2, numpy as np
 S = sys.argv[1]; OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'art'); os.makedirs(OUT, exist_ok=True)
 N = cv2.imread(f'{S}/assets/newspaper.png').astype(np.float32); A = cv2.imread(f'{S}/assets/upc.png')
-IVORY = np.array([229, 237, 241], np.float32); K = .875                       # page is shown at 0.875, so the bitmap keeps the asset's native pixels
+IVORY = np.array([242, 244, 244], np.float32); K = .875                       # page is shown at 0.875, so the bitmap keeps the asset's native pixels
 paper = np.median(N[8:58, 560:1090].reshape(-1, 3), 0); G = np.ones_like(N) * IVORY / paper; G[385:926, 27:1097] = (IVORY / paper).mean()
 N = np.clip(N * G, 0, 255)                                                    # sheet tone → film ivory, texture kept; the photograph gets a neutral gain, so its greys stay grey
 W, H = round(1080 / K), round(2300 / K); ox = 72 / K - 27

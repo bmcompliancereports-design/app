@@ -8,6 +8,6 @@ export const PaperEdgeReveal: React.FC<{at: number; dur?: number; children: Reac
   const p = prog(useCurrentFrame(), at - 1, dur), y = -10 + 1940 * p;
   if (p >= 1) return <>{children}</>;
   return <>
-    <div style={{position: 'absolute', inset: 0, background: '#C9C2B6', clipPath: `polygon(0 0, 1080px 0, ${edge(y).reverse().join(', ')})`}} />
+    <div style={{position: 'absolute', inset: 0, background: '#C6C6C4', clipPath: `polygon(0 0, 1080px 0, ${edge(y).reverse().join(', ')})`}} />
     <div style={{position: 'absolute', inset: 0, clipPath: `polygon(0 0, 1080px 0, ${edge(y, 2).reverse().join(', ')})`}}>{children}</div></>;
 };

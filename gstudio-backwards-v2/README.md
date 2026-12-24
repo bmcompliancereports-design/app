@@ -37,3 +37,7 @@ Source assets (by name): Graphite-Study, laptop_red, laptop_vision, written_word
 ## V2.3
 - 36 s, 2160 frames: voice and scenes at natural speed
 - Results: `GSTUDIO_BACKWARDS_V23_QA.md`
+
+## V2.4
+- New painting clip, off-white surfaces: `tools/grade.py UNGRADED_DIR` (always from the ungraded files)
+- Results: `GSTUDIO_BACKWARDS_V24_QA.md`

@@ -3,7 +3,7 @@ import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Easing, Img, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 
 export const U = 28;                          // baseline unit
-export const CARBON = '#050505', IVORY = '#F1EDE5', VERMILION = '#E03A1E', VERMILION_DEEP = '#B02A12';   // deep: same hue, for the photographed sketchbook only
+export const CARBON = '#050505', IVORY = '#F4F4F2', VERMILION = '#E03A1E', VERMILION_DEEP = '#B02A12';   // deep: same hue, for the photographed sketchbook only
 export const X0 = 64, X1 = 1016;              // text block: 34 units, centred by the 8 px register offset
 export const DROP = 4;                        // whole layout sits 4 units (112 px) lower: 280 px above, about 340 px below
 export const Y0 = (6 + DROP) * U, Y1 = (50 + DROP) * U;   // plate: 280 → 1512 (44 units)

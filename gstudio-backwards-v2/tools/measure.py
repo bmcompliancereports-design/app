@@ -3,7 +3,7 @@
 occupancy = % of pixels >28 from the median of the 8 px border."""
 import sys, json, subprocess, numpy as np, cv2
 from multiprocessing import Pool
-V, OUT = sys.argv[1:3]; N = 1920; W, H = 540, 960; NW = int(sys.argv[3]) if len(sys.argv) > 3 else 4
+V, OUT = sys.argv[1:3]; N = 2160; W, H = 540, 960; NW = int(sys.argv[3]) if len(sys.argv) > 3 else 4
 SEG = [(0,112,'eye drawing'),(130,226,'laptop'),(251,405,'painting'),(431,516,'headline hold'),(550,613,'recognition hold'),(642,757,'Pulo Sereno'),(783,893,'BatchCraft'),(912,945,'Saligan'),(964,982,'Charter'),(999,1099,'barangay'),(1118,1214,'covers'),(1241,1520,'kinetic type'),(1541,1583,'ganache'),(1655,1756,'Mer-Nel\'s hold'),(1826,1920,'end card hold')]
 def work(r):
     a, b = r; cv2.setNumThreads(1)
