@@ -10,18 +10,21 @@ bristles really are, on the canvas only. Hands, brush, palette and body are matt
 import cv2, numpy as np
 SEED = 1947
 SS = 3                                           # paint is simulated at 3x, then area-averaged
-BOX = (380, 700, 540, 800)                       # x0,y0,x1,y1 in the 1080 px plate: every place the bristles touch
+BOX = (380, 700, 540, 880)                       # x0,y0,x1,y1 in the 1080 px plate: every place the bristles touch
 # bristle tip (x, y) per 15 fps step, read off the stabilised footage; the paint follows this, nothing else moves
 _T = {10:(168,133),11:(145,118),12:(135,116),13:(120,113),14:(114,110),15:(107,105),16:(103,103),17:(102,100),18:(99,98),19:(97,97),20:(92,95),21:(88,93),22:(86,97),23:(85,112),
       24:(83,130),25:(93,173),26:(116,182),27:(120,145),28:(109,104),29:(103,105),30:(94,123),31:(105,172),32:(111,187),33:(126,138),34:(123,124),35:(104,134),36:(111,171),37:(118,160),
-      38:(122,112),39:(113,118),40:(104,155),41:(126,180),42:(128,162),43:(117,128),44:(106,128)}
+      38:(122,112),39:(113,118),40:(104,155),41:(126,180),42:(128,162),43:(117,128),44:(106,128),
+      45:(93,154),46:(110,203),47:(119,189),48:(121,151),49:(103,154),50:(96,210),51:(119,189),52:(119,159),53:(98,196),54:(103,240),73:(119,324),74:(96,314),75:(79,305),76:(65,305),77:(61,314),78:(114,370)}
 TIP = {k: (380 + x / 2.1875, 680 + y / 2.1875) for k, (x, y) in _T.items()}
 # the gestures he actually makes: (first step, last step, paint on the brush, pressure in / middle / out, bristle spread, offset from tip)
 STROKES = [(10, 22, .80, (.30, .85, .60), (4, 20), (4, 0)),      # drags left along the coat
            (22, 26, 1.00, (.75, 1.0, .10), (19, 5), (10, 1)),    # first pull down
            (28, 32, .78, (.55, .95, .12), (18, 5), (10, 1)),     # second, drier
            (34, 36, .50, (.40, .70, .20), (17, 5), (10, 1)),     # third, almost empty
-           (39, 41, .30, (.30, .55, .15), (16, 5), (10, 1))]     # last pull, only what is left in the bristles
+           (39, 41, .30, (.30, .55, .15), (16, 5), (10, 1)),     # last pull, only what is left in the bristles
+           (52, 54, .22, (.25, .45, .10), (15, 5), (10, 1)),
+           (73, 77, .80, (.35, .85, .45), (5, 18), (5, 0))]      # back from the palette with a loaded brush, dragged left lower on the coat
 PIGMENT = np.array([[158, 159, 154], [134, 136, 133], [186, 184, 175], [112, 116, 115]], float)   # BGR: greys mixed on his palette, cool to warm
 CANVAS = np.array([[182, 250], [686, 318], [700, 1000], [560, 1010], [236, 1010]], np.int32)       # visible canvas above the palette
 
@@ -114,6 +117,6 @@ def render(F, plate):
         g = f.astype(np.float32); lum = g.mean(2, keepdims=True) / 255
         g = g * (1 + linen[..., None] * (.008 + .030 * (1 - lum))) + linen[..., None] * .25      # threads show more through thin dark paint
         g = g * (1 + mott[..., None] * np.array([.006, .002, -.005], np.float32) * (1.8 - lum))    # slow warm / cool drift in the ground
-        g[y0:y1, x0:x1] = P.over(g[y0:y1, x0:x1], SH[k][y0:y1, x0:x1]); m = M[k][..., None]
+        b = g[y0:y1, x0:x1].copy(); g[y0:y1, x0:x1] = b + (P.over(b, SH[k][y0:y1, x0:x1]) - b) * .38; m = M[k][..., None]
         out.append(np.where(m > 0, np.clip(g, 0, 255) * m + f * (1 - m), f).round().astype(np.uint8))
     return out, M

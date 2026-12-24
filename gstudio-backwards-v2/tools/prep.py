@@ -47,7 +47,7 @@ elif scene=='laptop':
     for k in range(30): wr(f'ww/{k:03d}.jpg',up(rd(f'w/written_word_laptop/{600+k:04d}.jpg'),1080))
 elif scene=='painting':
     import paint
-    P0=int(os.environ.get("P0","15")); idx=[round(P0+k*24/15) for k in range(45)]                       # 15 fps, real time: palette → canvas → stroke
+    P0=int(os.environ.get("P0","15")); idx=[round(P0+k*24/15) for k in range(79)]                       # 15 fps, real time: palette → canvas → stroke
     F=[rd(f'w/bons_painting/{n:04d}.jpg') for n in idx]
     E=[rd(f'w/bons_painting/{n:04d}.jpg') for n in range(1,17,2)]      # before the brush arrives: gives a clean plate of the coat
     G=lock(E+F,(140,300,440,870),len(E)+10)                                    # the canvas is the fixed point
@@ -60,7 +60,7 @@ elif scene=='painting':
     lock1=lambda a:(lambda m:(med*(1-m)+a*m).astype(np.uint8))(np.clip((cv2.GaussianBlur(np.abs(a-med).max(2),(0,0),3)-7)/9,0,1)[...,None])   # temporal lock: only what truly moves is updated
     U=[up(lock1(a)[PY0:PY0+round(PW*1232/952),PX0:PX0+PW],1080) for a in G]
     if os.environ.get('CACHE'): np.savez(os.environ['CACHE'],U=np.stack(U),plate=up(med.astype(np.uint8)[PY0:PY0+round(PW*1232/952),PX0:PX0+PW],1080))
-    U2,M=(U,[np.ones(U[0].shape[:2],np.float32)]*45) if os.environ.get("RAW") else paint.render(U,up(med.astype(np.uint8)[PY0:PY0+round(PW*1232/952),PX0:PX0+PW],1080))                              # canvas texture and wet paint, behind the hand and brush
+    U2,M=(U,[np.ones(U[0].shape[:2],np.float32)]*len(U)) if os.environ.get("RAW") else paint.render(U,up(med.astype(np.uint8)[PY0:PY0+round(PW*1232/952),PX0:PX0+PW],1080))                              # canvas texture and wet paint, behind the hand and brush
     for k,a in enumerate(U2):
         off=M[k]==0; assert (a[off]==U[k][off]).all()                # painter, brush, palette: bit-identical to the footage
         cv2.imwrite(f'{OUT}/painting/{k:03d}.jpg',a,[cv2.IMWRITE_JPEG_QUALITY,97,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])

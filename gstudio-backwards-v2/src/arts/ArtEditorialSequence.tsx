@@ -5,9 +5,9 @@ import {ArtworkMatchCut} from './ArtworkMatchCut';
 import {AwardRecognition} from './AwardRecognition';
 import {NewspaperHeadline} from './NewspaperHeadline';
 import {PaperEdgeReveal} from './PaperEdgeReveal';
-export const PAPER = 418;                               // first frame of the paper edge
+export const PAPER = 499;                               // first frame of the paper edge
 export const ArtEditorialSequence: React.FC<{under?: React.ReactNode}> = ({under}) => {
   const f = useCurrentFrame();
-  if (f < 498) return <>{f < PAPER + 12 && under}<PaperEdgeReveal at={PAPER}><NewspaperHeadline /></PaperEdgeReveal></>;
-  return <ArtworkMatchCut cut={510}><AwardRecognition at={515} out={581} /></ArtworkMatchCut>;
+  if (f < 618) return <>{f < PAPER + 12 && under}<PaperEdgeReveal at={PAPER}><NewspaperHeadline /></PaperEdgeReveal></>;
+  return <ArtworkMatchCut cut={630}><AwardRecognition at={635} out={724} /></ArtworkMatchCut>;
 };

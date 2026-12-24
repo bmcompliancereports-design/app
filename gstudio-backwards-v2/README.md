@@ -31,5 +31,9 @@ Source assets (by name): Graphite-Study, laptop_red, laptop_vision, written_word
 ## V2.2
 - One continuous movement: every transition takes over an edge, rectangle or line from the scene before it
 - `tools/transitions.py MASTER SHEET.jpg PREVIEW.mp4`: five frames around each boundary, a transitions-only preview, and a stall check
-- `tools/audio.py VOICE.wav ORIGINAL_MIX.wav OUT.wav`: lays the voice on the picture and keeps the original music (needs soundfile, scipy, ffmpeg with rubberband)
+- `tools/audio.py VOICE.mp3 ORIGINAL_MIX.wav OUT.wav`: places the untouched voice and the original music (needs soundfile, scipy, ffmpeg)
 - Results: `GSTUDIO_BACKWARDS_V22_QA.md`
+
+## V2.3
+- 36 s, 2160 frames: voice and scenes at natural speed
+- Results: `GSTUDIO_BACKWARDS_V23_QA.md`

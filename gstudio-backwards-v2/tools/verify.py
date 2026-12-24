@@ -2,11 +2,11 @@
 import sys, os, json, subprocess, numpy as np, cv2
 from concurrent.futures import ThreadPoolExecutor
 V, MJ, WD = sys.argv[1:4]; os.makedirs(WD, exist_ok=True)
-CUES = [(9,114),(140,210),(242,298),(306,397),(590,661),(669,738),(768,838),(846,894),(925,1000),(1035,1097),(1127,1236),(1544,1627),(1636,1748)]
-KIN = [(1316,1036,'One creative'),(1360,1036,'perspective.'),(1360,924,'One creative (fed)'),(1408,1036,'What should'),(1455,1036,'your next project'),(1500,1036,'make possible?'),(1500,924,'your next project (fed)'),(1500,812,'What should (fed)')]
-ART = [(560,1344,84,'FIRST PLACE'),(560,1400,32,'UP Painters’ Club'),(560,1484,44,'‘No Matter What I Wear’')]
-END = [(1870,812,'G. STUDIO'),(1870,952,'COMMENT PREVIEW'),(1870,1008,'for a free…'),(1870,1092,'OR TAP THE LINK')]
-need = sorted({(a+b)//2 for a,b in CUES} | {k[0] for k in KIN+END+ART} | set(range(944,952)) | {140,180,222} | set(range(270,397,4)) | {1015,1095,1660,1745} )
+CUES = [(9,138),(163,226),(261,361),(369,478),(736,820),(829,899),(929,1012),(1021,1085),(1118,1222),(1254,1332),(1362,1476),(1784,1867),(1876,1988)]
+KIN = [(1556,1036,'One creative'),(1600,1036,'perspective.'),(1600,924,'One creative (fed)'),(1655,1036,'What should'),(1695,1036,'your next project'),(1740,1036,'make possible?'),(1740,924,'your next project (fed)'),(1740,812,'What should (fed)')]
+ART = [(690,1344,84,'FIRST PLACE'),(690,1400,32,'UP Painters’ Club'),(690,1484,44,'‘No Matter What I Wear’')]
+END = [(2110,812,'G. STUDIO'),(2110,952,'COMMENT PREVIEW'),(2110,1008,'for a free…'),(2110,1092,'OR TAP THE LINK')]
+need = sorted({(a+b)//2 for a,b in CUES} | {k[0] for k in KIN+END+ART} | set(range(1174,1182)) | {168,202,230} | set(range(290,478,4)) | {1250,1335,1900,1985} )
 def get(ch): subprocess.run(['ffmpeg','-v','error','-y','-threads','1','-i',V,'-vf',"select='"+'+'.join(f'eq(n,{n})' for n in ch)+"'",'-fps_mode','passthrough',f'{WD}/{ch[0]:04d}_%03d.png'],check=True); return [(n,f'{WD}/{ch[0]:04d}_{i+1:03d}.png') for i,n in enumerate(ch)]
 chunks = [need[i::4] for i in range(4)]
 F = {n:p for r in ThreadPoolExecutor(4).map(get, [sorted(c) for c in chunks]) for n,p in r}
@@ -25,8 +25,8 @@ T=[]
 for (n,b,s,t) in [((a+c)//2,1568,44,f'caption {a}-{c}') for a,c in CUES]+[(n,b,96,t) for n,b,t in KIN]+ART+[(n,b,s,t) for (n,b,t),s in zip(END,(96,60,44,30))]:
     y,c,v,mid = line(n,b,s); T.append(dict(f=n,id=t,exp=b,got=y,cr=c,stress=v,mid=mid)); print(f'{t:28} f{n:<5} {b:5} {y:5} {y%28:3}  ink {c or 0:5.2f}  vermilion {v or 0:5.2f}  centre x {mid:.1f}')
 out['type']=T
-print('WIPE 2 edge x (columns that differ from the outgoing page)'); W=[]; a=rd(944).astype(float)
-for n in range(945,951):
+print('WIPE 2 edge x (columns that differ from the outgoing page)'); W=[]; a=rd(1174).astype(float)
+for n in range(1175,1181):
     d=np.abs(rd(n).astype(float)-a).mean(2); e=[]
     for y0,y1 in ((312,612),(1112,1502)):
         c=np.where((d[y0:y1,70:1010]>25).mean(0)>.3)[0]; e.append(int(c.min())+70 if len(c) else 1016)
@@ -36,14 +36,14 @@ sob=lambda g: cv2.magnitude(cv2.Sobel(g,cv2.CV_64F,1,0),cv2.Sobel(g,cv2.CV_64F,0
 def shift(a,b,r,edge=True):
     x0,y0,x1,y1=r; p,q=G(a)[y0:y1,x0:x1],G(b)[y0:y1,x0:x1]; f=(lambda z:sob(z)/(sob(z).std()+1e-6)) if edge else (lambda z:z)
     p,q=f(p),f(q); (dx,dy),resp=cv2.phaseCorrelate(p,q,cv2.createHanningWindow(p.shape[::-1],cv2.CV_64F)); return round(dx,3),round(dy,3),round(resp,3)
-out['bezel']=[shift(140,n,(80,1162,1000,1402)) for n in (180,222)]; print('BEZEL LOCK F140→F180, F140→F222 keyboard/deck dx,dy,resp',out['bezel'])
+out['bezel']=[shift(168,n,(80,1162,1000,1402)) for n in (202,230)]; print('BEZEL LOCK F168→F202, F168→F230 keyboard/deck dx,dy,resp',out['bezel'])
 def track(a,b,r):
     A,B=[np.clip(G(n),0,255).astype(np.uint8) for n in (a,b)]; x0,y0,x1,y1=r; m=np.zeros(A.shape,np.uint8); m[y0:y1,x0:x1]=255; k=dict(winSize=(31,31),maxLevel=4)
     p=cv2.goodFeaturesToTrack(A,300,.01,8,mask=m); q,s,_=cv2.calcOpticalFlowPyrLK(A,B,p,None,**k); c,t,_=cv2.calcOpticalFlowPyrLK(B,A,q,None,**k)
     ok=(s.ravel()==1)&(t.ravel()==1)&(np.linalg.norm((c-p).reshape(-1,2),axis=1)<1); d=np.median((q-p).reshape(-1,2)[ok],0); return round(float(d[0]),2),round(float(d[1]),2),int(ok.sum())
-out['kp']=track(1015,1095,(80,302,700,452)); print('KP wall drift 1015→1095 (dx,dy,points)',out['kp'])
-out['store']=track(1660,1745,(80,372,1000,542)); out['store_window']=track(1660,1745,(110,752,640,1112)); print('STORE sign / window drift 1660→1745',out['store'],out['store_window'])
-P=list(range(270,397,4)); cv=[G(n)[483:732,245:324] for n in P]; hl=[int((c>235).sum()) for c in cv]; lum=[c.mean() for c in cv]
+out['kp']=track(1250,1335,(80,302,700,452)); print('KP wall drift 1250→1335 (dx,dy,points)',out['kp'])
+out['store']=track(1900,1985,(80,372,1000,542)); out['store_window']=track(1900,1985,(110,752,640,1112)); print('STORE sign / window drift 1900→1985',out['store'],out['store_window'])
+P=list(range(290,478,4)); cv=[G(n)[483:732,245:324] for n in P]; hl=[int((c>235).sum()) for c in cv]; lum=[c.mean() for c in cv]
 out['paint']=dict(lum_slope=float(np.polyfit(P,lum,1)[0]),lum=[float(lum[0]),float(lum[-1])],hl=[min(hl),max(hl)]); print('PAINTING canvas luminance slope/frame',out['paint'])
 sh=[track(P[0],n,(222,324,540,732)) for n in P[1:]]; out['paint']['edge_max']=[max(abs(s[i]) for s in sh) for i in (0,1)]; print('  canvas displacement max |dx|,|dy|',out['paint']['edge_max'],'min points',min(s[2] for s in sh))
 br=[]
