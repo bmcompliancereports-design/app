@@ -5,6 +5,7 @@ Remotion composition, 1080×1920, 60 fps, 1920 frames, silent. The film is a bou
 - `src/system.tsx`: grid, type, paper, movement primitives
 - `src/Film.tsx`: the timeline and every scene
 - `tools/prep.py WORK_DIR SCENE`: cuts, stabilises and upscales the original assets into `public/`
+- `tools/paint.py`: canvas grain and wet paint for the painting shot (called by `prep.py`)
 - `tools/fonts.py`: freezes the fonts into `public/fonts/`
 - `tools/grain.py`: makes the grain tiles in `public/`
 - `tools/render.sh`: renders the master (four ranges in parallel, joined losslessly)

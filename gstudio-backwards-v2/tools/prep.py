@@ -46,15 +46,25 @@ elif scene=='laptop':
     wr('perspective.jpg',rd('w/laptop_red/0180.jpg')); wr('vision.jpg',rd('w/laptop_vision/0020.jpg')); wr('reflection.jpg',rd('w/laptop_vision/0145.jpg'))
     for k in range(30): wr(f'ww/{k:03d}.jpg',up(rd(f'w/written_word_laptop/{600+k:04d}.jpg'),1080))
 elif scene=='painting':
-    idx=[round(1+k*24/15) for k in range(38)]                       # 15 fps, real time: palette → canvas → stroke
+    import paint
+    P0=int(os.environ.get("P0","15")); idx=[round(P0+k*24/15) for k in range(38)]                       # 15 fps, real time: palette → canvas → stroke
     F=[rd(f'w/bons_painting/{n:04d}.jpg') for n in idx]
-    G=lock(F,(140,300,440,870),18)                                    # the canvas is the fixed point
+    E=[rd(f'w/bons_painting/{n:04d}.jpg') for n in range(1,17,2)]      # before the brush arrives: gives a clean plate of the coat
+    G=lock(E+F,(140,300,440,870),len(E)+10)                                    # the canvas is the fixed point
     cv=lambda a:float(np.median(a[400:640,165:215]))                  # blank canvas patch
     base=np.median([cv(a) for a in G]); G=[np.clip(a*(base/cv(a)),0,255).astype(np.float32) for a in G]
-    med=np.median(np.stack(G),0).astype(np.float32)
-    for k,a in enumerate(G):                                        # temporal lock: only what truly moves is updated
-        d=cv2.GaussianBlur(np.abs(a-med).max(2),(0,0),3); m=np.clip((d-7)/9,0,1)[...,None]
-        a=(med*(1-m)+a*m).astype(np.uint8); wr(f'painting/{k:03d}.jpg',up(a[PY0:PY0+round(PW*1232/952),PX0:PX0+PW],1080))
+    E,G=G[:8],G[8:]; med=np.median(np.stack(G),0).astype(np.float32); early=np.median(np.stack(E),0).astype(np.float32)
+    warm=lambda p:cv2.GaussianBlur(p[...,2]-p[...,0],(0,0),2); q=np.zeros(med.shape[:2],np.uint8); cv2.fillPoly(q,[(np.int32(paint.CANVAS)*PW/1080+[PX0,PY0]).astype(np.int32)],1)
+    use=(q>0)&(warm(early)+4<warm(med)); x0,y0,x1,y1=[int(v*PW/1080+o) for v,o in zip(paint.BOX,(PX0,PY0)*2)]; use[y0:y1,x0:x1]=True
+    use=cv2.GaussianBlur(use.astype(np.float32),(0,0),2)[...,None]; med=med*(1-use)+early*use
+    lock1=lambda a:(lambda m:(med*(1-m)+a*m).astype(np.uint8))(np.clip((cv2.GaussianBlur(np.abs(a-med).max(2),(0,0),3)-7)/9,0,1)[...,None])   # temporal lock: only what truly moves is updated
+    U=[up(lock1(a)[PY0:PY0+round(PW*1232/952),PX0:PX0+PW],1080) for a in G]
+    if os.environ.get('CACHE'): np.savez(os.environ['CACHE'],U=np.stack(U),plate=up(med.astype(np.uint8)[PY0:PY0+round(PW*1232/952),PX0:PX0+PW],1080))
+    U2,M=(U,[np.ones(U[0].shape[:2],np.float32)]*38) if os.environ.get("RAW") else paint.render(U,up(med.astype(np.uint8)[PY0:PY0+round(PW*1232/952),PX0:PX0+PW],1080))                              # canvas texture and wet paint, behind the hand and brush
+    for k,a in enumerate(U2):
+        off=M[k]==0; assert (a[off]==U[k][off]).all()                # painter, brush, palette: bit-identical to the footage
+        cv2.imwrite(f'{OUT}/painting/{k:03d}.jpg',a,[cv2.IMWRITE_JPEG_QUALITY,97,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
+        if os.environ.get('MATTE'): cv2.imwrite(f"{os.environ['MATTE']}/{k:03d}.png",(M[k]*255).astype(np.uint8))
 elif scene=='store':
     F=stab([rd(f'w/mernels_store/{n:04d}.jpg') for n in range(1,47)],(170,50,420,230),20)
     for k,a in enumerate(F): wr(f'store/{k:03d}.jpg',up(a[2:446,177:520],1100))

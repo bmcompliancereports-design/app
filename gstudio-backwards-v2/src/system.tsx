@@ -3,10 +3,12 @@ import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Easing, Img, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 
 export const U = 28;                          // baseline unit
-export const CARBON = '#050505', IVORY = '#F1EDE5', RED = '#C8202F';
+export const CARBON = '#050505', IVORY = '#F1EDE5', VERMILION = '#E03A1E', VERMILION_DEEP = '#B02A12';   // deep: same hue, for the photographed sketchbook only
 export const X0 = 64, X1 = 1016;              // text block: 34 units, centred by the 8 px register offset
-export const Y0 = 6 * U, Y1 = 50 * U;         // plate: 168 → 1400 (44 units)
-export const CAP = 52 * U;                    // caption baseline 1456
+export const DROP = 4;                        // whole layout sits 4 units (112 px) lower: 280 px above, about 340 px below
+export const Y0 = (6 + DROP) * U, Y1 = (50 + DROP) * U;   // plate: 280 → 1512 (44 units)
+export const CAP = (52 + DROP) * U;           // caption baseline 1568
+export const MID = (X0 + X1) / 2;             // everything in the script is centred here
 
 export const PAGE = Easing.bezier(0.85, 0, 0.15, 1), RAZOR = Easing.bezier(0.7, 0, 0.3, 1);
 /** progress 0→1 completing on frame start+dur (local frame `start` is the last frame at 0) */
@@ -16,7 +18,7 @@ export const fours = (f: number) => Math.floor(f / 4);       // captured movemen
 export const register = (f: number) => { const c = Math.floor(f / 24), p = PAGE((f % 24) / 24); return c % 2 ? 8 - 4 * p : 4 + 4 * p; };
 
 /* ---------- type ---------- */
-const FACES: [string, string][] = [['SerifDisplay', 'SerifDisplay'], ['SerifText', 'SerifText'], ['SerifTextItalic', 'SerifTextItalic'], ['ArchivoText', 'ArchivoText']];
+const FACES: [string, string][] = ['ScriptDisplay', 'ScriptDisplayStress', 'ScriptText', 'ScriptTextStress', 'ArchivoText'].map(n => [n, n]);
 let loaded = false;
 export const Fonts: React.FC<{children: React.ReactNode}> = ({children}) => {
   const [ok, set] = useState(loaded); const [h] = useState(() => delayRender('fonts'));
@@ -28,32 +30,39 @@ let ctx: CanvasRenderingContext2D | null = null;
 export const measure = (t: string, font: string, size: number, em = 0) => {
   ctx = ctx ?? document.createElement('canvas').getContext('2d')!; ctx.font = `${size}px ${font}`; return ctx.measureText(t).width + em * size * t.length;
 };
-export type Run = {t: string; font?: string; color?: string};
-/** One masked run of type on an exact baseline. Opacity is always 1; it rises 115%→0 behind its own baseline mask. */
-export const Line: React.FC<{runs: Run[]; x: number; base: number; size: number; in_?: number; out?: number; dur?: number; track?: boolean; em?: number; breathe?: number; color: string; font?: string}> =
-({runs, x, base, size, in_ = -99, out = 1e6, dur = 11, track, em = 0, breathe, color, font = 'SerifDisplay'}) => {
+/** `stress`: a word that carries weight. Bold italic, vermilion. */
+export type Run = {t: string; stress?: boolean};
+type Face = 'ScriptText' | 'ScriptDisplay' | 'ArchivoText';
+const face = (r: Run, f: Face) => (r.stress ? `${f}Stress` : f);
+export const runWidth = (runs: Run[], font: Face, size: number, em = 0) => runs.reduce((w, r) => w + measure(r.t, face(r, font), size, em), 0) - em * size;
+/** One masked run of type on an exact baseline. Opacity is always 1; it rises 115%→0 behind its own baseline mask. Centred unless `x` is given. */
+export const Line: React.FC<{runs: Run[]; x?: number; base: number; size: number; in_?: number; out?: number; dur?: number; track?: boolean; em?: number; breathe?: number; color: string; stress?: string; font?: Face}> =
+({runs, x, base, size, in_ = -99, out = 1e6, dur = 11, track, em = 0, breathe, color, stress = VERMILION, font = 'ScriptDisplay'}) => {
   const f = useCurrentFrame(); if (f < in_ || f >= out + 7) return null;
   const p = prog(f, in_, dur), q = prog(f, out, 7);
-  const asc = Math.round(size * 0.98), h = Math.round(size * 1.3);
+  const asc = Math.round(size * 0.98), h = Math.round(size * 1.3), left = x ?? MID - runWidth(runs, font, size, em) / 2;
   const b = breathe !== undefined && f > breathe && f < breathe + 16 ? Math.sin(Math.PI * (f - breathe) / 16) * 0.02 * size * 1.1 : 0;
   const ls = track ? 0.8 + (0.02 - 0.8) * p : em;
   let dx = 0;
-  return <div style={{position: 'absolute', left: x - 12, top: base - asc, width: 1200, height: h, overflow: 'hidden'}}>
+  return <div style={{position: 'absolute', left: left - 12, top: base - asc, width: 1200, height: h, overflow: 'hidden'}}>
     <svg width={1200} height={h} style={{position: 'absolute', transform: `translateY(${(1 - p) * 115 - q * 115}%)`, overflow: 'visible'}}>
-      {runs.map((r, i) => { const ff = r.font ?? font, at = dx; dx += measure(r.t, ff, size, ls);
-        return <text key={i} x={12 + at} y={asc + b} fontFamily={ff} fontSize={size} letterSpacing={ls * size} fill={r.color ?? color} style={{whiteSpace: 'pre'}}>{r.t}</text>; })}
+      {runs.map((r, i) => { const ff = face(r, font), at = dx; dx += measure(r.t, ff, size, ls);
+        return <text key={i} x={12 + at} y={asc + b} fontFamily={ff} fontSize={size} letterSpacing={ls * size} fill={r.stress ? stress : color} style={{whiteSpace: 'pre'}}>{r.t}</text>; })}
     </svg></div>;
 };
-/** Words arriving one by one on a shared baseline, each with tracking 0.8em → 0.02em */
-export const Words: React.FC<{words: [string, number][]; base: number; size?: number; color: string; out?: number; breathe?: number; x?: number}> = ({words, base, size = 96, color, out, breathe, x = X0}) => {
-  let at = x; return <>{words.map(([w, s], i) => { const px = at; at += measure(w + ' ', 'SerifDisplay', size, 0.02); return <Line key={i} runs={[{t: w}]} x={px} base={base} size={size} in_={s} out={out} dur={10} track breathe={breathe} color={color} />; })}</>;
+/** A centred line whose words arrive one by one, each with tracking 0.8em → 0.02em. The line is centred on its finished width, so nothing shifts as words land. */
+export const Words: React.FC<{words: [string, number, boolean?][]; base: number; size?: number; color: string; out?: number; breathe?: number}> = ({words, base, size = 96, color, out, breathe}) => {
+  const runs: Run[] = words.map(([w, , s], i) => ({t: i < words.length - 1 && words[i + 1][0] !== '.' ? w + ' ' : w, stress: s}));
+  let at = MID - runWidth(runs, 'ScriptDisplay', size, 0.02) / 2;
+  return <>{words.map(([w, s, st], i) => { const px = at; at += measure(runs[i].t, face(runs[i], 'ScriptDisplay'), size, 0.02);
+    return <Line key={i} runs={[{t: w, stress: st}]} x={px} base={base} size={size} in_={s} out={out} dur={10} track breathe={breathe} color={color} />; })}</>;
 };
 
 /* ---------- paper ---------- */
-export const Rules: React.FC<{ink: string; field?: boolean; cols?: number[]; drawAt?: number; rows?: number[]; feed?: number}> = ({ink, field, cols = [2, 36], drawAt, rows = [6, 50], feed = 0}) => {
+export const Rules: React.FC<{ink: string; field?: boolean; cols?: number[]; drawAt?: number; rows?: number[]; feed?: number}> = ({ink, field, cols = [2, 36], drawAt, rows = [6 + DROP, 50 + DROP], feed = 0}) => {
   const f = useCurrentFrame(), t = register(f); const a = ink === IVORY ? 0.2 : 0.17;
   return <div style={{position: 'absolute', inset: 0, transform: `translateX(${t}px)`}}>
-    {field && <div style={{position: 'absolute', left: 0, top: Y0, width: 1080, height: Y1 - Y0 + 1, overflow: 'hidden'}}><div style={{position: 'absolute', inset: 0, transform: `translateY(${-Y0 - (((feed % U) + U) % U)}px)`}}>{Array.from({length: 46}, (_, i) => i + 6).map(i => { const p = drawAt === undefined ? 1 : prog(f, drawAt + (50 - i) * 0.22, 14);
+    {field && <div style={{position: 'absolute', left: 0, top: Y0, width: 1080, height: Y1 - Y0 + 1, overflow: 'hidden'}}><div style={{position: 'absolute', inset: 0, transform: `translateY(${-Y0 - (((feed % U) + U) % U)}px)`}}>{Array.from({length: 46}, (_, i) => i + 6 + DROP).map(i => { const p = drawAt === undefined ? 1 : prog(f, drawAt + (50 + DROP - i) * 0.22, 14);
       return <div key={i} style={{position: 'absolute', left: 2 * U, top: i * U, width: 34 * U * p, height: 1, background: ink, opacity: a * 0.8}} />; })}</div></div>}
     {rows.map(r => <div key={'r' + r} style={{position: 'absolute', left: -20, top: r * U, width: 1120, height: 1, background: ink, opacity: a}} />)}
     {cols.map(c => <div key={'c' + c} style={{position: 'absolute', left: c * U, top: 0, width: 1, height: 1920, background: ink, opacity: a}} />)}

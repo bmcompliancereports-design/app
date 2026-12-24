@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {CAP, CARBON, Fonts, Grain, IVORY, Line, Page, Pic, Plate, RED, Razor, Rules, Run, Seq, U, Words, measure, X0, X1, Y0, fours, prog} from './system';
+import {CAP, CARBON, DROP, Fonts, Grain, IVORY, Line, Page, Pic, Plate, Razor, Rules, Run, Seq, U, VERMILION, VERMILION_DEEP, Words, X0, X1, Y0, fours, prog} from './system';
 
 const W = X1 - X0;
 const at = (f: number, a: number, b: number) => f >= a && f < b;
@@ -50,47 +50,45 @@ const Table = () => <Page bg={CARBON}><Rules ink={IVORY} field cols={[2, 22, 36]
   <Cell src="cov_bantay.jpg" at={1202} row={1} full={0} to={560} shrink={0} right /></Page>;
 
 /* ---------- the sheet is fed like a platen: every line prints at one writing height, then the paper takes it away ---------- */
-const WRITE = 33 * U, FEEDS: [number, number, number][] = [[1323, 10, 4 * U], [1384, 12, 36 * U], [1412, 10, 4 * U], [1454, 10, 4 * U]];
+const WRITE = (33 + DROP) * U, FEEDS: [number, number, number][] = [[1323, 10, 4 * U], [1384, 12, 36 * U], [1412, 10, 4 * U], [1454, 10, 4 * U]];
 const fed = (f: number) => FEEDS.reduce((y, [s, d, by]) => y + by * prog(f, s, d), 0);
 const Kinetic = () => { const f = useCurrentFrame(), y = fed(f); const on = (s: number) => WRITE + FEEDS.filter(q => q[0] < s).reduce((v, q) => v + q[2], 0);
   return <Page bg={CARBON}><Rules ink={IVORY} field drawAt={1258} feed={y} />
     <div style={{position: 'absolute', inset: 0, transform: `translateY(${-y}px)`}}>
       <Words words={[['One', 1277], ['creative', 1304]]} base={on(1277)} color={IVORY} out={1400} breathe={1356} />
-      <Words words={[['perspective.', 1331]]} base={on(1331)} color={IVORY} out={1400} breathe={1356} />
+      <Words words={[['perspective.', 1331, true]]} base={on(1331)} color={IVORY} out={1400} breathe={1356} />
       <Words words={[['What', 1395], ['should', 1401]]} base={on(1396)} color={IVORY} breathe={1502} />
       <Words words={[['your', 1420], ['next', 1428], ['project', 1440]]} base={on(1420)} color={IVORY} breathe={1502} />
-      <Words words={[['make', 1462], ['possible?', 1470]]} base={on(1462)} color={IVORY} breathe={1502} /></div></Page>; };
+      <Words words={[['make', 1462], ['possible?', 1470, true]]} base={on(1462)} color={IVORY} breathe={1502} /></div></Page>; };
 
-const End = () => { const f = useCurrentFrame(); const p = prog(f, 1782, 18), y = 48 * (1 - prog(f, 1769, 18)); return <Page bg={IVORY}><Rules ink={CARBON} field feed={-y} /><div style={{position: 'absolute', inset: 0, transform: `translateY(${y}px)`}}>
-  <Words words={[['G.', 1771], ['STUDIO', 1776]]} base={25 * U} color={CARBON} breathe={1880} />
-  <EndDot />
-  <div style={{position: 'absolute', left: X0, top: 27 * U, width: W * p, height: 1, background: CARBON}} />
-  <Line runs={[{t: 'COMMENT “PREVIEW”'}]} x={X0} base={30 * U} size={56} em={0.02} in_={1802} breathe={1880} color={CARBON} />
-  <Line runs={[{t: 'for a free backwards concept of your site', font: 'SerifTextItalic'}]} x={X0} base={32 * U} size={40} in_={1814} breathe={1880} color={CARBON} />
-  <Line runs={[{t: 'OR TAP THE LINK IN BIO', font: 'SerifText'}]} x={X0} base={35 * U} size={28} em={0.04} in_={1830} breathe={1880} color={CARBON} /></div></Page>; };
-const EndDot = () => { const x = X0 + measure('G. ', 'SerifDisplay', 96, 0.02) + measure('STUDIO', 'SerifDisplay', 96, 0.02); return <Line runs={[{t: '.'}]} x={x} base={25 * U} size={96} in_={1786} dur={10} breathe={1880} color={RED} />; };
+const End = () => { const f = useCurrentFrame(); const p = prog(f, 1782, 18), y = 48 * (1 - prog(f, 1769, 18)), n = (u: number) => (u + DROP) * U; return <Page bg={IVORY}><Rules ink={CARBON} field feed={-y} /><div style={{position: 'absolute', inset: 0, transform: `translateY(${y}px)`}}>
+  <Words words={[['G.', 1771], ['STUDIO', 1776], ['.', 1786, true]]} base={n(25)} color={CARBON} breathe={1880} />
+  <div style={{position: 'absolute', left: X0 + W * (1 - p) / 2, top: n(27), width: W * p, height: 1, background: CARBON}} />
+  <Line runs={[r('COMMENT '), w('“PREVIEW”')]} base={n(30)} size={60} em={0.01} in_={1802} breathe={1880} color={CARBON} />
+  <Line runs={[r('for a free '), w('backwards'), r(' concept of your site')]} font="ScriptText" base={n(32)} size={44} in_={1814} breathe={1880} color={CARBON} />
+  <Line runs={[r('OR TAP THE LINK IN BIO')]} font="ScriptText" base={n(35)} size={30} em={0.04} in_={1830} breathe={1880} color={CARBON} /></div></Page>; };
 
-/* ---------- captions: ivory on carbon, carbon on ivory, on flat paper only ---------- */
-const it = (t: string): Run => ({t, font: 'SerifTextItalic'}), r = (t: string): Run => ({t});
+/* ---------- captions: centred, semi-bold, on flat paper only. Words with weight are bold italic vermilion ---------- */
+const w = (t: string): Run => ({t, stress: true}), r = (t: string): Run => ({t});
 const CUES: [number, number, Run[]][] = [
-  [9, 151, [r('Most websites start with a template.')]],
-  [169, 249, [r('I build '), it('backwards.')]],
-  [259, 361, [r('I’m Bons, a '), it('writer'), r(' and '), it('painter')]],
-  [371, 487, [r('who builds custom sites and tools.')]],
-  [497, 580, [r('So resorts get direct bookings')]],
-  [590, 668, [r('before the first '), it('DM.')]],
-  [678, 772, [r('Kitchens know their prep and costs')]],
-  [782, 863, [r('before the doors open.')]],
-  [879, 994, [r('At minsan, alam mo na ang '), it('kailangan')]],
-  [1004, 1103, [r('bago ka pa '), it('pumila.')]],
-  [1121, 1253, [r('Different problems, different experiences.')]],
-  [1541, 1627, [r('And this next one—')]],
-  [1636, 1763, [r('chances are, you’ve had a '), it('slice'), r(' of it.')]]];
+  [9, 151, [r('Most websites start with a '), w('template.')]],
+  [169, 249, [r('I build '), w('backwards.')]],
+  [259, 361, [r('I’m Bons, a '), w('writer'), r(' and '), w('painter')]],
+  [371, 487, [r('who builds '), w('custom'), r(' sites and tools.')]],
+  [497, 580, [r('So resorts get '), w('direct bookings')]],
+  [590, 668, [r('before the first '), w('DM.')]],
+  [678, 772, [r('Kitchens know their '), w('prep'), r(' and '), w('costs')]],
+  [782, 863, [r('before the doors '), w('open.')]],
+  [879, 994, [r('At minsan, alam mo na ang '), w('kailangan')]],
+  [1004, 1103, [r('bago ka pa '), w('pumila.')]],
+  [1121, 1253, [r('Different problems, different '), w('experiences.')]],
+  [1541, 1627, [r('And this '), w('next one—')]],
+  [1636, 1763, [r('chances are, you’ve had a '), w('slice'), r(' of it.')]]];
 /** paper under the caption, by frame: the book alternates verso / recto on every cut */
 export const TURNS: [number, string][] = [[0, IVORY], [158, CARBON], [210, IVORY], [270, CARBON], [360, IVORY], [510, CARBON], [540, IVORY], [675, CARBON], [720, IVORY], [870, CARBON], [960, IVORY], [1110, CARBON], [1530, IVORY], [1590, CARBON], [1770, IVORY]];
 export const paper = (f: number) => TURNS.filter(t => t[0] <= f).pop()![1];
 const Captions = () => { const f = useCurrentFrame(); const ink = paper(f) === IVORY ? CARBON : IVORY;
-  return <>{CUES.map(([a, b, runs]) => <Line key={a} runs={runs} font="SerifText" x={X0} base={CAP} size={40} in_={a} out={b} dur={10} color={ink} />)}</>; };
+  return <>{CUES.map(([a, b, runs]) => <Line key={a} runs={runs} font="ScriptText" base={CAP} size={44} in_={a} out={b} dur={10} color={ink} stress={a === 9 ? VERMILION_DEEP : VERMILION} />)}</>; };
 
 const Red = () => { const f = useCurrentFrame(); return <Page bg={CARBON}><Rules ink={IVORY} /><Plate at={158}>
   <Laptop body={`red/${String(Math.min(39, Math.max(0, f - 158))).padStart(3, '0')}.jpg`} a="red/039.jpg" b="perspective.jpg" push={185} /></Plate>
@@ -111,10 +109,10 @@ export const Film = () => { const f = useCurrentFrame(); const g = f - (f % 4);
     {at(f, 720, 870) && <Page bg={IVORY}><Rules ink={CARBON} /><Batch /></Page>}
     {at(f, 870, 960) && <Page bg={CARBON}><Rules ink={IVORY} /><Plate at={870}><Pic src="saligan.jpg" /></Plate>
       <div style={{position: 'absolute', left: X0, top: Y0, width: W, height: 44 * U}}><Razor at={923} edge={CARBON} w={W} h={44 * U}><div style={{position: 'absolute', left: -X0, top: -Y0}}><Plate at={923}><div style={{position: 'absolute', inset: 0, background: '#fff'}}><Img src={staticFile('charter.jpg')} style={{position: 'absolute', left: 0, top: 146, width: W}} /></div></Plate></div></Razor></div></Page>}
-    {at(f, 960, 1110) && <Page bg={IVORY}><Rules ink={CARBON} rows={[6, 25, 26, 50]} />
+    {at(f, 960, 1110) && <Page bg={IVORY}><Rules ink={CARBON} rows={[6, 25, 26, 50].map(v => v + DROP)} />
       <Plate at={960} h={19 * U}><Seq dir="kpA" i={fours(f - 960)} n={38} /></Plate>
-      {f >= 1002 && f < 1080 && <Plate at={1002} y={26 * U} h={24 * U}><Seq dir="kpB" i={fours(f - 1002)} n={30} /></Plate>}
-      {f >= 1062 && <Plate at={1062} y={26 * U} h={24 * U}><Seq dir="kpC" i={fours(f - 1062)} n={14} /></Plate>}</Page>}
+      {f >= 1002 && f < 1080 && <Plate at={1002} y={(26 + DROP) * U} h={24 * U}><Seq dir="kpB" i={fours(f - 1002)} n={30} /></Plate>}
+      {f >= 1062 && <Plate at={1062} y={(26 + DROP) * U} h={24 * U}><Seq dir="kpC" i={fours(f - 1062)} n={14} /></Plate>}</Page>}
     {at(f, 1110, 1260) && <Table />}
     {at(f, 1260, 1530) && <Kinetic />}
     {at(f, 1530, 1590) && <Page bg={IVORY}><Rules ink={CARBON} /><Plate at={1530}><Seq dir="ganache" i={Math.floor((f - 1530) / 2)} n={30} pos="50% 30%" /></Plate></Page>}
