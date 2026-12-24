@@ -1,6 +1,11 @@
 /* The book: one 28 px sheet, two papers, four movements. Every scene is built from this file. */
-import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, Easing, Img, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+import React, {createContext, useContext, useEffect, useState} from 'react';
+import {AbsoluteFill, Easing, Img, continueRender, delayRender, staticFile} from 'remotion';
+
+/** Every scene reads its time here: f = its own frame, t = the frame of the finished cut. Both can lie between two frames, which is what the motion blur is made from. */
+export const Clock = createContext({f: 0, t: 0});
+export const useCurrentFrame = () => useContext(Clock).f;
+export const useCut = () => useContext(Clock).t;
 
 export const U = 28;                          // baseline unit
 export const CARBON = '#050505', IVORY = '#F4F4F2', VERMILION = '#E03A1E', VERMILION_DEEP = '#B02A12';   // deep: same hue, for the photographed sketchbook only

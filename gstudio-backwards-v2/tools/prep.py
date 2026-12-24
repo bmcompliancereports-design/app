@@ -46,8 +46,8 @@ elif scene=='laptop':
     wr('perspective.jpg',rd('w/laptop_red/0180.jpg')); wr('vision.jpg',rd('w/laptop_vision/0020.jpg')); wr('reflection.jpg',rd('w/laptop_vision/0145.jpg'))
     for k in range(30): wr(f'ww/{k:03d}.jpg',up(rd(f'w/written_word_laptop/{600+k:04d}.jpg'),1080))
 elif scene=='painting':
-    # the supplied clip as it is: 15 steps a second, real time, canvas held still (one affine per picture), nothing painted in. PAINT_OUT: ungraded folder for grade.py
-    F=[rd(f'w/newpaint/{round(34+k*24/15):04d}.jpg') for k in range(79)]; g=[cv2.cvtColor(a,cv2.COLOR_BGR2GRAY) for a in F]; r=10; lk=dict(winSize=(31,31),maxLevel=3,criteria=(3,60,1e-4))
+    # the first 99 pictures of the supplied clip: one dip in the paint, then painting (the clip dips again later); canvas held still (one affine per picture), nothing painted in. PAINT_OUT: ungraded folder for grade.py
+    F=[rd(f'w/newpaint/{k+1:04d}.jpg') for k in range(99)]; g=[cv2.cvtColor(a,cv2.COLOR_BGR2GRAY) for a in F]; r=60; lk=dict(winSize=(31,31),maxLevel=3,criteria=(3,60,1e-4))
     m=np.zeros(g[0].shape,np.uint8); cv2.fillPoly(m,[np.int32([(130,262),(448,310),(455,520),(300,600),(240,740),(160,890)])],255)      # the canvas face, clear of hand and palette
     q=cv2.goodFeaturesToTrack(g[r],900,.003,5,mask=m); G=[]; ok=np.ones(g[0].shape,np.uint8)
     for a,h in zip(F,g):

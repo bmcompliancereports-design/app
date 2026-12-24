@@ -1,8 +1,8 @@
 /* State B. One wheel, two printings, one movement: F618 → F642, the picture changes at F630 while the wheel is travelling.
    Both sides read the same path (registration.ts), so neither slows down for the cut. Nothing inside either picture moves. */
 import React from 'react';
-import {Img, staticFile, useCurrentFrame} from 'remotion';
-import {CARBON, IVORY, Page, Rules, prog, GEO} from '../system';
+import {Img, staticFile} from 'remotion';
+import {CARBON, IVORY, Page, Rules, prog, GEO, useCurrentFrame} from '../system';
 import {NewspaperHeadline} from './NewspaperHeadline';
 import {ANN, HUB_ANN, wheelAt} from './registration';
 export const wheelPath = (f: number) => prog(f, 618, 24, GEO);

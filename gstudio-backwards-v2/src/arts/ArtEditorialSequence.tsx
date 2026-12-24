@@ -1,6 +1,6 @@
 /* Printed page → match cut → recognition. The painting closes underneath while the paper is already on its way down. */
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
+import {useCurrentFrame} from '../system';
 import {ArtworkMatchCut} from './ArtworkMatchCut';
 import {AwardRecognition} from './AwardRecognition';
 import {NewspaperHeadline} from './NewspaperHeadline';

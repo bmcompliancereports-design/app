@@ -50,3 +50,9 @@ Source assets (by name): Graphite-Study, laptop_red, laptop_vision, written_word
 - Client cut, four backgrounds, music without the voice: `src/Cut.tsx`, `src/Place.tsx`, `tools/music.py`
 - Render: `tools/render.sh OUT png Cut 2076`
 - Results: `GSTUDIO_BACKWARDS_V26_QA.md`
+
+## V2.7
+- Camera path `src/camera.ts`, cut `src/Cut.tsx`
+- Render: `tools/render.sh CUT png Cut 2076`, `tools/render.sh SUB jpeg Sub 3008` (both with `CRF=8`), then `tools/blur.py CUT SUB OUT`
+- Compositions of earlier versions are in the git history
+- Results: `GSTUDIO_BACKWARDS_V27_QA.md`
