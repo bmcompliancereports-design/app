@@ -9,15 +9,20 @@ export const SERIF = 'Georgia, Gelasio, serif';
 export const SANS = 'Archivo, sans-serif';
 
 export const primary = Easing.bezier(0.16, 1, 0.3, 1);
-export const editorial = Easing.bezier(0.22, 1, 0.36, 1);
+/** Every baseline snap, card snap and dolly. */
+export const SNAP = Easing.bezier(0.85, 0, 0.15, 1);
+/** Wipe leading edge. */
+export const WHIP = Easing.bezier(0.7, 0, 0.3, 1);
 
 /** Tween from a to b over [start, start+dur], clamped. */
 export const tw = (f: number, start: number, dur: number, a: number, b: number, easing: (n: number) => number = primary) =>
   interpolate(f, [start, start + dur], [a, b], {easing, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-/** Locked micro-overshoot spring, 0 -> 1. */
-export const overshoot = (f: number, start = 0) =>
-  spring({frame: f - start, fps: 60, config: {mass: 0.6, damping: 18, stiffness: 180, overshootClamping: false}});
+/** Container settle and kerning lock. Both clamped, so nothing bounces. */
+export const settle = (f: number, start = 0) =>
+  spring({frame: f - start, fps: 60, config: {mass: 0.4, damping: 28, stiffness: 180, overshootClamping: true}});
+export const micro = (f: number, start = 0) =>
+  spring({frame: f - start, fps: 60, config: {mass: 0.25, damping: 32, stiffness: 220, overshootClamping: true}});
 
 if (typeof document !== 'undefined') {
   const handle = delayRender('Loading Gelasio');

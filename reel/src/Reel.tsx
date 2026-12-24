@@ -1,7 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {ALABASTER, OBSIDIAN, SANS, SERIF, VERMILION, editorial, overshoot, primary, tw} from './theme';
-import {Box, CounterPlate, GRADE, Grain, Grid, Mask, PLATE, Scrim, Shear, Sub, boxStyle} from './primitives';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {ALABASTER, OBSIDIAN, SANS, SERIF, SNAP, VERMILION, WHIP, primary, settle, tw} from './theme';
+import {Box, CounterPlate, GRADE, Grain, Grid, Hold, Kinetic, MARGIN, PLATE, Scrim, Shear, Sub, boxStyle, col} from './primitives';
 import {SFX} from './sfx';
 
 const linear = (t: number) => t;
@@ -28,13 +28,14 @@ const Graphite: React.FC = () => (
   </Ground>
 );
 
-/* 150-270. Both clips share one camera, so a single transform keeps the bezel locked across the cut.
+/* 150-270. Measured at the cut, the VISION laptop is 0.22% larger, so RED takes that scale about the still point (540, 715)
+   and the bezel holds to under half a pixel.
    The lift puts the laptop inside the safe zone and the subtitle on dark table. */
 const LIFT = -150;
 const Laptop: React.FC = () => (
   <>
     <AbsoluteFill style={{transform: `translateY(${LIFT}px)`}}>
-      <Shot from={0} to={60}><Clip src="assets/laptop_red.cfr.mp4" from={97} /></Shot>
+      <Shot from={0} to={60}><Clip src="assets/laptop_red.cfr.mp4" from={97} style={{transform: 'scale(1.0022)', transformOrigin: '540px 715px'}} /></Shot>
       <Shot from={60} to={120}><Clip src="assets/laptop_vision.cfr.mp4" from={43} /></Shot>
     </AbsoluteFill>
     <div style={{position: 'absolute', top: 1560, width: 1080, height: 360, background: 'linear-gradient(rgba(5,5,5,0), #050505 190px)'}} />
@@ -48,31 +49,31 @@ const ESSAYS = [
   {lines: ['Ang Mahal ng', 'Libre sa Gobyerno'], img: 'assets/essay_02.jpg', src: {x: 64, y: 83, w: 401, h: 401}, iw: 1179, ih: 752},
   {lines: ['The Myth of', 'Taking the', 'High Road'], img: 'assets/essay_03.jpg', src: {x: 710, y: 96, w: 401, h: 400}, iw: 1172, ih: 741},
 ];
-const ROW = 350;
+const ROW = 336;
 const Essays: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <Ground c={OBSIDIAN}>
       <Shot from={0} to={60}>
-        <Grid cols={[60, 390, 1019]} rows={[240, 590, 940, 1289]} color={ALABASTER} opacity={0.28} />
+        <Grid cols={[72, 368, 1008]} rows={[252, 588, 924, 1260]} color={ALABASTER} />
         {ESSAYS.map((e, i) => {
           const start = i * 7;
           const snap = 30 + i * 4;
-          const t = tw(f, snap, 12, 0, 1);
-          const top = 240 + i * ROW;
-          const k = 330 / e.src.w;
+          const t = tw(f, snap, 12, 0, 1, SNAP);
+          const top = 252 + i * ROW;
+          const k = 296 / e.src.w;
           return (
             <React.Fragment key={e.img}>
-              <div style={{...boxStyle({x: 60, y: top, w: 330, h: ROW}), clipPath: `inset(0 ${100 - t * 100}% 0 0)`}}>
+              <div style={{...boxStyle({x: MARGIN, y: top, w: 296, h: ROW}), clipPath: `inset(0 ${100 - t * 100}% 0 0)`}}>
                 <Img src={staticFile(e.img)} style={{position: 'absolute', maxWidth: 'none', width: e.iw * k, height: e.ih * k, left: -e.src.x * k, top: -e.src.y * k + (ROW - e.src.h * k) / 2}} />
               </div>
               <div
                 style={{
-                  position: 'absolute', left: 60, top: top + 22, fontFamily: SANS, color: ALABASTER, fontSize: 100, lineHeight: 1.0, letterSpacing: '-0.055em',
-                  transformOrigin: '0 0', transform: `translate(${t * 360}px, ${t * 12}px) scale(${1 - t * 0.33})`,
+                  position: 'absolute', left: MARGIN, top: top + 28, fontFamily: SANS, color: ALABASTER, fontSize: 92,
+                  transformOrigin: '0 0', transform: `translateX(${t * 320}px) scale(${1 - t * 0.32})`,
                 }}
               >
-                {e.lines.map((l, j) => <Mask key={l} at={start + j * 4}>{l}</Mask>)}
+                {e.lines.map((l, j) => <Kinetic key={l} text={l} at={start + j * 4} stagger={3} style={{height: '1.15em', marginBottom: '-0.15em'}} />)}
               </div>
             </React.Fragment>
           );
@@ -89,18 +90,18 @@ const Essays: React.FC = () => {
 /* 360-510: Primitive B. */
 const Painter: React.FC = () => {
   const f = useCurrentFrame();
-  const hero: Box = {x: 165, y: 260, w: 750, h: 1000};
-  const settle = overshoot(f);
+  const hero: Box = {x: col(1), y: 252, w: 776, h: 1008};
+  const back = tw(f, 90, 18, 0, 1, SNAP);
   return (
     <Ground c={OBSIDIAN}>
-      <AbsoluteFill style={{perspective: 1200, transformStyle: 'preserve-3d', transform: `translateY(${tw(f, 90, 60, 28, 0, editorial)}px) scale(${tw(f, 90, 60, 1.06, 1, editorial)})`, transformOrigin: '540px 760px'}}>
+      <AbsoluteFill style={{perspective: 1200, transformStyle: 'preserve-3d', transform: `translateY(${28 * (1 - back)}px) scale(${1.06 - 0.06 * back})`, transformOrigin: '540px 760px'}}>
         <AbsoluteFill style={{transform: `translateZ(-180px) translateX(${tw(f, 0, 150, 22, -22, linear)}px) scale(1.24)`, opacity: 0.42}}>
           <Clip src="assets/bons_artworks_bg.mp4" from={20} />
         </AbsoluteFill>
         <AbsoluteFill style={{background: 'radial-gradient(ellipse 75% 60% at 50% 40%, rgba(5,5,5,0) 55%, rgba(5,5,5,0.6) 100%), linear-gradient(rgba(5,5,5,0) 1150px, rgba(5,5,5,0.94) 1350px)'}} />
-        <Grid cols={[60, 164, 915, 1019]} rows={[259, 1260]} color={ALABASTER} opacity={0.28} />
-        <div style={{...boxStyle(hero), transform: `rotateY(${interpolate(settle, [0, 1], [-1.8, 0.8]) * (1 - tw(f, 90, 60, 0, 1, editorial))}deg)`}}>
-          <div style={{position: 'absolute', inset: 0, transform: `scale(${tw(f, 90, 60, 1.04, 1, editorial)})`}}>
+        <Grid cols={[72, 152, 928, 1008]} rows={[252, 1260]} color={ALABASTER} />
+        <div style={{...boxStyle(hero), transform: `rotateY(${(-1.8 + 2.6 * settle(f)) * (1 - back)}deg)`}}>
+          <div style={{position: 'absolute', inset: 0, transform: `scale(${1.04 - 0.04 * back})`}}>
             <Clip src="assets/bons_painting.cfr.mp4" from={66} style={{height: 'auto', aspectRatio: '720 / 1280', top: -170, filter: 'contrast(1.06) saturate(0.90)'}} />
           </div>
         </div>
@@ -113,22 +114,22 @@ const Painter: React.FC = () => {
 const Hospitality: React.FC = () => (
   <Ground c={ALABASTER}>
     <Shot from={0} to={30}><CounterPlate scrim><Cover src="assets/Cover-Pulo-Sereno.png" x={3} /></CounterPlate></Shot>
-    <Shot from={30} to={165}><div style={boxStyle(PLATE)}><Clip src="ui/rates.v23.mp4" /></div><Scrim box={PLATE} /></Shot>
+    <Shot from={30} to={165}><Hold><div style={boxStyle(PLATE)}><Clip src="ui/rates.v23.mp4" /></div></Hold><Scrim box={PLATE} /></Shot>
   </Ground>
 );
 
 /* 675-870: press +20 g on the live build, then follow the price to the plate. */
 const Kitchen: React.FC = () => {
-  const f = useCurrentFrame();
-  const K = 1.44; // canvas px per page px
+  const f = 45 + Math.floor((useCurrentFrame() - 45) / 4) * 4; // the camera is held with the picture
+  const K = 1.36; // canvas px per page px
   const x = tw(f - 45, 18, 38, 0, 557, (t) => t * t * (3 - 2 * t));
   return (
     <Ground c={OBSIDIAN}>
       <Shot from={0} to={45}><CounterPlate scrim><Cover src="assets/Cover-BatchCraft.jpg" x={6.3} /></CounterPlate></Shot>
       <Shot from={45} to={195}>
-        <div style={boxStyle(PLATE)}>
-          <Clip src="ui/costing.v23.mp4" from={8} style={{width: 1280 * K, height: 800 * K, maxWidth: 'none', left: -x * K, top: -76}} />
-        </div>
+        <Hold><div style={boxStyle(PLATE)}>
+          <Clip src="ui/costing.v23.mp4" from={8} style={{width: 1280 * K, height: 800 * K, maxWidth: 'none', left: -x * K, top: 0}} />
+        </div></Hold>
         <Scrim box={PLATE} />
       </Shot>
     </Ground>
@@ -136,14 +137,13 @@ const Kitchen: React.FC = () => {
 };
 
 /* 870-1110 */
-const KP: Box = {x: 45, y: 482, w: 990, h: 557};
+const KP: Box = {x: 72, y: 504, w: 936, h: 532};
 const Civic: React.FC = () => (
   <Ground c={OBSIDIAN}>
     <Shot from={0} to={67}><CounterPlate scrim><Cover src="assets/Cover-Ang-Saligan.jpg" x={99} /></CounterPlate></Shot>
-    <Shot from={45} to={90}><Shear><div style={boxStyle(PLATE)}><Cover src="assets/Cover-Project-GABAY.jpg" x={95} /></div></Shear></Shot>
-    <Shot from={45} to={90}><Scrim box={PLATE} /></Shot>
+    <Shot from={45} to={90}><Shear><div style={boxStyle(PLATE)}><Cover src="assets/Cover-Project-GABAY.jpg" x={95} /></div><Scrim box={PLATE} /></Shear></Shot>
     <Shot from={90} to={240}>
-      <Grid cols={[45, 1035]} rows={[240, 481, 1039, 1280]} color={ALABASTER} opacity={0.28} />
+      <Grid cols={[72, 1008]} rows={[252, 504, 1036, 1288]} color={ALABASTER} />
       <Shot from={0} to={75}><div style={boxStyle(KP)}><Clip src="assets/kp_quest_new.mp4" from={72} /></div></Shot>
       <Shot from={75} to={150}><div style={boxStyle(KP)}><Clip src="assets/kp_quest_new.mp4" from={510} /></div></Shot>
     </Shot>
@@ -152,56 +152,56 @@ const Civic: React.FC = () => (
 
 /* 1110-1260: Primitive D. Five apps on the drum hits; the last beat is the whole grid. */
 const APPS = [
-  {src: 'laundry', x: 45, y: 330},
-  {src: 'assets/Cover-AtelierBook.jpg', x: 210, y: 795},
-  {src: 'assets/Cover-BuildQuote.png', x: 210, y: 330},
-  {src: 'assets/Cover-Jukebox.jpg', x: 45, y: 795},
-  {src: 'assets/Cover-Project-BANTAY.jpg', x: 45, y: 330},
+  {src: 'laundry', x: col(0), y: 336},
+  {src: 'assets/Cover-AtelierBook.jpg', x: col(2), y: 784},
+  {src: 'assets/Cover-BuildQuote.png', x: col(2), y: 336},
+  {src: 'assets/Cover-Jukebox.jpg', x: col(0), y: 784},
+  {src: 'assets/Cover-Project-BANTAY.jpg', x: col(0), y: 336},
 ];
 const HITS = [0, 22, 45, 60, 90, 120];
-const App: React.FC<{src: string; from?: number}> = ({src, from = 0}) =>
-  src === 'laundry' ? <Clip src="assets/showcases_joined.mp4" from={2934 + from} rate={0.6} /> : <Cover src={src} x={50} />;
+const App: React.FC<{src: string; from?: number; x?: number}> = ({src, from = 0, x = 50}) =>
+  src === 'laundry' ? <Clip src="assets/showcases_joined.mp4" from={2934 + from} rate={0.6} style={{objectPosition: `${x}% 50%`}} /> : <Cover src={src} x={x} />;
 const Strobe: React.FC = () => {
   const f = useCurrentFrame();
-  const W = 825;
-  const H = 465;
+  const W = 776;
+  const H = 448;
   return (
     <Ground c={OBSIDIAN}>
       <Shot from={0} to={120}>
-        <Grid cols={[45, 210, 870, 1035]} rows={[330, 795, 1260]} color={ALABASTER} opacity={0.28} />
+        <Grid cols={[72, 232, 848, 1008]} rows={[336, 784, 1232]} color={ALABASTER} />
         {APPS.map((a, i) => (
           <Shot key={a.src} from={HITS[i]} to={HITS[Math.min(i + 2, 5)]}>
             <div style={boxStyle({x: a.x, y: a.y, w: W, h: H})}>
-              <div style={{position: 'absolute', left: -24, top: 0, width: W + 48, height: H, transform: `translateX(${tw(f, HITS[i], 60, i % 2 ? 20 : -20, i % 2 ? -20 : 20, linear)}px)`}}><App src={a.src} /></div>
+              <div style={{position: 'absolute', left: -24, top: 0, width: W + 48, height: H, transform: `translateX(${tw(f, HITS[i], 60, i % 2 ? 20 : -20, i % 2 ? -20 : 20, linear)}px)`}}>{i ? <App src={a.src} /> : <Hold><App src={a.src} /></Hold>}</div>
             </div>
           </Shot>
         ))}
       </Shot>
       <Shot from={120} to={150}>
-        <Grid cols={[45, 540, 1035]} rows={[330, 608, 886, 1164]} color={ALABASTER} opacity={0.28} />
+        <Grid cols={[72, 528, 552, 1008]} rows={[252, 560, 588, 896, 924, 1232]} color={ALABASTER} />
         {APPS.map((a, i) => (
-          <div key={a.src} style={boxStyle({x: i % 2 ? 540 : 45, y: 330 + Math.floor(i / 2) * 278, w: 495, h: 278})}><App src={a.src} from={40} /></div>
+          <div key={a.src} style={boxStyle({x: col(i % 2 ? 6 : 0), y: 252 + Math.floor(i / 2) * 336, w: 456, h: 308})}><App src={a.src} from={40} x={i ? 0 : 50} /></div>
         ))}
       </Shot>
     </Ground>
   );
 };
 
-const display: React.CSSProperties = {position: 'absolute', left: 0, width: 1080, textAlign: 'center', fontFamily: SERIF, color: ALABASTER, letterSpacing: '-0.025em'};
+const display: React.CSSProperties = {position: 'absolute', left: 0, width: 1080, textAlign: 'center', fontFamily: SERIF, color: ALABASTER};
 /* 1260-1530 */
 const Type: React.FC = () => (
   <Ground c={OBSIDIAN}>
     <Shot from={0} to={135}>
-      <div style={{...display, top: 730, fontSize: 150, lineHeight: 1.06}}><Mask at={15}>One creative</Mask><Mask at={68}>perspective.</Mask></div>
+      <div style={{...display, top: 730, fontSize: 142}}><Kinetic text="One creative" at={15} ats={[15, 42]} /><Kinetic text="perspective." at={68} /></div>
     </Shot>
     <Shot from={135} to={270}>
-      <div style={{...display, top: 700, fontSize: 122, lineHeight: 1.1}}><Mask at={0}>What should</Mask><Mask at={22}>your next project</Mask><Mask at={75}>make possible?</Mask></div>
+      <div style={{...display, top: 700, fontSize: 114}}><Kinetic text="What should" at={0} ats={[0, 10]} /><Kinetic text="your next project" at={22} ats={[22, 37, 50]} /><Kinetic text="make possible?" at={75} ats={[75, 85]} /></div>
     </Shot>
   </Ground>
 );
 
 /* 1530-1770 */
-const STORE: Box = {x: 45, y: 240, w: 990, h: 1060};
+const STORE: Box = {x: 72, y: 252, w: 936, h: 1036};
 const Stinger: React.FC = () => {
   const f = useCurrentFrame();
   return (
@@ -211,7 +211,7 @@ const Stinger: React.FC = () => {
         <Scrim />
       </Shot>
       <Shot from={60} to={240}>
-        <CounterPlate box={STORE} rise={36} from={1.08} to={1.01}>
+        <CounterPlate box={STORE}>
           <div style={{position: 'absolute', inset: 0, transform: `scale(${tw(f, 81, 159, 1, 1.03, primary)})`}}>
             <Clip src="assets/mernels_store.mp4" from={6} style={{objectPosition: '51% 50%', filter: 'contrast(1.06) saturate(0.92)'}} />
           </div>
@@ -224,18 +224,18 @@ const Stinger: React.FC = () => {
 /* 1770-1920 */
 const EndCard: React.FC = () => {
   const f = useCurrentFrame();
-  const line: React.CSSProperties = {position: 'absolute', left: 60, width: 960, fontFamily: SERIF, color: OBSIDIAN};
+  const line: React.CSSProperties = {position: 'absolute', left: MARGIN, width: 936, fontFamily: SERIF, color: OBSIDIAN};
   return (
     <Ground c={ALABASTER}>
-      <div style={{...line, top: 580, fontSize: 168, letterSpacing: '-0.035em', lineHeight: 1.05}}>
-        <Mask at={0}>G. STUDIO<span style={{color: VERMILION}}>.</span></Mask>
+      <div style={{...line, top: 580, fontSize: 156}}>
+        <Kinetic text="G. STUDIO." at={0} dot={VERMILION} />
       </div>
-      <div style={{position: 'absolute', left: 60, top: 820, height: 1, width: tw(f, 0, 30, 0, 960), background: OBSIDIAN}} />
+      <div style={{position: 'absolute', left: MARGIN, top: 812, height: 1, width: tw(f, 0, 30, 0, 936, WHIP), background: OBSIDIAN}} />
       <div style={{...line, top: 880}}>
-        <Mask at={30} style={{fontSize: 80, lineHeight: 1.2, letterSpacing: '-0.015em'}}>COMMENT “PREVIEW”</Mask>
-        <Mask at={45} style={{fontSize: 49, lineHeight: 1.45}}><em>for a free backwards concept of your site</em></Mask>
+        <Kinetic text="COMMENT “PREVIEW”" at={30} style={{fontSize: 78}} />
+        <Kinetic text="for a free backwards concept of your site" at={45} stagger={3} style={{fontSize: 48, fontStyle: 'italic', marginTop: 14}} />
       </div>
-      <div style={{...line, top: 1120, fontSize: 38, letterSpacing: '0.04em', lineHeight: 1.4}}><Mask at={90}>OR TAP THE LINK IN BIO</Mask></div>
+      <div style={{...line, top: 1120, fontSize: 38}}><Kinetic text="OR TAP THE LINK IN BIO" at={90} stagger={3} /></div>
     </Ground>
   );
 };
