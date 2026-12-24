@@ -27,3 +27,8 @@ Source assets (by name): Graphite-Study, laptop_red, laptop_vision, written_word
 - `tools/art.py WORK_DIR`: builds its images from the supplied newspaper page, the club announcement and two site captures
 - `tools/render_arts.sh`: renders F420–F629 alone. `tools/registration.py VIDEO FIRST_FRAME WORKDIR`: checks the match cut and the holds
 - Results: `GSTUDIO_BACKWARDS_V21_QA.md`
+
+## V2.2
+- One continuous movement: every transition takes over an edge, rectangle or line from the scene before it
+- `tools/transitions.py MASTER SHEET.jpg PREVIEW.mp4`: five frames around each boundary, a transitions-only preview, and a stall check
+- Results: `GSTUDIO_BACKWARDS_V22_QA.md`

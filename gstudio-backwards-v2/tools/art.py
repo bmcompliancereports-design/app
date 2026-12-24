@@ -6,7 +6,7 @@ N = cv2.imread(f'{S}/assets/newspaper.png').astype(np.float32); A = cv2.imread(f
 IVORY = np.array([229, 237, 241], np.float32); K = .875                       # page is shown at 0.875, so the bitmap keeps the asset's native pixels
 paper = np.median(N[8:58, 560:1090].reshape(-1, 3), 0); G = np.ones_like(N) * IVORY / paper; G[385:926, 27:1097] = (IVORY / paper).mean()
 N = np.clip(N * G, 0, 255)                                                    # sheet tone → film ivory, texture kept; the photograph gets a neutral gain, so its greys stay grey
-W, H = round(1080 / K), round(1920 / K); ox = 72 / K - 27
+W, H = round(1080 / K), round(2300 / K); ox = 72 / K - 27
 # blank paper: random-phase noise with the measured spectrum of the sheet's own clean margin
 r = np.random.default_rng(1947); m = 36; P = [N[y:y+m, x:x+m] - N[y:y+m, x:x+m].mean((0, 1)) for y in (344, 347) for x in range(500, 1050, 18)]
 win = np.outer(np.hanning(m), np.hanning(m))[..., None]; psd = np.mean([np.abs(np.fft.fft2(p * win, axes=(0, 1))) ** 2 for p in P], 0) / (win ** 2).mean()
@@ -48,7 +48,18 @@ word(w1[0][0], e1, b1, L, D(448), first)
 word(fr[0], fr[1], b1, L, D(560), first); word(w2[0][0], max(w[1] for w in w2 if w[1] < cut3), b2, L + (fr[1] - fr[0] + 15) * k, D(560), second)
 word(cut3, w2[-1][1], b2, L, D(672), second)
 cv2.imwrite(f'{OUT}/newspaper_page.png', np.clip(page, 0, 255).round().astype(np.uint8))
-a = A[158:1263, 39:1141]; cv2.imwrite(f'{OUT}/announcement.png', a); print('page', W, H, 'announcement', a.shape, 'ox', ox)
+def clean(a):
+    """takes the yellow 1ST PLACE off the poster, since the film sets it below. Only those letters and their dark edge are refilled, from the purple around them."""
+    x0, y0, x1, y1 = 715, 30, 1095, 236; q = a[y0:y1, x0:x1].astype(np.float32); b, g, r_ = q[..., 0], q[..., 1], q[..., 2]
+    m = ((r_ - b > -12) | (b < 105)).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3))); n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(m, np.ones((5, 5))))
+    m = np.isin(lab, 1 + np.where(st[1:, 4] > 900)[0]).astype(np.uint8); m = cv2.dilate(cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(2, (41, 41))), cv2.getStructuringElement(2, (17, 17)))
+    fill = q.copy(); fill[m > 0] = np.median(q[m == 0], 0); w = (m == 0)[..., None]                                      # smooth surface through the hole
+    for s_ in (40, 24, 14, 8, 5, 3):
+        for _ in range(60): fill = np.where(w, q, cv2.GaussianBlur(fill, (0, 0), s_ / 2))
+    src = a[y0 + 250:y0 + 250 + (y1 - y0), x1 - 170:x1].astype(np.float32); hi = src - cv2.GaussianBlur(src, (0, 0), 9); hi = np.concatenate([hi, hi[:, ::-1], hi], 1)[:, :x1 - x0]   # real marbling grain from the same poster
+    k = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.5)[..., None]; k = np.where(m[..., None] > 0, np.maximum(k, .0), k * 0); full = np.clip(fill + hi * .8, 0, 255); core = cv2.erode(m, np.ones((5, 5)))[..., None]
+    out = a.copy(); out[y0:y1, x0:x1] = np.where(core > 0, full, q * (1 - k) + full * k).round().astype(np.uint8); return out
+a = A[158:1263, 39:1141]; a = clean(a); cv2.imwrite(f'{OUT}/announcement.png', a); print('page', W, H, 'announcement', a.shape, 'ox', ox)
 # website heroes, from the sites' own 1080p captures
 p = cv2.imread(f'{S}/ex/p_07.png'); cv2.imwrite(f'{OUT}/pulo_island.png', p[440:944]); 
 b = cv2.imread(f'{S}/ex/b_10.5.png'); cv2.imwrite(f'{OUT}/batch_salmon.png', b[62:982, 900:1820])

@@ -10,12 +10,16 @@ export const Y0 = (6 + DROP) * U, Y1 = (50 + DROP) * U;   // plate: 280 → 1512
 export const CAP = (52 + DROP) * U;           // caption baseline 1568
 export const MID = (X0 + X1) / 2;             // everything in the script is centred here
 
-export const PAGE = Easing.bezier(0.85, 0, 0.15, 1), RAZOR = Easing.bezier(0.7, 0, 0.3, 1);
+export const PAGE = Easing.bezier(0.85, 0, 0.15, 1), GEO = Easing.bezier(0.7, 0, 0.3, 1), RAZOR = GEO, SETTLE = Easing.bezier(0.22, 1, 0.36, 1);
 /** progress 0→1 completing on frame start+dur (local frame `start` is the last frame at 0) */
 export const prog = (f: number, start: number, dur: number, e = PAGE) => e(Math.min(1, Math.max(0, (f - start) / dur)));
 export const fours = (f: number) => Math.floor(f / 4);       // captured movement: 15 fps
-/** register drift: 4 px ↔ 8 px every 24 frames, x only */
-export const register = (f: number) => { const c = Math.floor(f / 24), p = PAGE((f % 24) / 24); return c % 2 ? 8 - 4 * p : 4 + 4 * p; };
+export const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+export type Rect = [number, number, number, number];           // x, y, w, h on the film frame
+export const mixRect = (a: Rect, b: Rect, p: number) => a.map((v, i) => mix(v, b[i], p)) as Rect;
+/** Shows its children through a window on the frame. The children keep film coordinates, so a moving window never drags what is behind it. */
+export const Win: React.FC<{r: Rect; children: React.ReactNode}> = ({r: [x, y, w, h], children}) => w <= 0 || h <= 0 ? null :
+  <div style={{position: 'absolute', inset: 0, clipPath: `polygon(${x}px ${y}px, ${x + w}px ${y}px, ${x + w}px ${y + h}px, ${x}px ${y + h}px)`}}>{children}</div>;
 
 /* ---------- type ---------- */
 const FACES: [string, string][] = ['ScriptDisplay', 'ScriptDisplayStress', 'ScriptText', 'ScriptTextStress', 'ArchivoText'].map(n => [n, n]);
@@ -36,31 +40,30 @@ type Face = 'ScriptText' | 'ScriptDisplay' | 'ArchivoText';
 const face = (r: Run, f: Face) => (r.stress ? `${f}Stress` : f);
 export const runWidth = (runs: Run[], font: Face, size: number, em = 0) => runs.reduce((w, r) => w + measure(r.t, face(r, font), size, em), 0) - em * size;
 /** One masked run of type on an exact baseline. Opacity is always 1; it rises 115%→0 behind its own baseline mask. Centred unless `x` is given. */
-export const Line: React.FC<{runs: Run[]; x?: number; base: number; size: number; in_?: number; out?: number; dur?: number; track?: boolean; em?: number; breathe?: number; color: string; stress?: string; font?: Face}> =
-({runs, x, base, size, in_ = -99, out = 1e6, dur = 11, track, em = 0, breathe, color, stress = VERMILION, font = 'ScriptDisplay'}) => {
+export const Line: React.FC<{runs: Run[]; x?: number; base: number; size: number; in_?: number; out?: number; dur?: number; track?: boolean; em?: number; color: string; stress?: string; font?: Face}> =
+({runs, x, base, size, in_ = -99, out = 1e6, dur = 11, track, em = 0, color, stress = VERMILION, font = 'ScriptDisplay'}) => {
   const f = useCurrentFrame(); if (f < in_ || f >= out + 7) return null;
   const p = prog(f, in_, dur), q = prog(f, out, 7);
   const asc = Math.round(size * 0.98), h = Math.round(size * 1.3), left = x ?? MID - runWidth(runs, font, size, em) / 2;
-  const b = breathe !== undefined && f > breathe && f < breathe + 16 ? Math.sin(Math.PI * (f - breathe) / 16) * 0.02 * size * 1.1 : 0;
-  const ls = track ? 0.8 + (0.02 - 0.8) * p : em;
+  const ls = track ? mix(0.22, 0.02, p) : em;
   let dx = 0;
   return <div style={{position: 'absolute', left: left - 12, top: base - asc, width: 1200, height: h, overflow: 'hidden'}}>
     <svg width={1200} height={h} style={{position: 'absolute', transform: `translateY(${(1 - p) * 115 - q * 115}%)`, overflow: 'visible'}}>
       {runs.map((r, i) => { const ff = face(r, font), at = dx; dx += measure(r.t, ff, size, ls);
-        return <text key={i} x={12 + at} y={asc + b} fontFamily={ff} fontSize={size} letterSpacing={ls * size} fill={r.stress ? stress : color} style={{whiteSpace: 'pre'}}>{r.t}</text>; })}
+        return <text key={i} x={12 + at} y={asc} fontFamily={ff} fontSize={size} letterSpacing={ls * size} fill={r.stress ? stress : color} style={{whiteSpace: 'pre'}}>{r.t}</text>; })}
     </svg></div>;
 };
-/** A centred line whose words arrive one by one, each with tracking 0.8em → 0.02em. The line is centred on its finished width, so nothing shifts as words land. */
-export const Words: React.FC<{words: [string, number, boolean?][]; base: number; size?: number; color: string; out?: number; breathe?: number}> = ({words, base, size = 96, color, out, breathe}) => {
+/** A centred line whose words arrive one by one, each with tracking 0.22em → 0.02em. The line is centred on its finished width, so nothing shifts as words land. */
+export const Words: React.FC<{words: [string, number, boolean?][]; base: number; size?: number; color: string; out?: number}> = ({words, base, size = 96, color, out}) => {
   const runs: Run[] = words.map(([w, , s], i) => ({t: i < words.length - 1 && words[i + 1][0] !== '.' ? w + ' ' : w, stress: s}));
   let at = MID - runWidth(runs, 'ScriptDisplay', size, 0.02) / 2;
   return <>{words.map(([w, s, st], i) => { const px = at; at += measure(runs[i].t, face(runs[i], 'ScriptDisplay'), size, 0.02);
-    return <Line key={i} runs={[{t: w, stress: st}]} x={px} base={base} size={size} in_={s} out={out} dur={10} track breathe={breathe} color={color} />; })}</>;
+    return <Line key={i} runs={[{t: w, stress: st}]} x={px} base={base} size={size} in_={s} out={out} dur={10} track color={color} />; })}</>;
 };
 
 /* ---------- paper ---------- */
 export const Rules: React.FC<{ink: string; field?: boolean; cols?: number[]; drawAt?: number; rows?: number[]; feed?: number}> = ({ink, field, cols = [2, 36], drawAt, rows = [6 + DROP, 50 + DROP], feed = 0}) => {
-  const f = useCurrentFrame(), t = register(f); const a = ink === IVORY ? 0.2 : 0.17;
+  const f = useCurrentFrame(), t = 8; const a = ink === IVORY ? 0.2 : 0.17;
   return <div style={{position: 'absolute', inset: 0, transform: `translateX(${t}px)`}}>
     {field && <div style={{position: 'absolute', left: 0, top: Y0, width: 1080, height: Y1 - Y0 + 1, overflow: 'hidden'}}><div style={{position: 'absolute', inset: 0, transform: `translateY(${-Y0 - (((feed % U) + U) % U)}px)`}}>{Array.from({length: 46}, (_, i) => i + 6 + DROP).map(i => { const p = drawAt === undefined ? 1 : prog(f, drawAt + (50 + DROP - i) * 0.22, 14);
       return <div key={i} style={{position: 'absolute', left: 2 * U, top: i * U, width: 34 * U * p, height: 1, background: ink, opacity: a * 0.8}} />; })}</div></div>}

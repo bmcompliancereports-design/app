@@ -4,7 +4,7 @@ occupancy = % of pixels >28 from the median of the 8 px border."""
 import sys, json, subprocess, numpy as np, cv2
 from multiprocessing import Pool
 V, OUT = sys.argv[1:3]; N = 1920; W, H = 540, 960; NW = int(sys.argv[3]) if len(sys.argv) > 3 else 4
-SEG = [(0,114,'eye drawing'),(114,120,'razor'),(120,240,'laptop'),(240,408,'painting'),(408,420,'canvas closes'),(420,432,'paper edge'),(432,516,'A headline hold'),(516,540,'B match cut'),(540,552,'C type reveal'),(552,624,'C hold'),(624,630,'into website'),(630,765,'Pulo Sereno'),(765,900,'BatchCraft'),(900,990,'Saligan / Charter'),(990,1110,'KP Quest'),(1110,1230,'covers'),(1230,1530,'kinetic type'),(1530,1590,'ganache'),(1590,1770,'Mer-Nel\'s'),(1770,1920,'end card')]
+SEG = [(0,112,'eye drawing'),(130,226,'laptop'),(251,405,'painting'),(431,516,'headline hold'),(550,613,'recognition hold'),(642,757,'Pulo Sereno'),(783,893,'BatchCraft'),(912,945,'Saligan'),(964,982,'Charter'),(999,1099,'barangay'),(1118,1214,'covers'),(1241,1520,'kinetic type'),(1541,1583,'ganache'),(1655,1756,'Mer-Nel\'s hold'),(1826,1920,'end card hold')]
 def work(r):
     a, b = r; cv2.setNumThreads(1)
     vf = f"trim=start_frame={a}:end_frame={min(N, b + 1)},setpts=PTS-STARTPTS,scale={W}:{H}:flags=area,format=gray"
