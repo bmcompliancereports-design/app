@@ -4,6 +4,7 @@ import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {ArtEditorialSequence, PAPER} from './arts/ArtEditorialSequence';
 import {HUB, NEWS_K, NEWS_X, NEWS_Y, PHOTO} from './arts/registration';
 import {ArtWall, SHEET, Sheet} from './arts/ArtWall';
+import {Place, onSheet, onY} from './Place';
 import {CAP, CARBON, DROP, Fonts, GEO, Grain, IVORY, Line, Page, Pic, Razor, Rect, Rules, Run, SETTLE, Seq, U, VERMILION, VERMILION_DEEP, Win, Words, X0, X1, Y0, Y1, fours, mix, mixRect, prog} from './system';
 
 const W = X1 - X0, H = Y1 - Y0, FRAME: Rect = [0, 0, 1080, 1920], PLATE: Rect = [X0, Y0, W, H];
@@ -63,26 +64,26 @@ const batchEdge = (f: number) => 1920 * (1 - prog(f, 906, 13, GEO));
 
 /* ---------- 7. BatchCraft → publications. The page changes column by column, on the grid the publication is set on ---------- */
 const COLS: [number, number][] = [[0, X0 + 11 * U], [X0 + 11 * U, X0 + 23 * U], [X0 + 23 * U, 1080]];
-const Papers = () => { const f = useCurrentFrame(), s = prog(f, 1175, 18, SETTLE); return <Page bg={IVORY}><Rules ink={CARBON} /><Win r={PLATE}><Fixed src="saligan.jpg" r={PLATE} /></Win>
-  <div style={{position: 'absolute', left: X0, top: Y0, width: W, height: H}}><Razor at={1175} edge={CARBON} w={W} h={H}><div style={{position: 'absolute', inset: 0, background: '#fff', overflow: 'hidden'}}><Img src={staticFile('charter.jpg')} style={{position: 'absolute', left: 18 * (1 - s), top: 146, width: W}} /></div></Razor></div></Page>; };
+const Papers = () => { const f = useCurrentFrame(), s = prog(f, 1175, 18, SETTLE); return <Place src="news" from={1096} bg={IVORY}><Rules ink={CARBON} /><Win r={PLATE}><Fixed src="saligan.jpg" r={PLATE} /></Win>
+  <div style={{position: 'absolute', left: X0, top: Y0, width: W, height: H}}><Razor at={1175} edge={CARBON} w={W} h={H}><div style={{position: 'absolute', inset: 0, background: '#fff', overflow: 'hidden'}}><Img src={staticFile('charter.jpg')} style={{position: 'absolute', left: 18 * (1 - s), top: 146, width: W}} /></div></Razor></div></Place>; };
 const Columns = () => { const f = useCurrentFrame(); return <>{COLS.map(([a, b], i) => { const p = prog(f, 1096 + i * 3, 13, GEO); return <Win key={i} r={[a, 1920 * (1 - p), b - a, 1920 * p]}><div style={{position: 'absolute', inset: 0, transform: `translateY(${120 * (1 - p)}px)`}}><Papers /></div></Win>; })}</>; };
 
 /* ---------- 8. the barangay page is pulled in from the right, in the direction the Charter arrived ---------- */
 const TOP: Rect = [X0, Y0, W, 19 * U], LOW: Rect = [X0, (26 + DROP) * U, W, 24 * U];
 const Interior = () => { const f = useCurrentFrame(), o = prog(f, 1249, 15, SETTLE), c = prog(f, 1306, 10, GEO); const fr = (d: string, i: number, n: number) => `${d}/${String(Math.max(0, Math.min(n - 1, i))).padStart(3, '0')}.jpg`;
-  return <Page bg={CARBON}><Rules ink={IVORY} rows={[6, 25, 26, 50].map(v => v + DROP)} />
+  return <Place src="desk" from={1230} bg={CARBON}><Rules ink={IVORY} rows={[6, 25, 26, 50].map(v => v + DROP)} />
     <Win r={TOP}><Fixed src={fr('kpA', fours(f - 1234), 38)} r={TOP} /></Win>
-    <Win r={[LOW[0], LOW[1], LOW[2], LOW[3] * o]}>{c < 1 && <Fixed src={fr('kpB', fours(f - 1250), 30)} r={LOW} dx={-W * c} dy={-24 * (1 - o)} />}{c > 0 && <Fixed src={fr('kpC', fours(f - 1307), 14)} r={LOW} dx={W * (1 - c)} />}</Win></Page>; };
+    <Win r={[LOW[0], LOW[1], LOW[2], LOW[3] * o]}>{c < 1 && <Fixed src={fr('kpB', fours(f - 1250), 30)} r={LOW} dx={-W * c} dy={-24 * (1 - o)} />}{c > 0 && <Fixed src={fr('kpC', fours(f - 1307), 14)} r={LOW} dx={W * (1 - c)} />}</Win></Place>; };
 
 /* ---------- 9. four rows of work. The barangay page is cut on the table's three rows; at the end the pictures are taken away and only the sheet is left ---------- */
 const ROW = (r: number) => Y0 + r * 15 * U, CH = 14 * U;
-const BANDS: [number, number][] = [[0, ROW(1) - U / 2], [ROW(1) - U / 2, ROW(2) - U / 2], [ROW(2) - U / 2, 1920]];
+const BANDS: [number, number][] = [[0, onY(ROW(1) - U / 2)], [onY(ROW(1) - U / 2), onY(ROW(2) - U / 2)], [onY(ROW(2) - U / 2), 1920]];
 const Table = () => { const f = useCurrentFrame(); const gone = (r: number) => prog(f, 1484 + r * 3, 11, GEO);
   const cell = (src: string, r: number, x: number, w: number, s: number) => { const p = prog(f, s, 14, SETTLE), q = gone(r); return f <= s ? null : <Win key={src} r={[x, ROW(r) + CH * q, w * p, CH * (1 - q)]}><Fixed src={src} r={[x, ROW(r), Math.max(w, 1), CH]} pos="0% 50%" dx={-20 * (1 - p)} /></Win>; };
   const grow = (src: string, r: number, to: number, s: number, shrink: number) => { const p = prog(f, s, 14, SETTLE), w = mix(W, to, prog(f, shrink, 14, GEO)), q = gone(r); return f <= s ? null : <Win key={src} r={[X0, ROW(r) + CH * q, w * p, CH * (1 - q)]}><Fixed src={src} r={[X0, ROW(r), w, CH]} pos="0% 50%" /></Win>; };
-  return <Page bg={IVORY}><Rules ink={CARBON} field cols={[2, 22, 36]} />
+  return <Place src="studio" from={1342} bg={IVORY}><Rules ink={CARBON} field cols={[2, 22, 36]} />
     {grow('cov_laundry.jpg', 0, 560, 1343, 1399)}{grow('cov_atelier.jpg', 1, 364, 1363, 1417)}{grow('cov_buildquote.jpg', 2, W, 1379, 9999)}
-    {cell('cov_jukebox.jpg', 0, X1 - 364, 364, 1405)}{cell('cov_bantay.jpg', 1, X1 - 560, 560, 1423)}</Page>; };
+    {cell('cov_jukebox.jpg', 0, X1 - 364, 364, 1405)}{cell('cov_bantay.jpg', 1, X1 - 560, 560, 1423)}</Place>; };
 const Bands = () => { const f = useCurrentFrame(); return <>{BANDS.map(([a, b], i) => { const p = prog(f, 1342 + i * 3, 12, GEO); return <Win key={i} r={[1080 * (1 - p), a, 1080 * p, b - a]}><Table /></Win>; })}</>; };
 
 /* ---------- 10. kinetic type. Its page opens out of the last picture's own cell, on the same ruled sheet. The sheet is fed like a platen: every line prints at one writing height ---------- */
@@ -142,15 +143,15 @@ export const Film = () => { const f = useCurrentFrame(), e = batchEdge(f), slide
     {at(f, 240, 745) && <ArtWall from={GLASS} />}
     {at(f, 235, PAPER) && <Sheet><Painting /></Sheet>}
     {at(f, PAPER, 751) && <Sheet><ArtEditorialSequence under={<Painting />} /></Sheet>}
-    {at(f, 751, 920) && <Page bg={IVORY}><Rules ink={CARBON} /></Page>}
-    {at(f, 727, 920) && <Sheet><Pulo /></Sheet>}
+    {at(f, 751, 920) && <Place src="island" from={751} bg={IVORY}><Rules ink={CARBON} /><Pulo /></Place>}
+    {at(f, 727, 751) && <Sheet><Pulo /></Sheet>}
     {at(f, 906, 1117) && <Win r={[0, e, 1080, 1920 - e]}><Batch /></Win>}
     {at(f, 1096, 1117) && <Columns />}
     {at(f, 1117, 1247) && <div style={{position: 'absolute', inset: 0, transform: `translateX(${-270 * slide}px)`}}><Papers /></div>}
     {at(f, 1230, 1362) && <div style={{position: 'absolute', inset: 0, transform: `translateX(${1080 * (1 - slide)}px)`}}><Interior /></div>}
     {at(f, 1342, 1362) && <Bands />}
     {at(f, 1362, 1511) && <Table />}
-    {at(f, 1491, 1830) && <Win r={mixRect([FLOOR[0], FLOOR[1] + CH, FLOOR[2], 0], FRAME, room)}><Kinetic /></Win>}
+    {at(f, 1491, 1830) && <Win r={mixRect(onSheet([FLOOR[0], FLOOR[1] + CH, FLOOR[2], 0]), FRAME, room)}><Kinetic /></Win>}
     {at(f, 1781, 1997) && <Page bg={CARBON}><Rules ink={IVORY} />{f >= 1823 && <Store />}</Page>}
     {at(f, 1762, 1841) && <Ganache />}
     {f >= 1997 && <><End /><Close /></>}

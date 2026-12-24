@@ -45,3 +45,8 @@ Source assets (by name): Graphite-Study, laptop_red, laptop_vision, written_word
 ## V2.5
 - Works on the wall and the moving BatchCraft site: `tools/wall.py WORK_DIR`, `src/arts/ArtWall.tsx`
 - Results: `GSTUDIO_BACKWARDS_V25_QA.md`
+
+## V2.6
+- Client cut, four backgrounds, music without the voice: `src/Cut.tsx`, `src/Place.tsx`, `tools/music.py`
+- Render: `tools/render.sh OUT png Cut 2076`
+- Results: `GSTUDIO_BACKWARDS_V26_QA.md`
