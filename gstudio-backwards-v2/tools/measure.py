@@ -4,7 +4,7 @@ occupancy = % of pixels >28 from the median of the 8 px border."""
 import sys, json, subprocess, numpy as np, cv2
 from multiprocessing import Pool
 V, OUT = sys.argv[1:3]; N = 1920; W, H = 540, 960; NW = int(sys.argv[3]) if len(sys.argv) > 3 else 4
-SEG = [(0,158,'eye drawing'),(158,162,'razor wipe 1'),(162,210,'laptop red'),(210,270,'laptop grey'),(270,330,'essays'),(330,360,'written word'),(360,510,'painting'),(510,540,'Pulo poster'),(540,675,'Pulo UI'),(675,720,'BatchCraft title'),(720,870,'BatchCraft UI'),(870,960,'Saligan / Charter'),(960,1110,'KP Quest'),(1110,1260,'covers'),(1260,1530,'kinetic type'),(1530,1590,'ganache'),(1590,1770,'Mer-Nel\'s'),(1770,1920,'end card')]
+SEG = [(0,114,'eye drawing'),(114,120,'razor'),(120,240,'laptop'),(240,408,'painting'),(408,420,'canvas closes'),(420,432,'paper edge'),(432,516,'A headline hold'),(516,540,'B match cut'),(540,552,'C type reveal'),(552,624,'C hold'),(624,630,'into website'),(630,765,'Pulo Sereno'),(765,900,'BatchCraft'),(900,990,'Saligan / Charter'),(990,1110,'KP Quest'),(1110,1230,'covers'),(1230,1530,'kinetic type'),(1530,1590,'ganache'),(1590,1770,'Mer-Nel\'s'),(1770,1920,'end card')]
 def work(r):
     a, b = r; cv2.setNumThreads(1)
     vf = f"trim=start_frame={a}:end_frame={min(N, b + 1)},setpts=PTS-STARTPTS,scale={W}:{H}:flags=area,format=gray"

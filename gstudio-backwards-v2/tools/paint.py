@@ -13,13 +13,15 @@ SS = 3                                           # paint is simulated at 3x, the
 BOX = (380, 700, 540, 800)                       # x0,y0,x1,y1 in the 1080 px plate: every place the bristles touch
 # bristle tip (x, y) per 15 fps step, read off the stabilised footage; the paint follows this, nothing else moves
 _T = {10:(168,133),11:(145,118),12:(135,116),13:(120,113),14:(114,110),15:(107,105),16:(103,103),17:(102,100),18:(99,98),19:(97,97),20:(92,95),21:(88,93),22:(86,97),23:(85,112),
-      24:(83,130),25:(93,173),26:(116,182),27:(120,145),28:(109,104),29:(103,105),30:(94,123),31:(105,172),32:(111,187),33:(126,138),34:(123,124),35:(104,134),36:(111,171),37:(118,160)}
+      24:(83,130),25:(93,173),26:(116,182),27:(120,145),28:(109,104),29:(103,105),30:(94,123),31:(105,172),32:(111,187),33:(126,138),34:(123,124),35:(104,134),36:(111,171),37:(118,160),
+      38:(122,112),39:(113,118),40:(104,155),41:(126,180),42:(128,162),43:(117,128),44:(106,128)}
 TIP = {k: (380 + x / 2.1875, 680 + y / 2.1875) for k, (x, y) in _T.items()}
 # the gestures he actually makes: (first step, last step, paint on the brush, pressure in / middle / out, bristle spread, offset from tip)
 STROKES = [(10, 22, .80, (.30, .85, .60), (4, 20), (4, 0)),      # drags left along the coat
            (22, 26, 1.00, (.75, 1.0, .10), (19, 5), (10, 1)),    # first pull down
            (28, 32, .78, (.55, .95, .12), (18, 5), (10, 1)),     # second, drier
-           (34, 36, .50, (.40, .70, .20), (17, 5), (10, 1))]     # third, almost empty
+           (34, 36, .50, (.40, .70, .20), (17, 5), (10, 1)),     # third, almost empty
+           (39, 41, .30, (.30, .55, .15), (16, 5), (10, 1))]     # last pull, only what is left in the bristles
 PIGMENT = np.array([[158, 159, 154], [134, 136, 133], [186, 184, 175], [112, 116, 115]], float)   # BGR: greys mixed on his palette, cool to warm
 CANVAS = np.array([[182, 250], [686, 318], [700, 1000], [560, 1010], [236, 1010]], np.int32)       # visible canvas above the palette
 

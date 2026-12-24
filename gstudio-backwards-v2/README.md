@@ -21,3 +21,9 @@ npm run render
 `remotion.config.ts` points at a local Chromium; change that path for your machine.
 
 Source assets (by name): Graphite-Study, laptop_red, laptop_vision, written_word_laptop, bons_painting, kp_quest_new, Ganache-Macro, mernels_store; covers for Pulo Sereno, BatchCraft, Saligan, Citizen's Charter, LaundryLane, Atelier Book, BuildQuote, Jukebox, Bantay; three essay images; the original 32 s master.
+
+## V21
+- `src/arts/`: the arts sequence (`ArtEditorialSequence`, `NewspaperHeadline`, `ArtworkMatchCut`, `AwardRecognition`, `PaperEdgeReveal`) and its shared geometry (`registration.ts`)
+- `tools/art.py WORK_DIR`: builds its images from the supplied newspaper page, the club announcement and two site captures
+- `tools/render_arts.sh`: renders F420–F629 alone. `tools/registration.py VIDEO FIRST_FRAME WORKDIR`: checks the match cut and the holds
+- Results: `GSTUDIO_BACKWARDS_V21_QA.md`
