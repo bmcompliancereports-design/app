@@ -60,3 +60,7 @@ Source assets (by name): Graphite-Study, laptop_red, laptop_vision, written_word
 ## V2.8
 - V2.7 picture; voice after one ElevenLabs Voice Isolator pass, then `tools/music.py`
 - Results: `GSTUDIO_BACKWARDS_V28_QA.md`
+
+## V2.9
+- V2.7 picture; new reading in the client's cloned voice: `tools/lines.py READING.wav OUT.wav`, then `tools/music.py`
+- Results: `GSTUDIO_BACKWARDS_V29_QA.md`
