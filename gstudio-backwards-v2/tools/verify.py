@@ -2,9 +2,9 @@
 import sys, os, json, subprocess, numpy as np, cv2
 from concurrent.futures import ThreadPoolExecutor
 V, MJ, WD = sys.argv[1:4]; os.makedirs(WD, exist_ok=True)
-CUES = [(9,104),(130,218),(255,321),(330,397),(640,692),(701,750),(780,830),(839,884),(912,975),(1002,1091),(1122,1206),(1544,1627),(1636,1748)]
-KIN = [(1276,1036,'One creative'),(1330,1036,'perspective.'),(1330,924,'One creative (fed)'),(1396,1036,'What should'),(1432,1036,'your next project'),(1500,1036,'make possible?'),(1500,924,'your next project (fed)'),(1500,812,'What should (fed)')]
-ART = [(590,1344,84,'FIRST PLACE'),(590,1400,32,'UP Painters’ Club'),(590,1484,44,'‘No Matter What I Wear’')]
+CUES = [(9,114),(140,210),(242,298),(306,397),(590,661),(669,738),(768,838),(846,894),(925,1000),(1035,1097),(1127,1236),(1544,1627),(1636,1748)]
+KIN = [(1316,1036,'One creative'),(1360,1036,'perspective.'),(1360,924,'One creative (fed)'),(1408,1036,'What should'),(1455,1036,'your next project'),(1500,1036,'make possible?'),(1500,924,'your next project (fed)'),(1500,812,'What should (fed)')]
+ART = [(560,1344,84,'FIRST PLACE'),(560,1400,32,'UP Painters’ Club'),(560,1484,44,'‘No Matter What I Wear’')]
 END = [(1870,812,'G. STUDIO'),(1870,952,'COMMENT PREVIEW'),(1870,1008,'for a free…'),(1870,1092,'OR TAP THE LINK')]
 need = sorted({(a+b)//2 for a,b in CUES} | {k[0] for k in KIN+END+ART} | set(range(944,952)) | {140,180,222} | set(range(270,397,4)) | {1015,1095,1660,1745} )
 def get(ch): subprocess.run(['ffmpeg','-v','error','-y','-threads','1','-i',V,'-vf',"select='"+'+'.join(f'eq(n,{n})' for n in ch)+"'",'-fps_mode','passthrough',f'{WD}/{ch[0]:04d}_%03d.png'],check=True); return [(n,f'{WD}/{ch[0]:04d}_{i+1:03d}.png') for i,n in enumerate(ch)]

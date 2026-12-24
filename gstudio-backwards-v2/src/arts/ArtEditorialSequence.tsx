@@ -8,6 +8,6 @@ import {PaperEdgeReveal} from './PaperEdgeReveal';
 export const PAPER = 418;                               // first frame of the paper edge
 export const ArtEditorialSequence: React.FC<{under?: React.ReactNode}> = ({under}) => {
   const f = useCurrentFrame();
-  if (f < 516) return <>{f < PAPER + 12 && under}<PaperEdgeReveal at={PAPER}><NewspaperHeadline /></PaperEdgeReveal></>;
-  return <ArtworkMatchCut cut={528}><AwardRecognition at={533} out={613} /></ArtworkMatchCut>;
+  if (f < 498) return <>{f < PAPER + 12 && under}<PaperEdgeReveal at={PAPER}><NewspaperHeadline /></PaperEdgeReveal></>;
+  return <ArtworkMatchCut cut={510}><AwardRecognition at={515} out={581} /></ArtworkMatchCut>;
 };

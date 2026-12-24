@@ -41,3 +41,15 @@ Five frames around each boundary, selected full-size frames, and 40 frames at 27
 - The ganache footage has a hard cut-out edge on one swirl. It is in the footage and was in earlier versions. It shows slightly larger here because the picture is scaled 1.24 to leave room for its move.
 - The storefront footage still drifts about 4 to 5 px over its hold, as before.
 - The ganache now sits on the dark page (it was ivory), so type, ganache and storefront stay on one page.
+
+## Version with audio
+`GSTUDIO_BACKWARDS_32S_V22_WITH_AUDIO.mp4`. The frame numbers above belong to the silent V2.2 master. The source now holds the audio timing; the silent timing is in the previous commit.
+
+- Voice: the clean recording, cut only in its pauses and laid line by line on the picture. Lines up to "pumila" run 8% faster with pitch kept; the rest is at its recorded speed.
+- Music: the original mix with that voice taken out (`tools/audio.py`). It was not moved. In the voice band, what is left under speech is no louder than in the pauses (-39.6 against -38.1 dB).
+- Picture timing moved to meet the voice. New boundaries: laptop 121, painting 217, newspaper 405, announcement cut 510, Pulo Sereno 584, BatchCraft 745, Saligan 903, Charter 958, barangay 1008, covers 1104, type 1244. From 1520 on, nothing moved. The big type lands word by word on the voice.
+- Shorter than in the silent master: headline hold 67 frames (was 85), recognition hold about 50 (was 63), barangay page about 80 (was 100).
+
+Measured on the encoded file: 1920 frames, 60/1, 32.000 s, AAC stereo 48 kHz, -14.2 LUFS, peak -1.6 dBFS, no offset between sound and picture introduced by encoding. A forced alignment of the finished voice puts 12 of 13 captions within 11 frames of their first word. The exception is "I'm Bons, a writer and painter": his name is spoken over the portrait on the laptop, and the caption comes in with the painting, 37 frames later. The caption "At minsan, alam mo na ang kailangan" leaves 8 frames before its last word starts, because the page is about to change. Match cut 1.3 px off its path at the cut; no stalls in the 14 transitions.
+
+Not checked: nobody has listened to it here. All sound checks are measurements.

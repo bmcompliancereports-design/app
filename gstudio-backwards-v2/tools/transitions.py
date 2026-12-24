@@ -3,7 +3,7 @@ Sheet: five consecutive frames around each boundary. Preview: every transition w
 import sys, subprocess, numpy as np
 from PIL import Image, ImageDraw
 V, SHEET, PREV = sys.argv[1:4]
-T = [('drawing > laptop', 112, 128, 118), ('laptop > painting', 226, 250, 240), ('painting > newspaper', 406, 430, 420), ('newspaper > award', 517, 540, 528), ('award > Pulo Sereno', 614, 639, 625), ('Pulo > BatchCraft', 758, 778, 765), ('BatchCraft > Saligan', 894, 912, 902), ('Saligan > Charter', 945, 951, 947), ('Charter > barangay', 983, 998, 990), ('barangay > covers', 1100, 1117, 1107), ('covers > type', 1215, 1240, 1228), ('type > ganache', 1520, 1540, 1530), ('ganache > storefront', 1584, 1600, 1591), ('storefront > end card', 1757, 1775, 1766)]
+T = [('drawing > laptop', 122, 138, 128), ('laptop > painting', 218, 242, 232), ('painting > newspaper', 406, 430, 420), ('newspaper > award', 499, 522, 510), ('award > Pulo Sereno', 584, 607, 593), ('Pulo > BatchCraft', 746, 766, 753), ('BatchCraft > Saligan', 904, 922, 912), ('Saligan > Charter', 958, 964, 960), ('Charter > barangay', 1009, 1024, 1016), ('barangay > covers', 1105, 1122, 1112), ('covers > type', 1245, 1270, 1258), ('type > ganache', 1520, 1540, 1530), ('ganache > storefront', 1584, 1600, 1591), ('storefront > end card', 1757, 1775, 1766)]
 W, H = 270, 480; p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', V, '-vf', f'scale={W}:{H}:flags=area,format=rgb24', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, bufsize=1 << 24)
 keep = {n for _, a, b, m in T for n in range(a - 2, b + 3)}; F = {}
 for n in range(1920):
