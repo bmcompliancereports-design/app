@@ -41,3 +41,7 @@ Source assets (by name): Graphite-Study, laptop_red, laptop_vision, written_word
 ## V2.4
 - New painting clip, off-white surfaces: `tools/grade.py UNGRADED_DIR` (always from the ungraded files)
 - Results: `GSTUDIO_BACKWARDS_V24_QA.md`
+
+## V2.5
+- Works on the wall and the moving BatchCraft site: `tools/wall.py WORK_DIR`, `src/arts/ArtWall.tsx`
+- Results: `GSTUDIO_BACKWARDS_V25_QA.md`

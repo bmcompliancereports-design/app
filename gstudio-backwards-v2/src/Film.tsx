@@ -3,6 +3,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {ArtEditorialSequence, PAPER} from './arts/ArtEditorialSequence';
 import {HUB, NEWS_K, NEWS_X, NEWS_Y, PHOTO} from './arts/registration';
+import {ArtWall, SHEET, Sheet} from './arts/ArtWall';
 import {CAP, CARBON, DROP, Fonts, GEO, Grain, IVORY, Line, Page, Pic, Razor, Rect, Rules, Run, SETTLE, Seq, U, VERMILION, VERMILION_DEEP, Win, Words, X0, X1, Y0, Y1, fours, mix, mixRect, prog} from './system';
 
 const W = X1 - X0, H = Y1 - Y0, FRAME: Rect = [0, 0, 1080, 1920], PLATE: Rect = [X0, Y0, W, H];
@@ -36,8 +37,8 @@ const Laptop = () => { const f = useCurrentFrame(), n = WORDS.filter(s => s[1] <
 
 /** One camera path for the painting: from the laptop's glass, to the full page, to the newspaper's photograph */
 const TIP = {x: 440, y: 800};      // brush tip in the last picture, in painting pixels
-const Painting = () => { const f = useCurrentFrame(), rise = prog(f, 235, 11), p = prog(f, 240, 20, GEO), q = prog(f, 486, 17, GEO), open: Rect = [0, Y0, 1080, H], photo: Rect = [PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h];
-  const win = q > 0 ? mixRect(open, photo, q) : mixRect(GLASS, open, p), page = mixRect(GLASS, FRAME, p);
+const Painting = () => { const f = useCurrentFrame(), rise = prog(f, 235, 11), p = prog(f, 240, 20, GEO), q = prog(f, 486, 17, GEO), open: Rect = [44, Y0, 992, H], photo: Rect = [PHOTO.x, PHOTO.y, PHOTO.w, PHOTO.h];
+  const win = q > 0 ? mixRect(open, photo, q) : mixRect(GLASS, open, p), page = mixRect(GLASS, SHEET, p);
   const k0 = GLASS[2] / 1080, k = k0 * Math.pow(1 / k0, p), x = mix(GLASS[0], 0, p) + mix(0, NEWS_X + HUB.x * NEWS_K - TIP.x, q), y = mix(GLASS[1] + GLASS[3] / 2 - 640 * k0, Y0 - 83, p) + mix(0, NEWS_Y + HUB.y * NEWS_K - TIP.y - (Y0 - 83), q);
   if (f < 236) return null;
   return <><Win r={[page[0], page[1] + page[3] * (1 - rise), page[2], page[3] * rise]}><Page bg={IVORY}><Rules ink={CARBON} /></Page></Win>
@@ -46,15 +47,18 @@ const Painting = () => { const f = useCurrentFrame(), rise = prog(f, 235, 11), p
 
 /* ---------- 5, 6. award → Pulo Sereno → BatchCraft. The artwork's frame stays where it is and its picture is pushed out. Then the gutter between the two pictures climbs, and the page changes hands behind it ---------- */
 const SQ = 34 * U + 3, ST = H - SQ - U;                             // 955 + 28 + 249 = 1232
+const TV = 536;                                                     // the BatchCraft site, whole screen, 16:9 on the grid's width
 const HERO: Rect = [X0, Y0, W, SQ];
 const Pulo = () => { const f = useCurrentFrame(), p = prog(f, 727, 17, GEO), s = prog(f, 735, 16, SETTLE), g = gutter(f);
   return <>{p > 0 && <Win r={HERO}>{p < 1 && <><div style={{position: 'absolute', inset: 0, background: IVORY}} /><Fixed src="art/announcement.png" r={HERO} dy={-SQ * 0.4 * p} /></>}</Win>}
     {p > 0 && <Win r={[X0, Y0, W, g - Y0]}><Win r={[X0, Y0 + SQ * (1 - p), W, SQ]}><Fixed src="pulo_poster.jpg" pos="50% 25%" r={HERO} dy={SQ * (1 - p)} /></Win></Win>}
     <Win r={[X0, g + U, W, ST * s]}><Fixed src="art/pulo_island.png" r={[X0, g + U, W, ST]} dy={-22 * (1 - s)} /></Win></>; };
-const gutter = (f: number) => mix(Y0 + SQ, Y0 + ST, prog(f, 907, 20, GEO));
+const gutter = (f: number) => mix(Y0 + SQ, Y0 + TV, prog(f, 907, 20, GEO));
+/** the site itself, from its screen recording, one recorded frame per film frame */
+const Site: React.FC<{dir: string; r: Rect}> = ({dir, r}) => <Win r={r}><Img src={staticFile(`${dir}/${String(Math.max(0, Math.min(211, useCurrentFrame() - 906))).padStart(3, '0')}.jpg`)} style={{position: 'absolute', left: r[0], top: r[1], width: r[2], height: r[3]}} /></Win>;
 const Batch = () => { const f = useCurrentFrame(), g = gutter(f), s = prog(f, 913, 18, SETTLE); return <Page bg={CARBON}><Rules ink={IVORY} />
-  <Win r={[X0, Y0, W, g - Y0]}><div style={{position: 'absolute', inset: 0, background: '#04152c'}} /><Fixed src="art/batch_mark.png" r={[X0, g - ST, W, ST]} /></Win>
-  <Win r={[X0, g + U, W, Y1 - g - U]}><Fixed src="art/batch_salmon.png" r={[X0, Y0 + ST + U, W, SQ]} dy={(g - Y0 - ST) * 0.35 + 14 * (1 - s)} k={1.03} /></Win></Page>; };
+  <Win r={[X0, Y0, W, g - Y0]}><div style={{position: 'absolute', inset: 0, background: '#04152c'}} /><Site dir="siteA" r={[X0, g - TV, W, TV]} /></Win>
+  <Win r={[X0, g + U, W, Y1 - g - U]}><Site dir="siteB" r={[X0, Y0 + TV + U + (g - Y0 - TV) * 0.35 + 14 * (1 - s), W, H - TV - U]} /></Win></Page>; };
 const batchEdge = (f: number) => 1920 * (1 - prog(f, 906, 13, GEO));
 
 /* ---------- 7. BatchCraft → publications. The page changes column by column, on the grid the publication is set on ---------- */
@@ -135,10 +139,11 @@ export const Film = () => { const f = useCurrentFrame(), e = batchEdge(f), slide
   return <Fonts><AbsoluteFill style={{background: CARBON}}>
     {at(f, 145, 262) && <Laptop />}
     {f < 163 && <Drawing />}
-    {at(f, 235, PAPER) && <Painting />}
-    {at(f, PAPER, 751) && <ArtEditorialSequence under={<Painting />} />}
+    {at(f, 240, 745) && <ArtWall from={GLASS} />}
+    {at(f, 235, PAPER) && <Sheet><Painting /></Sheet>}
+    {at(f, PAPER, 751) && <Sheet><ArtEditorialSequence under={<Painting />} /></Sheet>}
     {at(f, 751, 920) && <Page bg={IVORY}><Rules ink={CARBON} /></Page>}
-    {at(f, 727, 920) && <Pulo />}
+    {at(f, 727, 920) && <Sheet><Pulo /></Sheet>}
     {at(f, 906, 1117) && <Win r={[0, e, 1080, 1920 - e]}><Batch /></Win>}
     {at(f, 1096, 1117) && <Columns />}
     {at(f, 1117, 1247) && <div style={{position: 'absolute', inset: 0, transform: `translateX(${-270 * slide}px)`}}><Papers /></div>}
