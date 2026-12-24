@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cards } from "@/components/Cards";
 import { Festoon, KapitBati, Title } from "@/components/Decor";
+import { SoundButton } from "@/components/Sound";
 import { ScrollMotion } from "@/components/ScrollMotion";
 import { lightLine, Town } from "@/components/Town";
 import { RouteSettled, TransitionLink } from "@/components/TransitionLink";
@@ -17,7 +18,7 @@ export default async function Wall() {
   const scenes = programme(wall.greetings, photos).filter((s) => s.world !== "celebration").slice(0, 7);
   return (
     <div className="on-dark bg-night text-ivory">
-      <RouteSettled /><ScrollMotion />
+      <RouteSettled /><ScrollMotion /><SoundButton />
       <header className="px-[var(--gutter)] py-4 flex items-center justify-between gap-4 wrap">
         <TransitionLink href="/" aria-label="Namamasko Po, unang pahina"><Title className="on-red text-[1.35rem] md:text-3xl whitespace-nowrap" /></TransitionLink>
         <Link href="/#magbigay" className="btn btn-gold !min-h-11 !px-5 !text-base">Bumati</Link>

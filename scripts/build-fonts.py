@@ -34,3 +34,15 @@ def still(src, dst, axes):
     f.flavor = None; f.save(OUT / dst); print(dst, os.path.getsize(OUT / dst))
 still(F / "fraunces-latin-full-normal.woff2", "og-display.ttf", {"opsz": 144, "wght": 850, "SOFT": 100, "WONK": 1})
 still(SRC / "plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2", "og-ui.ttf", {"wght": 700})
+
+# Outlines for the barangay hall's sign, because an SVG used as a picture cannot load fonts.
+import json
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+def outline(text, f):
+    cmap, gs, k, x, d = f.getBestCmap(), f.getGlyphSet(), 1000 / f["head"].unitsPerEm, 0, []
+    for ch in text:
+        pen = SVGPathPen(gs, lambda v: f"{v:.0f}"); gs[cmap[ord(ch)]].draw(TransformPen(pen, (k, 0, 0, k, x, 0))); d.append(pen.getCommands()); x += gs[cmap[ord(ch)]].width * k + 12
+    return {"d": "".join(d), "width": round(x)}
+sign = TTFont(OUT / "og-ui.ttf")
+(pathlib.Path(__file__).parent / "sign-letters.json").write_text(json.dumps({t: outline(t, sign) for t in ("PAMAHALAANG BARANGAY NG", "BATONG MALAKE")}))

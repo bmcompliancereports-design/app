@@ -35,7 +35,8 @@ The database starts empty. Test greetings exist only in the local test stack and
 - Every greeting has a sender name. "Anonymous" and similar are refused. Names are stored as `self_declared`, because nobody has checked them.
 - The name is remembered only on the sender's own device.
 - A share link holds a random token and nothing personal. It opens at once if nothing was flagged, waits for a moderator if something was, and stops working if the greeting is hidden or erased.
-- Money, campaign and abusive words are flagged for the moderator, not blocked.
+- Insults, threats, curses, slurs and sexual words are refused before sending, in Tagalog and English, including disguised spellings such as `g@go` or `g a g o`. The server checks again. Signs of self-harm get the NCMH crisis hotline instead of a scolding.
+- Messages that may be negative, and anything about money or campaigns, are flagged and stay closed until a moderator reads them. A word list cannot catch sarcasm, so read each greeting before approving it. The lists are in `lib/kindness.ts`.
 - No one can edit a resident's words, admins included. They can show, hide, feature or erase.
 - IP addresses are not stored. A keyed hash that changes daily limits each connection to 30 greetings an hour, and is deleted after a day as new greetings come in.
 - Uploaded photos are re-encoded in the browser, which removes GPS data.
@@ -59,7 +60,8 @@ npm run stack:down
 ## Good to know
 
 - **Messenger.** On phones the button opens the phone's own share sheet, where Messenger is listed. On computers it copies the link. Facebook gives websites no way to post for someone or to see who they are.
-- **Sound** is off until someone turns it on. The music is "Silent Night" (1818, public domain), played by the browser. There is no audio file.
+- **Music** starts when a visitor presses "Buksan ang Pinto": "We Wish You a Merry Christmas", "Jingle Bells" and "Silent Night", all public domain and played as bells by the browser. There is no audio file and no license to pay. The round button mutes it, and that choice is remembered. The TV page is silent.
+- **The barangay hall** is an illustration drawn from a photo of the real building (`scripts/build-art.mjs`).
 - **Clothing in the group photo is unchanged.** No Christmas wardrobe was supplied, and nobody's picture was generated or edited beyond removing the background.
 - **Verified identity** is not offered. The database can already tell verified names from self-declared ones.
 

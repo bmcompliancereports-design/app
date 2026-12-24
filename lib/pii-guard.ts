@@ -1,3 +1,4 @@
+import { tone, TONE_SAY } from "./kindness";
 import { LIMITS } from "./types";
 
 export type Field = "name" | "message";
@@ -22,7 +23,6 @@ const PHONE = "May numero ng telepono o account dito. Pakialis muna, kasi makiki
 const MONEY = /\b(?:gcash|paymaya|maya\s+account|donat\w*|donasyon|ayuda|pautang|abuloy|limos|padalhan|bank\s+account)\b/i;
 const POLITICS = /\b(?:iboto|ibotante|vote|kampanya|kandidato|halalan|eleksyon|re-?election)\b/i;
 const NAMELESS = /^(?:anonymous|anon|anonimo|unknown|no\s*name|walang\s+pangalan|secret|sikreto|n\/?a|test|x+)\W*$/i;
-const HARSH = /\b(?:putang?\s*ina\w*|p\W?u\W?t\W?a|tangina\w*|gago|gaga|tarantado|ulol|bobo|tanga|inutil|leche|punyeta|pakyu|fuck\w*|shit\w*|bitch\w*|kantot\w*|puke|titi)\b/i;
 
 /** Remove look-alike and invisible characters so rules see what a reader sees. */
 export function normalise(input: string, multiline = false): string {
@@ -65,9 +65,13 @@ export function guard(raw: Draft): GuardResult {
   else if (!errors.name && NAMELESS.test(clean.name)) errors.name = "Ilagay ang pangalan o palayaw mo, para alam nila kung sino ang bumabati.";
   if (!errors.message && count(clean.message) < LIMITS.messageMin) errors.message = "Isulat muna ang pagbati mo.";
 
+  const said = tone(clean.message), called = tone(clean.name);
+  if (!errors.message && (said === "refuse" || said === "care")) errors.message = TONE_SAY[said];
+  if (!errors.name && (called === "refuse" || called === "care")) errors.name = TONE_SAY.name;
+
   const all = Object.values(clean).join("\n");
   const flags: string[] = [];
-  if (HARSH.test(all)) flags.push("masakit na salita");
+  if (said === "doubt" || called === "doubt") flags.push("baka negatibo");
   if (MONEY.test(all)) flags.push("pera o donasyon");
   if (POLITICS.test(all)) flags.push("pampulitika");
   const letters = clean.message.replace(/[^\p{L}]/gu, "");

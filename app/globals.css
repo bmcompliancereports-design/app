@@ -67,14 +67,15 @@
 .night { background-color: #1a2246; background-image: url("/art/stars.svg"), linear-gradient(var(--indigo), #2a2a5e 55%, #4a3a72); }
 
 /* ---------- the gate: Christmas Eve, then the knock, then the door */
-.gate { position: fixed; inset: 0; z-index: 40; overflow: hidden; background-color: var(--indigo); color: var(--ivory); --panel: clamp(138px, 19svh, 176px); }
+.gate { position: fixed; inset: 0; z-index: 40; overflow: hidden; background-color: var(--indigo); color: var(--ivory); --panel: clamp(138px, 19svh, 176px); --door: min(27svh, 58vw, 54svh - 194px); }
+.gate .hall { left: 50%; translate: -50% 0; bottom: calc(var(--panel) - 7px); height: calc(var(--door) * 2.4306); width: auto; }
 html[data-open] .gate, html:has(:target) .gate { display: none; }
 html:not([data-open]):not(:has(:target)):has(.gate) { overflow: hidden; }
 .gate-scene { position: absolute; inset: 0; transform-origin: 50% 70%; }
 .gate-scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--panel) - 8px); background: #2a1c3c; }
 .gate-street { left: 50%; bottom: calc(var(--panel) - 10px); height: min(62svh, 130vw); width: max(100%, 163svh); translate: -50% 0; object-fit: cover; object-position: 50% 100%; }
 .gate-title { position: absolute; left: 0; right: 0; top: clamp(58px, 10svh, 104px); text-align: center; font-size: min(9.4vw, 20svh); white-space: nowrap; z-index: 5; pointer-events: none; }
-.entry { position: absolute; left: 50%; bottom: calc(var(--panel) - 6px); height: min(45svh, 94vw); aspect-ratio: 600 / 720; translate: -50% 0; perspective: 1100px; z-index: 2; }
+.entry { position: absolute; left: 50%; bottom: calc(var(--panel) - 6px); height: var(--door); aspect-ratio: 600 / 720; translate: -50% 0; perspective: 1100px; z-index: 2; }
 .entry-frame { position: absolute; inset: -5% -7% 0; background: var(--gold); border-radius: 14px 14px 0 0; box-shadow: 0 0 0 5px #a8752b, 0 0 90px 24px rgb(255 184 77 / 0.55); }
 .entry-in { position: absolute; inset: 0; background: radial-gradient(circle at 50% 55%, #fffbe9, #ffdf94 45%, var(--amber)); }
 .leaf { position: absolute; top: 0; bottom: 0; width: 50%; background: url("/art/door-leaf.svg") 0 0 / 100% 100%; transition: transform 1s cubic-bezier(0.5, 0, 0.2, 1); backface-visibility: hidden; }
@@ -272,7 +273,8 @@ html:not([data-open]):not(:has(:target)):has(.gate) { overflow: hidden; }
 @media (max-width: 900px) { .tv-count { display: none; } .tv-bar { justify-content: space-between; gap: 14px; } }
 @media (max-width: 600px) { .tv-host { display: none; } .tv-bar .qr { width: 74px; } }
 
-.sound { position: absolute; z-index: 6; top: 52px; right: 12px; min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--indigo); color: var(--ivory); font-weight: 700; font-size: 0.875rem; box-shadow: 0 0 0 2px var(--gold); }
+.sound { position: fixed; z-index: 30; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; background: var(--indigo); color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 6px 18px rgb(0 0 0 / 0.35); }
+.sound:not([aria-pressed="true"]) .notes { opacity: 0.45; } .sound[aria-pressed="true"] .slash { display: none; }
 
 [data-lite] .bulb::after, [data-lite] .parol, [data-lite] .lamp img, [data-lite] .turn, [data-lite] .rays { animation: none !important; }
 [data-lite] .chapter-extra { display: none; }

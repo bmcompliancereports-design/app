@@ -1,5 +1,5 @@
 // Draws every Christmas decoration on the site as SVG. Run: npm run art
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 const C = { crimson: "#B51E36", deep: "#7d1026", green: "#124A36", leaf: "#1f6b4c", mint: "#4fa07a", gold: "#EFC66D", ivory: "#FFF5E4", indigo: "#101B35", amber: "#FFB84D", rose: "#D95C68", blue: "#3d6fb8", teal: "#2b9c8e" };
 const out = (n, w, h, body, extra = "") => { const s = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"${extra}>${body}</svg>`; writeFileSync(`public/art/${n}.svg`, s); console.log(n, (s.length / 1024).toFixed(1) + "KB"); };
 let seed = 24; const R = (a = 1, b) => { seed = (seed * 16807) % 2147483647; const r = seed / 2147483647; return b === undefined ? r * a : a + r * (b - a); };
@@ -171,4 +171,35 @@ console.log(windows.length, "windows");
   s += use("b1", 132, 232, 0, 1) + use("b3", 312, 226, 0, 0.9) + use("b2", 226, 268, 0, 1);
   s += use("p2", 152, 152, 20, 0.9) + use("p1", 290, 150, 40, 0.9) + use("p1", 218, 192, 0, 1.25);
   out("spray", 440, 380, s);
+}
+{ // The barangay hall, drawn from a photo of the real building and dressed for Christmas. The door is 580 to 820, 412 to 700.
+  const sign = JSON.parse(readFileSync("scripts/sign-letters.json", "utf8"));
+  const label = (k, x, y, size) => { const t = sign[k], q = size / 1000; return `<path transform="translate(${n(x - (t.width * q) / 2)} ${y}) scale(${q} ${-q})" d="${t.d}" fill="#fff"/>`; };
+  const glass = (x, y, w, h, cols) => { let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#warm)" stroke="#1d232b" stroke-width="7"/>`; for (let i = 1; i < cols; i++) s += `<path d="M${n(x + (w * i) / cols)} ${y}V${y + h}" stroke="#1d232b" stroke-width="6"/>`; return s + `<path d="M${x + 12} ${y + h * 0.55}L${x + w * 0.35} ${y + 8}" stroke="#fff" stroke-opacity=".35" stroke-width="7"/>`; };
+  const pot = (x, y, r) => { let s = ""; for (const a of [-70, -48, -25, 0, 25, 48, 70]) s += `<path d="M${x} ${y}Q${pt(r * 0.7, a * 0.6, x, y)} ${pt(r, a, x, y)}" stroke="${a % 2 ? "#3f9a6e" : "#2a8059"}" stroke-width="9" fill="none" stroke-linecap="round"/>`; return `${s}<path d="M${x - 20} ${y - 4}h40l-6 34h-28z" fill="${C.crimson}"/>`; };
+  let s = `<defs>${inner}<linearGradient id="warm" x2="0" y2="1"><stop stop-color="#ffe6a8"/><stop offset="1" stop-color="#f6b04f"/></linearGradient><linearGradient id="rf" x2="0" y2="1"><stop stop-color="#7d8ba0"/><stop offset="1" stop-color="#4d5a6e"/></linearGradient></defs>`;
+  // raised roof with its clerestory, then the broad lower roof
+  s += `<rect x="350" y="176" width="720" height="44" fill="#39434f"/><path d="M362 186H1058" stroke="#ffd98a" stroke-width="9" stroke-opacity=".8"/><path d="M300 150L1130 164L1090 184H340Z" fill="#5a677b"/><path d="M300 150L1130 164V171L304 158Z" fill="#8f9db1"/>`;
+  s += `<path d="M20 286Q360 206 700 204Q1040 206 1380 286Z" fill="url(#rf)"/>`;
+  for (let i = -9; i <= 9; i++) s += `<path d="M${700 + i * 36} ${n(206 + i * i * 0.35)}L${700 + i * 70} 286" stroke="#2f3947" stroke-opacity=".45" stroke-width="2.5"/>`;
+  s += `<path d="M8 284H1392L1376 310H24Z" fill="#252c36"/><path d="M8 284H1392" stroke="#97a5b8" stroke-width="4"/>`;
+  // walls, columns, glass front
+  s += `<rect x="60" y="310" width="1280" height="390" fill="#e9dcc8"/><rect x="60" y="310" width="1280" height="34" fill="#c4b49c"/>`;
+  s += glass(96, 420, 130, 190, 3) + glass(322, 408, 180, 292, 3) + glass(1180, 420, 126, 190, 3);
+  for (const x of [250, 1100]) s += `<rect x="${x}" y="310" width="58" height="390" fill="#2e3742"/><path d="M${x} 480h58M${x} 580h58" stroke="#48535f" stroke-width="3"/>`;
+  s += `<rect x="520" y="310" width="360" height="390" fill="#39434f"/>` + glass(580, 412, 240, 288, 4);
+  // bulletin board
+  s += `<rect x="904" y="430" width="172" height="196" rx="4" fill="${C.green}" stroke="#0b3125" stroke-width="6"/><circle cx="930" cy="456" r="12" fill="${C.ivory}"/><path d="M954 456h100" stroke="${C.ivory}" stroke-width="7"/>`;
+  for (let i = 0; i < 6; i++) s += `<rect x="${918 + (i % 3) * 50}" y="${482 + Math.floor(i / 3) * 68}" width="42" height="56" fill="#fffbf3"/><path d="M${924 + (i % 3) * 50} ${496 + Math.floor(i / 3) * 68}h30m-30 11h30m-30 11h20" stroke="#b9a994" stroke-width="3"/>`;
+  // aircon
+  s += `<rect x="150" y="344" width="92" height="62" rx="5" fill="#f4f1ea" stroke="#a9a294" stroke-width="3"/><circle cx="184" cy="375" r="23" fill="#4a525c"/><path d="M184 355v40M164 375h40M170 361l28 28M198 361l-28 28" stroke="#9aa3ad" stroke-width="2.5"/>`;
+  // sign
+  s += `<rect x="512" y="312" width="376" height="86" fill="#1f262f"/><path d="M512 312h376" stroke="#ffe3a0" stroke-width="4"/>` + label("PAMAHALAANG BARANGAY NG", 700, 348, 21.5) + label("BATONG MALAKE", 700, 383, 31);
+  // Christmas lights along both eaves, parols on the columns, plants
+  for (let i = 0; i <= 62; i++) if (24 + i * 21.8 < 504 || 24 + i * 21.8 > 896) s += `<circle cx="${n(24 + i * 21.8)}" cy="${n(316 + Math.abs(Math.sin(i * 0.79)) * 9)}" r="5.4" fill="${[C.amber, "#ff6b78", "#7fd6a8", "#fff1c4"][i % 4]}"/>`;
+  for (const [x, a, b] of [[279, "#f0485c", "#c22540"], [1129, "#ffd977", "#eda63a"]]) s += `<circle cx="${x}" cy="420" r="48" fill="url(#in)"/>${star(x, 420, 40, a, b)}`;
+  s += pot(352, 672, 62) + pot(1052, 672, 62) + pot(110, 676, 56) + pot(1290, 676, 56);
+  // the flag keeps its true colours and carries no decoration
+  s += `<g transform="translate(44)"><path d="M452 700V92" stroke="#d5dbe2" stroke-width="7"/><circle cx="452" cy="88" r="7" fill="#f2e2a8"/><path d="M455 98C485 90 505 108 535 100S570 96 578 98V131C550 127 540 139 512 135S478 127 455 131Z" fill="#0038a8"/><path d="M455 131C478 127 490 139 512 135S550 127 578 131V164C560 160 545 172 515 168S480 160 455 164Z" fill="#ce1126"/><path d="M455 98L503 132L455 164Z" fill="#fff"/><circle cx="470" cy="131" r="6.5" fill="#fcd116"/><path d="M470 121v20M460 131h20M463 124l14 14M477 124l-14 14" stroke="#fcd116" stroke-width="1.8"/></g>`;
+  out("hall", 1400, 700, s);
 }

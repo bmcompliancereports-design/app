@@ -26,7 +26,7 @@ describe("pii-guard lets real greetings through", () => {
   it("rejects empty", () => expect(g("  ").errors.message).toBeTruthy());
 });
 describe("pii-guard flags for the moderator", () => {
-  it.each([["Pa-GCash naman po", "pera o donasyon"], ["Iboto si Juan!", "pampulitika"], ["Gago kayong lahat", "masakit na salita"]])("%s", (m, f) => {
+  it.each([["Pa-GCash naman po", "pera o donasyon"], ["Iboto si Juan!", "pampulitika"], ["Kurakot ang iba diyan", "baka negatibo"], ["Galit pa rin ako kay Jun", "baka negatibo"]])("%s", (m, f) => {
     expect(g(m).errors).toEqual({}); expect(g(m).flags).toContain(f);
   });
 });

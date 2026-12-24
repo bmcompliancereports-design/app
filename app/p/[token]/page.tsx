@@ -5,6 +5,7 @@ import { cache } from "react";
 import { Art, css } from "@/components/Decor";
 import { Gate } from "@/components/Gate";
 import { Reveal } from "@/components/Reveal";
+import { SoundButton } from "@/components/Sound";
 import { ScrollMotion } from "@/components/ScrollMotion";
 import { ShareButton } from "@/components/ShareRow";
 import { fit } from "@/lib/fit";
@@ -28,7 +29,7 @@ export default async function Pamasko({ params }: Props) {
   const open = g.state === "open";
   return (
     <>
-      <ScrollMotion /><Gate sender={open ? g.name : undefined} />
+      <ScrollMotion /><SoundButton /><Gate sender={open ? g.name : undefined} />
       <div id="page"><main>
         <section id="pagbati" tabIndex={-1} className="invite outline-none !bg-green min-h-[92svh] grid place-items-center" style={{ background: "var(--green)" }}>
           <Art name="parol-crimson" className="deco" style={css({ width: "clamp(120px, 18vw, 300px)", left: "-2%", bottom: "2%" })} data-depth="-40" />

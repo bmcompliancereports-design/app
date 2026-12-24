@@ -3,6 +3,7 @@ import { Art, css, KapitBati } from "@/components/Decor";
 import { Gate } from "@/components/Gate";
 import { GreetingForm } from "@/components/GreetingForm";
 import { Reveal } from "@/components/Reveal";
+import { SoundButton } from "@/components/Sound";
 import { ScrollMotion } from "@/components/ScrollMotion";
 import { lightLine, Town } from "@/components/Town";
 import { RouteSettled, TransitionLink } from "@/components/TransitionLink";
@@ -16,7 +17,7 @@ export default async function Home() {
   const [settings, portraits, wall] = await Promise.all([getSettings(), getPortraits(), getWall(undefined, 1)]);
   return (
     <>
-      <RouteSettled /><ScrollMotion /><Gate />
+      <RouteSettled /><ScrollMotion /><SoundButton /><Gate />
       <div id="page">
         <main>
           <div id="pagbati" tabIndex={-1} className="outline-none">

@@ -1,8 +1,11 @@
-/** All sound is made in the browser, and only after the visitor turns it on. */
-let ctx: AudioContext | null = null, out: GainNode | null = null, song = 0, on = false;
+import { CAROLS } from "./carols";
+/** All sound is made in the browser, and never starts without the visitor's own press. */
+let ctx: AudioContext | null = null, out: GainNode | null = null, loop = 0, next = 0, which = 0, on = false;
 const heard = new Set<(v: boolean) => void>();
 export const soundOn = () => on;
 export const onSound = (f: (v: boolean) => void) => { heard.add(f); return () => { heard.delete(f); }; };
+/** False once someone has muted the music on this device. */
+export const wantsSound = () => { try { return localStorage.nmpMute !== "1"; } catch { return true; } };
 
 function bell(freq: number, at: number, length: number, volume: number) {
   if (!ctx || !out) return;
@@ -13,21 +16,28 @@ function bell(freq: number, at: number, length: number, volume: number) {
   }
 }
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
-// "Silent Night", Franz Xaver Gruber, 1818. Public domain. [note, eighths]
-const TUNE: [number, number][] = [[67,3],[69,1],[67,2],[64,6],[67,3],[69,1],[67,2],[64,6],[74,4],[74,2],[71,6],[72,4],[72,2],[67,6],[69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],[69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],[74,4],[74,2],[77,3],[74,1],[71,2],[72,6],[76,6],[72,2],[67,2],[64,2],[67,3],[65,1],[62,2],[60,12]];
-const CHORDS = [48,48,48,48,55,55,48,48,53,53,48,48,53,53,48,48,55,55,48,48,48,55,48,48];
-function play() {
-  if (!ctx) return;
-  const e = 0.31, start = ctx.currentTime + 0.15; let t = 0;
-  for (const [m, d] of TUNE) { bell(hz(m + 12), start + t * e, 1.6 + d * 0.12, 0.085); t += d; }
-  CHORDS.forEach((b, i) => { bell(hz(b), start + i * 6 * e, 2.4, 0.06); bell(hz(b + 7), start + (i * 6 + 2) * e, 1.8, 0.035); bell(hz(b + 16), start + (i * 6 + 4) * e, 1.8, 0.03); });
-  song = window.setTimeout(play, (CHORDS.length * 6 * e + 1.5) * 1000);
+/** Queues the next carol shortly before the current one ends. Runs on audio time, so a paused tab simply waits. */
+function keepPlaying() {
+  if (!ctx || ctx.currentTime < next - 1.5) return;
+  const c = CAROLS[which++ % CAROLS.length]!, start = Math.max(next, ctx.currentTime + 0.1), e = c.eighth; let t = 0;
+  for (const [m, d] of c.tune) { bell(hz(m + 12), start + t * e, 0.9 + d * e * 0.6, 0.085); t += d; }
+  c.bass.forEach((b, i) => { for (let q = 0; q < c.bar; q += 2) bell(hz(q ? b + (q % 4 ? 12 : 7) : b), start + (c.pickup + i * c.bar + q) * e, q ? 0.9 : 1.6, q ? 0.028 : 0.06); });
+  next = start + t * e + 1.6;
 }
-export async function setSound(next: boolean) {
-  on = next; clearTimeout(song);
-  if (next) { ctx = new AudioContext(); out = ctx.createGain(); out.gain.value = 0.9; out.connect(ctx.destination); await ctx.resume(); play(); }
-  else { const c = ctx; ctx = out = null; await c?.close(); }
+const visible = () => { if (ctx) void (document.hidden ? ctx.suspend() : ctx.resume()); };
+/** `chosen` is true when the visitor used the sound button, and is remembered. */
+export async function setSound(want: boolean, chosen = false) {
+  if (chosen) try { localStorage.nmpMute = want ? "0" : "1"; } catch { /* private mode */ }
+  if (want === on) return;
+  on = want; clearInterval(loop); document.removeEventListener("visibilitychange", visible);
   heard.forEach((f) => f(on));
+  if (want) {
+    try {
+      ctx = new AudioContext(); out = ctx.createGain(); out.gain.value = 0.5; out.connect(ctx.destination); next = which = 0;
+      await ctx.resume(); next = ctx.currentTime + 1.1; // let the knock be heard first
+      keepPlaying(); loop = window.setInterval(keepPlaying, 500); document.addEventListener("visibilitychange", visible);
+    } catch { on = false; ctx = out = null; heard.forEach((f) => f(false)); }
+  } else { const c = ctx; ctx = out = null; await c?.close(); }
 }
 export function knockSound() {
   if (!ctx || !out) return;

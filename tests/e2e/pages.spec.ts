@@ -72,6 +72,17 @@ test("nothing covers a face in the group photo", async ({ page }) => {
   });
   expect(hit).toEqual([]);
 });
+test("opening the door starts the carols, and muting them is remembered", async ({ page }) => {
+  await page.addInitScript(() => { const w = window as unknown as { notes: number; state: () => string }; w.notes = 0; const A = AudioContext; let last: AudioContext | undefined; window.AudioContext = class extends A { constructor() { super(); last = this; } createOscillator() { w.notes++; return super.createOscillator(); } }; w.state = () => last?.state ?? "none"; });
+  const at = () => page.evaluate(() => { const w = window as unknown as { notes: number; state: () => string }; return [w.state(), w.notes > 100]; });
+  await page.goto("/"); expect(await at()).toEqual(["none", false]); // silent until pressed
+  await page.getByRole("button", { name: "Buksan ang Pinto" }).click(); await expect(page.locator(".gate")).toHaveCount(0);
+  expect(await at()).toEqual(["running", true]);
+  await page.getByRole("button", { name: "Patayin ang tugtog" }).click(); await expect.poll(at).toEqual(["closed", true]);
+  await page.evaluate(() => sessionStorage.clear()); await page.goto("/");
+  await page.getByRole("button", { name: "Buksan ang Pinto" }).click(); await expect(page.locator(".gate")).toHaveCount(0);
+  expect(await at()).toEqual(["none", false]);
+});
 test("reduced motion opens the door at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/");
   await page.getByRole("button", { name: "Buksan ang Pinto" }).click();

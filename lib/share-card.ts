@@ -25,7 +25,7 @@ export async function drawShareCard({ name, message, url }: { name: string; mess
   const fonts = Promise.all([document.fonts.load(`900 80px ${serif}`), document.fonts.load(`800 40px ${sans}`)]).catch(() => {});
   await Promise.race([fonts, new Promise((r) => setTimeout(r, 1500))]);
   const { default: QR } = await import("qrcode");
-  const [pattern, giant, bough, garland, red, gold, qr] = await Promise.all([...["wrap", "parol-giant", "bough", "garland", "parol-crimson", "parol-gold"].map((n) => load(`/art/${n}.svg`)), QR.toDataURL(url, { margin: 2, width: 236, errorCorrectionLevel: "M", color: { dark: "#101B35", light: "#ffffff" } }).then(load)]) as [HTMLImageElement, HTMLImageElement, HTMLImageElement, HTMLImageElement, HTMLImageElement, HTMLImageElement, HTMLImageElement];
+  const [pattern, giant, bough, garland, red, gold, hall, qr] = await Promise.all([...["wrap", "parol-giant", "bough", "garland", "parol-crimson", "parol-gold", "hall"].map((n) => load(`/art/${n}.svg`)), QR.toDataURL(url, { margin: 2, width: 236, errorCorrectionLevel: "M", color: { dark: "#101B35", light: "#ffffff" } }).then(load)]) as [HTMLImageElement, HTMLImageElement, HTMLImageElement, HTMLImageElement, HTMLImageElement, HTMLImageElement, HTMLImageElement, HTMLImageElement];
   const canvas = Object.assign(document.createElement("canvas"), { width: W, height: H }), c = canvas.getContext("2d");
   if (!c) throw new Error("no canvas");
   const text = (font: string, spacing = 0) => { c.font = font; if ("letterSpacing" in c) c.letterSpacing = `${spacing}px`; };
@@ -33,17 +33,18 @@ export async function drawShareCard({ name, message, url }: { name: string; mess
 
   c.fillStyle = "#B51E36"; c.fillRect(0, 0, W, H);
   for (let y = 0; y < H; y += 220) for (let x = 0; x < W; x += 220) c.drawImage(pattern, x, y, 220, 220);
-  c.drawImage(giant, W / 2 - 560, -330, 1120, 1120);
+  c.drawImage(giant, W / 2 - 520, -190, 1040, 1040);
   const shade = c.createLinearGradient(0, 0, 0, 900); shade.addColorStop(0, "rgba(90,8,28,.35)"); shade.addColorStop(0.45, "rgba(90,8,28,.55)"); shade.addColorStop(1, "rgba(181,30,54,0)"); c.fillStyle = shade; c.fillRect(0, 0, W, 900);
   c.drawImage(bough, -30, -30, 505, 480); c.save(); c.translate(W + 30, -30); c.scale(-1, 1); c.drawImage(bough, 0, 0, 505, 480); c.restore();
 
   // cut-paper lettering, as on the site
   const sign = (s: string, x: number, y: number, size: number, fill: string) => { text(`900 ${size}px ${serif}`, -size * 0.02); c.textAlign = "center"; for (let d = Math.round(size * 0.09); d > 0; d--) { c.fillStyle = d > size * 0.045 ? "#560819" : "#7d1026"; c.fillText(s, x, y + d); } c.fillStyle = fill; c.fillText(s, x, y); };
-  let k = 160; text(`900 ${k}px ${serif}`, -k * 0.02); while (measure("NAMAMASKO") > 960) { k -= 2; text(`900 ${k}px ${serif}`, -k * 0.02); }
-  sign("NAMAMASKO", W / 2, 330, k, "#FFF5E4"); sign("PO!", W / 2, 330 + 176, 200, "#EFC66D");
+  let k = 160; text(`900 ${k}px ${serif}`, -k * 0.02); while (measure("NAMAMASKO") > 900) { k -= 2; text(`900 ${k}px ${serif}`, -k * 0.02); }
+  sign("NAMAMASKO", W / 2, 232, k, "#FFF5E4"); sign("PO!", W / 2, 232 + 138, 160, "#EFC66D");
+  c.drawImage(hall, -60, 322, 1200, 600);
 
   // the letter
-  const X = 90, Y = 580, LW = 900, LH = 900, pad = 70, inner = LW - pad * 2;
+  const X = 90, Y = 850, LW = 900, LH = 640, pad = 70, inner = LW - pad * 2;
   c.shadowColor = "rgba(50,0,10,.5)"; c.shadowBlur = 50; c.shadowOffsetY = 24; c.fillStyle = "#EFC66D"; c.beginPath(); c.roundRect(X - 14, Y - 14, LW + 28, LH + 28, 26); c.fill(); c.shadowColor = "transparent";
   c.fillStyle = "#FFF5E4"; c.beginPath(); c.roundRect(X, Y, LW, LH, 16); c.fill();
   text(`800 40px ${sans}`); const from = wrap(measure, `Mula kay ${name}`, inner - 40), signTop = Y + LH - pad - 24 - (from.length - 1) * 50, space = signTop - 90 - (Y + pad);

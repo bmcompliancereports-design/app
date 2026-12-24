@@ -99,6 +99,12 @@ test("private details are stopped in the browser and on the server, and nothing 
   await expect(page.locator("#message")).toHaveValue("Tawag kayo 0917 123 4567");
   await expect(page.locator("#name")).toHaveValue("Aling Nena");
 });
+test("a cruel message is refused before it reaches anyone", async ({ page }) => {
+  let posts = 0; page.on("request", (r) => { if (r.method() === "POST") posts++; });
+  await inside(page); await write(page, "G@go kayong lahat"); await send(page);
+  await expect(page.getByText("Mabubuting salita lang ang tinatanggap")).toBeVisible(); expect(posts).toBe(0);
+  await page.fill("#message", "Maligayang Pasko sa lahat"); await expect(page.locator("#name")).toHaveValue("Aling Nena");
+});
 test("consent is required", async ({ page }) => {
   await inside(page); await page.fill("#message", "Maligayang Pasko po"); await page.fill("#name", "Bea"); await send(page);
   await expect(page.getByText("Pakilagyan ng tsek")).toBeVisible();
