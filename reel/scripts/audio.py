@@ -32,7 +32,8 @@ T=t(1.1); ph=2*np.pi*np.cumsum(38+46*np.exp(-T*5))/SR; subdrop=np.tanh(1.6*np.si
 T=t(.34); wet=band(len(T),260,1900)*np.exp(-T*16)
 for k in range(5):
     a=int((.02+.05*k+.01*r.random())*SR); q=t(.05); f0=420+260*r.random(); b=np.sin(2*np.pi*np.cumsum(f0*(1+6*q))/SR)*np.exp(-q*70); wet[a:a+len(q)]+=.5*b[:len(wet)-a]
-for n,x,u in [('tear',tear,22),('scrape',scrape,24),('settle',settle,22),('shutter',shutter,22),('subdrop',subdrop,22),('wet',wet,23)]: save(n,fade(level(x,u)))
+T=t(.045); typ=band(len(T),1200,7000)*np.exp(-T*190)+.5*np.sin(2*np.pi*210*T)*np.exp(-T*120)
+for n,x,u in [('type',typ,24),('tear',tear,22),('scrape',scrape,24),('settle',settle,22),('shutter',shutter,22),('subdrop',subdrop,22),('wet',wet,23)]: save(n,fade(level(x,u)))
 
 # --- bed: felt pulses, brushed ticks and a low chord ---
 L=np.zeros(N+SR*3); R=np.zeros_like(L); perc=[]
@@ -45,8 +46,8 @@ def thump(f0=54):
 def tick(d=.05): q=t(d); return band(len(q),3500,12000)*np.exp(-q*95)
 def wood(): q=t(.12); return (np.sin(2*np.pi*640*q)+.5*np.sin(2*np.pi*1130*q))*np.exp(-q*55)
 hz=lambda m:440*2**((m-69)/12)
-# 60-frame bar grid at 0/30/60... keeps every spec cut (120,210,360,480,660,1080,1230,1350...) on a pulse
-prog={0:[45,52,57,60],120:[41,48,57,64],240:[48,55,60,64],360:[43,50,59,62],480:[45,52,57,64],600:[41,48,57,60],720:[48,55,64,67],840:[43,50,59,62],960:[41,48,57,64],1080:[45,52,60,64],1230:[41,48,55,60],1350:[43,50,55,62],1512:[41,48,57,60,64],1640:[48,55,60,64],1770:[45,52,57,60,64]}
+# 60-frame bar grid at 0/30/60... keeps most cuts on a pulse
+prog={0:[45,52,57,60],105:[41,48,57,64],240:[48,55,60,64],360:[43,50,59,62],480:[45,52,57,64],600:[41,48,57,60],720:[48,55,64,67],840:[43,50,59,62],960:[41,48,57,64],1080:[45,52,60,64],1230:[41,48,55,60],1350:[43,50,55,62],1512:[41,48,57,60,64],1640:[48,55,60,64],1770:[45,52,57,60,64]}
 ks=sorted(prog)
 def chord(fr): return prog[[k for k in ks if k<=fr][-1]]
 for fr in range(0,1080,30):
@@ -55,6 +56,7 @@ for fr in range(0,1080,30):
     put(fr+15,tick(),.10,.3)
     if fr%60==30: put(fr,wood(),.13,-.3)
     if fr>=120: put(fr,felt(hz(c[(fr//30)%len(c)]+12)),.17,.25*(-1)**(fr//30))
+for h in (105,158): put(h,thump(48),.7)
 for i in range(6):
     put(1080+25*i,thump(60+3*i),.75); put(1080+25*i,wood(),.26,.4*(-1)**i); put(1080+25*i+12.5,tick(),.13); put(1080+25*i,felt(hz(prog[1080][i%4]+12)),.2)
 for fr in (1230,1290,1350,1410,1470): put(fr,felt(hz(chord(fr)[0]+12),2),.2)

@@ -1,240 +1,233 @@
 import React from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {Audio} from 'remotion';
-import {ALABASTER, OBSIDIAN, SERIF, VERMILION, editorial, overshoot, primary, tw} from './theme';
-import {CounterPlate, Crop, GRADE, Grain, Grid, Mask, PLATE, Shear, Sub, boxStyle} from './primitives';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {ALABASTER, OBSIDIAN, SANS, SERIF, VERMILION, editorial, overshoot, primary, tw} from './theme';
+import {Box, CounterPlate, GRADE, Grain, Grid, Mask, PLATE, Scrim, Shear, Sub, boxStyle} from './primitives';
 import {SFX} from './sfx';
 
 const linear = (t: number) => t;
+const fill: React.CSSProperties = {position: 'absolute', width: '100%', height: '100%', objectFit: 'cover'};
 const Cut: React.FC<{from: number; to: number; name: string; children: React.ReactNode}> = ({from, to, name, children}) => (
   <Sequence from={from} durationInFrames={to - from} name={name}>{children}</Sequence>
 );
+/** A shot inside a scene, on scene-local frames. */
+const Shot: React.FC<{from: number; to: number; children: React.ReactNode}> = ({from, to, children}) => (
+  <Sequence from={from} durationInFrames={to - from} layout="none">{children}</Sequence>
+);
 const Ground: React.FC<{c: string; children?: React.ReactNode}> = ({c, children}) => <AbsoluteFill style={{background: c}}>{children}</AbsoluteFill>;
+const Clip: React.FC<{src: string; from?: number; rate?: number; style?: React.CSSProperties}> = ({src, from = 0, rate = 1, style}) => (
+  <OffthreadVideo muted src={staticFile(src)} startFrom={from} playbackRate={rate} style={{...fill, ...style}} />
+);
+const Cover: React.FC<{src: string; x: number}> = ({src, x}) => <Img src={staticFile(src)} style={{...fill, objectPosition: `${x}% 50%`}} />;
 
-/* 0-142: the template world. Stays underneath the tear until it is gone. */
-const Graphite: React.FC = () => {
+/* 0-128: the same word three times, on the sketch. It stays under the tear until it is gone. */
+const Graphite: React.FC = () => (
+  <Ground c={OBSIDIAN}>
+    <Clip src="assets/graphite_15fps.mp4" style={{filter: GRADE}} />
+    <Scrim />
+    <div style={{position: 'absolute', left: 60, top: 806, fontFamily: SERIF, fontSize: 158, lineHeight: 0.9, letterSpacing: '-0.045em', color: OBSIDIAN}}>
+      {[18, 28, 38].map((at) => <Mask key={at} at={at}>Template</Mask>)}
+    </div>
+    <Sub text="Most websites start with a template." at={0} until={140} />
+  </Ground>
+);
+
+/* 105-210. Both clips share one camera, so a single transform keeps the bezel locked across the cut.
+   The lift puts the laptop inside the safe zone and the subtitle on dark table. */
+const LIFT = -150;
+const Laptop: React.FC = () => (
+  <>
+    <AbsoluteFill style={{transform: `translateY(${LIFT}px)`}}>
+      <Shot from={0} to={53}><Clip src="assets/laptop_red.cfr.mp4" from={97} /></Shot>
+      <Shot from={53} to={105}><Clip src="assets/laptop_vision.cfr.mp4" from={43} /></Shot>
+    </AbsoluteFill>
+    <div style={{position: 'absolute', top: 1560, width: 1080, height: 360, background: 'linear-gradient(rgba(5,5,5,0), #050505 190px)'}} />
+    <Sub text="I build *backwards.*" at={16} until={105} />
+  </>
+);
+
+/* 210-315: Primitive E. Headlines strike as type, then lock into the archive column. */
+const ESSAYS = [
+  {lines: ['Mga Bagay na', 'Naiiwan Kapag Hindi', 'Tayo Nakatingin'], img: 'assets/essay_01.jpg', src: {x: 64, y: 79, w: 401, h: 445}, iw: 1179, ih: 706},
+  {lines: ['Ang Mahal ng', 'Libre sa Gobyerno'], img: 'assets/essay_02.jpg', src: {x: 64, y: 83, w: 401, h: 401}, iw: 1179, ih: 752},
+  {lines: ['The Myth of', 'Taking the', 'High Road'], img: 'assets/essay_03.jpg', src: {x: 710, y: 96, w: 401, h: 400}, iw: 1172, ih: 741},
+];
+const ROW = 350;
+const Essays: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <Ground c={ALABASTER}>
-      <OffthreadVideo muted src={staticFile('assets/Graphite-Study.post.mp4')} style={{width: 1080, height: 1920, filter: GRADE, transform: `scale(${tw(f, 0, 142, 1.12, 1.03, linear)})`, transformOrigin: '60% 34%'}} />
-      <Sub text="Most websites start with a template." at={2} until={200} color={OBSIDIAN} />
+    <Ground c={OBSIDIAN}>
+      <Shot from={0} to={80}>
+        <Grid cols={[60, 390, 1019]} rows={[240, 590, 940, 1289]} color={ALABASTER} opacity={0.28} />
+        {ESSAYS.map((e, i) => {
+          const start = i * 11;
+          const snap = 34 + i * 5;
+          const t = tw(f, snap, 12, 0, 1);
+          const top = 240 + i * ROW;
+          const k = 330 / e.src.w;
+          return (
+            <React.Fragment key={e.img}>
+              <div style={{...boxStyle({x: 60, y: top, w: 330, h: ROW}), clipPath: `inset(0 ${100 - t * 100}% 0 0)`}}>
+                <Img src={staticFile(e.img)} style={{position: 'absolute', maxWidth: 'none', width: e.iw * k, height: e.ih * k, left: -e.src.x * k, top: -e.src.y * k + (ROW - e.src.h * k) / 2}} />
+              </div>
+              <div
+                style={{
+                  position: 'absolute', left: 60, top: top + 22, fontFamily: SANS, color: ALABASTER, fontSize: 100, lineHeight: 1.0, letterSpacing: '-0.055em',
+                  transformOrigin: '0 0', transform: `translate(${t * 360}px, ${t * 12}px) scale(${1 - t * 0.33})`,
+                }}
+              >
+                {e.lines.map((l, j) => <Mask key={l} at={start + j * 5}>{l}</Mask>)}
+              </div>
+            </React.Fragment>
+          );
+        })}
+      </Shot>
+      <Shot from={80} to={105}>
+        <AbsoluteFill style={{transform: 'translateY(-210px)'}}><Clip src="assets/written_word_laptop.mp4" from={620} rate={1.6} /></AbsoluteFill>
+        <Scrim />
+      </Shot>
     </Ground>
   );
 };
 
-/* 120-210: the finished site, torn in. */
-const PuloHero: React.FC = () => {
+/* 315-480: Primitive B. */
+const Painter: React.FC = () => {
   const f = useCurrentFrame();
-  return (
-    <>
-      <div style={{position: 'absolute', top: 0, left: 0, width: 1080, height: 1290, overflow: 'hidden'}}>
-        {f < 50 ? (
-          <OffthreadVideo muted src={staticFile('ui/hero.mp4')} style={{width: 1080, height: 1290, transform: `scale(${tw(f, 0, 50, 1, 1.035, linear)})`}} />
-        ) : (
-          <Sequence from={50} layout="none">
-            <OffthreadVideo muted src={staticFile('ui/arrival.mp4')} style={{width: 1080, height: 1290, transform: `scale(${tw(f, 50, 40, 1.03, 1, primary)})`}} />
-          </Sequence>
-        )}
-      </div>
-      <Sub text="I build *backwards.*" at={34} until={90} />
-    </>
-  );
-};
-
-/* 210-360: Primitive B. Crops exclude every face: hand, knife and canvas only. */
-const Hands: React.FC = () => {
-  const f = useCurrentFrame();
+  const hero: Box = {x: 165, y: 260, w: 750, h: 1000};
   const settle = overshoot(f);
-  const tight = f >= 75;
   return (
     <Ground c={OBSIDIAN}>
-      <AbsoluteFill style={{perspective: 1200}}>
-        <Grid cols={[-120, 60, 240, 420, 600, 780, 960, 1140]} rows={[240, 450, 660, 870, 1080, 1290]} color={ALABASTER} opacity={0.35} dx={tw(f, 0, 150, 0, -200 * 0.2, linear)} bleed={80} />
-        <div style={{...boxStyle({x: 130, y: 240, w: 560, h: 800}), transform: `translateX(${tw(f, 0, 150, 40, 40 - 200 * 0.55)}px) rotateY(${tw(f, 0, 150, -1.5, 0.5)}deg)`}}>
-          <Img src={staticFile('assets/Graphite-Still.jpg')} style={{position: 'absolute', width: 980, left: -400, top: -120, filter: GRADE}} />
-        </div>
-        <div style={{...boxStyle({x: 270, y: 400, w: 750, h: 890}), transform: `scale(1) rotateY(${interpolate(settle, [0, 1], [-2, 1])}deg)`}}>
-          <div style={{transform: `scale(${tight ? tw(f, 75, 75, 1, 1.05, linear) : tw(f, 0, 75, 1.05, 1, linear)})`, width: 750, height: 890}}>
-            {tight ? (
-              <Sequence from={75} layout="none">
-                <Crop src="assets/Studio-Painters-3x4.mp4" sw={1080} sh={1440} from={165} region={{x: 570, y: 440, w: 354, h: 420}} w={750} h={890} filter={GRADE} />
-              </Sequence>
-            ) : (
-              <Crop src="assets/Studio-Painters-3x4.mp4" sw={1080} sh={1440} from={90} region={{x: 505, y: 395, w: 430, h: 510}} w={750} h={890} filter={GRADE} />
-            )}
+      <AbsoluteFill style={{perspective: 1200, transformStyle: 'preserve-3d', transform: `translateY(${tw(f, 105, 60, 28, 0, editorial)}px) scale(${tw(f, 105, 60, 1.06, 1, editorial)})`, transformOrigin: '540px 760px'}}>
+        <AbsoluteFill style={{transform: `translateZ(-180px) translateX(${tw(f, 0, 165, 22, -22, linear)}px) scale(1.24)`, opacity: 0.42}}>
+          <Clip src="assets/bons_artworks_bg.mp4" from={20} />
+        </AbsoluteFill>
+        <AbsoluteFill style={{background: 'radial-gradient(ellipse 75% 60% at 50% 40%, rgba(5,5,5,0) 55%, rgba(5,5,5,0.6) 100%), linear-gradient(rgba(5,5,5,0) 1150px, rgba(5,5,5,0.94) 1350px)'}} />
+        <Grid cols={[60, 164, 915, 1019]} rows={[259, 1260]} color={ALABASTER} opacity={0.28} />
+        <div style={{...boxStyle(hero), transform: `rotateY(${interpolate(settle, [0, 1], [-1.8, 0.8]) * (1 - tw(f, 105, 60, 0, 1, editorial))}deg)`}}>
+          <div style={{position: 'absolute', inset: 0, transform: `scale(${tw(f, 105, 60, 1.04, 1, editorial)})`}}>
+            <Clip src="assets/bons_painting.cfr.mp4" from={66} style={{height: 'auto', aspectRatio: '720 / 1280', top: -170, filter: 'contrast(1.06) saturate(0.90)'}} />
           </div>
         </div>
       </AbsoluteFill>
-      <Sub text="I’m Bons, a writer and painter" at={40} until={150} />
-    </Ground>
-  );
-};
-
-/* 360-480: step back until the painting is locked into the grid. */
-const Watercolor: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <Ground c={OBSIDIAN}>
-      <AbsoluteFill style={{transform: `translateY(${tw(f, 0, 120, 32, 0, editorial)}px) scale(${tw(f, 0, 120, 1.08, 1, editorial)})`, transformOrigin: '540px 765px'}}>
-        <Grid cols={[60, 147, 933, 1020]} rows={[240, 1290]} color={ALABASTER} />
-        <div style={boxStyle({x: 148, y: 241, w: 785, h: 1049})}>
-          <OffthreadVideo muted src={staticFile('assets/Watercolor-Study-3x4-V2.post.mp4')} style={{width: 785, height: 1049, filter: GRADE, transform: `scale(${tw(f, 0, 120, 1.04, 1, editorial)})`}} />
-        </div>
-      </AbsoluteFill>
-      <Sub text="who builds custom sites and tools." at={4} until={120} />
     </Ground>
   );
 };
 
 /* 480-660 */
-const Hospitality: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <Ground c={ALABASTER}>
-      {f < 64 ? <CounterPlate src="assets/Cover-Pulo-Sereno.png" pan={[0.8, 0]} panDur={44} /> : (
-        <Sequence from={64} layout="none"><div style={boxStyle(PLATE)}><OffthreadVideo muted src={staticFile('ui/rates.mp4')} style={{width: 960, height: 1050}} /></div></Sequence>
-      )}
-      <Sub text="So resorts get direct bookings" at={12} until={106} color={OBSIDIAN} />
-      <Sub text="before the first *DM.*" at={106} until={180} color={OBSIDIAN} />
-    </Ground>
-  );
-};
+const Hospitality: React.FC = () => (
+  <Ground c={ALABASTER}>
+    <Shot from={0} to={30}><CounterPlate scrim><Cover src="assets/Cover-Pulo-Sereno.png" x={3} /></CounterPlate></Shot>
+    <Shot from={30} to={180}><div style={boxStyle(PLATE)}><Clip src="ui/rates.v23.mp4" /></div><Scrim box={PLATE} /></Shot>
+    <Sub text="So resorts get direct bookings" at={2} until={95} />
+    <Sub text="before the first *DM.*" at={95} until={180} />
+  </Ground>
+);
 
 /* 660-852: press +20 g on the live build, then follow the price to the plate. */
 const Kitchen: React.FC = () => {
   const f = useCurrentFrame();
-  const u = f - 62;
-  const camX = tw(u, 26, 40, 0, 565, (t) => t * t * (3 - 2 * t));
-  const h = 1050 * tw(u, 66, 64, 1, 1.03, linear);
-  const k = h / 720;
+  const K = 1.44; // canvas px per page px
+  const x = tw(f - 30, 26, 38, 0, 557, (t) => t * t * (3 - 2 * t));
   return (
     <Ground c={OBSIDIAN}>
-      {f < 62 ? <CounterPlate src="assets/Cover-BatchCraft.jpg" pan={[1, 0]} panDur={42} /> : (
-        <Sequence from={62} layout="none">
-          <div style={boxStyle(PLATE)}>
-            <OffthreadVideo muted src={staticFile('ui/costing.mp4')} style={{position: 'absolute', width: 1280 * k, height: h, maxWidth: 'none', left: -camX * k, top: (1050 - h) / 2}} />
-          </div>
-        </Sequence>
-      )}
-      <Sub text="Kitchens know their prep and costs" at={14} until={119} />
-      <Sub text="before the doors open." at={119} until={192} />
+      <Shot from={0} to={30}><CounterPlate scrim><Cover src="assets/Cover-BatchCraft.jpg" x={6.3} /></CounterPlate></Shot>
+      <Shot from={30} to={192}>
+        <div style={boxStyle(PLATE)}>
+          <Clip src="ui/costing.v23.mp4" style={{width: 1280 * K, height: 800 * K, maxWidth: 'none', left: -x * K, top: -76}} />
+        </div>
+        <Scrim box={PLATE} />
+      </Shot>
+      <Sub text="Kitchens know their prep and costs" at={2} until={100} />
+      <Sub text="before the doors open." at={100} until={192} />
     </Ground>
   );
 };
 
 /* 852-1080 */
-const Civic: React.FC = () => {
-  const f = useCurrentFrame();
-  const kp = {x: 60, y: 495, w: 960, h: 540};
-  const punch = f < 132 ? tw(f, 72, 60, 1, 1.04, linear) : tw(f, 184, 44, 1.04, 1.4);
-  return (
-    <Ground c={ALABASTER}>
-      {f < 72 ? (
-        <>
-          <Cover src="assets/Cover-Ang-Saligan.jpg" x={0.985} scale={tw(f, 0, 42, 1.14, 1.06)} />
-          <Sequence from={42} layout="none">
-            <Shear ground={ALABASTER} scaleIn><Cover src="assets/Cover-Project-GABAY.jpg" x={0.98} scale={1} /></Shear>
-          </Sequence>
-        </>
-      ) : (
-        <>
-          <Grid cols={[60, 1019]} rows={[240, 494, 1035, 1289]} color={OBSIDIAN} opacity={0.35} />
-          <div style={boxStyle(kp)}>
-            <div style={{width: 960, height: 540, transform: `scale(${punch})`, transformOrigin: f < 132 ? '66% 34%' : '50% 82%'}}>
-              {f < 132 ? (
-                <Sequence from={72} layout="none"><OffthreadVideo muted src={staticFile('assets/kp_quest_new.mp4')} startFrom={72} style={{width: 960, height: 540}} /></Sequence>
-              ) : (
-                <Sequence from={132} layout="none"><OffthreadVideo muted src={staticFile('assets/kp_quest_new.mp4')} startFrom={474} style={{width: 960, height: 540}} /></Sequence>
-              )}
-            </div>
-          </div>
-        </>
-      )}
-      <Sub text="At minsan, alam mo na ang *kailangan*" at={21} until={149} color={OBSIDIAN} />
-      <Sub text="bago ka pa *pumila.*" at={149} until={228} color={OBSIDIAN} />
-    </Ground>
-  );
-};
-const Cover: React.FC<{src: string; x: number; scale: number}> = ({src, x, scale}) => (
-  <div style={boxStyle(PLATE)}>
-    <Img src={staticFile(src)} style={{width: 960, height: 1050, objectFit: 'cover', objectPosition: `${x * 100}% 50%`, transform: `scale(${scale})`, transformOrigin: '60% 40%'}} />
-  </div>
+const KP: Box = {x: 45, y: 482, w: 990, h: 557};
+const Civic: React.FC = () => (
+  <Ground c={OBSIDIAN}>
+    <Shot from={0} to={64}><CounterPlate scrim><Cover src="assets/Cover-Ang-Saligan.jpg" x={99} /></CounterPlate></Shot>
+    <Shot from={42} to={72}><Shear><div style={boxStyle(PLATE)}><Cover src="assets/Cover-Project-GABAY.jpg" x={95} /></div></Shear></Shot>
+    <Shot from={42} to={72}><Scrim box={PLATE} /></Shot>
+    <Shot from={72} to={228}>
+      <Grid cols={[45, 1035]} rows={[240, 481, 1039, 1280]} color={ALABASTER} opacity={0.28} />
+      <Shot from={0} to={72}><div style={boxStyle(KP)}><Clip src="assets/kp_quest_new.mp4" from={72} /></div></Shot>
+      <Shot from={72} to={156}><div style={boxStyle(KP)}><Clip src="assets/kp_quest_new.mp4" from={513} /></div></Shot>
+    </Shot>
+    <Sub text="At minsan, alam mo na ang *kailangan*" at={2} until={113} />
+    <Sub text="bago ka pa *pumila.*" at={113} until={228} />
+  </Ground>
 );
 
-/* 1080-1230: Primitive D. Six snaps, 25 frames apart. */
-const SNAPS = [
-  {src: 'assets/Cover-LaundryLane.jpg', col: 0, row: 0},
-  {src: 'laundry', col: 1, row: 1},
-  {src: 'assets/Cover-AtelierBook.jpg', col: 1, row: 0},
-  {src: 'assets/Cover-BuildQuote.png', col: 0, row: 1},
-  {src: 'assets/Cover-Jukebox.jpg', col: 0, row: 0},
-  {src: 'assets/Cover-Project-BANTAY.jpg', col: 1, row: 1},
+/* 1080-1230: Primitive D. Five apps on 25-frame snaps; the sixth snap is the whole grid. */
+const APPS = [
+  {src: 'laundry', x: 45, y: 330},
+  {src: 'assets/Cover-AtelierBook.jpg', x: 210, y: 795},
+  {src: 'assets/Cover-BuildQuote.png', x: 210, y: 330},
+  {src: 'assets/Cover-Jukebox.jpg', x: 45, y: 795},
+  {src: 'assets/Cover-Project-BANTAY.jpg', x: 45, y: 330},
 ];
+const App: React.FC<{src: string; from?: number}> = ({src, from = 0}) =>
+  src === 'laundry' ? <Clip src="assets/showcases_joined.mp4" from={2934 + from} rate={0.6} /> : <Cover src={src} x={50} />;
 const Strobe: React.FC = () => {
   const f = useCurrentFrame();
-  const W = 800;
-  const H = 450;
+  const W = 825;
+  const H = 465;
   return (
-    <Ground c={ALABASTER}>
-      <Grid cols={[60, 220, 860, 1019]} rows={[315, 765, 1215]} color={OBSIDIAN} />
-      {SNAPS.map((s, i) => {
-        const at = i * 25;
-        const nextSame = SNAPS.findIndex((n, j) => j > i && n.row === s.row);
-        const end = nextSame === -1 ? 150 : nextSame * 25;
-        if (f < at || f >= end) return null;
-        const dx = tw(f, at, 50, s.col ? 14 : -14, s.col ? -6 : 6, linear);
-        return (
-          <div key={i} style={{...boxStyle({x: s.col ? 220 : 60, y: s.row ? 765 : 315, w: W, h: H})}}>
-            <div style={{position: 'absolute', left: -20, top: 0, width: W + 40, height: H, transform: `translateX(${dx}px)`}}>
-              {s.src === 'laundry' ? (
-                <Sequence from={at} layout="none"><OffthreadVideo muted src={staticFile('assets/showcases_joined.mp4')} startFrom={2823} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 100%'}} /></Sequence>
-              ) : (
-                <Img src={staticFile(s.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-              )}
+    <Ground c={OBSIDIAN}>
+      <Shot from={0} to={125}>
+        <Grid cols={[45, 210, 870, 1035]} rows={[330, 795, 1260]} color={ALABASTER} opacity={0.28} />
+        {APPS.map((a, i) => (
+          <Shot key={a.src} from={i * 25} to={Math.min(i + 2, 5) * 25}>
+            <div style={boxStyle({x: a.x, y: a.y, w: W, h: H})}>
+              <div style={{position: 'absolute', left: -24, top: 0, width: W + 48, height: H, transform: `translateX(${tw(f, i * 25, 50, i % 2 ? 20 : -20, i % 2 ? -20 : 20, linear)}px)`}}><App src={a.src} /></div>
             </div>
-          </div>
-        );
-      })}
-      <Sub text="Different problems, different experiences." at={32} until={150} color={OBSIDIAN} />
+          </Shot>
+        ))}
+      </Shot>
+      <Shot from={125} to={150}>
+        <Grid cols={[45, 540, 1035]} rows={[330, 608, 886, 1164]} color={ALABASTER} opacity={0.28} />
+        {APPS.map((a, i) => (
+          <div key={a.src} style={boxStyle({x: i % 2 ? 540 : 45, y: 330 + Math.floor(i / 2) * 278, w: 495, h: 278})}><App src={a.src} from={40} /></div>
+        ))}
+      </Shot>
+      <Sub text="Different problems, different experiences." at={2} until={150} />
     </Ground>
   );
 };
 
-const display: React.CSSProperties = {position: 'absolute', left: 60, width: 960, fontFamily: SERIF, color: ALABASTER, letterSpacing: '-0.02em'};
+const display: React.CSSProperties = {position: 'absolute', left: 0, width: 1080, textAlign: 'center', fontFamily: SERIF, color: ALABASTER, letterSpacing: '-0.025em'};
 /* 1230-1512 */
-const Type: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <Ground c={OBSIDIAN}>
-      <div style={{position: 'absolute', left: 60, top: 640, height: 3, width: f < 120 ? tw(f, 4, 30, 0, 960) : tw(f, 120, 22, 960, 0), background: VERMILION}} />
-      <div style={{...display, top: 690, fontSize: 142, lineHeight: 1.08}}>
-        {f < 134 ? (<><Mask at={26} out={118}>One creative</Mask><Mask at={40} out={121}>perspective.</Mask></>) : null}
-      </div>
-      <div style={{...display, top: 640, fontSize: 118, lineHeight: 1.12}}>
-        {f >= 134 ? (<><Mask at={150}>What should</Mask><Mask at={164}>your next project</Mask><Mask at={194}>make possible?</Mask></>) : null}
-      </div>
-    </Ground>
-  );
-};
+const Type: React.FC = () => (
+  <Ground c={OBSIDIAN}>
+    <Shot from={0} to={120}>
+      <div style={{...display, top: 730, fontSize: 150, lineHeight: 1.06}}><Mask at={22}>One creative</Mask><Mask at={34}>perspective.</Mask></div>
+    </Shot>
+    <Shot from={120} to={282}>
+      <div style={{...display, top: 700, fontSize: 122, lineHeight: 1.1}}><Mask at={24}>What should</Mask><Mask at={36}>your next project</Mask><Mask at={68}>make possible?</Mask></div>
+    </Shot>
+  </Ground>
+);
 
 /* 1512-1770 */
+const STORE: Box = {x: 45, y: 240, w: 990, h: 1060};
 const Stinger: React.FC = () => {
   const f = useCurrentFrame();
-  const push = tw(f, 0, 78, 1, 1.05, linear);
-  const warm = `${GRADE} sepia(0.12) brightness(1.06)`;
   return (
     <Ground c={OBSIDIAN}>
-      {f < 78 ? (
-        <OffthreadVideo muted src={staticFile('assets/Ganache-Macro.fit.mp4')} playbackRate={0.95} style={{width: 1080, height: 1920, filter: warm, transform: `scale(${push})`}} />
-      ) : f < 133 ? (
-        <Sequence from={78} layout="none">
-          <OffthreadVideo muted src={staticFile('assets/Ganache-Flash.fit.mp4')} style={{width: 1080, height: 1920, filter: warm, transform: `scale(${tw(f, 78, 55, 1.72, 1.6)})`, transformOrigin: '62% 30%'}} />
-        </Sequence>
-      ) : (
-        <Sequence from={133} layout="none"><CounterPlate src="assets/Cover-Mer-Nels.jpg" pan={[1, 0]} panDur={92} /></Sequence>
-      )}
-      <Sub text="And this next one—" at={24} until={133} />
-      <Sub text="chances are, you’ve had a *slice* of it." at={133} until={258} />
+      <Shot from={0} to={78}>
+        <Clip src="assets/Ganache-Macro.fit.mp4" rate={0.95} style={{filter: 'contrast(1.08) saturate(0.92) sepia(0.06)', transform: `scale(${tw(f, 0, 78, 1, 1.06, linear)})`}} />
+        <Scrim />
+      </Shot>
+      <Shot from={78} to={258}>
+        <CounterPlate box={STORE} rise={36} from={1.08} to={1.01}>
+          <div style={{position: 'absolute', inset: 0, transform: `scale(${tw(f, 99, 159, 1, 1.03, primary)})`}}>
+            <Clip src="assets/mernels_store.mp4" from={6} style={{objectPosition: '51% 50%', filter: 'contrast(1.06) saturate(0.92)'}} />
+          </div>
+        </CounterPlate>
+      </Shot>
+      <Sub text="And this next one—" at={2} until={98} />
+      <Sub text="chances are, you’ve had a *slice* of it." at={98} until={258} />
     </Ground>
   );
 };
@@ -242,30 +235,32 @@ const Stinger: React.FC = () => {
 /* 1770-1920 */
 const EndCard: React.FC = () => {
   const f = useCurrentFrame();
-  const line: React.CSSProperties = {fontFamily: SERIF, color: OBSIDIAN, textAlign: 'left'};
+  const line: React.CSSProperties = {position: 'absolute', left: 60, width: 960, fontFamily: SERIF, color: OBSIDIAN};
   return (
     <Ground c={ALABASTER}>
-      <div style={{position: 'absolute', left: 60, top: 560, width: 960, ...line, fontSize: 164, letterSpacing: '-0.03em', lineHeight: 1.05}}>
+      <div style={{...line, top: 580, fontSize: 168, letterSpacing: '-0.035em', lineHeight: 1.05}}>
         <Mask at={2}>G. STUDIO<span style={{color: VERMILION}}>.</span></Mask>
       </div>
-      <div style={{position: 'absolute', left: 60, top: 800, height: 1, width: tw(f, 10, 30, 0, 960), background: OBSIDIAN}} />
-      <div style={{position: 'absolute', left: 60, top: 860, width: 960, ...line}}>
-        <Mask at={24} style={{fontSize: 74, lineHeight: 1.2, letterSpacing: '-0.01em'}}>COMMENT “PREVIEW”</Mask>
-        <Mask at={32} style={{fontSize: 45, lineHeight: 1.4}}>for a free backwards concept of your site</Mask>
+      <div style={{position: 'absolute', left: 60, top: 820, height: 1, width: tw(f, 10, 30, 0, 960), background: OBSIDIAN}} />
+      <div style={{...line, top: 880}}>
+        <Mask at={22} style={{fontSize: 80, lineHeight: 1.2, letterSpacing: '-0.015em'}}>COMMENT “PREVIEW”</Mask>
+        <Mask at={30} style={{fontSize: 49, lineHeight: 1.45}}><em>for a free backwards concept of your site</em></Mask>
       </div>
-      <div style={{position: 'absolute', left: 60, top: 1090, width: 960, ...line, fontSize: 34, letterSpacing: '0.06em', lineHeight: 1.4}}>
-        <Mask at={44}>OR TAP THE LINK IN BIO</Mask>
-      </div>
+      <div style={{...line, top: 1120, fontSize: 38, letterSpacing: '0.04em', lineHeight: 1.4}}><Mask at={42}>OR TAP THE LINK IN BIO</Mask></div>
     </Ground>
   );
 };
 
 export const Reel: React.FC = () => (
   <AbsoluteFill style={{background: OBSIDIAN}}>
-    <Cut from={0} to={152} name="Graphite"><Graphite /></Cut>
-    <Cut from={120} to={210} name="A · Pulo hero"><Shear><PuloHero /></Shear></Cut>
-    <Cut from={210} to={360} name="B · Hands"><Hands /></Cut>
-    <Cut from={360} to={480} name="B · Step back"><Watercolor /></Cut>
+    <Cut from={0} to={128} name="Graphite"><Graphite /></Cut>
+    <Cut from={105} to={210} name="A · Red / Vision"><Shear><Laptop /></Shear></Cut>
+    <Cut from={210} to={315} name="E · Essays"><Essays /></Cut>
+    <Cut from={315} to={480} name="B · Painter"><Painter /></Cut>
+    <Cut from={210} to={480} name="Subs · writer, painter">
+      <Sub text="I’m Bons, a *writer* and *painter*" at={2} until={135} />
+      <Sub text="who builds custom sites and tools." at={135} until={270} />
+    </Cut>
     <Cut from={480} to={660} name="C · Hospitality"><Hospitality /></Cut>
     <Cut from={660} to={852} name="C · Kitchen"><Kitchen /></Cut>
     <Cut from={852} to={1080} name="Civic"><Civic /></Cut>

@@ -3,8 +3,10 @@ import {Easing, continueRender, delayRender, interpolate, spring, staticFile} fr
 export const OBSIDIAN = '#050505';
 export const ALABASTER = '#F1EDE5';
 export const VERMILION = '#DB2E29';
-// Gelasio is metric-compatible with Georgia and is bundled, so every machine renders the same glyphs.
-export const SERIF = 'Gelasio, Georgia, serif';
+// Real Georgia is used wherever it is installed. Gelasio (same metrics) is the bundled stand-in.
+export const SERIF = 'Georgia, Gelasio, serif';
+/** The face G. Studio's own essay pages use. */
+export const SANS = 'Archivo, sans-serif';
 
 export const primary = Easing.bezier(0.16, 1, 0.3, 1);
 export const editorial = Easing.bezier(0.22, 1, 0.36, 1);
@@ -26,6 +28,12 @@ if (typeof document !== 'undefined') {
         document.fonts.add(face);
         return face.load();
       }),
-    ),
+    ).concat([
+      (() => {
+        const face = new FontFace('Archivo', `url(${staticFile('fonts/archivo-latin-400-normal.woff2')}) format('woff2')`, {weight: '400'});
+        document.fonts.add(face);
+        return face.load();
+      })(),
+    ]),
   ).then(() => continueRender(handle));
 }

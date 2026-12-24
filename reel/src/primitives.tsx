@@ -1,6 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Img, OffthreadVideo, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
-import {ALABASTER, OBSIDIAN, SERIF, VERMILION, overshoot, primary, tw} from './theme';
+import {AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
+import {ALABASTER, OBSIDIAN, SERIF, VERMILION, overshoot, tw} from './theme';
 
 export const GRADE = 'contrast(1.08) saturate(0.86)';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -26,17 +26,17 @@ export const Mask: React.FC<{at: number; out?: number; style?: React.CSSProperti
   const y = f < at ? 115 : out !== undefined && f >= out ? tw(f, out, 12, 0, -115, (t) => t * t * t) : tw(f, at, 14, 115, 0);
   return (
     <div style={{overflow: 'hidden', padding: '0.06em 0 0.24em', marginBottom: '-0.24em', whiteSpace: 'nowrap', ...style}}>
-      <div style={{transform: `translateY(${y}%)`}}>{children}</div>
+      <div style={{transform: `translateY(${y}%)`, visibility: f <= at ? 'hidden' : 'visible'}}>{children}</div>
     </div>
   );
 };
 
-/** Subtitle, one line, locked at y=1370. `*word*` sets vermilion italic. */
+/** Subtitle, one line, baseline locked at y=1400. `*word*` sets vermilion italic. */
 export const Sub: React.FC<{text: string; at: number; until: number; color?: string; accent?: string}> = ({text, at, until, color = ALABASTER, accent = VERMILION}) => {
   const f = useCurrentFrame();
   if (f < at || f >= until) return null;
   return (
-    <div style={{position: 'absolute', top: 1370, left: 0, width: 1080, textAlign: 'center', fontFamily: SERIF, fontSize: 40, lineHeight: '48px', color}}>
+    <div style={{position: 'absolute', top: 1363, left: 0, width: 1080, textAlign: 'center', fontFamily: SERIF, fontSize: 40, lineHeight: '48px', color}}>
       <Mask at={at}>
         {text.split('*').map((part, i) => (i % 2 ? <em key={i} style={{color: accent}}>{part}</em> : <span key={i}>{part}</span>))}
       </Mask>
@@ -74,35 +74,28 @@ export const Shear: React.FC<{edge?: string; scaleIn?: boolean; ground?: string;
 };
 
 export type Box = {x: number; y: number; w: number; h: number};
-export const PLATE: Box = {x: 60, y: 240, w: 960, h: 1050};
+export const PLATE: Box = {x: 45, y: 240, w: 990, h: 1320};
 
 export const boxStyle = (b: Box): React.CSSProperties => ({position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, overflow: 'hidden'});
 
-/** Primitive C: the plate rises while its picture sinks. `pan` then tracks across the wide cover. */
-export const CounterPlate: React.FC<{src: string; pan: [number, number]; panDur: number; box?: Box; aspect?: number}> = ({src, pan, panDur, box = PLATE, aspect = 16 / 9}) => {
+const SCRIM = 'linear-gradient(rgba(5,5,5,0) 0px, rgba(5,5,5,0.55) 90px, rgba(5,5,5,0.92) 155px, rgba(5,5,5,0.94) 100%)';
+/** Primitive C: the plate rises while its picture sinks on the same curve, then a 3-frame spring settle. */
+export const CounterPlate: React.FC<{box?: Box; rise?: number; from?: number; to?: number; scrim?: boolean; children: React.ReactNode}> = ({box = PLATE, rise = 48, from = 1.1, to = 1.02, scrim, children}) => {
   const f = useCurrentFrame();
-  const rise = f < 18 ? tw(f, 0, 18, 48, -2) : interpolate(overshoot(f, 18), [0, 1], [-2, 0]);
-  const scale = tw(f, 0, 18, 1.1, 1.02);
-  const sink = tw(f, 0, 18, -48, 0);
-  const w = box.h * aspect;
-  const x = tw(f, 4, panDur, pan[0], pan[1], (t) => t * t * (3 - 2 * t)) * (w - box.w);
+  const up = f < 18 ? tw(f, 0, 18, rise, -2) : interpolate(overshoot(f, 18), [0, 1], [-2, 0]);
   return (
-    <div style={{...boxStyle(box), transform: `translateY(${rise}px)`}}>
-      <div style={{position: 'absolute', left: -x, top: 0, width: w, height: box.h, transform: `translateY(${sink}px) scale(${scale})`, transformOrigin: `${x + box.w / 2}px 50%`}}>
-        <Img src={staticFile(src)} style={{width: '100%', height: '100%', display: 'block'}} />
-      </div>
+    <div style={{...boxStyle(box), transform: `translateY(${up}px)`}}>
+      <div style={{position: 'absolute', inset: 0, transform: `translateY(${tw(f, 0, 18, -rise, 0)}px) scale(${tw(f, 0, 18, from, to)})`}}>{children}</div>
+      {scrim ? <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, top: 1200 - box.y, background: SCRIM}} /> : null}
     </div>
   );
 };
 
-/** A pixel-exact window onto a region of a source clip. */
-export const Crop: React.FC<{src: string; sw: number; sh: number; region: Box; w: number; h: number; from?: number; rate?: number; filter?: string}> = ({src, sw, sh, region, w, h, from = 0, rate = 1, filter}) => {
-  const kx = w / region.w;
-  const ky = h / region.h;
+/** Keeps the locked off-white and vermilion subtitle legible over anything bright. */
+export const Scrim: React.FC<{box?: Box}> = ({box = {x: 0, y: 0, w: 1080, h: 1920}}) => {
+  const bottom = box.y + box.h;
   return (
-    <div style={{position: 'absolute', width: w, height: h, overflow: 'hidden'}}>
-      <OffthreadVideo muted src={staticFile(src)} startFrom={from} playbackRate={rate} style={{position: 'absolute', left: -region.x * kx, top: -region.y * ky, width: sw * kx, height: sh * ky, filter}} />
-    </div>
+    <div style={{position: 'absolute', left: box.x, width: box.w, top: 1200, height: bottom - 1200, background: SCRIM}} />
   );
 };
 
