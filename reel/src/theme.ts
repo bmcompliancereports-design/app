@@ -2,25 +2,24 @@ import {Easing, continueRender, delayRender, interpolate, spring, staticFile} fr
 
 export const OBSIDIAN = '#050505';
 export const ALABASTER = '#F1EDE5';
-export const VERMILION = '#DB2E29';
-// Real Georgia is used wherever it is installed. Gelasio (same metrics) is the bundled stand-in.
-export const SERIF = 'Georgia, Gelasio, serif';
+/** Accents, both at least 7:1 on their ground. */
+export const ACCENT_ON_DARK = '#FF7076';
+export const ACCENT_ON_LIGHT = '#91101C';
+// The bundled face comes first: baselines are placed from its metrics, so it must be the one that renders.
+export const SERIF = 'Gelasio, Georgia, serif';
 /** The face G. Studio's own essay pages use. */
 export const SANS = 'Archivo, sans-serif';
 
-export const primary = Easing.bezier(0.16, 1, 0.3, 1);
 /** Every baseline snap, card snap and dolly. */
 export const SNAP = Easing.bezier(0.85, 0, 0.15, 1);
 /** Wipe leading edge. */
 export const WHIP = Easing.bezier(0.7, 0, 0.3, 1);
 
 /** Tween from a to b over [start, start+dur], clamped. */
-export const tw = (f: number, start: number, dur: number, a: number, b: number, easing: (n: number) => number = primary) =>
+export const tw = (f: number, start: number, dur: number, a: number, b: number, easing: (n: number) => number = SNAP) =>
   interpolate(f, [start, start + dur], [a, b], {easing, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-/** Container settle and kerning lock. Both clamped, so nothing bounces. */
-export const settle = (f: number, start = 0) =>
-  spring({frame: f - start, fps: 60, config: {mass: 0.4, damping: 28, stiffness: 180, overshootClamping: true}});
+/** Kerning lock, clamped. */
 export const micro = (f: number, start = 0) =>
   spring({frame: f - start, fps: 60, config: {mass: 0.25, damping: 32, stiffness: 220, overshootClamping: true}});
 
