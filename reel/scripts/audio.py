@@ -1,4 +1,4 @@
-"""Synthesises the bed and micro-SFX. No samples, no licences. Run from reel/."""
+"""Re-cuts the music on its beats and synthesises the micro-SFX. Run from reel/."""
 import subprocess, wave, numpy as np
 SR=48000; F=SR//60; N=1920*F
 r=np.random.default_rng(7)
@@ -35,55 +35,20 @@ for k in range(5):
 T=t(.045); typ=band(len(T),1200,7000)*np.exp(-T*190)+.5*np.sin(2*np.pi*210*T)*np.exp(-T*120)
 for n,x,u in [('type',typ,24),('tear',tear,22),('scrape',scrape,24),('settle',settle,22),('shutter',shutter,22),('subdrop',subdrop,22),('wet',wet,23)]: save(n,fade(level(x,u)))
 
-# --- bed: felt pulses, brushed ticks and a low chord ---
-L=np.zeros(N+SR*3); R=np.zeros_like(L); perc=[]
-def put(fr,x,g=1,pan=0):
-    i=int(fr*F); L[i:i+len(x)]+=x*g*(1-max(0,pan)); R[i:i+len(x)]+=x*g*(1+min(0,pan)); 
-def felt(f0,d=1.1):
-    q=t(d); return fade((np.sin(2*np.pi*f0*q)+.35*np.sin(4*np.pi*f0*q)*np.exp(-q*5)+.12*np.sin(6*np.pi*f0*q)*np.exp(-q*9))*np.exp(-q*3.4),.004,.05)
-def thump(f0=54):
-    q=t(.38); return np.sin(2*np.pi*np.cumsum(f0+58*np.exp(-q*34))/SR)*np.exp(-q*10)
-def tick(d=.05): q=t(d); return band(len(q),3500,12000)*np.exp(-q*95)
-def wood(): q=t(.12); return (np.sin(2*np.pi*640*q)+.5*np.sin(2*np.pi*1130*q))*np.exp(-q*55)
-hz=lambda m:440*2**((m-69)/12)
-# 60-frame bar grid at 0/30/60... keeps most cuts on a pulse
-prog={0:[45,52,57,60],105:[41,48,57,64],240:[48,55,60,64],360:[43,50,59,62],480:[45,52,57,64],600:[41,48,57,60],720:[48,55,64,67],840:[43,50,59,62],960:[41,48,57,64],1080:[45,52,60,64],1230:[41,48,55,60],1350:[43,50,55,62],1512:[41,48,57,60,64],1640:[48,55,60,64],1770:[45,52,57,60,64]}
-ks=sorted(prog)
-def chord(fr): return prog[[k for k in ks if k<=fr][-1]]
-for fr in range(0,1080,30):
-    c=chord(fr)
-    if fr%60==0: put(fr,thump(),.62)
-    put(fr+15,tick(),.10,.3)
-    if fr%60==30: put(fr,wood(),.13,-.3)
-    if fr>=120: put(fr,felt(hz(c[(fr//30)%len(c)]+12)),.17,.25*(-1)**(fr//30))
-for h in (105,158): put(h,thump(48),.7)
-for i in range(6):
-    put(1080+25*i,thump(60+3*i),.75); put(1080+25*i,wood(),.26,.4*(-1)**i); put(1080+25*i+12.5,tick(),.13); put(1080+25*i,felt(hz(prog[1080][i%4]+12)),.2)
-for fr in (1230,1290,1350,1410,1470): put(fr,felt(hz(chord(fr)[0]+12),2),.2)
-for k,m in enumerate([60,64,67,72,76]): put(1512+4*k,felt(hz(m),2.4),.2)
-for fr in range(1572,1770,30):
-    c=chord(fr); put(fr,felt(hz(c[(fr//30)%len(c)]+12)),.17); 
-    if (fr-1512)%60==0: put(fr,thump(),.5)
-for k,m in enumerate([57,60,64,69,72]): put(1770+6*k,felt(hz(m),2.4),.2)
-put(1770,thump(48),.7)
-tt=np.arange(len(L))/SR
-for i,k in enumerate(ks):
-    e=ks[i+1] if i+1<len(ks) else 1920
-    a,b=int(k*F),int(e*F); x=min(int(.35*SR),(b-a)//3); g=np.zeros(len(L)); b2=min(len(L),b+x)
-    g[a:b2]=1; g[a:a+x]=np.sin(np.linspace(0,np.pi/2,x))**2; g[b2-x:b2]=np.cos(np.linspace(0,np.pi/2,x))**2
-    for m in prog[k]:
-        f0=hz(m); L+=g*.035*np.sin(2*np.pi*f0*1.0015*tt); R+=g*.035*np.sin(2*np.pi*f0*.9985*tt)
-bed=np.stack([L,R],1)[:N]
-# air under the obsidian reset, swell into 1512, resolve at 1920
-fr=np.arange(N)/F
-auto=np.interp(fr,[0,20,1229,1231,1420,1505,1514,1600,1769,1771,1850,1919],[0,1,1,.55,.6,1.35,1.8,1.1,1.1,1.25,.8,0])
-bed*=auto[:,None]
-def under(x): # speech-weighted level of the bed
-    return rms(np.concatenate([x[i*hop:(i+1)*hop].mean(1) for i in np.where(speech)[0]]))
-bed*=VO/under(bed)
-s=np.convolve(np.pad(speech.astype(float),30,'edge'),np.hanning(31)/np.hanning(31).sum(),'same')[30:-30]
-duck=np.interp(fr,np.arange(1920),-18*np.clip(s*1.5,0,1)-9*(1-np.clip(s*1.5,0,1)))
-bed*=db(duck)[:,None]
-bed*=db(-18)*VO/under(bed)
-save('bed',bed)
-print('VO rms dBFS %.1f | bed under speech %.1f dB rel VO | peak %.2f'%(20*np.log10(VO),20*np.log10(under(bed)/VO),np.abs(bed).max()))
+# --- music: glass_facade.mp3 (120 BPM, downbeats at 2k + 0.059 s) re-cut on its own beats ---
+src=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','public/assets/glass_facade.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2)
+# (first frame, source second, gain dB): build, drop on the tear, second drop, breakdown, build, drop, the track's own ending
+CUTS=[(0,19.54,6),(150,22.04,0),(1110,40.04,0),(1260,38.04,3),(1350,18.04,6),(1590,50.04,0),(1650,52.04,0),(1920,None,0)]
+X=int(.012*SR); PRE=int(.006*SR); m=np.zeros((N+SR,2))
+for (a,at,g),(b,_,_) in zip(CUTS,CUTS[1:]):
+    i=max(0,a*F-PRE-X); j=b*F-PRE; k=int((at+.019)*SR)+i-a*F; x=src[k:k+j-i]*db(g)
+    e=np.ones(len(x)); e[:X]=np.sin(np.linspace(0,np.pi/2,X))**2; e[-X:]=np.cos(np.linspace(0,np.pi/2,X))**2; m[i:i+len(x)]+=x*e[:,None]
+m=m[:N]; m[-F*36:]*=np.linspace(1,0,F*36)[:,None]
+def under(x): return rms(np.concatenate([x[i*hop:(i+1)*hop].mean(1) for i in np.where(speech)[0]]))
+s=np.clip(np.convolve(np.pad(speech.astype(float),30,'edge'),np.hanning(31)/np.hanning(31).sum(),'same')[30:-30]*1.5,0,1)
+m*=db(np.interp(np.arange(N)/F,np.arange(1920),4*(1-s)))[:,None]
+m*=db(-12)*VO/under(m)
+save('music',m)
+print('VO rms dBFS %.1f | music under speech %.1f dB rel VO | peak %.2f'%(20*np.log10(VO),20*np.log10(under(m)/VO),np.abs(m).max()))
+mo=m.mean(1); print('quarter-second level at section starts', [(a,round(20*np.log10(rms(mo[a*F:a*F+SR//4])/VO),1)) for a,_,_ in CUTS[:-1]])
+print('peak VO+music %.2f'%np.abs(vo+mo).max())
