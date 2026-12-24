@@ -1,0 +1,7 @@
+node_modules/
+out/
+capture/
+# client media and VO stay out of the public repo
+public/assets/
+public/ui/
+public/sfx/
