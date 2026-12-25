@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- LINK PREVIEW. WhatsApp, Messenger and iMessage read these three lines without running
+     JavaScript, so they cannot come from CONFIG. Keep them in step with CONFIG.event. -->
+<title>Ines &amp; Rafael, 17 April 2027</title>
+<meta property="og:title" content="Ines &amp; Rafael to marry, both families confirm">
+<meta name="description" property="og:description" content="Saturday, 17 April 2027. Taal, Batangas. Unfold your copy and reply.">
+<meta name="theme-color" content="">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+
+<script>
+/* ==========================================================================
+   CONFIG: everything a client changes lives here. Nothing below needs editing.
+   {tokens} in the copy are filled in at run time.
+   ========================================================================== */
+const CONFIG = {
+
+  theme: {
+    ground: "#F6F3EC",        // newsprint
+    ink: "#111317",           // type, buttons, the desk behind the folded paper
+    ruleOpacity: 0.5,         // hairlines, keep between 0.4 and 0.6
+    mutedOpacity: 0.74,       // secondary text
+    grainOpacity: 0.055       // paper grain, keep between 0.035 and 0.06
+  },
+
+  motion: { microMs: 180, unfoldMs: 640 },
+
+  event: {
+    id: "EV27",               // prefix for pass codes and saved data. Change it for every event.
+    nameplate: "The Evening Vow",
+    hosts: "Ines & Rafael",
+    title: "Ines & Rafael: the wedding",
+    locale: "en-GB",
+    timeZone: "Asia/Manila",
+    start: "2027-04-17T16:00:00+08:00",
+    end: "2027-04-17T22:00:00+08:00",
+    replyBy: "2027-03-17T23:59:59+08:00",
+    place: "Taal, Batangas"
+  },
+
+  venue: {
+    name: "Basilica de San Martin de Tours",
+    address: ["Taal, Batangas", "Philippines"],
+    mapQuery: "Basilica de San Martin de Tours, Taal, Batangas, Philippines",
+    // {q} is the encoded mapQuery. Apple devices get the first link, everyone else the second.
+    mapLinks: {
+      apple: "https://maps.apple.com/?q={q}",
+      other: "https://www.google.com/maps/search/?api=1&query={q}"
+    }
+  },
+
+  // Optional lead photograph. Leave src empty and the front page runs without one.
+  images: { lead: { src: "", alt: "", caption: "" } },
+
+  // Drawn as the front-page figure. Chairs = tables x perSide x 2.
+  seating: { tables: 3, perSide: 20 },
+
+  // ?guest=Name&seats=2
+  invite: { defaultSeats: 1, maxSeats: 8, maxNameLength: 40 },
+
+  rsvp: {
+    // Where replies go. With an endpoint (Formspree, Google Apps Script, your own API) the form
+    // posts to it. With no endpoint, the guest sends the reply from their own mail app.
+    endpoint: "",
+    email: "rsvp@example.com",
+    timeoutMs: 12000,
+    formulas: {
+      // Seats this link may claim. `asked` is the raw ?seats= value.
+      seatCap: (asked) => {
+        const n = /^\d+$/.test(asked || "") ? parseInt(asked, 10) : CONFIG.invite.defaultSeats;
+        return Math.min(Math.max(n, 1), CONFIG.invite.maxSeats);
+      },
+      // Short code printed on the pass. The same name and seats always give the same code.
+      passCode: (reply) => {
+        const abc = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+        let h = 2166136261, out = "";
+        for (const c of [CONFIG.event.id, reply.name.toLowerCase(), reply.seats].join("|"))
+          h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
+        for (let i = 0; i < 6; i++) { out += abc[h & 31]; h = h >>> 5; }
+        return CONFIG.event.id + "-" + out;
+      },
+      // What the door scanner reads.
+      qrPayload: (reply) => [reply.code, reply.name, "ADMIT " + reply.seats].join("|")
+    }
+  },
+
+  schedule: [
+    { time: "15:30", title: "Doors", note: "Find a pew. Fans are in the basket by the door." },
+    { time: "16:00", title: "The ceremony", note: "We start on time. Ines has promised." },
+    { time: "17:15", title: "Merienda on the steps", note: "Suman, tablea and photographs while the light is good." },
+    { time: "18:30", title: "Dinner", note: "Three long tables in the park across the road." },
+    { time: "20:00", title: "Dancing", note: "The band knows four slow songs. Then it gets loud." }
+  ],
+
+  dress: {
+    initial: 0,               // which colour the paper is first printed in
+    palette: [
+      { name: "Achuete",  hex: "#8A3420", note: "Annatto red. Best in linen, or as a lipstick with a plain dress." },
+      { name: "Lake",     hex: "#28484E", note: "The deep part of Taal Lake. A good suit colour if you must wear a suit." },
+      { name: "Barako",   hex: "#49321F", note: "Black coffee brown. For shoes, belts and the serious uncles." },
+      { name: "Adobe",    hex: "#8F8370", note: "The church walls at four in the afternoon. You will match every photograph." },
+      { name: "Piña",     hex: "#CDB98C", note: "Pineapple cloth straw. For barong, shawls and anything embroidered in town." }
+    ]
+  },
+
+  registry: [
+    { title: "The kitchen", note: "We have one good knife between us. Give this code at the shop counter.", label: "Registry code", value: "EVENINGVOW27" },
+    { title: "The honeymoon", note: "Four days in Batanes, weather permitting. Sent by GCash.", label: "GCash number", value: "0900 000 0000" },
+    { title: "Or a book", note: "For the town's young readers, in place of a gift to us. Use this as the reference.", label: "Reference line", value: "Books for Taal, from the Evening Vow" }
+  ],
+
+  wishes: {
+    maxLength: 240,
+    maxStored: 60,
+    seed: [
+      { name: "The mothers", text: "We said yes to the band. We did not say yes to the volume. We love you both." }
+    ]
+  },
+
+  copy: {
+    cover: {
+      labelTo: "Delivered to",
+      anonymous: "Our dear reader",
+      seats: { one: "{n} seat held in your name", other: "{n} seats held in your name" },
+      open: "Unfold your copy",
+      hint: "Pull down, or tap"
+    },
+    front: {
+      edition: "One edition",
+      headline: "Ines & Rafael to marry, both families confirm",
+      deck: "After nine years, two cities and one very patient dog, the pair will say so out loud on a Saturday in April.",
+      body: [
+        "It will happen at four in the afternoon in the old basilica at Taal, where the bride's grandparents were married in 1961 and where the groom once got lost looking for the parking.",
+        "Dinner follows in the park across the road. There will be three long tables, no assigned topics, and enough kapeng barako to see everyone home."
+      ],
+      figure: { one: "{total} chairs at {tables} tables. The inked one is yours.", other: "{total} chairs at {tables} tables. The {n} inked ones are yours." },
+      figureNote: "Drawn for scale. Your exact places will be on the night's seating list.",
+      insideTitle: "Inside"
+    },
+    stopPress: {
+      title: "Stop press",
+      countdown: { one: "{n} day to go", other: "{n} days to go" },
+      today: "It is today",
+      past: "Printed, danced and gone home. Thank you.",
+      replyBy: "Replies close {date}.",
+      closed: "Replies closed on {date}.",
+      coming: { one: "{name} is coming", other: "{name} is coming, party of {n}" },
+      notComing: "{name} will be missed"
+    },
+    nav: { day: "The day", dress: "What to wear", map: "Getting there", reply: "Your reply", gifts: "Gifts", letters: "Letters" },
+    day: { headline: "Vows at four, dinner by half past six" },
+    dress: {
+      headline: "Dress for an old stone town",
+      body: "Filipiniana or a good shirt. The aisle is marble and the park is grass, so choose shoes that can manage both. Please leave white to the bride.",
+      prompt: "Tap a colour to print the paper in it."
+    },
+    map: {
+      headline: "Two hours south, if you leave by noon",
+      body: "Park along the plaza and walk up the steps. If you can hear the bells, you are close.",
+      open: "Open in Maps",
+      ics: "Add to calendar",
+      icsDone: "Calendar file saved",
+      google: "Google Calendar",
+      icsDescription: "Ceremony at four, dinner in the park after. Kindly be seated by 15:45."
+    },
+    reply: {
+      headline: "Kindly tell us if you are coming",
+      body: "The cook needs a number and so do the chairs. Please reply by {date}.",
+      name: "Your name",
+      attending: "Will you be there?",
+      yes: "Yes, I will be there",
+      no: "Sorry, I can't",
+      seats: "Seats",
+      seatsCap: { one: "This invitation holds {n} seat.", other: "This invitation holds up to {n} seats." },
+      fewer: "One seat fewer",
+      more: "One seat more",
+      diet: "Anything you can't eat? (optional)",
+      submit: "Send my reply",
+      sending: "Sending…",
+      errName: "Please write your name.",
+      errAttending: "Please choose yes or no.",
+      errSend: "Your reply did not go through. Nothing you typed is lost. Check your connection and send it again.",
+      closedTitle: "Replies are closed",
+      closed: "The list went to the kitchen on {date}. If your plans have changed, please message us directly.",
+      change: "Change my reply"
+    },
+    pass: {
+      headline: "You are on the list, {name}",
+      declinedHeadline: "We will miss you, {name}",
+      sent: "Your reply has reached us. Show this pass at the door.",
+      saved: "Your pass is ready. One thing left: send us your reply so we can hold your chairs.",
+      declinedSent: "Thank you for letting us know. We will save you some cake, in spirit.",
+      declinedSaved: "Thank you for telling us. One thing left: send us the note so we can update the list.",
+      download: "Download my pass",
+      downloadDone: "Pass saved",
+      hold: "On a phone, you can also press and hold the pass to save it to your photos.",
+      email: "Email my reply to {hosts}",
+      copyReply: "Copy my reply instead",
+      copied: "Copied",
+      making: "Printing your pass…",
+      failed: "The pass image could not be drawn on this device. Your code is {code}. Give it at the door.",
+      kicker: "VIP guest pass",
+      admit: { one: "Admit one", other: "Admit {n}" },
+      scan: "Show this at the door",
+      alt: "Guest pass for {name}, admit {n}, code {code}, with a QR code",
+      mailSubject: "Reply from {name}",
+      mailYes: "{name} will be there. Seats: {n}. Pass: {code}.",
+      mailNo: "{name} is sorry to miss it.",
+      mailDiet: "Can't eat: {diet}"
+    },
+    gifts: {
+      headline: "Gifts, though your company will do",
+      copy: "Copy", copied: "Copied", manual: "Selected. Press copy.",
+      visit: "Visit the page"
+    },
+    letters: {
+      headline: "Letters to the editor",
+      body: "Leave the couple a line. Letters are kept on this device.",
+      name: "Signed",
+      text: "Your letter",
+      submit: "Publish my letter",
+      left: "{n} characters left",
+      errName: "Please sign your letter.",
+      errText: "Please write a line or two first.",
+      empty: "No letters yet. Yours would be the first.",
+      remove: "Remove",
+      done: "Your letter is in."
+    },
+    sticky: { reply: "Reply by {date}", pass: "See my pass" },
+    colophon: "Printed once, for people we love."
+  }
+};
+</script>
+
+<style>
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-y: scroll; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ground); }
+body, h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg { display: block; max-width: 100%; }
+
+:root {
+  --rule-w: 1px solid var(--rule);
+  --gut: 24px;
+  --display: "Instrument Serif", "Times New Roman", serif;
+  --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+/* 15px on 24px leading: the 24px baseline every space on the page is cut from */
+body {
+  background: var(--ground); color: var(--ink);
+  font: 400 15px/24px var(--body);
+  min-height: 100vh; min-height: 100dvh;
+  overflow-x: clip; overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Paper grain: one layer, multiplied over everything */
+.grain {
+  position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  mix-blend-mode: multiply; opacity: var(--grain);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.9 .9 .9 0 -.55 .9 .9 .9 0 -.55 .9 .9 .9 0 -.55 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 256px 256px;
+}
+
+/* ---------- type ---------- */
+h1, h2, .nameplate, .to-name { font-family: var(--display); font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
+h1, h2 { font-size: 48px; line-height: 48px; }
+h1:focus, h2:focus { outline: 0; }
+.nameplate { font-size: clamp(48px, 14.4vw, 72px); line-height: 1; text-align: center; }
+h3, .strong { font: 500 15px/24px var(--body); }
+.mono { font: 400 12px/24px var(--mono); letter-spacing: .01em; text-transform: uppercase; }
+.muted { color: var(--muted); }
+.measure, .deck, .story p { max-width: 280px; }   /* 38 to 42 characters */
+.deck { font-weight: 500; }
+
+/* ---------- sheet ---------- */
+.sheet {
+  max-width: 1248px; margin: 0 auto;
+  padding-left: max(var(--gut), env(safe-area-inset-left));
+  padding-right: max(var(--gut), env(safe-area-inset-right));
+}
+.front { min-height: 100vh; min-height: 100dvh; padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: 48px; }
+.dateline {
+  display: flex; justify-content: space-between; gap: 12px; margin-top: 12px;
+  border-top: var(--rule-w); border-bottom: var(--rule-w); font-size: 11px;
+}
+.lead { margin-top: 24px; }
+.lead .deck { margin-top: 16px; }
+.fig { margin-top: 24px; }
+.fig svg { width: 100%; height: auto; overflow: visible; }
+.fig rect, .fig circle { fill: none; stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fig circle { transition: fill var(--micro) ease-out, stroke var(--micro) ease-out; }
+.fig circle.mine { fill: var(--spot); stroke: var(--ink); }
+.fig figcaption { margin-top: 12px; }
+.fig img { width: 100%; height: auto; }
+.story { margin-top: 24px; }
+.story p + p { margin-top: 12px; }
+.aside { margin-top: 32px; }
+
+.stop { border-top: var(--rule-w); border-bottom: var(--rule-w); padding: 12px 0 16px; }
+.stop .mono { display: inline-block; background: var(--spot); color: var(--on-spot); padding: 0 8px; transition: background-color var(--micro) ease-out, color var(--micro) ease-out; }
+.stop .strong { margin-top: 8px; }
+p { text-wrap: pretty; }
+.strong { text-wrap: balance; }
+legend.muted { padding-bottom: 12px; }
+
+.inside { margin-top: 24px; }
+.inside a { display: flex; align-items: center; min-height: 48px; border-bottom: var(--rule-w); color: inherit; text-decoration: none; }
+.inside a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.inside ul { border-top: var(--rule-w); margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+
+section { border-top: var(--rule-w); padding: 48px 0; scroll-margin-top: env(safe-area-inset-top); }
+section > * + *, .col > * + *, .split > * + * { margin-top: 24px; }
+
+/* ---------- controls ---------- */
+.btn {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  width: 100%; min-height: 48px; padding: 12px 24px;
+  font: 500 15px/24px var(--body); color: var(--ground); background: var(--ink);
+  border: 1px solid var(--ink); border-radius: 0; text-decoration: none; cursor: pointer;
+  -webkit-appearance: none; appearance: none; touch-action: manipulation;
+  transition: background-color var(--micro) ease-out, color var(--micro) ease-out, border-color var(--micro) ease-out, transform var(--micro) ease-out;
+}
+.btn.line { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn:active { transform: translateY(1px); }
+@media (hover: hover) {
+  .btn:hover { background: var(--spot); color: var(--on-spot); border-color: var(--spot); }
+  .btn.line:hover { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+}
+.btn[aria-disabled=true] { opacity: .6; cursor: progress; }
+.btns { display: grid; gap: 12px; }
+.text-btn {
+  min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  font: 500 15px/24px var(--body); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-align: left;
+}
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.field label, .field legend, .field .lab { display: block; font: 500 15px/24px var(--body); padding: 0; margin-bottom: 8px; }
+.field input[type=text], .field textarea {
+  display: block; width: 100%; min-height: 48px; padding: 11px 12px;
+  font: 400 16px/24px var(--body); color: var(--ink); background: transparent;
+  border: var(--rule-w); border-radius: 0; -webkit-appearance: none; appearance: none;
+  transition: border-color var(--micro) ease-out;
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.field input[type=text]:focus, .field textarea:focus { border-color: var(--ink); outline: 1px solid var(--ink); outline-offset: 0; }
+.field [aria-invalid=true] { border-color: var(--ink); }
+.err { margin-top: 8px; font-weight: 500; }
+.err::before { content: "\2192\00a0"; }
+.err:empty { display: none; }
+form > * + * { margin-top: 24px; }
+
+.choice { display: grid; border: var(--rule-w); }
+.choice label { position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 12px; margin: 0; cursor: pointer; transition: background-color var(--micro) ease-out, color var(--micro) ease-out; }
+.choice label + label { border-top: var(--rule-w); }
+.choice input, .bar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice label:has(:checked) { background: var(--ink); color: var(--ground); }
+.choice label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; z-index: 1; }
+
+.stepper { display: grid; grid-template-columns: 48px 1fr 48px; border: var(--rule-w); max-width: 240px; }
+.stepper button { min-height: 48px; border: 0; background: none; color: var(--ink); font: 400 24px/24px var(--body); cursor: pointer; touch-action: manipulation; padding: 0; }
+.stepper button[aria-disabled=true] { opacity: .3; cursor: not-allowed; }
+.stepper output { display: grid; place-items: center; font: 500 16px/24px var(--body); border-left: var(--rule-w); border-right: var(--rule-w); }
+
+/* ---------- the day ---------- */
+.times li { display: grid; grid-template-columns: 72px 1fr; padding: 12px 0; border-top: var(--rule-w); }
+.times li:last-child { padding-bottom: 0; }
+.times .mono { font-size: 13px; }
+
+/* ---------- dress ---------- */
+.bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 128px; align-items: end; }
+.bar label { position: relative; height: 96px; background: var(--c); transform-origin: bottom; transition: transform var(--micro) ease-out; }
+.bar label:has(:checked) { transform: scaleY(1.3334); }
+.bar label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; z-index: 1; }
+.worn { min-height: 96px; border-top: var(--rule-w); padding-top: 12px; }
+.worn .row { display: flex; justify-content: space-between; }
+
+/* ---------- gifts ---------- */
+.ads > li { border-top: var(--rule-w); padding: 16px 0 24px; }
+.ads > li:last-child { padding-bottom: 0; }
+.copyrow {
+  display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; text-align: left;
+  width: 100%; min-height: 72px; margin-top: 12px; padding: 12px;
+  border: var(--rule-w); border-radius: 0; background: none; color: var(--ink); cursor: pointer; font: 400 15px/24px var(--body);
+  transition: background-color var(--micro) ease-out, color var(--micro) ease-out;
+}
+.copyrow > span { min-width: 0; }
+.copyrow .mono { display: block; font-size: 11px; }
+.copyrow .val { display: block; font-weight: 500; user-select: all; -webkit-user-select: all; }
+.copyrow .do { font-weight: 500; }
+.copyrow.ok { background: var(--spot); color: var(--on-spot); }
+@media (hover: hover) { .copyrow:hover:not(.ok) { background: var(--ink); color: var(--ground); } }
+
+/* ---------- pass ---------- */
+.pass-img { width: 100%; max-width: 420px; height: auto; border: var(--rule-w); aspect-ratio: 2 / 3; }
+.pass-wait { display: grid; place-items: center; }
+
+/* ---------- letters ---------- */
+.letters li { border-top: var(--rule-w); padding: 16px 0; }
+.letters .sig { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+
+footer { border-top: var(--rule-w); padding: 24px 0 calc(120px + env(safe-area-inset-bottom)); text-align: center; }
+
+/* ---------- sticky reply ---------- */
+.sticky {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  background: var(--ground); border-top: var(--rule-w);
+  padding: 12px max(var(--gut), env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(var(--gut), env(safe-area-inset-left));
+  transform: translateY(100%); visibility: hidden;
+  transition: transform var(--micro) ease-out, visibility 0s linear var(--micro);
+}
+.sticky.on { transform: none; visibility: visible; transition: transform var(--micro) ease-out; }
+.sticky .btn { max-width: 420px; margin: 0 auto; }
+
+/* ---------- the folded cover ----------
+   --p runs 0 (folded) to 1 (open flat). The stage is the full front page in two halves;
+   the lower half is hinged on the fold and starts turned up over the top half. */
+.cover { position: fixed; inset: 0; z-index: 40; overflow: hidden; background: var(--ink); perspective: 1600px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.stage {
+  --s: .88;
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: translateY(calc((1 - var(--p)) * 25%)) scale(calc(var(--s) + (1 - var(--s)) * var(--p)));
+}
+.cover.go .stage { transition: --p var(--unfold) cubic-bezier(.3, 0, .2, 1); }
+.cover.back .stage { transition: --p var(--micro) ease-out; }
+.half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--ground); }
+.half.top { top: 0; }
+.half .page { position: absolute; left: 0; right: 0; top: 0; height: 200%; overflow: hidden; }
+.flap { position: absolute; left: 0; right: 0; top: 50%; height: 50%; transform-style: preserve-3d; transform-origin: 50% 0; transform: rotateX(calc((1 - var(--p)) * 180deg)); }
+.face { position: absolute; inset: 0; overflow: hidden; background: var(--ground); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face .page { position: absolute; left: 0; right: 0; bottom: 0; height: 200%; overflow: hidden; }
+.face.out { transform: rotateX(180deg); display: flex; flex-direction: column; padding: 16px 24px; }
+/* flat ink over the moving face so it darkens as it turns away from the light */
+.face::after { content: ""; position: absolute; inset: 0; background: var(--ink); pointer-events: none; opacity: calc(var(--p) * (1 - var(--p)) * .8); }
+.face.out .label { margin: auto; width: 100%; max-width: 326px; padding: 12px 16px 16px; border: var(--rule-w); transform: rotate(-1.6deg); }
+.to-name { font-size: 48px; line-height: 48px; margin: 4px 0 12px; }
+.to-name.long { font-size: 32px; line-height: 32px; }
+.open { cursor: pointer; }
+.hint { position: absolute; left: 0; right: 0; bottom: calc(24px + env(safe-area-inset-bottom)); text-align: center; color: var(--ground); transition: opacity var(--micro) ease-out; }
+.cover.go .hint, .cover.pull .hint { opacity: 0; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+@media (max-height: 700px) and (max-width: 719px) {
+  .face.out { padding: 8px 24px 12px; }
+  .to-name { font-size: 40px; line-height: 40px; margin-bottom: 8px; }
+  .to-name.long { font-size: 26px; line-height: 28px; }
+  .face.out .label { padding: 8px 16px; }
+  .face.out .dateline { display: none; }
+}
+@media (min-width: 720px) {
+  :root { --gut: 48px; }
+  .nameplate { font-size: 72px; }
+  .measure, .deck, .story p { max-width: 440px; }
+  .btns { display: flex; flex-wrap: wrap; }
+  .btn { width: auto; }
+  form .btn { min-width: 240px; }
+  /* On wide screens the paper is folded twice: it opens downward and outward together */
+  .stage { --s: .84; --side: 14%; }
+  .half.top, .face { clip-path: inset(0 calc((1 - var(--p)) * var(--side))); }
+  .face.out { padding-left: calc(var(--side) + 24px); padding-right: calc(var(--side) + 24px); }
+  .dateline { font-size: 12px; }
+  .letters ul { columns: 2; column-gap: 48px; }
+  .letters li { break-inside: avoid; }
+}
+@media (min-width: 1000px) {
+  h1, h2 { font-size: 64px; line-height: 64px; }
+  h1 { font-size: 72px; line-height: 72px; }
+  .stage { --side: 25%; }
+  .front .cols { display: grid; grid-template-columns: minmax(0, 1fr) 288px; column-gap: 48px; margin-top: 32px; }
+  .lead { margin-top: 0; }
+  .lead .deck { max-width: 560px; }
+  .story { columns: 2; column-gap: 48px; }
+  .story p { break-inside: avoid; }
+  .aside { margin: 0; border-left: var(--rule-w); padding-left: 48px; box-sizing: content-box; }
+  .inside ul { grid-template-columns: 1fr; }
+  section { padding: 64px 0; }
+  .split { display: grid; grid-template-columns: 5fr 6fr; column-gap: 48px; align-items: start; }
+  .split > * + * { margin-top: 0; border-left: var(--rule-w); padding-left: 48px; }
+  .ads { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); column-gap: 48px; }
+  .ads > li { display: flex; flex-direction: column; padding-bottom: 0; }
+  .ads .copyrow { margin-top: auto; }
+  .ads p.muted { margin-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .btn:active, .sticky, .face.out .label, .bar label:has(:checked) { transform: none; }
+  .bar label:has(:checked) { height: 128px; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="grain" aria-hidden="true"></div>
+<p id="live" class="sr" role="status"></p>
+
+<script>
+(() => {
+"use strict";
+const C = CONFIG, T = C.copy, F = C.rsvp.formulas;
+const $ = (s, r = document) => r.querySelector(s);
+const root = document.documentElement;
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fill = (t, v = {}) => t.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+const pl = (n, forms, v = {}) => fill(n === 1 ? forms.one : forms.other, { n, ...v });
+const clean = (s, max) => {
+  const t = Array.from(String(s || "").replace(/[\u0000-\u001f\u007f|]+/g, " ").replace(/\s+/g, " ").trim());
+  let out = "";
+  for (const c of t) { if ((out + c).length > max) break; out += c; }
+  return out.trim();
+};
+const date = (iso, opts) => new Intl.DateTimeFormat(C.event.locale, { timeZone: C.event.timeZone, ...opts }).format(new Date(iso));
+const longDate = date(C.event.start, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const eventDate = date(C.event.start, { day: "numeric", month: "long", year: "numeric" });
+const eventTime = date(C.event.start, { hour: "2-digit", minute: "2-digit" });
+const replyDate = date(C.event.replyBy, { day: "numeric", month: "long" });
+const say = m => { const l = $("#live"); l.textContent = ""; setTimeout(() => { l.textContent = m; }, 40); };
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Storage that survives private mode: falls back to memory */
+const mem = {};
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return mem[k] ?? null; } },
+  set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch {} }
+};
+
+/* ---------- colour ---------- */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const alpha = (h, a) => `rgba(${rgb(h).join(",")},${a})`;
+const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const onColour = h => contrast(h, C.theme.ground) >= contrast(h, C.theme.ink) ? C.theme.ground : C.theme.ink;
+const setVar = (k, v) => root.style.setProperty(k, v);
+let spot = C.dress.palette[C.dress.initial] || C.dress.palette[0];
+const setSpot = s => { spot = s; setVar("--spot", s.hex); setVar("--on-spot", onColour(s.hex)); };
+setVar("--ground", C.theme.ground); setVar("--ink", C.theme.ink);
+setVar("--rule", alpha(C.theme.ink, C.theme.ruleOpacity));
+setVar("--muted", alpha(C.theme.ink, C.theme.mutedOpacity));
+setVar("--grain", C.theme.grainOpacity);
+setVar("--micro", C.motion.microMs + "ms"); setVar("--unfold", C.motion.unfoldMs + "ms");
+setSpot(spot);
+document.title = `${C.event.hosts}, ${eventDate}`;
+root.lang = C.event.locale;
+
+/* ---------- invite link: ?guest=Name&seats=2 ---------- */
+const q = new URLSearchParams(location.search);
+const guest = clean(q.get("guest"), C.invite.maxNameLength);
+const cap = F.seatCap(q.get("seats"));
+const K = `broadsheet:${C.event.id}:`;
+const replyKey = K + "reply:" + guest.toLowerCase();
+const seedHash = Array.from(guest || C.event.id).reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7);
+
+let reply = store.get(replyKey);
+if (reply && (typeof reply.name !== "string" || typeof reply.attending !== "boolean")) reply = null;
+if (reply && reply.attending) { reply.seats = Math.min(Math.max(reply.seats | 0, 1), cap); reply.code = F.passCode(reply); }
+let seats = reply && reply.attending ? reply.seats : cap;
+let editing = false, opened = false, replyInView = false, pastFront = false;
+
+/* ---------- calendar maths ---------- */
+const dayNo = d => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: C.event.timeZone, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d).map(x => [x.type, x.value])); return Date.UTC(+p.year, p.month - 1, +p.day) / 864e5; };
+const daysLeft = () => dayNo(new Date(C.event.start)) - dayNo(new Date());
+const isClosed = () => Date.now() > Date.parse(C.event.replyBy);
+
+/* ---------- templates ---------- */
+const total = C.seating.tables * C.seating.perSide * 2;
+function tableSVG() {
+  const { tables, perSide } = C.seating, W = 340, step = W / perSide, r = Math.min(5, step * .3), H = 38, gap = 14;
+  let s = "";
+  for (let t = 0; t < tables; t++) {
+    const y = t * (H + gap);
+    s += `<rect x="1" y="${y + 13}" width="${W - 2}" height="12"/>`;
+    for (let row = 0; row < 2; row++) for (let i = 0; i < perSide; i++)
+      s += `<circle data-t="${t}" data-r="${row}" data-i="${i}" cx="${(step * (i + .5)).toFixed(2)}" cy="${y + (row ? H - 6 : 6)}" r="${r.toFixed(2)}"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${tables * (H + gap) - gap}" role="img" aria-label="${esc(pl(cap, T.front.figure, { total, tables }))}">${s}</svg>`;
+}
+/* Guests sit facing each other, so a party fills both sides of the table */
+function inkSeats(n) {
+  const { tables, perSide } = C.seating, across = Math.ceil(n / 2);
+  const t = seedHash % tables, start = (seedHash >>> 3) % Math.max(1, perSide - across + 1);
+  document.querySelectorAll(".fig circle").forEach(c => {
+    const i = c.dataset.i - start;
+    c.classList.toggle("mine", +c.dataset.t === t && i >= 0 && i * 2 + +c.dataset.r < n);
+  });
+  document.querySelectorAll(".figline").forEach(e => { e.textContent = pl(n, T.front.figure, { total, tables }); });
+}
+function stopHTML() {
+  const d = daysLeft();
+  const count = d > 0 ? pl(d, T.stopPress.countdown) : d === 0 ? T.stopPress.today : T.stopPress.past;
+  let head = count, sub = d < 0 ? "" : fill(isClosed() ? T.stopPress.closed : T.stopPress.replyBy, { date: replyDate });
+  if (reply && d >= 0) {
+    head = reply.attending ? pl(reply.seats, T.stopPress.coming, { name: reply.name }) : fill(T.stopPress.notComing, { name: reply.name });
+    sub = count + ".";
+  }
+  return `<p class="mono">${esc(T.stopPress.title)}</p><p class="strong">${esc(head)}</p>${sub ? `<p class="muted">${esc(sub)}</p>` : ""}`;
+}
+const photo = C.images.lead.src ? `<figure class="fig"><img src="${esc(C.images.lead.src)}" alt="${esc(C.images.lead.alt)}">${C.images.lead.caption ? `<figcaption class="muted">${esc(C.images.lead.caption)}</figcaption>` : ""}</figure>` : "";
+
+const frontHTML = `
+<div class="front" id="front">
+  <p class="nameplate">${esc(C.event.nameplate)}</p>
+  <p class="dateline mono"><span>${esc(C.event.place)}</span><span>${esc(eventDate)}</span><span>${esc(T.front.edition)}</span></p>
+  <div class="cols">
+    <div class="lead">
+      <h1 tabindex="-1">${esc(T.front.headline)}</h1>
+      <p class="deck">${esc(T.front.deck)}</p>
+      ${photo}
+      <figure class="fig">${tableSVG()}<figcaption><p class="strong figline"></p><p class="muted measure">${esc(T.front.figureNote)}</p></figcaption></figure>
+      <div class="story">${T.front.body.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    </div>
+    <div class="aside">
+      <div class="stop" id="stop">${stopHTML()}</div>
+      <nav class="inside" aria-label="${esc(T.front.insideTitle)}"><p class="strong">${esc(T.front.insideTitle)}</p>
+        <ul>${Object.entries(T.nav).map(([k, v]) => `<li><a href="#${k}">${esc(v)}</a></li>`).join("")}</ul></nav>
+    </div>
+  </div>
+</div>`;
+
+const mapHref = fill(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? C.venue.mapLinks.apple : C.venue.mapLinks.other, { q: encodeURIComponent(C.venue.mapQuery) });
+const utc = iso => new Date(iso).toISOString().replace(/[-:]|\.\d{3}/g, "");
+const where = [C.venue.name, ...C.venue.address].join(", ");
+const gcal = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: C.event.title, dates: utc(C.event.start) + "/" + utc(C.event.end), details: T.map.icsDescription, location: where });
+
+const coverHTML = `
+<div class="cover" id="cover">
+  <div class="stage">
+    <div class="half top" aria-hidden="true" inert><div class="page"></div></div>
+    <div class="flap">
+      <div class="face in" aria-hidden="true" inert><div class="page"></div></div>
+      <div class="face out">
+        <p class="nameplate">${esc(C.event.nameplate)}</p>
+        <p class="dateline mono"><span>${esc(C.event.place)}</span><span>${esc(eventDate)}</span></p>
+        <div class="label">
+          <p class="mono">${esc(T.cover.labelTo)}</p>
+          <p class="to-name${(guest || T.cover.anonymous).length > 15 ? " long" : ""}">${esc(guest || T.cover.anonymous)}</p>
+          <p>${esc(pl(cap, T.cover.seats))}</p>
+        </div>
+        <button class="btn open" type="button">${esc(T.cover.open)}</button>
+      </div>
+    </div>
+  </div>
+  <p class="hint mono" aria-hidden="true"></p>
+</div>`;
+
+$("#app").innerHTML = `${coverHTML}
+<main class="sheet" id="main">
+  ${frontHTML}
+  <section id="day"><div class="split"><div class="col"><h2>${esc(T.day.headline)}</h2><p class="muted">${esc(longDate)}</p></div>
+    <ol class="times">${C.schedule.map(s => `<li><span class="mono">${esc(s.time)}</span><div><h3>${esc(s.title)}</h3><p class="muted">${esc(s.note)}</p></div></li>`).join("")}</ol></div></section>
+
+  <section id="dress"><div class="split"><div class="col"><h2>${esc(T.dress.headline)}</h2><p class="measure">${esc(T.dress.body)}</p></div>
+    <div class="col"><fieldset><legend class="muted">${esc(T.dress.prompt)}</legend><div class="bar">${C.dress.palette.map((c, i) => `<label style="--c:${esc(c.hex)}"><input type="radio" name="spot" value="${i}" aria-label="${esc(c.name)}"${c === spot ? " checked" : ""}></label>`).join("")}</div></fieldset>
+    <div class="worn" style="margin-top:0" aria-live="polite"></div></div></div></section>
+
+  <section id="map"><div class="split"><div class="col"><h2>${esc(T.map.headline)}</h2><p class="measure">${esc(T.map.body)}</p></div>
+    <div class="col"><div><h3>${esc(C.venue.name)}</h3>${C.venue.address.map(a => `<p class="muted">${esc(a)}</p>`).join("")}<p class="muted">${esc(longDate)}, ${esc(eventTime)}</p></div>
+    <div class="btns"><a class="btn" href="${esc(mapHref)}" target="_blank" rel="noopener">${esc(T.map.open)}</a><button class="btn line" type="button" id="ics">${esc(T.map.ics)}</button><a class="btn line" href="${esc(gcal)}" target="_blank" rel="noopener">${esc(T.map.google)}</a></div></div></div></section>
+
+  <section id="reply"></section>
+
+  <section id="gifts"><h2>${esc(T.gifts.headline)}</h2>
+    <ul class="ads">${C.registry.map((g, i) => `<li><h3>${esc(g.title)}</h3><p class="muted measure">${esc(g.note)}</p>${g.url ? `<a class="text-btn" style="display:inline-flex;align-items:center" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(T.gifts.visit)}</a>` : ""}
+      <button class="copyrow" type="button" data-copy="${i}"><span><span class="mono">${esc(g.label)}</span><span class="val">${esc(g.value)}</span></span><span class="do">${esc(T.gifts.copy)}</span></button></li>`).join("")}</ul></section>
+
+  <section id="letters" class="letters"><div class="split"><div class="col"><h2>${esc(T.letters.headline)}</h2><p class="measure">${esc(T.letters.body)}</p></div>
+    <form id="wish" novalidate><div class="field"><label for="w-text">${esc(T.letters.text)}</label><textarea id="w-text" maxlength="${C.wishes.maxLength}" aria-describedby="w-left w-text-e"></textarea><p class="muted" id="w-left"></p><p class="err" id="w-text-e"></p></div>
+      <div class="field"><label for="w-name">${esc(T.letters.name)}</label><input type="text" id="w-name" maxlength="${C.invite.maxNameLength}" autocomplete="name" aria-describedby="w-name-e" value="${esc(guest)}"><p class="err" id="w-name-e"></p></div>
+      <button class="btn">${esc(T.letters.submit)}</button></form></div><ul id="wall"></ul></section>
+  <footer><p class="strong">${esc(C.event.hosts)}</p><p class="muted">${esc(T.colophon)}</p></footer>
+</main>
+<div class="sticky" id="sticky"><a class="btn" href="#reply"></a></div>`;
+
+inkSeats(seats);
+
+/* ---------- cover ---------- */
+const cover = $("#cover"), main = $("#main"), themeMeta = $("meta[name=theme-color]");
+(function setupCover() {
+  const done = focus => {
+    cover.remove(); main.inert = false; themeMeta.content = C.theme.ground;
+    removeEventListener("scroll", hold); opened = true; updateSticky();
+    if (focus) $("h1").focus({ preventScroll: true });
+  };
+  const hold = () => scrollTo(0, 0);
+  if (location.hash && $(CSS.escape(location.hash.slice(1)) && "#" + CSS.escape(location.hash.slice(1)))) { done(false); return; }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  scrollTo(0, 0); main.inert = true; themeMeta.content = C.theme.ink;
+  addEventListener("scroll", hold);
+  $(".hint").textContent = T.cover.hint;
+  /* Both halves of the fold are prints of the real front page, so the hand-over is invisible */
+  cover.querySelectorAll(".page").forEach(p => {
+    const c = $("#front").cloneNode(true), w = document.createElement("div");
+    c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+    const h1 = c.querySelector("h1"), d = document.createElement("h1"); d.innerHTML = h1.innerHTML; h1.replaceWith(d);
+    w.className = "sheet"; w.append(c); p.append(w);
+  });
+  const stage = $(".stage", cover);
+  let y0 = null, p = 0, moved = false, going = false;
+  const setP = v => { p = v; stage.style.setProperty("--p", v); };
+  const open = () => {
+    if (going) return; going = true;
+    if (calm()) return done(true);
+    cover.classList.remove("back"); cover.classList.add("go");
+    stage.getBoundingClientRect(); setP(1);
+    setTimeout(() => done(true), C.motion.unfoldMs + 40);
+  };
+  $(".open").addEventListener("click", open);
+  cover.addEventListener("wheel", e => e.preventDefault(), { passive: false });
+  cover.addEventListener("pointerdown", e => { if (going || !e.isPrimary) return; y0 = e.clientY; moved = false; cover.classList.remove("back"); });
+  addEventListener("pointermove", e => {
+    if (y0 === null || going || !e.isPrimary) return;
+    const dy = e.clientY - y0;
+    if (Math.abs(dy) > 8) moved = true;
+    if (moved && !calm()) cover.classList.add("pull"), setP(Math.min(Math.max(dy / (innerHeight * .6), 0), .98));
+  });
+  const up = e => {
+    if (y0 === null || going || !e.isPrimary) return;
+    y0 = null;
+    if (e.type === "pointercancel" || (moved && p < .25)) { cover.classList.remove("pull"); cover.classList.add("back"); setP(0); }
+    else if (!moved || p >= .25 || calm()) open();
+  };
+  addEventListener("pointerup", up); addEventListener("pointercancel", up);
+})();
+
+/* ---------- dress code ---------- */
+function worn() { $(".worn").innerHTML = `<p class="row"><span class="strong">${esc(spot.name)}</span><span class="mono muted">${esc(spot.hex)}</span></p><p class="measure">${esc(spot.note)}</p>`; }
+worn();
+$(".bar").addEventListener("change", e => { setSpot(C.dress.palette[+e.target.value]); worn(); if (reply && reply.attending && !editing) drawPass(); });
+
+/* ---------- files ---------- */
+function save(blob, name) {
+  const a = document.createElement("a"), u = URL.createObjectURL(blob);
+  a.href = u; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 30000);
+}
+const slug = s => s.normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").toLowerCase() || "guest";
+function flash(btn, msg, base, el = btn) { el.textContent = msg; say(msg); clearTimeout(btn._t); btn._t = setTimeout(() => { el.textContent = base; btn.classList.remove("ok"); }, 2200); }
+
+function icsText() {
+  const e = s => String(s).replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+  const fold = l => { const enc = new TextEncoder(); let out = "", n = 0; for (const c of l) { const b = enc.encode(c).length; if (n + b > 74) { out += "\r\n "; n = 1; } out += c; n += b; } return out; };
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Broadsheet Invite//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    `UID:${C.event.id.toLowerCase()}@broadsheet-invite`, `DTSTAMP:${utc(new Date())}`, `DTSTART:${utc(C.event.start)}`, `DTEND:${utc(C.event.end)}`,
+    `SUMMARY:${e(C.event.title)}`, `LOCATION:${e(where)}`, `DESCRIPTION:${e(T.map.icsDescription)}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-P1D", `DESCRIPTION:${e(C.event.title)}`, "END:VALARM", "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+}
+$("#ics").addEventListener("click", e => { save(new Blob([icsText()], { type: "text/calendar;charset=utf-8" }), slug(C.event.title) + ".ics"); flash(e.currentTarget, T.map.icsDone, T.map.ics); });
+
+/* ---------- clipboard ---------- */
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const t = document.createElement("textarea"), back = document.activeElement;
+  t.value = text; t.readOnly = true; t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+  document.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch {}
+  t.remove(); if (back) back.focus({ preventScroll: true });
+  return ok;
+}
+$("#gifts").addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  const ok = await copy(C.registry[b.dataset.copy].value), el = $(".do", b);
+  if (ok) b.classList.add("ok"); else getSelection().selectAllChildren($(".val", b));
+  flash(b, ok ? T.gifts.copied : T.gifts.manual, T.gifts.copy, el);
+});
+
+/* ---------- reply ---------- */
+const R = $("#reply");
+let draft = null, passBlob = null, passUrl = "";
+function replyText() {
+  const v = { name: reply.name, n: reply.seats, code: reply.code };
+  return [fill(reply.attending ? T.pass.mailYes : T.pass.mailNo, v), reply.diet ? fill(T.pass.mailDiet, { diet: reply.diet }) : ""].filter(Boolean).join("\n");
+}
+function renderReply(focus) {
+  if (reply && !editing) renderDone(); else if (isClosed()) renderClosed(); else renderForm();
+  $("#stop").innerHTML = stopHTML();
+  inkSeats(reply && !editing && reply.attending ? reply.seats : seats);
+  updateSticky();
+  if (focus) { const h = $("h2", R); h.tabIndex = -1; h.focus({ preventScroll: true }); R.scrollIntoView({ block: "start" }); }
+}
+function renderClosed() {
+  R.innerHTML = `<h2>${esc(T.reply.closedTitle)}</h2><p class="measure">${esc(fill(T.reply.closed, { date: replyDate }))}</p>`;
+}
+function renderForm() {
+  const d = draft || (reply ? { ...reply } : { name: guest, attending: null, diet: "" });
+  R.innerHTML = `<div class="split"><div class="col"><h2>${esc(T.reply.headline)}</h2><p class="measure">${esc(fill(T.reply.body, { date: replyDate }))}</p></div>
+  <form id="rsvp" novalidate>
+    <div class="field"><label for="r-name">${esc(T.reply.name)}</label><input type="text" id="r-name" autocomplete="name" maxlength="${C.invite.maxNameLength}" aria-describedby="r-name-e" value="${esc(d.name)}"><p class="err" id="r-name-e"></p></div>
+    <fieldset class="field" aria-describedby="r-att-e"><legend>${esc(T.reply.attending)}</legend><div class="choice">
+      <label><input type="radio" name="att" value="yes"${d.attending === true ? " checked" : ""}>${esc(T.reply.yes)}</label>
+      <label><input type="radio" name="att" value="no"${d.attending === false ? " checked" : ""}>${esc(T.reply.no)}</label></div><p class="err" id="r-att-e"></p></fieldset>
+    <div id="going"${d.attending === false ? " hidden" : ""}>
+      <div class="field" role="group" aria-labelledby="r-seats-l"><p class="lab" id="r-seats-l">${esc(T.reply.seats)}</p>
+        <div class="stepper"><button type="button" data-d="-1" aria-label="${esc(T.reply.fewer)}">&minus;</button><output id="r-seats" aria-live="polite"></output><button type="button" data-d="1" aria-label="${esc(T.reply.more)}">+</button></div>
+        <p class="muted" style="margin-top:8px">${esc(pl(cap, T.reply.seatsCap))}</p></div>
+      <div class="field" style="margin-top:24px"><label for="r-diet">${esc(T.reply.diet)}</label><input type="text" id="r-diet" maxlength="120" value="${esc(d.diet || "")}"></div>
+    </div>
+    <div><button class="btn" id="r-send">${esc(T.reply.submit)}</button><p class="err" id="r-send-e" role="alert"></p></div>
+  </form></div>`;
+  const form = $("#rsvp"), step = () => {
+    $("#r-seats").textContent = seats;
+    form.querySelectorAll("[data-d]").forEach(b => b.setAttribute("aria-disabled", b.dataset.d < 0 ? seats <= 1 : seats >= cap));
+    inkSeats(seats);
+  };
+  step();
+  form.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) { seats = Math.min(Math.max(seats + +b.dataset.d, 1), cap); step(); } });
+  form.addEventListener("change", e => { if (e.target.name === "att") { $("#going").hidden = e.target.value === "no"; $("#r-att-e").textContent = ""; } });
+  $("#r-name").addEventListener("input", () => { $("#r-name-e").textContent = ""; $("#r-name").removeAttribute("aria-invalid"); });
+  form.addEventListener("submit", submitReply);
+}
+let busy = false;
+async function submitReply(e) {
+  e.preventDefault(); if (busy) return;
+  const nameEl = $("#r-name"), name = clean(nameEl.value, C.invite.maxNameLength), att = $("[name=att]:checked", R);
+  $("#r-name-e").textContent = name ? "" : T.reply.errName; nameEl.toggleAttribute("aria-invalid", false);
+  if (!name) nameEl.setAttribute("aria-invalid", "true");
+  $("#r-att-e").textContent = att ? "" : T.reply.errAttending;
+  if (!name) return nameEl.focus();
+  if (!att) return $("[name=att]", R).focus();
+  const attending = att.value === "yes";
+  const next = { name, attending, seats: attending ? Math.min(seats, cap) : 0, diet: attending ? clean($("#r-diet").value, 120) : "", at: new Date().toISOString(), sent: false };
+  next.code = attending ? F.passCode(next) : "";
+  if (C.rsvp.endpoint) {
+    const b = $("#r-send"), ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), C.rsvp.timeoutMs);
+    busy = true; b.setAttribute("aria-disabled", "true"); b.textContent = T.reply.sending; $("#r-send-e").textContent = "";
+    try {
+      const res = await fetch(C.rsvp.endpoint, { method: "POST", headers: { Accept: "application/json" }, signal: ctl.signal,
+        body: new URLSearchParams({ event: C.event.id, invited: guest, seatsHeld: cap, name, attending: attending ? "yes" : "no", seats: next.seats, diet: next.diet, code: next.code, at: next.at }) });
+      if (!res.ok) throw new Error(res.status);
+      next.sent = true;
+    } catch {
+      b.removeAttribute("aria-disabled"); b.textContent = T.reply.submit; $("#r-send-e").textContent = T.reply.errSend; return;
+    } finally { clearTimeout(timer); busy = false; }
+  }
+  reply = next; draft = null; editing = false; store.set(replyKey, reply); renderReply(true);
+}
+function renderDone() {
+  const a = reply.attending, v = { name: reply.name };
+  const body = a ? (reply.sent ? T.pass.sent : T.pass.saved) : (reply.sent ? T.pass.declinedSent : T.pass.declinedSaved);
+  const mail = C.rsvp.email ? `<a class="btn" id="mail" href="mailto:${esc(C.rsvp.email)}?subject=${encodeURIComponent(fill(T.pass.mailSubject, v))}&amp;body=${encodeURIComponent(replyText())}">${esc(fill(T.pass.email, { hosts: C.event.hosts }))}</a>` : "";
+  R.innerHTML = `<div class="split"><div class="col"><h2>${esc(fill(a ? T.pass.headline : T.pass.declinedHeadline, v))}</h2><p class="measure">${esc(body)}</p>
+    <div class="btns">${reply.sent ? "" : mail}${a ? `<button class="btn${reply.sent || !mail ? "" : " line"}" type="button" id="dl" aria-disabled="true">${esc(T.pass.download)}</button>` : ""}${reply.sent ? "" : `<button class="btn line" type="button" id="cp">${esc(T.pass.copyReply)}</button>`}</div>
+    ${a ? `<p class="muted measure" id="hold">${esc(T.pass.hold)}</p>` : ""}
+    ${isClosed() ? "" : `<button class="text-btn" type="button" id="edit">${esc(T.reply.change)}</button>`}</div>
+    ${a ? `<div id="passbox"><div class="pass-img pass-wait"><p class="muted">${esc(T.pass.making)}</p></div></div>` : ""}</div>`;
+  const cp = $("#cp"), ed = $("#edit"), dl = $("#dl");
+  if (cp) cp.addEventListener("click", async () => { if (await copy(replyText())) flash(cp, T.pass.copied, T.pass.copyReply); else prompt(T.pass.copyReply, replyText()); });
+  if (ed) ed.addEventListener("click", () => { editing = true; draft = null; seats = reply.attending ? reply.seats : cap; renderReply(true); });
+  if (dl) dl.addEventListener("click", () => { if (passBlob) { save(passBlob, `${slug(C.event.nameplate)}-pass-${slug(reply.name)}.png`); flash(dl, T.pass.downloadDone, T.pass.download); } });
+  if (a) drawPass();
+}
+
+/* ---------- QR encoder: byte mode, error level M, versions 1 to 10 ---------- */
+function qr(text) {
+  const data = [...new TextEncoder().encode(text)];
+  const EC = [10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BL = [1, 1, 1, 2, 2, 4, 4, 4, 5, 5], TOT = [26, 44, 70, 100, 134, 172, 196, 242, 292, 346];
+  const AL = [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+  let v = 1; const room = k => TOT[k - 1] - EC[k - 1] * BL[k - 1];
+  while (v <= 10 && 4 + (v > 9 ? 16 : 8) + data.length * 8 > room(v) * 8) v++;
+  if (v > 10) throw new Error("QR payload too long");
+  const bits = [], put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push(x >>> i & 1); };
+  put(4, 4); put(data.length, v > 9 ? 16 : 8); data.forEach(b => put(b, 8));
+  const capBits = room(v) * 8; put(0, Math.min(4, capBits - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let p = 0xEC; bits.length < capBits; p ^= 0xEC ^ 0x11) put(p, 8);
+  const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(""), 2));
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = z << 1 ^ (z >>> 7) * 0x11D; z ^= (y >>> i & 1) * x; } return z; };
+  const ecn = EC[v - 1], nb = BL[v - 1], gen = Array(ecn).fill(0); gen[ecn - 1] = 1;
+  for (let i = 0, r = 1; i < ecn; i++, r = mul(r, 2)) for (let j = 0; j < ecn; j++) { gen[j] = mul(gen[j], r); if (j + 1 < ecn) gen[j] ^= gen[j + 1]; }
+  const rs = d => { const r = Array(ecn).fill(0); for (const b of d) { const f = b ^ r.shift(); r.push(0); gen.forEach((g, i) => { r[i] ^= mul(g, f); }); } return r; };
+  const blocks = [], short = Math.floor(TOT[v - 1] / nb) - ecn, longFrom = nb - TOT[v - 1] % nb;
+  for (let i = 0, k = 0; i < nb; i++) { const d = cw.slice(k, k += short + (i >= longFrom ? 1 : 0)); blocks.push([d, rs(d)]); }
+  const seq = [];
+  for (let i = 0; i <= short; i++) blocks.forEach(([d]) => { if (i < d.length) seq.push(d[i]); });
+  for (let i = 0; i < ecn; i++) blocks.forEach(([, e]) => seq.push(e[i]));
+  const n = v * 4 + 17, m = Array.from({ length: n }, () => Array(n).fill(false)), fx = Array.from({ length: n }, () => Array(n).fill(false));
+  const set = (x, y, b) => { if (x >= 0 && y >= 0 && x < n && y < n) { m[y][x] = !!b; fx[y][x] = true; } };
+  for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  [[3, 3], [n - 4, 3], [3, n - 4]].forEach(([cx, cy]) => { for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(cx + x, cy + y, d !== 2 && d !== 4); } });
+  const al = AL[v - 1], z = al.length - 1;
+  al.forEach((ay, i) => al.forEach((ax, j) => { if ((i === 0 && j === 0) || (i === 0 && j === z) || (i === z && j === 0)) return; for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) set(ax + x, ay + y, Math.max(Math.abs(x), Math.abs(y)) !== 1); }));
+  const format = mask => { const d = mask; let r = d; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >>> 9) * 0x537; const b = (d << 10 | r) ^ 0x5412, g = i => b >>> i & 1;
+    for (let i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+    for (let i = 0; i < 8; i++) set(n - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, g(i)); set(8, n - 8, 1); };
+  format(0);
+  if (v >= 7) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >>> 11) * 0x1F25; const b = v << 12 | r; for (let i = 0; i < 18; i++) { const a = n - 11 + i % 3, c = Math.floor(i / 3); set(a, c, b >>> i & 1); set(c, a, b >>> i & 1); } }
+  let k = 0;
+  for (let right = n - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (let vert = 0; vert < n; vert++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) === 0 ? n - 1 - vert : vert; if (!fx[y][x] && k < seq.length * 8) { m[y][x] = !!(seq[k >>> 3] >>> (7 - (k & 7)) & 1); k++; } } }
+  const M = [(x, y) => (x + y) % 2, (x, y) => y % 2, x => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2, (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2];
+  const flip = f => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fx[y][x] && f(x, y) === 0) m[y][x] = !m[y][x]; };
+  const cost = () => { let s = 0, dark = 0;
+    const line = get => { let run = 0, last = null, str = ""; for (let i = 0; i < n; i++) { const b = get(i); str += b ? 1 : 0; if (b === last) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else { run = 1; last = b; } } for (let i = 0; i + 11 <= n; i++) { const w = str.substr(i, 11); if (w === "10111010000" || w === "00001011101") s += 40; } };
+    for (let i = 0; i < n; i++) { line(j => m[i][j]); line(j => m[j][i]); }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { if (m[y][x]) dark++; if (x < n - 1 && y < n - 1 && m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) s += 3; }
+    return s + Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n)) * 10; };
+  let best = 0, low = Infinity;
+  M.forEach((f, i) => { flip(f); format(i); const c = cost(); if (c < low) { low = c; best = i; } flip(f); });
+  flip(M[best]); format(best);
+  return m;
+}
+
+/* ---------- guest pass: 1080 x 1620 PNG ---------- */
+let passRun = 0;
+async function drawPass() {
+  const run = ++passRun, box = $("#passbox"), who = { ...reply };
+  const v = { name: who.name, n: who.seats, code: who.code };
+  try {
+    try { await Promise.race([Promise.all(['400 100px "Instrument Serif"', '500 34px "Plus Jakarta Sans"', '400 26px "JetBrains Mono"'].map(f => document.fonts.load(f, who.name + "Ab1"))), new Promise(r => setTimeout(r, 3000))]); } catch {}
+    const W = 1080, H = 1620, X = 72, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d"), ink = C.theme.ink, rule = alpha(ink, C.theme.ruleOpacity);
+    const DS = '"Instrument Serif", "Times New Roman", serif', BD = '"Plus Jakarta Sans", system-ui, sans-serif', MO = '"JetBrains Mono", monospace';
+    const font = (w, s, f, track = 0) => { g.font = `${w} ${s}px ${f}`; if ("letterSpacing" in g) g.letterSpacing = track * s + "px"; };
+    const fit = (t, s, min, f, max, track) => { do font(400, s, f, track); while (g.measureText(t).width > max && (s -= 2) > min); return s; };
+    const hr = y => { g.fillStyle = rule; g.fillRect(X, y, W - 2 * X, 2); g.fillStyle = ink; };
+    g.fillStyle = C.theme.ground; g.fillRect(0, 0, W, H); g.fillStyle = ink; g.textBaseline = "alphabetic";
+    g.textAlign = "center"; fit(C.event.nameplate, 148, 60, DS, W - 2 * X, -.025); g.fillText(C.event.nameplate, W / 2, 190);
+    hr(232); font(400, 28, MO, .01); g.textAlign = "left"; g.fillText(C.event.place.toUpperCase(), X, 278); g.textAlign = "right"; g.fillText(eventDate.toUpperCase(), W - X, 278); hr(304);
+    g.textAlign = "left"; font(500, 36, BD); g.fillText(T.pass.kicker, X, 382);
+    /* name: up to two lines, sized to fit */
+    const wrap = s => { font(400, s, DS, -.025); const out = [""]; for (const w of who.name.split(" ")) { const t = (out.at(-1) + " " + w).trim(); if (g.measureText(t).width > W - 2 * X && out.at(-1)) out.push(w); else out[out.length - 1] = t; } return out; };
+    let s = 136, lines = wrap(s); while ((lines.length > 2 || lines.length * s > 224 || lines.some(l => g.measureText(l).width > W - 2 * X)) && s > 40) lines = wrap(s -= 4);
+    const nameH = lines.length * s; let y = 402 + (272 - nameH) / 2 + s * .8;
+    lines.forEach(l => { g.fillText(l, X, y); y += s; });
+    /* admit band in the chosen spot colour */
+    g.fillStyle = spot.hex; g.fillRect(X, 690, W - 2 * X, 132); g.fillStyle = onColour(spot.hex); font(400, 88, DS, -.025); g.fillText(pl(who.seats, T.pass.admit), X + 32, 785);
+    font(400, 32, MO, .01); g.textAlign = "right"; g.fillText(who.code, W - X - 32, 768); g.textAlign = "left";
+    /* QR sized to whole pixels so every module is sharp */
+    const m = qr(F.qrPayload(who)), px = Math.floor(560 / m.length), size = px * m.length, qx = X, qy = 886;
+    g.fillStyle = ink; m.forEach((row, r) => row.forEach((b, k) => { if (b) g.fillRect(qx + k * px, qy + r * px, px, px); }));
+    const tx = qx + size + 56, tw = W - X - tx; let ty = qy + 30;
+    const para = (t, w, col) => { font(w, 32, BD); g.fillStyle = col; let l = ""; for (const word of t.split(" ")) { const n = (l + " " + word).trim(); if (g.measureText(n).width > tw && l) { g.fillText(l, tx, ty); ty += 48; l = word; } else l = n; } g.fillText(l, tx, ty); ty += 48; };
+    para(T.pass.scan, 500, ink); ty += 24; para(`${longDate}, ${eventTime}`, 400, ink); ty += 24; para(C.venue.name, 400, ink); C.venue.address.forEach(a => para(a, 400, alpha(ink, C.theme.mutedOpacity)));
+    g.fillStyle = ink; hr(1510); font(500, 32, BD); g.fillText(C.event.hosts, X, 1562);
+    const blob = await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("toBlob")), "image/png"));
+    if (run !== passRun || !box.isConnected) return;
+    if (passUrl) URL.revokeObjectURL(passUrl);
+    passBlob = blob; passUrl = URL.createObjectURL(blob);
+    const img = new Image(W, H); img.className = "pass-img"; img.alt = fill(T.pass.alt, v); img.src = passUrl; box.replaceChildren(img);
+    $("#dl").removeAttribute("aria-disabled");
+  } catch (err) {
+    if (run !== passRun || !box.isConnected) return;
+    console.error(err); passBlob = null;
+    const p = document.createElement("p"); p.className = "strong measure"; p.textContent = fill(T.pass.failed, v); box.replaceChildren(p); $("#dl").hidden = true; $("#hold").hidden = true;
+  }
+}
+
+/* ---------- letters ---------- */
+const wallKey = K + "letters", wText = $("#w-text"), wName = $("#w-name");
+let letters = store.get(wallKey); if (!Array.isArray(letters)) letters = [];
+function renderWall() {
+  const mine = letters.map((l, i) => ({ ...l, i }));
+  const all = [...mine.reverse(), ...C.wishes.seed];
+  $("#wall").innerHTML = all.length ? all.map(l => `<li><p>${esc(l.text)}</p><div class="sig"><span class="strong">${esc(l.name)}</span>${"i" in l ? `<button class="text-btn" type="button" data-rm="${l.i}">${esc(T.letters.remove)}<span class="sr">: ${esc(l.text.slice(0, 40))}</span></button>` : ""}</div></li>`).join("") : `<li class="muted">${esc(T.letters.empty)}</li>`;
+}
+const left = () => { $("#w-left").textContent = fill(T.letters.left, { n: C.wishes.maxLength - wText.value.length }); };
+renderWall(); left();
+wText.addEventListener("input", () => { left(); $("#w-text-e").textContent = ""; });
+wName.addEventListener("input", () => { $("#w-name-e").textContent = ""; });
+$("#wish").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = clean(wText.value, C.wishes.maxLength), name = clean(wName.value, C.invite.maxNameLength);
+  $("#w-text-e").textContent = text ? "" : T.letters.errText; $("#w-name-e").textContent = name ? "" : T.letters.errName;
+  if (!text) return wText.focus(); if (!name) return wName.focus();
+  letters = [...letters, { name, text }].slice(-C.wishes.maxStored); store.set(wallKey, letters);
+  wText.value = ""; left(); renderWall(); say(T.letters.done);
+  $("#wall").scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
+});
+$("#wall").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (!b) return; letters.splice(+b.dataset.rm, 1); store.set(wallKey, letters); renderWall(); wText.focus({ preventScroll: true }); });
+
+/* ---------- sticky reply bar ---------- */
+function updateSticky() {
+  const s = $("#sticky"), show = !!opened && pastFront && !replyInView && (reply ? reply.attending : !isClosed());
+  $("a", s).textContent = reply ? T.sticky.pass : fill(T.sticky.reply, { date: replyDate });
+  s.classList.toggle("on", show);
+}
+new IntersectionObserver(([e]) => { replyInView = e.isIntersecting; updateSticky(); }).observe(R);
+/* the watched area is everything above the screen, so a jump past the front page still counts */
+new IntersectionObserver(([e]) => { pastFront = e.isIntersecting; updateSticky(); }, { rootMargin: "100000px 0px -100% 0px" }).observe($("#stop"));
+
+renderReply(false);
+if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+})();
+</script>
+<noscript><p style="padding:24px">This invitation needs JavaScript switched on to unfold.</p></noscript>
+</body>
+</html>
