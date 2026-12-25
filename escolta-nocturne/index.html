@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D0F">
+<title>ESCOLTA NOCTURNE — Isabela &amp; Mateo · 12 December 2026</title>
+<meta name="description" content="An Art Deco evening on the Escolta. The wedding of Isabela Reyes and Mateo Villanueva, The Manila Hotel, 12 December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer onerror="(function(){var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.js';document.head.appendChild(s);})()"></script>
+<noscript><style>html.locked,html.locked body{overflow:auto!important;height:auto!important}#gate{display:none!important}</style></noscript>
+<style>
+:root{
+  --ground:#0D0D0F; --jade:#13362F; --brass:#C9A96E; --text:#F2ECE1; --muted:#8A8174;
+  --hair:rgba(201,169,110,.55); --hair-soft:rgba(201,169,110,.25);
+  --display:'Cinzel',Georgia,serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:20px;
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+html{background:var(--ground);color:var(--text);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:400 16px/1.625 var(--sans);background:var(--ground);min-height:100dvh;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html.locked,html.locked body{overflow:hidden;height:100dvh}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--brass);color:var(--ground)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.sr-only-x{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:8px;top:-60px;z-index:6000;background:var(--brass);color:var(--ground);padding:12px 16px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.14em;text-decoration:none}
+.skip:focus{top:8px}
+
+/* film grain */
+.grain{position:fixed;inset:0;z-index:5000;pointer-events:none;opacity:.04;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* type */
+.mono{font-family:var(--mono);font-size:12px;line-height:20px;letter-spacing:.14em;text-transform:uppercase}
+.kicker{font:500 12px/20px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--brass);flex:none}
+.h2{font:600 clamp(28px,7.4vw,56px)/1.1 var(--display);letter-spacing:-.015em;text-transform:uppercase;margin:0 0 24px;overflow-wrap:break-word}
+.italic{font-family:var(--serif);font-style:italic;font-weight:500}
+.muted{color:var(--muted)}
+.lead{font-size:17px;line-height:1.65}
+p{margin:0 0 16px}
+
+/* layout */
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+section.s{padding:88px 0;position:relative}
+.rule{height:5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:0}
+.grid2{display:grid;gap:40px}
+@media(min-width:860px){:root{--pad:40px}.grid2{grid-template-columns:1fr 1fr;gap:64px;align-items:start}section.s{padding:128px 0}}
+
+/* frames & brackets */
+.frame{position:relative;border:1px solid var(--brass);padding:24px}
+.frame::before{content:"";position:absolute;inset:4px;border:1px solid var(--hair);pointer-events:none}
+.brk{position:absolute;width:28px;height:28px;pointer-events:none;color:var(--brass);z-index:2}
+.brk.tl{top:-1px;left:-1px}.brk.tr{top:-1px;right:-1px;transform:scaleX(-1)}
+.brk.bl{bottom:-1px;left:-1px;transform:scaleY(-1)}.brk.br{bottom:-1px;right:-1px;transform:scale(-1,-1)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid var(--brass);background:transparent;color:var(--text);padding-block:10px;font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;outline:1px solid var(--hair-soft);outline-offset:3px;transition:background .3s var(--ease),color .3s var(--ease);-webkit-tap-highlight-color:transparent;text-align:center}
+.btn:hover{background:var(--brass);color:var(--ground)}
+.btn:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.btn-solid{background:var(--brass);color:var(--ground)}
+.btn-solid:hover{background:var(--text)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+
+/* chrome: language + music */
+.lang{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:1100;display:flex;border:1px solid var(--brass);background:var(--ground)}
+.lang button{min-width:48px;min-height:44px;padding:0 10px;background:transparent;border:0;color:var(--muted);font:500 12px/1 var(--mono);letter-spacing:.16em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lang button+button{border-left:1px solid var(--hair)}
+.lang button[aria-pressed="true"]{background:var(--brass);color:var(--ground)}
+.pill{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:1100;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;background:var(--ground);border:1px solid var(--brass);outline:1px solid var(--hair-soft);outline-offset:3px;color:var(--text);cursor:pointer;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+html.locked .pill{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:auto;bottom:auto;min-height:46px}
+html.doors-opening .pill{opacity:0;pointer-events:none;transition:opacity .2s ease}
+.eq{display:flex;align-items:flex-end;gap:3px;height:16px;width:15px}
+.eq i{display:block;width:3px;background:var(--brass);height:5px}
+.eq i:nth-child(2){height:10px}.eq i:nth-child(3){height:7px}
+.pill.on .eq i{animation:eq 1s ease-in-out infinite alternate}
+.pill.on .eq i:nth-child(2){animation-duration:.8s;animation-delay:-.3s}
+.pill.on .eq i:nth-child(3){animation-duration:1.2s;animation-delay:-.6s}
+@keyframes eq{from{height:3px}to{height:16px}}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:1200;background:var(--brass);color:var(--ground);padding:12px 18px;font:500 12px/18px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s var(--ease);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* gate */
+.gate{position:fixed;inset:0;z-index:1000;height:100dvh;background:var(--ground);touch-action:manipulation;overflow:hidden}
+.gate.gone{opacity:0;pointer-events:none;transition:opacity .5s ease}
+.gate-gl{position:absolute;inset:0;overflow:hidden}
+.gate-gl canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.gate-gl .half{position:absolute;top:0;height:100%;width:50%;will-change:transform;transition:transform .85s var(--ease)}
+.gate-gl .half.l{left:0;right:auto}.gate-gl .half.r{left:auto;right:0}
+.gate-gl.fade-in canvas,.gate-gl.fade-in .half{animation:fin .8s ease both}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.crest{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:200px;aspect-ratio:1;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:3}
+.crest:focus-visible{outline:2px solid var(--text);outline-offset:6px}
+.plaque{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,620px);background:var(--ground);text-align:center;padding:18px 20px 16px;z-index:4}
+.plaque .mono{margin:0}
+.plaque .kick{color:var(--brass);font-size:11px;margin-bottom:8px}
+.greet{font:500 12px/22px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 10px}
+.greet i{font-style:normal;color:var(--brass)}
+.greet b{color:var(--brass);font-weight:500;overflow-wrap:anywhere}
+.plaque .cta{color:var(--brass);font-size:11px}
+@media(max-width:699px){.greet{flex-direction:column;align-items:center}.greet i{display:none}}
+.gate.opening .plaque,.gate.opening .crest{opacity:0;transition:opacity .25s ease;pointer-events:none}
+
+/* hero */
+.hero{position:relative;min-height:100dvh;min-height:max(100dvh,620px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;top:-30%;width:100%;height:130%;object-fit:cover;object-position:57% 50%;filter:grayscale(100%) contrast(1.15);z-index:-2}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(13,13,15,.55) 0,rgba(13,13,15,.05) 28%,rgba(13,13,15,.12) 46%,rgba(13,13,15,.78) 64%,rgba(13,13,15,.96) 100%)}
+.hero-top{position:absolute;top:max(22px,calc(env(safe-area-inset-top) + 14px));left:var(--pad);color:var(--text);margin:0}
+.hero-body{padding:0 var(--pad) calc(40px + env(safe-area-inset-bottom));max-width:1200px;margin:0 auto;width:100%}
+.hero h1{font:400 clamp(34px,11.4vw,116px)/.98 var(--display);letter-spacing:-.02em;margin:0 0 16px;text-transform:uppercase;overflow-wrap:normal}
+.hero h1 span{display:block;font-weight:600}
+.hero .names{font:italic 500 clamp(30px,8vw,64px)/1.05 var(--serif);color:var(--brass);margin:0 0 24px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid var(--hair);padding-top:16px}
+.hero-meta p{margin:0;color:var(--text)}
+.cue{margin-top:28px;display:inline-flex;align-items:center;gap:14px;min-height:48px;color:var(--brass);text-decoration:none}
+.cue::after{content:"";width:1px;height:36px;background:var(--brass);display:block}
+@media(max-width:759px) and (max-height:720px){
+  .hero{min-height:max(100dvh,500px)}
+  .hero-img{top:-50%;height:150%;object-position:58% 50%}
+  .hero-shade{background:linear-gradient(to bottom,rgba(13,13,15,.55) 0,rgba(13,13,15,.05) 24%,rgba(13,13,15,.15) 38%,rgba(13,13,15,.8) 56%,rgba(13,13,15,.96) 100%)}
+  .hero-body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .hero .names{margin-bottom:14px}.hero-meta{padding-top:12px}.cue{display:none}
+}
+@media(min-width:760px) and (orientation:landscape){
+  .hero h1{font-size:clamp(34px,7.4vw,116px)}
+  .hero-img{inset:0 0 0 auto;width:62%;height:100%;object-position:50% 78%}
+  .hero-shade{background:linear-gradient(to right,var(--ground) 38%,rgba(13,13,15,.45) 58%,rgba(13,13,15,0) 78%),linear-gradient(to bottom,rgba(13,13,15,.5) 0,rgba(13,13,15,0) 25%,rgba(13,13,15,0) 60%,rgba(13,13,15,.8) 100%)}
+}
+@media(min-width:760px) and (orientation:landscape) and (max-height:520px){
+  .hero{min-height:100dvh}.hero-img{object-position:50% 70%}.hero h1{margin-bottom:8px}.hero .names{margin-bottom:12px}.hero-meta{padding-top:10px}.hero-body{padding-bottom:24px}.cue{display:none}
+}
+html.locked .rv{opacity:0;transform:translateY(18px)}
+.rv{transition:opacity 1s var(--ease) calc(var(--d,0)*130ms),transform 1s var(--ease) calc(var(--d,0)*130ms)}
+.sr-on .sr:not(.seen){opacity:0;transform:translateY(26px)}
+.sr{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+
+/* story */
+.ph{width:100%;object-fit:cover;filter:grayscale(100%) contrast(1.15);background:#151518}
+.fig{margin:0}
+.fig figcaption{margin-top:12px;color:var(--muted)}
+.pull{font:italic 500 clamp(26px,5.4vw,38px)/1.18 var(--serif);color:var(--text);border-left:1px solid var(--brass);padding-left:20px;margin:28px 0}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--brass);border-bottom:1px solid var(--brass);position:relative}
+.cd::before{content:"";position:absolute;left:0;right:0;top:3px;height:1px;background:var(--hair-soft)}
+.cd div{padding:28px 4px 22px;text-align:center}
+.cd div+div{border-left:1px solid var(--hair-soft)}
+.cd b{display:block;font:600 clamp(30px,9vw,72px)/1 var(--display);color:var(--brass);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cd span{display:block;margin-top:10px;font:500 11px/16px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cd-title{text-align:center;margin:56px 0 0;color:var(--brass)}
+.wide{margin-top:64px}
+.wide .ph{aspect-ratio:16/9;max-height:620px}
+@media(max-width:600px){.wide .ph{aspect-ratio:4/3}}
+
+/* programme */
+.ledger{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--hair-soft)}
+.ledger li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--hair-soft)}
+.ledger .t{font:500 14px/22px var(--mono);color:var(--brass);letter-spacing:.06em}
+.ledger .e{font:500 13px/22px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0}
+.ledger .n{color:var(--muted);font-size:15px;line-height:24px;margin:4px 0 0}
+.venue h3{font:600 clamp(24px,5vw,34px)/1.15 var(--display);letter-spacing:-.01em;text-transform:uppercase;margin:0 0 12px}
+.venue dl{margin:20px 0 0;display:grid;gap:0}
+.venue dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--hair-soft)}
+.venue dt{color:var(--muted)}.venue dd{margin:0;text-align:right;font:500 12px/20px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+
+/* jade band sections */
+.jade{background:var(--jade);--muted:#B4AB9C}
+.jade .rule{border-color:var(--hair)}
+
+/* lookbook */
+.tabs{display:flex;flex-wrap:wrap;border:1px solid var(--brass);width:100%;margin-bottom:32px}
+.tabs button{flex:1 1 220px;min-height:56px;padding:12px 16px;background:transparent;border:0;color:var(--text);font:500 12px/18px var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabs button+button{border-left:1px solid var(--brass)}
+@media(max-width:640px){.tabs button+button{border-left:0;border-top:1px solid var(--brass)}}
+.tabs button[aria-selected="true"]{background:var(--brass);color:var(--ground)}
+.look{display:grid;gap:0}
+@media(min-width:760px){.look{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.plate{background:#111114;display:flex;align-items:center;justify-content:center;padding:28px 12px;border-bottom:1px solid var(--hair)}
+@media(min-width:760px){.plate{border-bottom:0;border-right:1px solid var(--hair)}}
+.plate svg{width:min(240px,62vw);height:auto;display:block}
+.look-info{padding:28px 24px}
+.look-info h3{font:600 clamp(22px,4.4vw,30px)/1.15 var(--display);letter-spacing:-.01em;text-transform:uppercase;margin:0 0 12px}
+.look-info ul{list-style:none;padding:0;margin:16px 0 0}
+.look-info li{padding:10px 0;border-top:1px solid var(--hair-soft);font-size:15px;line-height:24px}
+.sw{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 28px;align-items:center}
+.sw button{width:56px;height:56px;border:1px solid var(--hair);background:transparent;padding:6px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.sw button span{display:block;width:100%;height:100%;border:1px solid rgba(242,236,225,.25)}
+.sw button[aria-pressed="true"]{border-color:var(--brass);outline:1px solid var(--brass);outline-offset:3px}
+.fab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--brass);padding-top:14px;margin-top:6px}
+
+/* concierge */
+.faq{border-top:1px solid var(--brass)}
+.faq-item{border-bottom:1px solid var(--hair-soft)}
+.faq-q{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:transparent;border:0;color:var(--text);font:600 15px/1.4 var(--sans);padding:14px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.faq-q i{position:relative;width:16px;height:16px;flex:none}
+.faq-q i::before,.faq-q i::after{content:"";position:absolute;background:var(--brass);left:0;top:7px;width:16px;height:2px;transition:transform .35s var(--ease)}
+.faq-q i::after{transform:rotate(90deg)}
+.faq-q[aria-expanded="true"] i::after{transform:rotate(0)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.faq-a>div{overflow:hidden}
+.faq-a p{color:var(--muted);padding:0 32px 20px 0;margin:0}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.reg{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 16px;width:100%;min-height:72px;text-align:left;background:transparent;border:0;border-top:1px solid var(--hair-soft);padding:16px 0;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.reg:last-of-type{border-bottom:1px solid var(--hair-soft)}
+.reg .k{color:var(--brass);font-size:11px;grid-column:1}
+.reg .v{font:500 16px/24px var(--mono);letter-spacing:.04em;grid-column:1;overflow-wrap:anywhere}
+.reg .h{color:var(--muted);font-size:14px;grid-column:1}
+.reg .c{grid-column:2;grid-row:1/4;border:1px solid var(--brass);min-width:76px;min-height:44px;display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.reg:hover .c{background:var(--brass);color:var(--ground)}
+
+/* forms */
+.field{display:block;margin-bottom:20px}
+.field>span{display:block;margin-bottom:8px;color:var(--brass);font:500 11px/16px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.field input[type=text],.field select,.field textarea{width:100%;min-height:48px;background:transparent;border:1px solid var(--hair);color:var(--text);font:400 16px/1.5 var(--sans);padding:12px 14px;appearance:none;-webkit-appearance:none}
+.field textarea{resize:vertical;min-height:112px}
+.field input::placeholder,.field textarea::placeholder{color:#6b655b;opacity:1}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.field select{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1h12M3 4h8M5 7h4' stroke='%23C9A96E' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.field select option{background:var(--ground);color:var(--text)}
+.field select:disabled{opacity:.45}
+.field small{display:block;margin-top:6px;color:var(--muted);font-size:13px;line-height:20px}
+.cols2{display:grid;gap:0 20px}
+@media(min-width:560px){.cols2{grid-template-columns:1fr 1fr}}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--brass)}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 10px;font:500 11px/16px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin:0}
+.seg label+label span{border-left:1px solid var(--brass)}
+.seg input:checked+span{background:var(--brass);color:var(--ground)}
+.seg input:focus-visible+span{outline:2px solid var(--text);outline-offset:-5px}
+.status{min-height:24px;margin:12px 0 0;font:500 12px/20px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.status.err{color:#e7a48f}
+
+/* telegram */
+pre.draft{margin:0 0 20px;padding:16px;border:1px dashed var(--hair);font:400 13px/21px var(--mono);color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;min-height:120px;text-transform:uppercase}
+.wall{display:grid;gap:28px;margin-top:8px}
+@media(min-width:700px){.wall{grid-template-columns:1fr 1fr}}
+.tg{position:relative;background:#101012;border:1px solid var(--brass);padding:22px 20px 18px;margin:5px;box-shadow:0 0 0 4px var(--ground),0 0 0 5px var(--hair)}
+.tg::before{content:"";position:absolute;inset:4px;border:1px solid var(--hair-soft);pointer-events:none}
+.tg-head{color:var(--brass);font-size:11px;border-bottom:1px solid var(--hair-soft);padding-bottom:10px;margin:0 0 12px;position:relative}
+.tg-meta{font:400 12px/20px var(--mono);letter-spacing:.08em;color:var(--muted);margin:0;text-transform:uppercase;overflow-wrap:anywhere}
+.tg-meta b{color:var(--text);font-weight:500}
+.tg-body{font:400 13px/22px var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:14px 0 18px;overflow-wrap:anywhere;color:var(--text)}
+.postmark{display:inline-block;border:1px solid var(--brass);outline:1px solid var(--hair);outline-offset:3px;padding:6px 12px;text-align:center;font:500 11px/16px var(--mono);letter-spacing:.12em;color:var(--brass);transform:rotate(-3deg);margin:4px 0 4px 4px}
+.postmark span{display:block}
+.tg.new{animation:tgin .9s var(--ease) both}
+@keyframes tgin{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+
+/* rsvp */
+.rsvp-grid{display:grid;gap:48px}
+@media(min-width:900px){.rsvp-grid{grid-template-columns:1fr 1fr;gap:72px;align-items:start}}
+.seal-wrap{display:flex;justify-content:flex-start;margin:0 0 28px}
+.seal{width:min(280px,76vw);height:auto;transform:rotate(-4deg);animation:stamp .7s var(--ease) both}
+@keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(1.7)}60%{opacity:1}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+.ticket-stage{position:relative;width:min(100%,380px);aspect-ratio:7/10;background:var(--ground);border:1px solid var(--hair);overflow:hidden;touch-action:pan-y}
+.ticket-stage canvas{display:block;width:100%;height:100%;object-fit:contain}
+.ticket-block h3{font:600 22px/1.2 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:0 0 16px}
+.pending{color:var(--muted)}
+
+footer.f{padding:80px 0 112px;text-align:center}
+footer.f .big{font:italic 500 clamp(34px,9vw,64px)/1.05 var(--serif);color:var(--brass);margin:24px 0 16px}
+footer.f .mono{color:var(--muted);margin:0 0 4px}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.locked .rv,.sr-on .sr:not(.seen){opacity:1!important;transform:none!important}
+  .seal{transform:rotate(-4deg)}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="brk" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1" shape-rendering="crispEdges"><path d="M.5 32V8.5h8V.5H32"/><path d="M5.5 32V13.5h8V5.5H32" opacity=".5"/><path d="M.5 .5h3v3h-3z"/></g></symbol>
+</svg>
+
+<a class="skip" href="#story" data-i18n="skip">Skip to invitation</a>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" data-lang="fil" aria-pressed="false">FIL</button>
+</div>
+
+<button type="button" id="music" class="pill" aria-pressed="false">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span id="music-label" data-i18n="music_off">Sound off</span>
+</button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ GATE ============ -->
+<section id="gate" class="gate" aria-label="Invitation gate">
+  <div id="gate-gl" class="gate-gl"></div>
+  <button type="button" id="crest" class="crest" data-i18n-aria="gate_aria" aria-label="Open the brass doors"></button>
+  <div class="plaque frame" data-brk>
+    <p class="mono kick" data-i18n="gate_kicker">Escolta Nocturne · MMXXVI</p>
+    <p class="greet" id="greet"><span data-i18n="gate_l1">By invitation only</span><i>•</i><span><span data-i18n="gate_l2">Reserved for</span> <b id="g-name"></b></span><i>•</i><span><span data-i18n="gate_l3">Admit</span> <b id="g-n"></b></span></p>
+    <p class="mono cta" data-i18n="gate_cta">Touch the crest to enter</p>
+  </div>
+</section>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <img class="hero-img" id="hero-img" alt="" fetchpriority="high">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <p class="mono hero-top rv" style="--d:0" data-i18n="hero_issue">Issue Nº 12·12·26</p>
+  <div class="hero-body">
+    <p class="mono rv" style="--d:1;margin:0 0 12px;text-shadow:0 0 14px rgba(13,13,15,.9),0 0 3px rgba(13,13,15,.7)" data-i18n="hero_kicker">The wedding of</p>
+    <h1 id="h1" tabindex="-1" class="rv" style="--d:2"><span>Escolta</span>Nocturne</h1>
+    <p class="names rv" style="--d:3" id="hero-names"></p>
+    <div class="hero-meta rv" style="--d:4">
+      <p class="mono" data-i18n="hero_date">Saturday · 12 December 2026</p>
+      <p class="mono" data-i18n="hero_place">The Manila Hotel · Manila</p>
+    </div>
+    <a class="cue mono rv" style="--d:5" href="#story"><span data-i18n="hero_scroll">Open the evening</span></a>
+  </div>
+</header>
+<p class="rule" aria-hidden="true"></p>
+
+<!-- ============ COVER STORY ============ -->
+<section class="s" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="grid2">
+      <figure class="fig sr">
+        <div class="frame" data-brk style="padding:12px"><img class="ph" id="story-img" alt="" loading="lazy" style="aspect-ratio:1;object-position:50% 100%"></div>
+        <figcaption class="mono" data-i18n="story_cap1">Isabela &amp; Mateo · Plate I</figcaption>
+      </figure>
+      <div class="sr">
+        <p class="kicker" data-i18n="story_kicker">The Cover Story</p>
+        <h2 class="h2" id="story-h" data-i18n="story_h">A long evening, a short walk down the Escolta</h2>
+        <p class="lead" data-i18n="story_p1"></p>
+        <blockquote class="pull" data-i18n="story_quote" style="margin-inline:0"></blockquote>
+        <p data-i18n="story_p2"></p>
+        <div class="btns">
+          <a class="btn btn-solid js-maps" target="_blank" rel="noopener" data-i18n="btn_maps" href="#">Open in Google Maps</a>
+          <button type="button" class="btn js-ics" data-i18n="btn_ics">Add to calendar (.ics)</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="mono cd-title sr" data-i18n="cd_title">Until the vows</p>
+    <div class="cd sr" id="cd" role="timer" aria-label="Countdown to the ceremony">
+      <div><b id="cd-d">00</b><span data-i18n="cd_d">Days</span></div>
+      <div><b id="cd-h">00</b><span data-i18n="cd_h">Hours</span></div>
+      <div><b id="cd-m">00</b><span data-i18n="cd_m">Minutes</span></div>
+      <div><b id="cd-s">00</b><span data-i18n="cd_s">Seconds</span></div>
+    </div>
+    <p class="mono muted" id="cd-done" style="text-align:center;margin-top:16px" hidden data-i18n="cd_done">The evening is upon us</p>
+
+    <figure class="fig wide sr">
+      <div class="frame" data-brk style="padding:12px"><img class="ph" id="wide-img" alt="" loading="lazy"></div>
+      <figcaption class="mono" data-i18n="story_cap2">The first dance, rehearsed in the kitchen · Plate II</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PROGRAMME ============ -->
+<section class="s jade" id="programme" aria-labelledby="prog-h">
+  <p class="rule" aria-hidden="true" style="position:absolute;top:0;left:0;right:0"></p>
+  <div class="wrap">
+    <div class="grid2">
+      <div class="sr">
+        <p class="kicker" data-i18n="prog_kicker">Evening Gala Programme</p>
+        <h2 class="h2" id="prog-h" data-i18n="prog_h">The evening, hour by hour</h2>
+        <ol class="ledger" id="ledger"></ol>
+        <p class="mono muted" style="margin-top:16px;font-size:11px" data-i18n="prog_note">All times Philippine Standard Time (UTC+8).</p>
+      </div>
+      <aside class="venue frame sr" data-brk style="background:var(--ground)">
+        <p class="kicker" data-i18n="venue_label">Venue</p>
+        <h3 data-i18n="venue_name">The Manila Hotel</h3>
+        <p class="muted" data-i18n="venue_blurb"></p>
+        <dl>
+          <div><dt class="mono" data-i18n="venue_room_l">Room</dt><dd data-i18n="venue_room">The Grand Ballroom</dd></div>
+          <div><dt class="mono" data-i18n="venue_addr_l">Address</dt><dd data-i18n="venue_addr">One Rizal Park, Manila</dd></div>
+          <div><dt class="mono" data-i18n="venue_dress_l">Attire</dt><dd data-i18n="venue_dress">Black tie · Formal barong</dd></div>
+        </dl>
+        <div class="btns">
+          <a class="btn btn-solid js-maps" target="_blank" rel="noopener" data-i18n="btn_maps" href="#">Open in Google Maps</a>
+          <button type="button" class="btn js-ics" data-i18n="btn_ics">Add to calendar (.ics)</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOOKBOOK ============ -->
+<section class="s" id="lookbook" aria-labelledby="look-h">
+  <div class="wrap">
+    <div class="sr">
+      <p class="kicker" data-i18n="look_kicker">Black-Tie &amp; Barong Lookbook</p>
+      <h2 class="h2" id="look-h" data-i18n="look_h">Dress for the golden hour of the night</h2>
+    </div>
+    <div class="tabs sr" role="tablist" aria-label="Attire">
+      <button type="button" role="tab" id="tab-blacktie" data-look="blacktie" aria-selected="true" aria-controls="look-card" data-i18n="look_a">Black tie / Modern terno</button>
+      <button type="button" role="tab" id="tab-barong" data-look="barong" aria-selected="false" aria-controls="look-card" data-i18n="look_b">Formal barong / Tuxedo</button>
+    </div>
+    <div class="look frame sr" id="look-card" role="tabpanel" data-brk style="padding:0">
+      <div class="plate" id="look-svg" aria-hidden="true"></div>
+      <div class="look-info">
+        <p class="mono" style="color:var(--brass);margin:0 0 12px" data-i18n="look_palette">Choose a fabric</p>
+        <div class="sw" id="sw" role="group" aria-label="Fabric swatches"></div>
+        <h3 id="look-title"></h3>
+        <p class="muted" id="look-desc"></p>
+        <div class="fab mono"><span id="look-fabric"></span><span id="look-hex" class="muted"></span></div>
+        <ul id="look-notes"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONCIERGE ============ -->
+<section class="s jade" id="concierge" aria-labelledby="conc-h">
+  <p class="rule" aria-hidden="true" style="position:absolute;top:0;left:0;right:0"></p>
+  <div class="wrap">
+    <div class="sr">
+      <p class="kicker" data-i18n="conc_kicker">Concierge Notes</p>
+      <h2 class="h2" id="conc-h" data-i18n="conc_h">Everything you may wish to ask</h2>
+    </div>
+    <div class="grid2">
+      <div class="sr">
+        <p class="mono" style="color:var(--brass);margin:0 0 12px" data-i18n="faq_h">Frequently asked</p>
+        <div class="faq" id="faq"></div>
+      </div>
+      <div class="sr">
+        <p class="mono" style="color:var(--brass);margin:0 0 12px" data-i18n="reg_h">Gift &amp; registry</p>
+        <p class="muted" data-i18n="reg_note"></p>
+        <div id="reg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TELEGRAM DISPATCH ============ -->
+<section class="s" id="dispatch" aria-labelledby="dis-h">
+  <div class="wrap">
+    <div class="grid2">
+      <div class="sr">
+        <p class="kicker" data-i18n="dis_kicker">Escolta Telegram Dispatch</p>
+        <h2 class="h2" id="dis-h" data-i18n="dis_h">Send the couple a telegram</h2>
+        <p class="muted" data-i18n="dis_p"></p>
+      </div>
+      <form id="tg-form" class="frame sr" data-brk novalidate>
+        <div class="cols2">
+          <label class="field"><span data-i18n="f_name">Your name</span><input type="text" id="tg-name" maxlength="40" autocomplete="name" data-i18n-ph="ph_name" placeholder="e.g. Tita Lolit"></label>
+          <label class="field"><span data-i18n="f_city">City</span><input type="text" id="tg-city" maxlength="30" autocomplete="address-level2" data-i18n-ph="ph_city" placeholder="Cebu"></label>
+        </div>
+        <label class="field"><span data-i18n="f_msg">Your message</span><textarea id="tg-msg" maxlength="180" data-i18n-ph="ph_msg" placeholder="Write your wishes…"></textarea><small data-i18n="f_msg_hint">Up to 180 characters. We’ll set it in telegram style.</small></label>
+        <p class="mono" style="color:var(--brass);margin:0 0 8px;font-size:11px" data-i18n="f_preview">Draft on the wire</p>
+        <pre class="draft" id="draft" aria-live="off"></pre>
+        <button type="submit" class="btn btn-solid" data-i18n="f_send">Transmit Telegram</button>
+        <p class="status" id="tg-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div style="margin-top:80px" class="sr">
+      <p class="kicker" data-i18n="wall_h">The Dispatch Wall</p>
+      <div class="wall" id="wall"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<section class="s jade" id="rsvp" aria-labelledby="rsvp-h">
+  <p class="rule" aria-hidden="true" style="position:absolute;top:0;left:0;right:0"></p>
+  <div class="wrap">
+    <div class="rsvp-grid">
+      <div class="sr">
+        <p class="kicker" data-i18n="rsvp_kicker">Seat-Capped RSVP</p>
+        <h2 class="h2" id="rsvp-h" data-i18n="rsvp_h">Reserve your seat</h2>
+        <p class="muted" data-i18n="rsvp_p"></p>
+        <form id="rsvp-form" class="frame" data-brk style="background:var(--ground);margin-top:32px" novalidate>
+          <label class="field"><span data-i18n="r_name">Guest name</span><input type="text" id="r-name" maxlength="48" autocomplete="name" required></label>
+          <fieldset style="border:0;padding:0;margin:0 0 20px;min-width:0">
+            <legend class="field" style="padding:0"><span data-i18n="r_attend" style="display:block;margin-bottom:8px;color:var(--brass);font:500 11px/16px var(--mono);letter-spacing:.18em;text-transform:uppercase">Attendance</span></legend>
+            <div class="seg">
+              <label><input type="radio" name="attend" value="yes" checked><span data-i18n="r_yes">Joyfully attending</span></label>
+              <label><input type="radio" name="attend" value="no"><span data-i18n="r_no">Regretfully declining</span></label>
+            </div>
+          </fieldset>
+          <label class="field"><span data-i18n="r_seats">Seats</span><select id="r-seats"></select><small id="r-seats-note"></small></label>
+          <label class="field"><span data-i18n="r_diet">Dietary note</span><input type="text" id="r-diet" maxlength="80" data-i18n-ph="ph_diet" placeholder="Allergies or preferences"></label>
+          <label class="field"><span data-i18n="r_song">Song request</span><input type="text" id="r-song" maxlength="80" data-i18n-ph="ph_song" placeholder="A song that moves you"></label>
+          <button type="submit" class="btn btn-solid" id="r-submit" data-i18n="r_send">Confirm attendance</button>
+          <p class="status" id="r-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div id="rsvp-result" hidden>
+        <div class="seal-wrap" id="seal-wrap"></div>
+        <p class="lead" id="decl-msg" hidden data-i18n="ticket_decl"></p>
+        <div class="ticket-block" id="ticket-block" hidden>
+          <h3 data-i18n="ticket_h">Your Gala Seat Ticket</h3>
+          <div class="ticket-stage" id="ticket-stage" aria-label="Gala ticket preview"></div>
+          <p class="mono muted" style="margin:14px 0 0;font-size:11px" data-i18n="ticket_hint">Tilt or hover to catch the foil.</p>
+          <div class="btns"><button type="button" class="btn btn-solid" id="save-ticket" data-i18n="ticket_save">Save Gala Ticket (PNG)</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="f">
+  <div class="wrap">
+    <p class="rule" aria-hidden="true"></p>
+    <p class="big" id="foot-names"></p>
+    <p class="mono" data-i18n="foot_l1">With love, and a little brass</p>
+    <p class="mono">#EscoltaNocturne · MMXXVI</p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIG — every name, date, venue, photo, swatch, schedule, FAQ and
+   bilingual string lives here. Paired { en, fil } objects throughout.
+   ===================================================================== */
+const CONFIG = {
+  couple: { first: 'Isabela', second: 'Mateo', surnames: 'Reyes · Villanueva', monogram: 'I & M' },
+  event: {
+    title: 'Escolta Nocturne — The Wedding of Isabela & Mateo',
+    doors: '2026-12-12T16:00:00+08:00',
+    ceremony: '2026-12-12T17:00:00+08:00',
+    end: '2026-12-12T23:30:00+08:00',
+    dateShort: '12 DEC 2026',
+    doorsLabel: '16:00 PHT',
+    venue: 'The Manila Hotel',
+    room: 'The Grand Ballroom',
+    address: 'One Rizal Park, Manila 1000, Philippines',
+    mapsQuery: 'The Manila Hotel, One Rizal Park, Manila, Philippines'
+  },
+  photos: {
+    hero:  'https://images.pexels.com/photos/32830850/pexels-photo-32830850.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=2000&w=1500',
+    story: 'https://images.pexels.com/photos/32830849/pexels-photo-32830849.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    wide:  'https://images.pexels.com/photos/41572927/pexels-photo-41572927.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600'
+  },
+  heroAlt: { en: 'Isabela and Mateo, monochrome editorial portrait', fil: 'Sina Isabela at Mateo, monochrome na larawang editoryal' },
+  audioUrl: '', // optional: set to an MP3 URL. Empty = built-in Web Audio nocturnal piano synth.
+  seats: { fallback: 2, max: 10 },
+  swatches: [
+    { id: 'champagne', hex: '#C9A96E', name: { en: 'Champagne', fil: 'Champagne' },
+      fabric: { blacktie: { en: 'Champagne duchess satin', fil: 'Champagne na duchess satin' }, barong: { en: 'Champagne piña-silk', fil: 'Champagne na piña-seda' } } },
+    { id: 'jade', hex: '#13362F', name: { en: 'Metropolitan jade', fil: 'Metropolitan jade' },
+      fabric: { blacktie: { en: 'Deep jade crêpe', fil: 'Malalim na jade crêpe' }, barong: { en: 'Jade jusi', fil: 'Jade na jusi' } } },
+    { id: 'obsidian', hex: '#0D0D0F', name: { en: 'Obsidian', fil: 'Obsidian' },
+      fabric: { blacktie: { en: 'Obsidian velvet', fil: 'Obsidian na pelus' }, barong: { en: 'Obsidian piña-seda', fil: 'Obsidian na piña-seda' } } }
+  ],
+  attire: {
+    blacktie: {
+      name: { en: 'Black tie / Modern terno', fil: 'Black tie / Makabagong terno' },
+      desc: { en: 'Floor-length gowns, a structured terno sleeve, or a sharp black-tie suit. Think Metropolitan Theater, opening night, 1935.', fil: 'Mahahabang gown, terno na may matikas na manggas, o matalim na black-tie suit. Isipin ang Metropolitan Theater, opening night, 1935.' },
+      notes: [
+        { en: 'Silhouettes: column, bias-cut, butterfly sleeve', fil: 'Hubog: column, bias-cut, butterfly sleeve' },
+        { en: 'Metals: champagne, brass, aged gold', fil: 'Metal: champagne, brass, lumang ginto' },
+        { en: 'Shoes: patent leather or satin; the floors are marble', fil: 'Sapatos: patent leather o satin; marmol ang sahig' }
+      ]
+    },
+    barong: {
+      name: { en: 'Formal barong / Tuxedo', fil: 'Pormal na barong / Tuxedo' },
+      desc: { en: 'A hand-embroidered barong Tagalog worn long over black trousers, or a dinner jacket with satin lapels. Tradition, tailored.', fil: 'Barong Tagalog na may burda, isinusuot sa itaas ng itim na pantalon, o dinner jacket na may satin na kuwelyo. Tradisyon, na-tailor.' },
+      notes: [
+        { en: 'Barong: piña, jusi or piña-seda, with an undershirt', fil: 'Barong: piña, jusi o piña-seda, may panloob na kamiseta' },
+        { en: 'Tuxedo: peak lapel, black bow tie, brass studs', fil: 'Tuxedo: peak lapel, itim na bow tie, brass na stud' },
+        { en: 'Shoes: black oxfords, polished to a mirror', fil: 'Sapatos: itim na oxford, kinintab na parang salamin' }
+      ]
+    }
+  },
+  schedule: [
+    { time: '16:00', title: { en: 'Doors & champagne', fil: 'Pagdating at salubong' }, note: { en: 'Valet at the Rizal Park porte-cochère.', fil: 'Valet sa porte-cochère ng Rizal Park.' } },
+    { time: '17:00', title: { en: 'The vows', fil: 'Ang panata' }, note: { en: 'Grand Ballroom. Phones away, hearts open.', fil: 'Grand Ballroom. Itabi ang telepono, buksan ang puso.' } },
+    { time: '18:00', title: { en: 'Escolta cocktail hour', fil: 'Kaktel sa Escolta' }, note: { en: 'Oysters, a kundiman quartet, a brass-rail bar.', fil: 'Talaba, kundiman quartet, at bar na may brass rail.' } },
+    { time: '19:30', title: { en: 'The gala dinner', fil: 'Hapunang gala' }, note: { en: 'Seven courses, seated.', fil: 'Pitong putahe, may nakatakdang upuan.' } },
+    { time: '21:00', title: { en: 'First dance', fil: 'Unang sayaw' }, note: { en: 'Followed by the toasts.', fil: 'Susundan ng mga toast.' } },
+    { time: '21:30', title: { en: 'The floor opens', fil: 'Bukas ang dance floor' }, note: { en: 'Swing, boleros and a very good DJ.', fil: 'Swing, bolero, at napakahusay na DJ.' } },
+    { time: '23:30', title: { en: 'The last carriages', fil: 'Ang huling kalesa' }, note: { en: 'Ride-hailing queue at the main entrance.', fil: 'Pila ng ride-hailing sa pangunahing pasukan.' } }
+  ],
+  faqs: [
+    { q: { en: 'Can I bring a guest?', fil: 'Maaari ba akong magsama?' }, a: { en: 'Your invitation lists the exact number of reserved seats, and the RSVP form will not allow more than that number.', fil: 'Nakasaad sa imbitasyon mo ang eksaktong bilang ng nakareserbang upuan, at hindi papayagan ng RSVP form ang lampas doon.' } },
+    { q: { en: 'Are children welcome?', fil: 'Maaari ba ang mga bata?' }, a: { en: 'We adore your little ones, but this is an adults-only evening, with the exception of family in the entourage.', fil: 'Mahal namin ang mga bata, ngunit panggabing pang-matanda lamang ito, maliban sa pamilyang kasama sa entourage.' } },
+    { q: { en: 'Where do I park?', fil: 'Saan ako magpa-park?' }, a: { en: 'Complimentary valet is at the hotel’s Rizal Park porte-cochère. Ride-hailing drop-off is at the same entrance.', fil: 'May libreng valet sa porte-cochère ng hotel sa Rizal Park. Doon din ang drop-off ng ride-hailing.' } },
+    { q: { en: 'May I take photographs?', fil: 'Maaari ba akong kumuha ng litrato?' }, a: { en: 'Please keep phones away during the vows; our photographers will share the full gallery. Shoot freely from the cocktail hour onward.', fil: 'Pakitabi ang telepono habang may panata; ibabahagi ng aming mga photographer ang buong gallery. Malaya kayong kumuha mula sa cocktail hour.' } },
+    { q: { en: 'What if it rains?', fil: 'Paano kung umulan?' }, a: { en: 'The evening is fully indoors, and rain suits an Escolta romance rather well. Bring an umbrella for the arrival.', fil: 'Nasa loob ng gusali ang buong gabi, at bagay sa Escolta ang ulan. Magdala ng payong sa pagdating.' } }
+  ],
+  registry: [
+    { kind: { en: 'GCash', fil: 'GCash' }, holder: 'Isabela R. Villanueva', value: '0917 555 0142' },
+    { kind: { en: 'Bank transfer · BDO savings', fil: 'Bank transfer · BDO savings' }, holder: 'Mateo V. Villanueva', value: '0045 1234 5678' },
+    { kind: { en: 'Gift registry · Rustan’s', fil: 'Rehistro ng regalo · Rustan’s' }, holder: 'Isabela & Mateo', value: 'ESCOLTA1212' }
+  ],
+  telegramSeeds: [
+    { from: 'Tita Lolit', city: 'Cebu', msg: 'Congratulations Isabela and Mateo. May your marriage be as enduring as the old Escolta. Love always.', date: '02 NOV 2026', time: '09:14' },
+    { from: 'Kuya Arnel', city: 'Dubai', msg: 'Cannot be there in body. Champagne raised from the Gulf. Save me one dance.', date: '14 NOV 2026', time: '21:47' },
+    { from: 'The Villanueva Cousins', city: 'Davao', msg: 'We have rehearsed the toast eleven times. It is still terrible. See you on the dance floor.', date: '29 NOV 2026', time: '18:03' }
+  ],
+  i18n: {
+    skip: { en: 'Skip to invitation', fil: 'Lumaktaw sa imbitasyon' },
+    music_on: { en: 'Sound on', fil: 'Tunog: bukas' },
+    music_off: { en: 'Sound off', fil: 'Tunog: patay' },
+    gate_aria: { en: 'Open the brass doors', fil: 'Buksan ang mga pintong tanso' },
+    gate_kicker: { en: 'Escolta Nocturne · MMXXVI', fil: 'Escolta Nocturne · MMXXVI' },
+    gate_l1: { en: 'By invitation only', fil: 'Sa imbitasyon lamang' },
+    gate_l2: { en: 'Reserved for', fil: 'Nakalaan para kay' },
+    gate_l3: { en: 'Admit', fil: 'Pasok' },
+    gate_cta: { en: 'Touch the crest to enter', fil: 'Pindutin ang sagisag upang pumasok' },
+    guest_default: { en: 'Esteemed guest', fil: 'Mahal na panauhin' },
+    hero_issue: { en: 'Issue Nº 12·12·26', fil: 'Labas Blg. 12·12·26' },
+    hero_kicker: { en: 'The wedding of', fil: 'Ang kasal nina' },
+    hero_date: { en: 'Saturday · 12 December 2026', fil: 'Sabado · 12 Disyembre 2026' },
+    hero_place: { en: 'The Manila Hotel · Manila', fil: 'The Manila Hotel · Maynila' },
+    hero_scroll: { en: 'Open the evening', fil: 'Buksan ang gabi' },
+    story_kicker: { en: 'The Cover Story', fil: 'Ang Pangunahing Balita' },
+    story_h: { en: 'A long evening, a short walk down the Escolta', fil: 'Isang mahabang gabi, isang maikling lakad sa Escolta' },
+    story_p1: { en: 'They met on a rainy evening beneath the old arcades of the Escolta, where Manila once dressed in her finest to be seen. He offered an umbrella; she offered a better idea: a slow walk to the river, and a longer conversation.', fil: 'Nagkakilala sila isang maulang gabi sa ilalim ng matatandang arcade ng Escolta, kung saan dating nagbibihis ng pinakamaganda ang Maynila. Nag-alok siya ng payong; nag-alok naman siya ng mas magandang ideya: isang mabagal na lakad patungong ilog, at mas mahabang usapan.' },
+    story_quote: { en: '“We found each other where Manila once dressed for the night.”', fil: '“Nagkita kami kung saan dating nag-aayos ang Maynila para sa gabi.”' },
+    story_p2: { en: 'Seven years on, you are invited to an evening shaped by the glamour of the Manila Hotel and the Metropolitan Theater: brass, jade, candlelight and a quartet that knows every old kundiman. Dress for the golden hour of the night; we will provide the rest.', fil: 'Pitong taon makalipas, inaanyayahan kayo sa isang gabing hinubog ng kinang ng Manila Hotel at ng Metropolitan Theater: brass, jade, kandila, at isang quartet na kabisado ang bawat lumang kundiman. Magbihis para sa gintong oras ng gabi; kami na ang bahala sa iba.' },
+    story_cap1: { en: 'Isabela & Mateo · Plate I', fil: 'Isabela at Mateo · Plato I' },
+    story_cap2: { en: 'The first dance, rehearsed in the kitchen · Plate II', fil: 'Ang unang sayaw, ni-rehearse sa kusina · Plato II' },
+    btn_maps: { en: 'Open in Google Maps', fil: 'Buksan sa Google Maps' },
+    btn_ics: { en: 'Add to calendar (.ics)', fil: 'Idagdag sa kalendaryo (.ics)' },
+    ics_done: { en: 'Calendar file downloaded', fil: 'Na-download na ang file ng kalendaryo' },
+    cd_title: { en: 'Until the vows', fil: 'Hanggang sa panata' },
+    cd_d: { en: 'Days', fil: 'Araw' }, cd_h: { en: 'Hours', fil: 'Oras' }, cd_m: { en: 'Minutes', fil: 'Minuto' }, cd_s: { en: 'Seconds', fil: 'Segundo' },
+    cd_done: { en: 'The evening is upon us', fil: 'Narito na ang gabi' },
+    prog_kicker: { en: 'Evening Gala Programme', fil: 'Programa ng Gabi ng Gala' },
+    prog_h: { en: 'The evening, hour by hour', fil: 'Ang gabi, oras-oras' },
+    prog_note: { en: 'All times Philippine Standard Time (UTC+8).', fil: 'Lahat ng oras ay Philippine Standard Time (UTC+8).' },
+    venue_label: { en: 'Venue', fil: 'Lugar' },
+    venue_name: { en: 'The Manila Hotel', fil: 'The Manila Hotel' },
+    venue_blurb: { en: 'Opened in 1912 on the shore of Manila Bay, a short ride from the Escolta and the Metropolitan Theater. The city’s grandest address for a grand night.', fil: 'Binuksan noong 1912 sa baybayin ng Manila Bay, isang saglit na biyahe mula sa Escolta at Metropolitan Theater. Ang pinakamarangal na address ng lungsod para sa isang dakilang gabi.' },
+    venue_room_l: { en: 'Room', fil: 'Silid' }, venue_room: { en: 'The Grand Ballroom', fil: 'Ang Grand Ballroom' },
+    venue_addr_l: { en: 'Address', fil: 'Tirahan' }, venue_addr: { en: 'One Rizal Park, Manila', fil: 'One Rizal Park, Maynila' },
+    venue_dress_l: { en: 'Attire', fil: 'Kasuotan' }, venue_dress: { en: 'Black tie · Formal barong', fil: 'Black tie · Pormal na barong' },
+    look_kicker: { en: 'Black-Tie & Barong Lookbook', fil: 'Aklat ng Black-Tie at Barong' },
+    look_h: { en: 'Dress for the golden hour of the night', fil: 'Magbihis para sa gintong oras ng gabi' },
+    look_a: { en: 'Black tie / Modern terno', fil: 'Black tie / Makabagong terno' },
+    look_b: { en: 'Formal barong / Tuxedo', fil: 'Pormal na barong / Tuxedo' },
+    look_palette: { en: 'Choose a fabric', fil: 'Pumili ng tela' },
+    look_fabric: { en: 'Fabric', fil: 'Tela' },
+    conc_kicker: { en: 'Concierge Notes', fil: 'Mga Tala ng Concierge' },
+    conc_h: { en: 'Everything you may wish to ask', fil: 'Lahat ng maaari ninyong itanong' },
+    faq_h: { en: 'Frequently asked', fil: 'Madalas itanong' },
+    reg_h: { en: 'Gift & registry', fil: 'Regalo at rehistro' },
+    reg_note: { en: 'Your presence is the gift. Should you wish to give, tap a line to copy it.', fil: 'Ang inyong presensya ang regalo. Kung nais ninyong magbigay, pindutin ang linya upang kopyahin.' },
+    copy: { en: 'Copy', fil: 'Kopya' },
+    copied: { en: 'Copied to clipboard', fil: 'Nakopya na' },
+    copy_fail: { en: 'Copy failed. Please select it manually.', fil: 'Hindi nakopya. Pakipili nang mano-mano.' },
+    dis_kicker: { en: 'Escolta Telegram Dispatch', fil: 'Padala ng Telegrama sa Escolta' },
+    dis_h: { en: 'Send the couple a telegram', fil: 'Magpadala ng telegrama sa magkasintahan' },
+    dis_p: { en: 'Write a few lines and we will set them the old way: capital letters, STOP at every full stop, and a postmark stamped the moment you transmit.', fil: 'Sumulat ng ilang linya at ilalatag namin sa makalumang paraan: malalaking titik, STOP sa bawat tuldok, at postmark na tatatakan sa sandaling ipadala mo.' },
+    f_name: { en: 'Your name', fil: 'Iyong pangalan' }, f_city: { en: 'City', fil: 'Lungsod' }, f_msg: { en: 'Your message', fil: 'Iyong mensahe' },
+    f_msg_hint: { en: 'Up to 180 characters. We’ll set it in telegram style.', fil: 'Hanggang 180 titik. Ilalatag namin sa estilo ng telegrama.' },
+    f_preview: { en: 'Draft on the wire', fil: 'Burador sa kawad' },
+    f_send: { en: 'Transmit Telegram', fil: 'Ipadala ang Telegrama' },
+    ph_name: { en: 'e.g. Tita Lolit', fil: 'hal. Tita Lolit' }, ph_city: { en: 'Cebu', fil: 'Cebu' },
+    ph_msg: { en: 'Write your wishes…', fil: 'Isulat ang inyong pagbati…' },
+    ph_diet: { en: 'Allergies or preferences', fil: 'Allergy o kagustuhan' }, ph_song: { en: 'A song that moves you', fil: 'Isang awiting tumatagos sa puso' },
+    err_tg: { en: 'Please add your name and a message.', fil: 'Pakilagay ang iyong pangalan at mensahe.' },
+    tg_sent: { en: 'Telegram transmitted. STOP.', fil: 'Naipadala na ang telegrama. STOP.' },
+    wall_h: { en: 'The Dispatch Wall', fil: 'Ang Dispatch Wall' },
+    tg_head: { en: 'Escolta Telegraph Co. · Received', fil: 'Escolta Telegraph Co. · Natanggap' },
+    tg_to: { en: 'To', fil: 'Para kina' }, tg_from: { en: 'From', fil: 'Mula kay' },
+    tg_recipients: { en: 'Isabela and Mateo', fil: 'Isabela at Mateo' },
+    tg_stamp: { en: 'Manila', fil: 'Maynila' },
+    tg_empty: { en: 'Your telegram appears here, letter by letter.', fil: 'Lilitaw dito ang iyong telegrama.' },
+    rsvp_kicker: { en: 'Seat-Capped RSVP', fil: 'RSVP na may Limitadong Upuan' },
+    rsvp_h: { en: 'Reserve your seat', fil: 'Reserbahin ang iyong upuan' },
+    rsvp_p: { en: 'Confirm by 1 November 2026. Your gala ticket, a gold-foil seat card with a QR code, is issued the moment you confirm.', fil: 'Kumpirmahin bago mag-1 Nobyembre 2026. Ibibigay agad ang iyong gala ticket, isang gold-foil na seat card na may QR code, pagka-kumpirma.' },
+    r_name: { en: 'Guest name', fil: 'Pangalan ng panauhin' },
+    r_attend: { en: 'Attendance', fil: 'Pagdalo' },
+    r_yes: { en: 'Joyfully attending', fil: 'Masayang dadalo' },
+    r_no: { en: 'Regretfully declining', fil: 'Hindi makakadalo' },
+    r_seats: { en: 'Seats', fil: 'Upuan' },
+    r_seats_note: { en: 'Your invitation admits up to {n}.', fil: 'Ang imbitasyon mo ay may hanggang {n} na upuan.' },
+    r_diet: { en: 'Dietary note', fil: 'Tala sa pagkain' }, r_song: { en: 'Song request', fil: 'Hiling na awitin' },
+    r_send: { en: 'Confirm attendance', fil: 'Kumpirmahin ang pagdalo' },
+    r_busy: { en: 'Minting your ticket…', fil: 'Ginagawa ang iyong ticket…' },
+    r_err: { en: 'Please enter your name.', fil: 'Pakilagay ang iyong pangalan.' },
+    r_ok: { en: 'Confirmed. Your ticket is below.', fil: 'Nakumpirma. Nasa ibaba ang iyong ticket.' },
+    r_ok_no: { en: 'Your regrets are received with love.', fil: 'Natanggap nang may pagmamahal ang inyong paumanhin.' },
+    seal_a: { en: 'ADMITTED', fil: 'PAPASOK' }, seal_b: { en: 'CONFIRMED', fil: 'KUMPIRMADO' },
+    seal_c: { en: 'REGRETS', fil: 'PAUMANHIN' }, seal_d: { en: 'RECEIVED', fil: 'NATANGGAP' },
+    ticket_h: { en: 'Your Gala Seat Ticket', fil: 'Iyong Gala Seat Ticket' },
+    ticket_hint: { en: 'Tilt or hover to catch the foil.', fil: 'Ikiling o i-hover upang masalo ang foil.' },
+    ticket_save: { en: 'Save Gala Ticket (PNG)', fil: 'I-save ang Gala Ticket (PNG)' },
+    ticket_saved: { en: 'Ticket saved', fil: 'Na-save ang ticket' },
+    ticket_decl: { en: 'Thank you for letting us know. You will be missed, and a seat in our hearts stays reserved.', fil: 'Salamat sa pagpapaalam. Mami-miss ka namin, at nananatiling nakareserba ang upuan mo sa aming puso.' },
+    foot_l1: { en: 'With love, and a little brass', fil: 'Nang may pagmamahal, at kaunting brass' }
+  }
+};
+
+/* =====================================================================
+   Helpers, params, i18n
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const NS = 'http://www.w3.org/2000/svg';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const qs = new URLSearchParams(location.search);
+const GUEST = (qs.get('guest') || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 48);
+const SEATS = clamp(parseInt(qs.get('seats'), 10) || CONFIG.seats.fallback, 1, CONFIG.seats.max);
+
+let lang = 'en';
+try { lang = localStorage.getItem('escolta_lang') || ((navigator.language || '').toLowerCase().match(/^(fil|tl)/) ? 'fil' : 'en'); } catch (e) {}
+if (lang !== 'en' && lang !== 'fil') lang = 'en';
+const langHooks = [];
+const t = (k, v) => {
+  const e = CONFIG.i18n[k]; let s = e ? (e[lang] || e.en) : k;
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, n) => (v[n] !== undefined ? v[n] : m));
+  return s;
+};
+const L = o => o[lang] || o.en;
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $('#hero-img').alt = L(CONFIG.heroAlt);
+  $('#story-img').alt = L(CONFIG.heroAlt);
+  $('#wide-img').alt = L(CONFIG.heroAlt);
+  langHooks.forEach(f => f());
+}
+function setLang(l) {
+  lang = l; try { localStorage.setItem('escolta_lang', l); } catch (e) {}
+  applyLang();
+}
+$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+function addBrackets(el) {
+  ['tl', 'tr', 'bl', 'br'].forEach(p => {
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'brk ' + p); s.setAttribute('viewBox', '0 0 32 32'); s.setAttribute('aria-hidden', 'true');
+    const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#brk'); s.appendChild(u); el.appendChild(s);
+  });
+}
+const mkEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function download(blob, name) {
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+/* =====================================================================
+   Music engine — optional MP3, otherwise Web Audio maj7 piano synth
+   ===================================================================== */
+const Music = (() => {
+  let ctx, bus, master, wetIn, timer = null, audioEl = null, on = false, wanted = true, step = 0;
+  const chords = [
+    { bass: 41, notes: [53, 57, 60, 64, 69] },  // Fmaj7
+    { bass: 39, notes: [51, 55, 58, 62, 67] },  // Ebmaj7
+    { bass: 37, notes: [49, 53, 56, 60, 65] },  // Dbmaj7
+    { bass: 36, notes: [48, 52, 55, 59, 64] }   // Cmaj7
+  ];
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  const pill = $('#music');
+  function ui() {
+    pill.classList.toggle('on', on); pill.setAttribute('aria-pressed', String(on));
+    $('#music-label').textContent = t(on ? 'music_on' : 'music_off');
+  }
+  function build() {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200; lp.Q.value = .4;
+    const trem = ctx.createGain(); trem.gain.value = .88;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 4.2; const lfoG = ctx.createGain(); lfoG.gain.value = .1;
+    lfo.connect(lfoG); lfoG.connect(trem.gain); lfo.start();
+    bus = ctx.createGain(); bus.gain.value = 1; bus.connect(lp); lp.connect(trem); trem.connect(master);
+    // reverb tail from generated impulse
+    const len = Math.floor(ctx.sampleRate * 2.8), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8); }
+    const conv = ctx.createConvolver(); conv.buffer = ir; wetIn = ctx.createGain(); wetIn.gain.value = .55;
+    const wet = ctx.createGain(); wet.gain.value = .5; wetIn.connect(conv); conv.connect(wet); wet.connect(master);
+    // gentle noise layer
+    const nb = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), nd = nb.getChannelData(0);
+    for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+    const nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 2600; nf.Q.value = .35;
+    const ng = ctx.createGain(); ng.gain.value = .0045; ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start();
+    return true;
+  }
+  function voice(freq, when, vel, dur) {
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = .5;
+    f.frequency.setValueAtTime(2800, when); f.frequency.exponentialRampToValueAtTime(900, when + dur * .6);
+    const mk = (type, mult, gainMul, d, det) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.value = freq * mult; if (det) o.detune.value = det;
+      g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(vel * gainMul, when + .012);
+      g.gain.exponentialRampToValueAtTime(.0001, when + d);
+      o.connect(g); g.connect(f); o.start(when); o.stop(when + d + .1);
+    };
+    mk('sine', 1, 1, dur); mk('triangle', 2, .22, dur * .55, 5); mk('sine', 4, .06, dur * .22);
+    f.connect(bus); const s = ctx.createGain(); s.gain.value = .6; f.connect(s); s.connect(wetIn);
+  }
+  function chord() {
+    const c = chords[step % chords.length], now = ctx.currentTime + .06;
+    voice(mtof(c.bass), now, .2, 6.5);
+    c.notes.forEach((n, i) => voice(mtof(n), now + .08 + i * .13, .1 - i * .008, 5.2));
+    const pool = c.notes.slice(1).map(n => n + 12);
+    [2.2, 3.4].forEach(off => { if (Math.random() > .3) voice(mtof(pool[Math.floor(Math.random() * pool.length)]), now + off, .055, 3.2); });
+    step++;
+  }
+  function loop() { chord(); timer = setTimeout(loop, 5200); }
+  function synth() {
+    if (!ctx && !build()) return;
+    if (ctx.state !== 'running') ctx.resume();
+    try { const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); } catch (e) {}
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.6, ctx.currentTime, .5);
+    if (!timer) loop();
+  }
+  function start() {            // must be called synchronously inside a user gesture
+    on = true; wanted = true; ui();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    if (CONFIG.audioUrl) {
+      if (!audioEl) { audioEl = new Audio(CONFIG.audioUrl); audioEl.loop = true; audioEl.preload = 'auto'; audioEl.setAttribute('playsinline', ''); audioEl.addEventListener('error', () => { audioEl = null; if (on) synth(); }); }
+      audioEl.volume = .7;
+      const p = audioEl.play(); if (p && p.catch) p.catch(() => { audioEl = null; if (on) synth(); });
+      return;
+    }
+    synth();
+  }
+  function stop() {
+    on = false; wanted = false; ui();
+    if (audioEl) audioEl.pause();
+    if (ctx) {
+      clearTimeout(timer); timer = null; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, .15);
+      setTimeout(() => { if (!on && ctx.state === 'running') ctx.suspend(); }, 900);
+    }
+  }
+  pill.addEventListener('click', () => (on ? stop() : start()));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { if (on) { if (audioEl) audioEl.pause(); if (ctx) { clearTimeout(timer); timer = null; ctx.suspend(); } } }
+    else if (on) { if (audioEl) audioEl.play().catch(() => {}); else synth(); }
+  });
+  langHooks.push(ui);
+  return { start, stop, get wanted() { return wanted; } };
+})();
+
+/* =====================================================================
+   Canvas texture painters (shared by WebGL + fallbacks)
+   ===================================================================== */
+const mkCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const gray = n => `rgb(${n},${n},${n})`;
+const mkStyle = mode => (c, h, m) => (mode === 'c' ? c : mode === 'h' ? gray(h) : (m || 'rgb(0,51,237)'));
+
+function streaks(ctx, W, H, mode, n) {
+  ctx.lineWidth = 1;
+  for (let i = 0; i < n; i++) {
+    const x = Math.random() * W, y = Math.random() * H, l = 20 + Math.random() * H * .3, light = Math.random() > .5;
+    ctx.strokeStyle = mode === 'c' ? (light ? 'rgba(255,240,200,.05)' : 'rgba(0,0,0,.07)') : (light ? 'rgba(210,210,210,.05)' : 'rgba(40,40,40,.05)');
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + l); ctx.stroke();
+  }
+}
+function boxBlur(src, W, H) {
+  const tmp = new Float32Array(W * H), out = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = y * W; tmp[o + x] = (src[o + Math.max(0, x - 1)] + src[o + x] + src[o + Math.min(W - 1, x + 1)]) / 3; }
+  for (let y = 0; y < H; y++) { const a = Math.max(0, y - 1) * W, b = y * W, c = Math.min(H - 1, y + 1) * W; for (let x = 0; x < W; x++) out[b + x] = (tmp[a + x] + tmp[b + x] + tmp[c + x]) / 3; }
+  return out;
+}
+function normalFromHeight(src, strength) {
+  const W = src.width, H = src.height, d = src.getContext('2d').getImageData(0, 0, W, H).data;
+  let h = new Float32Array(W * H); for (let i = 0; i < W * H; i++) h[i] = d[i * 4];
+  h = boxBlur(h, W, H);
+  const out = mkCanvas(W, H), octx = out.getContext('2d'), img = octx.createImageData(W, H), o = img.data;
+  for (let y = 0; y < H; y++) {
+    const ym = Math.max(0, y - 1) * W, yp = Math.min(H - 1, y + 1) * W, yc = y * W;
+    for (let x = 0; x < W; x++) {
+      const xm = Math.max(0, x - 1), xp = Math.min(W - 1, x + 1);
+      const nx = -(h[yc + xp] - h[yc + xm]) / 255 * strength, ny = (h[yp + x] - h[ym + x]) / 255 * strength;
+      const il = 1 / Math.sqrt(nx * nx + ny * ny + 1), i = (yc + x) * 4;
+      o[i] = (nx * il * .5 + .5) * 255; o[i + 1] = (ny * il * .5 + .5) * 255; o[i + 2] = (il * .5 + .5) * 255; o[i + 3] = 255;
+    }
+  }
+  octx.putImageData(img, 0, 0); return out;
+}
+
+/* ---- Art Deco gate: stepped panels, jade inlay, sunburst, engraved crest ---- */
+function drawGate(ctx, W, H, mode, spot) {
+  const S = mkStyle(mode), u = Math.min(W, H) / 90, half = W / 2, m = 2.2 * u, s = 1.4 * u, gap = .5 * u;
+  ctx.fillStyle = S('#b19760', 128); ctx.fillRect(0, 0, W, H);
+  const steps = [['#a2854c', 150], ['#1a1a1d', 70], ['#c9a96e', 175], ['#1a1a1d', 80], ['#27705e', 95]];
+  const drawHalf = () => {
+    steps.forEach((st, k) => { ctx.fillStyle = S(st[0], st[1]); const x0 = m + k * s, y0 = m + k * s, x1 = half - gap - k * s; ctx.fillRect(x0, y0, x1 - x0, H - 2 * y0); });
+    // The jade panel is painted on its own canvas: iOS Safari lets clipped arcs spill over the frame.
+    const px = Math.round(m + 4 * s), py = Math.round(m + 4 * s), x0 = 0, y0 = 0, x1 = Math.round(half - gap - 4 * s) - px, y1 = Math.round(H - m - 4 * s) - py;
+    const door = ctx, panel = mkCanvas(x1, y1); ctx = panel.getContext('2d');
+    ctx.fillStyle = S(steps[4][0], steps[4][1]); ctx.fillRect(0, 0, x1, y1);
+    const ox = x1, oy = y1, n = 14, a0 = Math.PI, a1 = Math.PI * 1.5, R = Math.hypot(x1 - x0, y1 - y0) * 1.1;
+    for (let i = 0; i < n; i += 2) {
+      const a = a0 + (a1 - a0) * i / n, b = a0 + (a1 - a0) * (i + 1) / n;
+      ctx.fillStyle = S('#2f7f6b', 110); ctx.beginPath(); ctx.moveTo(ox, oy); ctx.arc(ox, oy, R, a, b); ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = S('#c9a96e', 175); ctx.lineWidth = .4 * u;
+    for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; ctx.beginPath(); ctx.moveTo(ox + Math.cos(a) * 3 * u, oy + Math.sin(a) * 3 * u); ctx.lineTo(ox + Math.cos(a) * R, oy + Math.sin(a) * R); ctx.stroke(); }
+    ctx.lineWidth = .35 * u;
+    for (let r = 7 * u; r < R; r += 8 * u) { ctx.beginPath(); ctx.arc(ox, oy, r, a0, a1); ctx.stroke(); }
+    ctx = door; ctx.drawImage(panel, px, py);
+    ctx.fillStyle = S('#e6cc94', 205); const rv = .9 * u, o = .25 * u, xr = half - gap - s;
+    [[m + o, m + o], [m + o, H - m - s + o], [xr + o, m + o], [xr + o, H - m - s + o]].forEach(p => ctx.fillRect(p[0], p[1], rv, rv));
+  };
+  drawHalf();
+  ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1); drawHalf(); ctx.restore();
+  ctx.fillStyle = S('#050505', 40); ctx.fillRect(half - gap, 0, gap * 2, H);
+  // crest
+  const cx = W / 2, cy = H * spot.cy, R = H * spot.r;
+  [[.7, .1, 190], [.46, .1, 200], [.24, .1, 210]].forEach((f, i) => {
+    ctx.fillStyle = S('#d4b57a', f[2]); const w = f[0] * R, hh = f[1] * R, y0 = R * .924;
+    ctx.fillRect(cx - w / 2, cy - y0 - (i + 1) * hh, w, hh); ctx.fillRect(cx - w / 2, cy + y0 + i * hh, w, hh);
+  });
+  const oct = r => { ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } ctx.closePath(); };
+  [[1, '#c9a96e', 185], [.9, '#141416', 60], [.82, '#b8975a', 170], [.66, '#27705e', 90]].forEach(o => { ctx.fillStyle = S(o[1], o[2]); oct(o[0] * R); ctx.fill(); });
+  ctx.strokeStyle = S('#c9a96e', 182); ctx.lineWidth = .22 * u;
+  for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, q = Math.PI / 4, e = R * Math.cos(Math.PI / 8) / Math.cos(a - Math.round(a / q) * q); /* radius of the octagon's edge at this angle */
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * .84 * e, cy + Math.sin(a) * .84 * e); ctx.lineTo(cx + Math.cos(a) * .88 * e, cy + Math.sin(a) * .88 * e); ctx.stroke(); }
+  [[.5, .28 * u, 200], [.44, .12 * u, 190]].forEach(d => {
+    ctx.strokeStyle = S('#e6cc94', d[2]); ctx.lineWidth = d[1]; ctx.beginPath();
+    ctx.moveTo(cx, cy - d[0] * R); ctx.lineTo(cx + d[0] * R, cy); ctx.lineTo(cx, cy + d[0] * R); ctx.lineTo(cx - d[0] * R, cy); ctx.closePath(); ctx.stroke();
+  });
+  ctx.fillStyle = S('#ecd39b', 215); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `600 ${R * .25}px Cinzel, Georgia, serif`; ctx.fillText(CONFIG.couple.monogram, cx, cy - .07 * R);
+  ctx.fillStyle = S('#ecd39b', 120); ctx.font = `600 ${R * .095}px Cinzel, Georgia, serif`; ctx.fillText('MMXXVI', cx, cy + .22 * R);
+  streaks(ctx, W, H, mode, 4200);
+}
+function gateTextures(aspect, spot) {
+  const MAX = 2048; let W, H;
+  if (aspect >= 1) { W = MAX; H = Math.round(MAX / aspect); } else { H = MAX; W = Math.round(MAX * aspect); }
+  W = Math.max(256, W & ~1); H = Math.max(256, H & ~1);
+  const c = mkCanvas(W, H), h = mkCanvas(W, H);
+  drawGate(c.getContext('2d'), W, H, 'c', spot); drawGate(h.getContext('2d'), W, H, 'h', spot);
+  return { color: c, normal: normalFromHeight(h, 2.4) };
+}
+
+/* ---- Gala ticket painter ---- */
+function spaced(ctx, text, cx, y, track) {
+  const chars = Array.from(text), ws = chars.map(c => ctx.measureText(c).width);
+  let total = ws.reduce((a, b) => a + b, 0) + track * (chars.length - 1), x = cx - total / 2;
+  ctx.textAlign = 'left'; chars.forEach((c, i) => { ctx.fillText(c, x, y); x += ws[i] + track; });
+}
+function fitFont(ctx, text, maxW, size, weight, family, minSize, style) {
+  let fs = size; for (; fs > minSize; fs -= 2) { ctx.font = `${style || ''} ${weight} ${fs}px ${family}`; if (ctx.measureText(text).width <= maxW) break; }
+  ctx.font = `${style || ''} ${weight} ${fs}px ${family}`; return fs;
+}
+function drawTicket(ctx, W, H, mode, d) {
+  const S = mkStyle(mode), u = W / 100, INK = '#16110a', FINE = 118, QRM = 'rgb(0,204,0)';
+  const MONO = '"JetBrains Mono", ui-monospace, monospace', DISP = 'Cinzel, Georgia, serif';
+  ctx.fillStyle = S('#cba96d', 128); ctx.fillRect(0, 0, W, H);
+  ctx.textBaseline = 'alphabetic';
+  const line = (x1, y1, x2, y2, lw) => { ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  ctx.strokeStyle = S(INK, 60); ctx.lineWidth = .35 * u; ctx.strokeRect(3 * u, 3 * u, W - 6 * u, H - 6 * u);
+  ctx.strokeStyle = S(INK, 72); ctx.lineWidth = .14 * u; ctx.strokeRect(4.2 * u, 4.2 * u, W - 8.4 * u, H - 8.4 * u);
+  const corner = (x, y, sx, sy) => {
+    ctx.strokeStyle = S(INK, 55); ctx.lineWidth = .3 * u; ctx.beginPath();
+    ctx.moveTo(x, y + sy * 10 * u); ctx.lineTo(x, y + sy * 2.5 * u); ctx.lineTo(x + sx * 2.5 * u, y + sy * 2.5 * u); ctx.lineTo(x + sx * 2.5 * u, y); ctx.lineTo(x + sx * 10 * u, y); ctx.stroke();
+  };
+  corner(6 * u, 6 * u, 1, 1); corner(W - 6 * u, 6 * u, -1, 1); corner(6 * u, H - 6 * u, 1, -1); corner(W - 6 * u, H - 6 * u, -1, -1);
+  // sunburst
+  ctx.strokeStyle = S(INK, 62); ctx.lineWidth = .2 * u;
+  for (let i = 0; i < 19; i++) { const a = Math.PI * (.06 + .88 * i / 18); line(W / 2 + Math.cos(a) * 2.5 * u, 6.5 * u + Math.sin(a) * 2.5 * u, W / 2 + Math.cos(a) * 8 * u, 6.5 * u + Math.sin(a) * 8 * u, .2 * u); }
+  ctx.fillStyle = S(INK, 66);
+  // title
+  ctx.textAlign = 'center'; fitFont(ctx, 'ESCOLTA NOCTURNE', 78 * u, 8 * u, 600, DISP, 20); ctx.fillText('ESCOLTA NOCTURNE', W / 2, 25 * u);
+  ctx.fillStyle = S(INK, FINE); ctx.font = `500 ${1.9 * u}px ${MONO}`; spaced(ctx, 'GALA SEAT TICKET · MMXXVI', W / 2, 30 * u, .45 * u);
+  ctx.strokeStyle = S(INK, 66); line(10 * u, 33.5 * u, W - 10 * u, 33.5 * u, .2 * u); line(10 * u, 34.5 * u, W - 10 * u, 34.5 * u, .1 * u);
+  ctx.fillStyle = S(INK, FINE); ctx.font = `500 ${1.9 * u}px ${MONO}`; spaced(ctx, 'RESERVED FOR', W / 2, 42 * u, .5 * u);
+  const nm = (d.name || 'GUEST').slice(0, 40);
+  ctx.fillStyle = S(INK, 100); ctx.textAlign = 'center'; fitFont(ctx, nm, 78 * u, 10.5 * u, 600, '"Cormorant Garamond", Georgia, serif', 18, 'italic'); ctx.fillText(nm, W / 2, 53 * u);
+  ctx.strokeStyle = S(INK, 66); line(40 * u, 57 * u, 60 * u, 57 * u, .2 * u);
+  [[22, 'DATE', CONFIG.event.dateShort], [50, 'DOORS', CONFIG.event.doorsLabel], [78, 'ADMIT', String(d.seats).padStart(2, '0')]].forEach(c => {
+    ctx.fillStyle = S(INK, FINE); ctx.font = `500 ${1.9 * u}px ${MONO}`; spaced(ctx, c[1], c[0] * u, 63 * u, .45 * u);
+    ctx.fillStyle = S(INK, 100); ctx.textAlign = 'center'; fitFont(ctx, c[2], 26 * u, 3.1 * u, 600, DISP, 14); ctx.fillText(c[2], c[0] * u, 69.5 * u);
+  });
+  ctx.strokeStyle = S(INK, 66); line(36 * u, 60 * u, 36 * u, 72 * u, .12 * u); line(64 * u, 60 * u, 64 * u, 72 * u, .12 * u);
+  ctx.fillStyle = S(INK, 66); ctx.textAlign = 'center';
+  fitFont(ctx, CONFIG.event.venue.toUpperCase(), 80 * u, 3.4 * u, 600, DISP, 14); ctx.fillText(CONFIG.event.venue.toUpperCase(), W / 2, 80 * u);
+  ctx.fillStyle = S(INK, FINE); ctx.font = `500 ${1.9 * u}px ${MONO}`; spaced(ctx, 'ONE RIZAL PARK · MANILA', W / 2, 84.5 * u, .35 * u);
+  spaced(ctx, 'BLACK TIE · FORMAL BARONG', W / 2, 88.2 * u, .35 * u);
+  // perforation
+  ctx.strokeStyle = S(INK, 80); ctx.setLineDash([1.2 * u, 1 * u]); line(6 * u, 92 * u, W - 6 * u, 92 * u, .2 * u); ctx.setLineDash([]);
+  ctx.fillStyle = S('#0D0D0F', 20);
+  [0, W].forEach(x => { ctx.beginPath(); ctx.moveTo(x - 2.4 * u, 92 * u); ctx.lineTo(x, 92 * u - 2.4 * u); ctx.lineTo(x + 2.4 * u, 92 * u); ctx.lineTo(x, 92 * u + 2.4 * u); ctx.closePath(); ctx.fill(); });
+  // QR
+  const P = 34 * u, px = (W - P) / 2, py = 96 * u;
+  ctx.fillStyle = S('#F2ECE1', 128, QRM); ctx.fillRect(px, py, P, P);
+  ctx.strokeStyle = S(INK, 66); ctx.lineWidth = .2 * u; ctx.strokeRect(px, py, P, P);
+  if (d.qr) {
+    const q = d.qr, inner = P - 4 * u, ms = inner / q.n; ctx.fillStyle = S('#0D0D0F', 128, QRM);
+    for (let r = 0; r < q.n; r++) for (let c = 0; c < q.n; c++) if (q.dark(r, c)) ctx.fillRect(px + 2 * u + c * ms - .3, py + 2 * u + r * ms - .3, ms + .6, ms + .6);
+  } else {
+    ctx.fillStyle = S('#0D0D0F', 128, QRM); ctx.textAlign = 'center'; ctx.font = `500 ${2 * u}px ${MONO}`; ctx.fillText(d.code, W / 2, py + P / 2);
+  }
+  ctx.fillStyle = S(INK, FINE); ctx.font = `500 ${2.1 * u}px ${MONO}`; spaced(ctx, d.code, W / 2, 138 * u, .55 * u);
+  ctx.fillStyle = S(INK, FINE); ctx.font = `500 ${1.6 * u}px ${MONO}`; spaced(ctx, 'ADMIT ' + d.seats + ' · NON-TRANSFERABLE · PRESENT AT THE DOORS', W / 2, 142 * u, .25 * u);
+  streaks(ctx, W, H, mode === 'm' ? 'h' : mode, 3000);
+}
+
+/* =====================================================================
+   Three.js loader + procedural studio environment
+   ===================================================================== */
+let threeP = null;
+const getThree = () => threeP || (threeP = import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').catch(() => { threeP = null; return null; }));
+function makeEnv(THREE, renderer) {
+  const sc = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(.3, .27, .22), side: THREE.BackSide }));
+  sc.add(room);
+  const add = (w, h, x, y, z, rgb, k) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(rgb[0] * k, rgb[1] * k, rgb[2] * k), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); sc.add(m);
+  };
+  add(14, 3, 0, 7, 9, [1, .92, .78], 5);
+  add(2.2, 16, -8, 0, 6, [1, .9, .75], 6);
+  add(2.2, 16, 8, 0, 5, [.9, .95, 1], 4);
+  add(1.2, 16, -2.5, 0, 10, [1, .95, .85], 3.5);
+  add(1.2, 16, 3, 0, 10, [1, .95, .85], 2.5);
+  add(16, 3, 0, -8, 6, [.2, .6, .5], 2);
+  const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromScene(sc, .03); pm.dispose();
+  sc.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  return rt;
+}
+function disposeScene(scene) {
+  scene.traverse(o => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) { ['map', 'normalMap', 'metalnessMap', 'roughnessMap'].forEach(k => { if (o.material[k]) o.material[k].dispose(); }); o.material.dispose(); }
+  });
+}
+function killRenderer(r) { try { r.dispose(); r.forceContextLoss(); } catch (e) {} if (r.domElement && r.domElement.parentNode) r.domElement.parentNode.removeChild(r.domElement); }
+function bezier(x1, y1, x2, y2) {
+  return t => {
+    if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, s = t;
+    for (let i = 0; i < 26; i++) { const x = 3 * (1 - s) * (1 - s) * s * x1 + 3 * (1 - s) * s * s * x2 + s * s * s; if (Math.abs(x - t) < 1e-5) break; if (x < t) lo = s; else hi = s; s = (lo + hi) / 2; }
+    return 3 * (1 - s) * (1 - s) * s * y1 + 3 * (1 - s) * s * s * y2 + s * s * s;
+  };
+}
+const doorEase = bezier(.22, 1, .36, 1);
+const fontsReady = () => Promise.race([
+  Promise.all([document.fonts.load('600 40px Cinzel'), document.fonts.load('italic 500 40px "Cormorant Garamond"'), document.fonts.load('italic 600 40px "Cormorant Garamond"'), document.fonts.load('400 40px Cinzel'), document.fonts.load('500 20px "JetBrains Mono"')]).catch(() => {}),
+  new Promise(r => setTimeout(r, 3500))
+]);
+
+/* =====================================================================
+   Brass doors gate (WebGL) with 2D fallback
+   ===================================================================== */
+const Gate = (() => {
+  const gate = $('#gate'), holder = $('#gate-gl'), crest = $('#crest');
+  let THREE, renderer, scene, camera, left, right, mat, light, sweep, envRT, texC, texN, builtAspect = 1, curAspect = 1;
+  let raf = 0, ready = false, opened = false, mode = 'none', disposed = false, tx = 0, ty = 0, lx = 0, ly = 0, halves = null, rebuildT = 0;
+
+  // The crest is centred in whatever space the plaque leaves free, and the button and the engraving share these numbers.
+  let spot = { cy: .4, r: .15 }, builtSpot = spot;
+  function place() {
+    const w = holder.clientWidth, h = holder.clientHeight; if (!w || !h) return;
+    const wide = w > h * 1.1, top = wide ? 14 : $('.lang').getBoundingClientRect().bottom + 12, bot = $('.plaque').getBoundingClientRect().top - 12;
+    const R = Math.max(44, Math.min(w * .3, h * .24, (bot - top) / 2 / 1.224)), cy = (top + bot) / 2;   // 1.224 R = crest + stepped finials
+    spot = { cy: cy / h, r: R / h }; crest.style.top = cy + 'px'; crest.style.width = 2 * R + 'px';
+  }
+  function stale() {
+    return Math.abs(holder.clientWidth / holder.clientHeight - builtAspect) / builtAspect > .02 || Math.abs(spot.cy - builtSpot.cy) > .004 || Math.abs(spot.r - builtSpot.r) > .004;
+  }
+  function lightsTarget(e) { const r = holder.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width * 2 - 1) * curAspect; ty = -((e.clientY - r.top) / r.height * 2 - 1); }
+  function render() { if (renderer) renderer.render(scene, camera); }
+  function tick() {
+    if (disposed || mode !== 'gl') return;
+    lx = lerp(lx, tx, .08); ly = lerp(ly, ty, .08); light.position.set(lx, ly, .8);
+    render(); raf = requestAnimationFrame(tick);
+  }
+  function fit() {
+    const w = holder.clientWidth, h = holder.clientHeight; if (!w || !h) return;
+    curAspect = w / h; renderer.setSize(w, h, false); camera.aspect = curAspect; camera.updateProjectionMatrix();
+    const sx = curAspect / builtAspect; left.scale.x = sx; right.scale.x = sx; left.position.x = -curAspect / 2; right.position.x = curAspect / 2;
+  }
+  function build() {
+    const w = holder.clientWidth, h = holder.clientHeight; builtAspect = w / h; curAspect = builtAspect;
+    builtSpot = spot; const tex = gateTextures(builtAspect, spot);
+    if (left) { scene.remove(left); scene.remove(right); left.geometry.dispose(); right.geometry.dispose(); }
+    if (texC) { texC.dispose(); texN.dispose(); }
+    texC = new THREE.CanvasTexture(tex.color); texC.colorSpace = THREE.SRGBColorSpace; texC.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    texN = new THREE.CanvasTexture(tex.normal); texN.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    mat.map = texC; mat.normalMap = texN; mat.needsUpdate = true;
+    const mk = off => { const g = new THREE.PlaneGeometry(builtAspect, 2), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * .5 + off); return new THREE.Mesh(g, mat); };
+    left = mk(0); right = mk(.5); scene.add(left, right);
+    fit();
+  }
+  async function initGL() {
+    THREE = await getThree(); if (!THREE) throw new Error('three');
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.setClearColor(0x0D0D0F, 1);
+    holder.appendChild(renderer.domElement);
+    scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(35, 1, .1, 20); camera.position.z = 1 / Math.tan(THREE.MathUtils.degToRad(17.5));
+    envRT = makeEnv(THREE, renderer); scene.environment = envRT.texture;
+    mat = new THREE.MeshPhysicalMaterial({ metalness: .88, roughness: .3, clearcoat: .15, clearcoatRoughness: .25, normalScale: new THREE.Vector2(1, 1), envMapIntensity: 1 });
+    light = new THREE.PointLight(0xffe6b8, .25, 0, 2); light.position.set(-.3, .3, .8); scene.add(light);
+    sweep = new THREE.PointLight(0xfff1d0, 0, 0, 2); sweep.position.set(-2, 0, .55); scene.add(sweep);
+    build(); mode = 'gl'; lx = tx = -curAspect * .2; ly = ty = .3;
+  }
+  function init2D() {
+    mode = '2d';
+    const w = holder.clientWidth, h = holder.clientHeight, tex = gateTextures(w / h, spot).color; builtAspect = w / h; builtSpot = spot; if (halves) halves.forEach(c => c.remove());
+    const mk = (cls, sx) => { const c = mkCanvas(Math.floor(tex.width / 2), tex.height); c.className = 'half ' + cls; c.getContext('2d').drawImage(tex, sx, 0, c.width, tex.height, 0, 0, c.width, c.height); holder.appendChild(c); return c; };
+    halves = [mk('l', 0), mk('r', Math.floor(tex.width / 2))];
+  }
+  async function init() {
+    try {
+      await fontsReady();
+      if (opened) return; place();
+      try { await initGL(); } catch (e) { if (renderer) { killRenderer(renderer); renderer = null; } mode = 'none'; if (!opened) init2D(); }
+      if (opened && !animating) { dispose(); return; }
+      holder.classList.add('fade-in'); ready = true;
+      if (mode === 'gl') {
+        if (reduceMotion) render(); else { window.addEventListener('pointermove', lightsTarget, { passive: true }); window.addEventListener('pointerdown', lightsTarget, { passive: true }); raf = requestAnimationFrame(tick); }
+      }
+      const ro = new ResizeObserver(() => {
+        if (disposed || opened) return; place(); if (mode === 'gl') { fit(); if (reduceMotion) render(); }
+        if (stale()) { clearTimeout(rebuildT); rebuildT = setTimeout(() => { if (opened || disposed) return; if (mode === 'gl') { build(); if (reduceMotion) render(); } else init2D(); }, 200); }
+      });
+      ro.observe(holder); ro.observe($('.plaque'));
+    } catch (e) { ready = false; }
+  }
+  let animating = false;
+  function animate() {
+    return new Promise(res => {
+      animating = true; cancelAnimationFrame(raf); window.removeEventListener('pointermove', lightsTarget);
+      if (mode === 'gl') {
+        const A = curAspect, t0 = performance.now(), D = 850;
+        const frame = now => {
+          const k = clamp((now - t0) / D, 0, 1), e = doorEase(k);
+          left.position.x = -A / 2 - A * e; right.position.x = A / 2 + A * e;
+          sweep.position.x = lerp(-A * 1.2, A * 1.2, k * k * (3 - 2 * k)); sweep.intensity = .55 * Math.sin(Math.PI * k);
+          mat.envMapIntensity = 1 + .35 * Math.sin(Math.PI * k);
+          render(); if (k < 1) raf = requestAnimationFrame(frame); else res();
+        };
+        raf = requestAnimationFrame(frame);
+      } else if (mode === '2d' && halves) {
+        requestAnimationFrame(() => { halves[0].style.transform = 'translateX(-100%)'; halves[1].style.transform = 'translateX(100%)'; });
+        setTimeout(res, 900);
+      } else res();
+    });
+  }
+  function dispose() {
+    disposed = true; cancelAnimationFrame(raf);
+    window.removeEventListener('pointermove', lightsTarget); window.removeEventListener('pointerdown', lightsTarget);
+    if (renderer) {
+      disposeScene(scene); if (texC) { texC.dispose(); texN.dispose(); } if (envRT) envRT.dispose();
+      killRenderer(renderer); renderer = null;
+    }
+    holder.textContent = ''; halves = null;
+  }
+  function finish() {
+    dispose(); gate.hidden = true; gate.style.display = 'none';
+    document.documentElement.classList.remove('locked', 'doors-opening'); window.scrollTo(0, 0);
+    try { $('#h1').focus({ preventScroll: true }); } catch (e) {}
+  }
+  crest.addEventListener('click', () => {
+    if (opened) return; opened = true;
+    if (Music.wanted) Music.start();                   // same user gesture → iOS Safari compliant
+    gate.classList.add('opening'); document.documentElement.classList.add('doors-opening');
+    if (reduceMotion) { finish(); return; }
+    if (!ready) { gate.classList.add('gone'); setTimeout(finish, 520); return; }
+    animate().then(finish);
+  });
+  place(); init();
+  return { dispose };
+})();
+
+/* =====================================================================
+   Gala ticket (WebGL foil plane) with static fallback
+   ===================================================================== */
+const Ticket = (() => {
+  const stage = $('#ticket-stage');
+  let gl = null, staticCanvas = null, token = 0;
+  const slug = s => (s || 'guest').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'guest';
+  function ring(THREE, mtl, w, h, th, depth) {
+    const g = new THREE.Group(), z = depth / 2 - .02;
+    [[w, th, 0, (h - th) / 2], [w, th, 0, -(h - th) / 2], [th, h - 2 * th, (w - th) / 2, 0], [th, h - 2 * th, -(w - th) / 2, 0]].forEach(p => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(p[0], p[1], depth), mtl); m.position.set(p[2], p[3], z); g.add(m);
+    });
+    return g;
+  }
+  function dispose() {
+    token++;
+    if (gl) { gl.stop(); gl = null; }
+    staticCanvas = null; stage.textContent = '';
+  }
+  function createGL(THREE, cc, hc, mc, my) {
+    const r = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setClearColor(0x0D0D0F, 1);
+    r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+    const w = stage.clientWidth || 340, h = stage.clientHeight || 486; r.setSize(w, h, false); stage.appendChild(r.domElement);
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, w / h, .1, 20); cam.position.z = 3.6;
+    const env = makeEnv(THREE, r); scene.environment = env.texture;
+    const tex = (c, srgb) => { const x = new THREE.CanvasTexture(c); if (srgb) x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = r.capabilities.getMaxAnisotropy(); return x; };
+    const nm = normalFromHeight(hc, 2.2);
+    const mr = tex(mc, false);
+    // foil: metalness map B = .93, roughness map G = .2 (non-metal only under the QR panel); clearcoat .2
+    const foil = new THREE.MeshPhysicalMaterial({ map: tex(cc, true), normalMap: tex(nm, false), normalScale: new THREE.Vector2(1.2, 1.2), metalnessMap: mr, roughnessMap: mr, metalness: 1, roughness: 1, clearcoat: .2, clearcoatRoughness: .15 });
+    const brass = new THREE.MeshPhysicalMaterial({ color: 0xC9A96E, metalness: .92, roughness: .22, clearcoat: .2, clearcoatRoughness: .15 });
+    const grp = new THREE.Group(); scene.add(grp);
+    grp.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1.5), foil));
+    grp.add(ring(THREE, brass, 1.14, 1.64, .07, .02), ring(THREE, brass, 1.09, 1.59, .045, .04), ring(THREE, brass, 1.04, 1.54, .02, .06));
+    const lt = new THREE.PointLight(0xffe9c0, .35, 0, 2); lt.position.set(.6, .8, 1.2); scene.add(lt);
+    let px = 0, py = 0, tpx = 0, tpy = 0, raf = 0, vis = true, t0 = performance.now(), dead = false;
+    const draw = now => {
+      if (dead) return; raf = vis ? requestAnimationFrame(draw) : 0;
+      const t = (now - t0) / 1000; px = lerp(px, tpx, .08); py = lerp(py, tpy, .08);
+      grp.rotation.y = Math.sin(t * .7) * .22 + px * .35; grp.rotation.x = Math.cos(t * .5) * .06 - py * .25;
+      lt.position.set(Math.cos(t * .9) * 1.1 + px * .6, Math.sin(t * .6) * 1.0 - py * .6, 1.1);
+      r.render(scene, cam);
+    };
+    const move = e => { const b = stage.getBoundingClientRect(); tpx = clamp((e.clientX - b.left) / b.width * 2 - 1, -1, 1); tpy = clamp((e.clientY - b.top) / b.height * 2 - 1, -1, 1); };
+    const leave = () => { tpx = 0; tpy = 0; };
+    stage.addEventListener('pointermove', move); stage.addEventListener('pointerleave', leave);
+    const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf && !dead) raf = requestAnimationFrame(draw); }); io.observe(stage);
+    const ro = new ResizeObserver(() => { const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return; r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }); ro.observe(stage);
+    raf = requestAnimationFrame(draw);
+    return {
+      capture(cb) {
+        const old = r.getPixelRatio(), cssW = stage.clientWidth || 340;
+        const rx = grp.rotation.x, ry = grp.rotation.y; cancelAnimationFrame(raf); raf = 0;
+        grp.rotation.set(0, 0, 0); lt.position.set(-1.4, 1.8, 2.4); r.setPixelRatio(Math.max(old, 1500 / cssW)); r.render(scene, cam);
+        r.domElement.toBlob(b => { cb(b); if (dead) return; r.setPixelRatio(old); grp.rotation.set(rx, ry, 0); r.render(scene, cam); if (vis && !raf) raf = requestAnimationFrame(draw); }, 'image/png');
+      },
+      stop() {
+        dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
+        stage.removeEventListener('pointermove', move); stage.removeEventListener('pointerleave', leave);
+        disposeScene(scene); env.dispose(); killRenderer(r);
+      }
+    };
+  }
+  async function show(d) {
+    dispose(); const my = token;
+    await fontsReady(); if (my !== token) return;
+    const W = 1200, H = 1800, cc = mkCanvas(W, H);
+    drawTicket(cc.getContext('2d'), W, H, 'c', d);
+    let THREE = null; if (!reduceMotion) THREE = await getThree();
+    if (my !== token) return;
+    if (THREE) {
+      try {
+        const hc = mkCanvas(W, H), mc = mkCanvas(W, H);
+        drawTicket(hc.getContext('2d'), W, H, 'h', d); drawTicket(mc.getContext('2d'), W, H, 'm', d);
+        gl = createGL(THREE, cc, hc, mc, my); return;
+      } catch (e) { if (gl) { gl.stop(); gl = null; } stage.textContent = ''; }
+    }
+    cc.setAttribute('role', 'img'); cc.setAttribute('aria-label', 'Gala ticket for ' + d.name + ', admit ' + d.seats);
+    stage.appendChild(cc); staticCanvas = cc;
+  }
+  function save(name) {
+    const file = `escolta-nocturne-ticket-${slug(name)}.png`;
+    const done = b => { if (b) { download(b, file); toast(t('ticket_saved')); } };
+    if (gl) gl.capture(done); else if (staticCanvas) staticCanvas.toBlob(done, 'image/png');
+  }
+  return { show, save, dispose };
+})();
+
+/* =====================================================================
+   Page: hero, countdown, programme, calendar, maps
+   ===================================================================== */
+$('#hero-img').src = CONFIG.photos.hero;
+$('#story-img').src = CONFIG.photos.story;
+$('#wide-img').src = CONFIG.photos.wide;
+[$('#hero-img'), $('#story-img'), $('#wide-img')].forEach(i => i.addEventListener('error', () => { i.style.visibility = 'hidden'; }));
+$('#hero-names').textContent = `${CONFIG.couple.first} & ${CONFIG.couple.second}`;
+$('#foot-names').textContent = `${CONFIG.couple.first} & ${CONFIG.couple.second}`;
+document.title = `ESCOLTA NOCTURNE — ${CONFIG.couple.first} & ${CONFIG.couple.second} · 12 December 2026`;
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.event.mapsQuery);
+$$('.js-maps').forEach(a => { a.href = MAPS_URL; });
+$$('[data-brk]').forEach(addBrackets);
+
+// gate greeting
+function renderGreeting() {
+  $('#g-name').textContent = GUEST || t('guest_default');
+  $('#g-n').textContent = String(SEATS);
+  $('#greet').setAttribute('aria-label', `${t('gate_l1')} • ${t('gate_l2')} ${GUEST || t('guest_default')} • ${t('gate_l3')} ${SEATS}`);
+}
+langHooks.push(renderGreeting);
+
+// countdown
+(function () {
+  const target = new Date(CONFIG.event.ceremony).getTime(), pad = n => String(n).padStart(2, '0');
+  function tick() {
+    let d = Math.max(0, target - Date.now()), done = d === 0;
+    const days = Math.floor(d / 864e5), h = Math.floor(d % 864e5 / 36e5), m = Math.floor(d % 36e5 / 6e4), s = Math.floor(d % 6e4 / 1e3);
+    $('#cd-d').textContent = pad(days); $('#cd-h').textContent = pad(h); $('#cd-m').textContent = pad(m); $('#cd-s').textContent = pad(s);
+    $('#cd-done').hidden = !done;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// programme ledger
+function renderLedger() {
+  const ol = $('#ledger'); ol.textContent = '';
+  CONFIG.schedule.forEach(it => {
+    const li = mkEl('li'); li.appendChild(mkEl('span', 't', it.time));
+    const d = mkEl('div'); d.appendChild(mkEl('p', 'e', L(it.title))); d.appendChild(mkEl('p', 'n', L(it.note))); li.appendChild(d); ol.appendChild(li);
+  });
+}
+langHooks.push(renderLedger);
+
+// .ics generator
+function buildICS() {
+  const ev = CONFIG.event, fmt = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const esc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const fold = l => { const o = []; while (l.length > 74) { o.push(l.slice(0, 74)); l = ' ' + l.slice(74); } o.push(l); return o.join('\r\n'); };
+  const prog = CONFIG.schedule.map(s => `${s.time} ${s.title.en.toUpperCase()}`).join('\n');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Escolta Nocturne//Wedding Invitation//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', 'UID:escolta-nocturne-20261212@invitation', 'DTSTAMP:' + fmt(Date.now()), 'DTSTART:' + fmt(ev.doors), 'DTEND:' + fmt(ev.end),
+    'SUMMARY:' + esc(ev.title), 'LOCATION:' + esc(`${ev.venue}, ${ev.room}, ${ev.address}`),
+    'DESCRIPTION:' + esc(`Black tie / formal barong. All times PHT.\n${prog}\nMap: ${MAPS_URL}`), 'URL:' + MAPS_URL,
+    'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Escolta Nocturne is tomorrow', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+  return lines.map(fold).join('\r\n');
+}
+$$('.js-ics').forEach(b => b.addEventListener('click', () => {
+  download(new Blob([buildICS()], { type: 'text/calendar;charset=utf-8' }), 'escolta-nocturne.ics'); toast(t('ics_done'));
+}));
+
+/* =====================================================================
+   Lookbook
+   ===================================================================== */
+let lookKey = 'blacktie', swId = CONFIG.swatches[0].id;
+function garment(key, hex) {
+  const lum = (() => { const n = parseInt(hex.slice(1), 16); return (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255; })();
+  const det = lum > .45 ? '#0D0D0F' : '#C9A96E', op = lum > .45 ? .6 : .75;
+  let body;
+  if (key === 'blacktie') {
+    body = `<g fill="${hex}" stroke="#C9A96E" stroke-width="1" stroke-linejoin="miter">
+      <path d="M72 60 L30 38 L10 72 L40 102 L72 92Z"/><path d="M128 60 L170 38 L190 72 L160 102 L128 92Z"/>
+      <path d="M72 56 L128 56 L136 150 L150 252 L50 252 L64 150Z"/></g>
+      <g fill="none" stroke="${det}" stroke-width="1" opacity="${op}"><path d="M84 56 L100 82 L116 56"/><path d="M64 150 H136"/><path d="M30 38 L40 102"/><path d="M170 38 L160 102"/><path d="M100 150 V252"/><path d="M58 200 H142"/><path d="M54 226 H146"/></g>`;
+  } else {
+    body = `<g fill="${hex}" stroke="#C9A96E" stroke-width="1" stroke-linejoin="miter">
+      <path d="M62 62 L30 76 L20 196 L46 202 L56 120Z"/><path d="M138 62 L170 76 L180 196 L154 202 L144 120Z"/>
+      <path d="M62 58 L138 58 L148 252 L52 252Z"/><path d="M82 50 L100 74 L118 50 L126 56 L100 90 L74 56Z"/></g>
+      <g fill="none" stroke="${det}" stroke-width="1" opacity="${op}"><path d="M90 92 V252"/><path d="M100 92 V252"/><path d="M110 92 V252"/><path d="M30 76 L46 202"/><path d="M170 76 L154 202"/>
+      <rect x="97.5" y="104" width="5" height="5"/><rect x="97.5" y="140" width="5" height="5"/><rect x="97.5" y="176" width="5" height="5"/></g>`;
+  }
+  return `<svg viewBox="0 0 200 260" xmlns="${NS}" role="img" aria-label="${L(CONFIG.attire[key].name)}">${body}</svg>`;
+}
+function renderLook() {
+  const a = CONFIG.attire[lookKey], sw = CONFIG.swatches.find(s => s.id === swId);
+  $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.look === lookKey)));
+  $('#look-card').setAttribute('aria-labelledby', 'tab-' + lookKey);
+  $$('#sw button').forEach(b => { const s = CONFIG.swatches.find(x => x.id === b.dataset.sw); b.setAttribute('aria-pressed', String(s.id === swId)); b.setAttribute('aria-label', L(s.name)); });
+  $('#look-svg').innerHTML = garment(lookKey, sw.hex);
+  $('#look-title').textContent = L(a.name); $('#look-desc').textContent = L(a.desc);
+  $('#look-fabric').textContent = `${t('look_fabric')} · ${L(sw.fabric[lookKey])}`; $('#look-hex').textContent = `${L(sw.name)} ${sw.hex}`;
+  const ul = $('#look-notes'); ul.textContent = ''; a.notes.forEach(n => ul.appendChild(mkEl('li', '', L(n))));
+}
+(function () {
+  const box = $('#sw');
+  CONFIG.swatches.forEach(s => {
+    const b = mkEl('button'); b.type = 'button'; b.dataset.sw = s.id; const sp = mkEl('span'); sp.style.background = s.hex; b.appendChild(sp);
+    b.addEventListener('click', () => { swId = s.id; renderLook(); }); box.appendChild(b);
+  });
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => { lookKey = b.dataset.look; renderLook(); }));
+  $$('.tabs button').forEach((b, i, all) => b.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; n.focus(); n.click(); }
+  }));
+  langHooks.push(renderLook);
+})();
+
+/* =====================================================================
+   Concierge: FAQ + registry
+   ===================================================================== */
+(function () {
+  const box = $('#faq');
+  CONFIG.faqs.forEach((f, i) => {
+    const it = mkEl('div', 'faq-item'), q = mkEl('button', 'faq-q'); q.type = 'button'; q.id = 'faq-q' + i; q.setAttribute('aria-expanded', 'false'); q.setAttribute('aria-controls', 'faq-a' + i);
+    q.appendChild(mkEl('span')); q.appendChild(mkEl('i'));
+    const a = mkEl('div', 'faq-a'); a.id = 'faq-a' + i; a.setAttribute('role', 'region'); a.setAttribute('aria-labelledby', q.id);
+    const inner = mkEl('div'); inner.appendChild(mkEl('p')); a.appendChild(inner);
+    q.addEventListener('click', () => { const open = it.classList.toggle('open'); q.setAttribute('aria-expanded', String(open)); });
+    it.appendChild(q); it.appendChild(a); box.appendChild(it);
+  });
+  langHooks.push(() => $$('.faq-item').forEach((it, i) => { $('.faq-q span', it).textContent = L(CONFIG.faqs[i].q); $('.faq-a p', it).textContent = L(CONFIG.faqs[i].a); }));
+
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    try {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 999); const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  const reg = $('#reg');
+  CONFIG.registry.forEach(r => {
+    const b = mkEl('button', 'reg'); b.type = 'button';
+    b.appendChild(mkEl('span', 'k mono')); b.appendChild(mkEl('span', 'v', r.value)); b.appendChild(mkEl('span', 'h', r.holder)); b.appendChild(mkEl('span', 'c'));
+    b.addEventListener('click', async () => toast((await copy(r.value.replace(/\s/g, ' '))) ? t('copied') : t('copy_fail')));
+    reg.appendChild(b);
+  });
+  langHooks.push(() => $$('.reg').forEach((b, i) => { $('.k', b).textContent = L(CONFIG.registry[i].kind); $('.c', b).textContent = t('copy'); b.setAttribute('aria-label', `${t('copy')}: ${L(CONFIG.registry[i].kind)} ${CONFIG.registry[i].value}`); }));
+})();
+
+/* =====================================================================
+   Telegram dispatch
+   ===================================================================== */
+const TG_KEY = 'escolta_telegrams_v1';
+function telegramBody(msg) {
+  let s = msg.toUpperCase().replace(/\s+/g, ' ').trim(); if (!s) return '';
+  s = s.replace(/\s*[.!?]+\s*/g, ' STOP. ').replace(/\s+/g, ' ').trim();
+  if (!/STOP\.$/.test(s)) s += ' STOP.'; return s;
+}
+function manilaStamp(d = new Date()) {
+  try {
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+    const g = k => (p.find(x => x.type === k) || {}).value || '';
+    return { date: `${g('day')} ${g('month').toUpperCase().replace('.', '')} ${g('year')}`, time: `${g('hour')}:${g('minute')}` };
+  } catch (e) { const z = n => String(n).padStart(2, '0'); return { date: d.toDateString().toUpperCase(), time: `${z(d.getHours())}:${z(d.getMinutes())}` }; }
+}
+let tgList = [];
+function loadTg() {
+  try { const raw = localStorage.getItem(TG_KEY); if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) return a; } } catch (e) {}
+  const seeds = CONFIG.telegramSeeds.map((s, i) => ({ id: 'seed' + i, from: s.from.toUpperCase(), city: s.city.toUpperCase(), body: telegramBody(s.msg), date: s.date, time: s.time })).reverse();
+  saveTg(seeds); return seeds;
+}
+function saveTg(list) { try { localStorage.setItem(TG_KEY, JSON.stringify(list.slice(0, 40))); } catch (e) {} }
+function tgCard(tg, isNew) {
+  const a = mkEl('article', 'tg' + (isNew ? ' new' : ''));
+  a.appendChild(mkEl('p', 'mono tg-head', t('tg_head')));
+  const to = mkEl('p', 'tg-meta'); to.append(`${t('tg_to')}: `, mkEl('b', '', `${t('tg_recipients').toUpperCase()} — ${t('tg_stamp').toUpperCase()}`)); a.appendChild(to);
+  const fr = mkEl('p', 'tg-meta'); fr.append(`${t('tg_from')}: `, mkEl('b', '', `${tg.from} — ${tg.city}`)); a.appendChild(fr);
+  a.appendChild(mkEl('p', 'tg-body', tg.body));
+  const pm = mkEl('div', 'postmark'); pm.appendChild(mkEl('span', '', t('tg_stamp').toUpperCase())); pm.appendChild(mkEl('span', '', tg.date)); pm.appendChild(mkEl('span', '', tg.time + ' PHT')); a.appendChild(pm);
+  addBrackets(a); return a;
+}
+let newTgId = null;
+function renderWall() {
+  const wall = $('#wall'); wall.textContent = ''; tgList.forEach(tg => wall.appendChild(tgCard(tg, tg.id === newTgId)));
+}
+function draftText() {
+  const name = $('#tg-name').value.trim().toUpperCase(), city = $('#tg-city').value.trim().toUpperCase() || t('tg_stamp').toUpperCase(), body = telegramBody($('#tg-msg').value);
+  if (!name && !body) return t('tg_empty');
+  const st = manilaStamp();
+  return `${t('tg_to').toUpperCase()}: ${t('tg_recipients').toUpperCase()} — ${t('tg_stamp').toUpperCase()}\n${t('tg_from').toUpperCase()}: ${name || '…'} — ${city}\n\n${body || '…'}\n\n[ ${t('tg_stamp').toUpperCase()} · ${st.date} · ${st.time} PHT ]`;
+}
+tgList = loadTg();
+langHooks.push(() => { renderWall(); $('#draft').textContent = draftText(); });
+['#tg-name', '#tg-city', '#tg-msg'].forEach(s => $(s).addEventListener('input', () => { $('#draft').textContent = draftText(); }));
+$('#tg-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#tg-name').value.trim(), msg = $('#tg-msg').value.trim(), city = $('#tg-city').value.trim(), st = $('#tg-status');
+  if (!name || !msg) { st.textContent = t('err_tg'); st.className = 'status err'; (name ? $('#tg-msg') : $('#tg-name')).focus(); return; }
+  const stamp = manilaStamp();
+  const tg = { id: 'u' + Date.now(), from: name.toUpperCase().slice(0, 40), city: (city || t('tg_stamp')).toUpperCase().slice(0, 30), body: telegramBody(msg).slice(0, 240), date: stamp.date, time: stamp.time };
+  tgList.unshift(tg); tgList = tgList.slice(0, 40); saveTg(tgList); newTgId = tg.id; renderWall(); newTgId = null;
+  $('#tg-msg').value = ''; $('#draft').textContent = draftText(); st.textContent = t('tg_sent'); st.className = 'status';
+  $('#wall').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+});
+
+/* =====================================================================
+   RSVP + seal + ticket
+   ===================================================================== */
+(function () {
+  const form = $('#rsvp-form'), nameI = $('#r-name'), sel = $('#r-seats'), res = $('#rsvp-result');
+  if (GUEST) nameI.value = GUEST;
+  for (let i = 1; i <= SEATS; i++) { const o = mkEl('option', '', String(i)); o.value = i; sel.appendChild(o); }
+  sel.value = String(SEATS);
+  try { const sv = JSON.parse(localStorage.getItem('escolta_rsvp') || 'null'); if (sv) { if (!GUEST && sv.name) nameI.value = sv.name; if (sv.attend) form.attend.value = sv.attend; if (sv.seats) sel.value = String(clamp(sv.seats, 1, SEATS)); $('#r-diet').value = sv.diet || ''; $('#r-song').value = sv.song || ''; } } catch (e) {}
+  const sync = () => { sel.disabled = form.attend.value === 'no'; };
+  $$('input[name=attend]').forEach(r => r.addEventListener('change', sync)); sync();
+  langHooks.push(() => { $('#r-seats-note').textContent = t('r_seats_note', { n: SEATS }); });
+
+  function sealSVG(a, b) {
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'seal'); s.setAttribute('viewBox', '0 0 260 140'); s.setAttribute('role', 'img');
+    s.innerHTML = `<polygon points="20,2 240,2 258,20 258,120 240,138 20,138 2,120 2,20" fill="#0D0D0F" stroke="#C9A96E" stroke-width="2"/>
+      <polygon points="24,10 236,10 250,24 250,116 236,130 24,130 10,116 10,24" fill="none" stroke="#C9A96E" stroke-width="1"/>
+      <path d="M30 70 H64 M196 70 H230" stroke="#C9A96E" stroke-width="1"/>
+      <text x="130" y="62" text-anchor="middle" font-family="Cinzel,serif" font-weight="600" font-size="30" letter-spacing="3" fill="#C9A96E" data-i18n="${a}"></text>
+      <text x="130" y="108" text-anchor="middle" font-family="Cinzel,serif" font-weight="600" font-size="24" letter-spacing="3" fill="#F2ECE1" data-i18n="${b}"></text>`;
+    $$('[data-i18n]', s).forEach(el => { el.textContent = t(el.dataset.i18n); }); s.setAttribute('aria-label', `${t(a)} ${t(b)}`); return s;
+  }
+  function code(name, n) { let h = 2166136261; const s = name.toLowerCase() + '|' + n + '|' + CONFIG.event.doors; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'EN-' + (h >>> 0).toString(36).toUpperCase().padStart(7, '0').slice(0, 7); }
+  function qrData(text) {
+    if (typeof qrcode === 'undefined') return null;
+    try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return { n: q.getModuleCount(), dark: (r, c) => q.isDark(r, c) }; } catch (e) { return null; }
+  }
+  let lastName = '';
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const st = $('#r-status'), name = nameI.value.trim().replace(/\s+/g, ' '), attending = form.attend.value === 'yes', n = attending ? clamp(parseInt(sel.value, 10) || 1, 1, SEATS) : 0;
+    if (!name) { st.textContent = t('r_err'); st.className = 'status err'; nameI.focus(); return; }
+    st.className = 'status'; lastName = name;
+    try { localStorage.setItem('escolta_rsvp', JSON.stringify({ name, attend: form.attend.value, seats: n || SEATS, diet: $('#r-diet').value, song: $('#r-song').value })); } catch (e2) {}
+    res.hidden = false;
+    const sw = $('#seal-wrap'); sw.textContent = ''; sw.appendChild(attending ? sealSVG('seal_a', 'seal_b') : sealSVG('seal_c', 'seal_d'));
+    $('#decl-msg').hidden = attending; $('#ticket-block').hidden = !attending;
+    res.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    if (!attending) { Ticket.dispose(); st.textContent = t('r_ok_no'); return; }
+    const btn = $('#r-submit'); btn.disabled = true; st.textContent = t('r_busy');
+    const tc = code(name, n);
+    await Ticket.show({ name, seats: n, code: tc, qr: qrData(`ESCOLTA NOCTURNE|${tc}|${name}|ADMIT ${n}|${CONFIG.event.dateShort}`) });
+    btn.disabled = false; st.textContent = t('r_ok');
+  });
+  $('#save-ticket').addEventListener('click', () => Ticket.save(lastName || nameI.value));
+  // keep seal text translated if language switches after stamping
+  langHooks.push(() => $$('#seal-wrap [data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); }));
+})();
+
+/* =====================================================================
+   Scroll reveals
+   ===================================================================== */
+(function () {
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('sr-on');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .05 });
+  $$('.sr').forEach(el => io.observe(el));
+})();
+
+applyLang();
+</script>
+</body>
+</html>
