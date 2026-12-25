@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#F4F1EA" />
+<title>The Wedding Times — Special Edition</title>
+
+<!-- ============================ TYPEFACES ============================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=Pinyon+Script&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ===================================================================
+   THE WEDDING TIMES — paper & ink system
+   =================================================================== */
+:root{
+  /* material */
+  --paper:#F4F1EA;
+  --ink:#141414;
+  --ink-soft:#5A5751;
+  --seal:#8B1E24;
+
+  /* modular spacing scale (px) */
+  --s1:4px;  --s2:8px;  --s3:12px; --s4:16px;
+  --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+
+  /* type */
+  --sans:'JetBrains Mono', ui-monospace, monospace;
+  --serif:'Newsreader', Georgia, serif;
+  --display:'Playfair Display', Georgia, serif;
+  --script:'Pinyon Script', cursive;
+  --gothic:'UnifrakturMaguntia', 'Playfair Display', serif;
+
+  --rule:1px solid var(--ink);
+  --hair:1px solid var(--ink);
+  --maxw:1180px;
+}
+
+*{ box-sizing:border-box; }
+*,*::before,*::after{ border-radius:0 !important; box-shadow:none !important; }
+
+html{ -webkit-text-size-adjust:100%; overflow-x:hidden; }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.6;
+  letter-spacing:0.001em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body.locked{ overflow:hidden; height:100dvh; }
+
+img{ display:block; max-width:100%; }
+a{ color:inherit; }
+button{ font-family:inherit; cursor:pointer; }
+
+/* ---------- paper grain: REAL SVG fractal noise overlay ---------- */
+#grain{
+  position:fixed; inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:0.04;
+  mix-blend-mode:multiply;
+}
+#grain svg{ width:100%; height:100%; }
+
+/* ---------- shared print primitives ---------- */
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--s5); }
+
+.rule-h{ border-top:var(--rule); }
+.double-rule{
+  border-top:var(--rule);
+  border-bottom:var(--rule);
+  height:3px;
+}
+.double-rule::before{ content:""; display:block; height:1px; }
+
+.kicker{
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.meta{
+  font-family:var(--sans);
+  font-size:12px;
+  letter-spacing:0.04em;
+  color:var(--ink-soft);
+}
+
+/* section scaffolding */
+section{ position:relative; z-index:2; }
+.section-pad{ padding:var(--s7) 0; }
+.section-label{
+  font-family:var(--sans);
+  font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--ink-soft);
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding-bottom:var(--s3);
+  margin-bottom:var(--s5);
+  border-bottom:var(--rule);
+}
+.section-label span:last-child{ font-size:11px; }
+
+/* ===================================================================
+   [1] TACTILE COVER
+   =================================================================== */
+#cover{
+  position:fixed; inset:0; z-index:50;
+  display:flex; align-items:stretch;
+  overflow:hidden;
+  background:var(--paper);
+}
+.fold{
+  position:relative;
+  width:50%;
+  background:var(--paper);
+  transition:transform 860ms cubic-bezier(.22,.61,.36,1);
+  will-change:transform;
+}
+#cover.open .fold.left{  transform:translateX(-101%); }
+#cover.open .fold.right{ transform:translateX(101%); }
+#cover.open{ pointer-events:none; }
+
+.fold .corner{
+  position:absolute; top:var(--s5);
+  font-family:var(--sans); font-size:11px; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--ink-soft);
+}
+.fold.left .corner{ left:var(--s5); }
+.fold.right .corner{ right:var(--s5); }
+
+/* centered composition — fades out on open */
+.cover-stage{
+  position:absolute; inset:0; z-index:5;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:var(--s4);
+  padding:var(--s6);
+  pointer-events:none;
+  transition:opacity 440ms ease;
+}
+#cover.open .cover-stage{ opacity:0; }
+.cover-kicker{
+  font-family:var(--sans); font-size:11px; letter-spacing:0.26em;
+  text-transform:uppercase; color:var(--seal);
+}
+.cover-guest{
+  font-family:var(--sans); font-size:13px; letter-spacing:0.16em;
+  text-transform:uppercase; color:var(--ink); font-weight:600;
+  padding-bottom:var(--s4); border-bottom:var(--hair);
+  max-width:90vw;
+}
+.cover-title{
+  font-family:var(--gothic);
+  font-size:clamp(44px, 10vw, 118px);
+  line-height:0.9; letter-spacing:0.01em;
+  margin:var(--s2) 0;
+}
+.cover-seats{
+  font-family:var(--sans); font-size:12px; letter-spacing:0.16em;
+  text-transform:uppercase; color:var(--ink-soft);
+  padding-top:var(--s4); border-top:var(--hair);
+}
+.seal-btn{
+  pointer-events:auto;
+  position:relative;
+  width:140px; height:140px; margin-top:var(--s5);
+  border:2px solid var(--seal);
+  background:var(--seal);
+  color:var(--paper);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  font-family:var(--sans); font-size:10px; letter-spacing:0.16em;
+  text-transform:uppercase; line-height:1.6;
+  padding:var(--s3);
+  transition:transform 220ms ease;
+}
+.seal-btn::before{ content:""; position:absolute; inset:10px; border:1px solid rgba(244,241,234,0.5); }
+.seal-btn .wax{ font-family:var(--display); font-weight:700; font-style:italic; font-size:30px; line-height:1; margin-bottom:6px; letter-spacing:0; }
+.seal-btn:hover{ transform:scale(1.03); }
+.seal-btn:active{ transform:scale(0.97); }
+.seal-caption{
+  font-family:var(--sans); font-size:11px; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--ink-soft);
+}
+
+/* ===================================================================
+   [2] MASTHEAD
+   =================================================================== */
+#paper{ opacity:0; transition:opacity 700ms ease 120ms; }
+#paper.revealed{ opacity:1; }
+
+.masthead{ padding-top:var(--s6); }
+.masthead-top{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  font-family:var(--sans); font-size:11px; letter-spacing:0.16em;
+  text-transform:uppercase; color:var(--ink-soft);
+  padding-bottom:var(--s3);
+}
+.masthead-name{
+  font-family:var(--gothic);
+  text-align:center;
+  font-size:clamp(48px, 13.5vw, 170px);
+  line-height:0.84;
+  letter-spacing:0.005em;
+  padding:var(--s3) 0 var(--s4);
+  border-top:var(--rule);
+  border-bottom:var(--rule);
+}
+.dateline-bar{
+  display:grid; grid-template-columns:1fr 1.4fr 1fr;
+  border-bottom:var(--rule);
+}
+.dateline-bar > div{
+  padding:var(--s3) var(--s4);
+  font-family:var(--sans); font-size:12px; letter-spacing:0.06em;
+  text-transform:uppercase; color:var(--ink-soft);
+  text-align:center;
+}
+.dateline-bar > div + div{ border-left:var(--hair); }
+.dateline-bar b{ color:var(--ink); font-weight:600; }
+
+/* ===================================================================
+   [3] FRONT-PAGE HERO
+   =================================================================== */
+.hero-headline{
+  font-family:var(--display);
+  font-weight:800;
+  text-transform:uppercase;
+  font-size:clamp(34px, 6.4vw, 74px);
+  line-height:0.96;
+  letter-spacing:-0.01em;
+  margin:var(--s6) 0 var(--s5);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr 1.35fr;
+  gap:var(--s6);
+  border-top:var(--rule);
+  padding-top:var(--s5);
+}
+.figure{ margin:0; }
+.figure .frame{
+  border:var(--rule);
+  position:relative;
+  overflow:hidden;
+}
+.figure img{
+  width:100%; height:100%; object-fit:cover;
+  filter:grayscale(100%) contrast(1.12);
+}
+.portrait-tall{ aspect-ratio:3/4; }
+.couple-sig{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:var(--s5) var(--s4) var(--s3);
+  background:none;
+}
+.couple-sig .plate{
+  display:inline-block;
+  background:var(--paper);
+  border:var(--hair);
+  padding:var(--s2) var(--s4);
+}
+.couple-sig .names{
+  font-family:var(--script);
+  font-size:clamp(30px,5vw,46px);
+  line-height:1;
+  color:var(--ink);
+}
+figcaption{
+  font-family:var(--sans); font-size:11px; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--ink-soft);
+  padding-top:var(--s2); margin-top:var(--s2);
+  border-top:var(--hair);
+}
+
+.lede-wrap{ }
+.lede-kicker{
+  font-family:var(--sans); font-size:11px; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--seal);
+  padding-bottom:var(--s3); margin-bottom:var(--s4);
+  border-bottom:var(--rule);
+}
+.lede-cols{
+  column-count:2; column-gap:var(--s5);
+  column-rule:var(--hair);
+  font-size:15px; line-height:1.62;
+  text-align:justify; hyphens:auto;
+}
+.lede-cols p{ margin:0 0 var(--s3); }
+.lede-cols p:first-of-type::first-letter{
+  font-family:var(--display);
+  font-weight:800;
+  float:left;
+  font-size:4.4em;
+  line-height:0.72;
+  padding:6px var(--s2) 0 0;
+  margin-top:4px;
+}
+
+/* ===================================================================
+   [4] PROGRAMME & LEDGER
+   =================================================================== */
+.ledger-grid{
+  display:grid; grid-template-columns:1.5fr 1fr; gap:var(--s6);
+}
+.programme{ border-top:var(--rule); }
+.prog-row{
+  display:grid; grid-template-columns:120px 1fr auto;
+  gap:var(--s4); align-items:baseline;
+  padding:var(--s4) 0;
+  border-bottom:var(--hair);
+}
+.prog-time{ font-family:var(--sans); font-size:14px; font-weight:600; letter-spacing:0.02em; }
+.prog-title{ font-family:var(--display); font-size:19px; font-weight:600; }
+.prog-title small{
+  display:block; font-family:var(--serif); font-style:italic;
+  font-size:14px; color:var(--ink-soft); font-weight:400; margin-top:2px;
+  letter-spacing:0;
+  text-transform:none;
+}
+.prog-dot{ font-family:var(--sans); font-size:11px; color:var(--ink-soft); }
+
+.countdown-box{ border:var(--rule); }
+.countdown-box .cap{
+  font-family:var(--sans); font-size:11px; letter-spacing:0.18em;
+  text-transform:uppercase; color:var(--ink-soft);
+  padding:var(--s3) var(--s4); border-bottom:var(--hair);
+  text-align:center;
+}
+.countdown{
+  display:grid; grid-template-columns:repeat(4,1fr);
+}
+.cd-cell{ text-align:center; padding:var(--s4) var(--s2); }
+.cd-cell + .cd-cell{ border-left:var(--hair); }
+.cd-num{ font-family:var(--display); font-weight:700; font-size:clamp(28px,5vw,40px); line-height:1; }
+.cd-lab{ font-family:var(--sans); font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft); margin-top:var(--s2); }
+
+.ledger-actions{ margin-top:var(--s4); display:flex; flex-direction:column; gap:var(--s3); }
+.btn-ink{
+  display:flex; align-items:center; justify-content:space-between;
+  min-height:48px;
+  border:var(--rule); background:var(--paper); color:var(--ink);
+  padding:0 var(--s4);
+  font-family:var(--sans); font-size:12px; letter-spacing:0.08em;
+  text-transform:uppercase;
+  transition:background 160ms ease, color 160ms ease;
+  text-decoration:none;
+}
+.btn-ink:hover{ background:var(--ink); color:var(--paper); }
+.btn-ink .arrow{ font-family:var(--sans); }
+
+/* ===================================================================
+   [5] WARDROBE & CLASSIFIEDS
+   =================================================================== */
+.forecast-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:var(--s6);
+}
+.panel{ border:var(--rule); min-width:0; }
+.hero-grid>*, .ledger-grid>*, .forecast-grid>*, .form-grid>*, .pass>*, .guest-form>*{ min-width:0; }
+.panel-head{
+  font-family:var(--display); font-weight:700; font-size:20px;
+  padding:var(--s3) var(--s4); border-bottom:var(--rule);
+  display:flex; justify-content:space-between; align-items:baseline;
+}
+.panel-head .sub{ font-family:var(--sans); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:400; }
+.panel-body{ padding:var(--s4); }
+
+.weather-line{
+  font-family:var(--sans); font-size:12px; letter-spacing:0.04em;
+  color:var(--ink-soft); text-transform:uppercase;
+  padding-bottom:var(--s3); margin-bottom:var(--s4); border-bottom:var(--hair);
+}
+.swatches{ display:grid; grid-template-columns:repeat(5,1fr); gap:0; border:var(--hair); }
+.swatch{
+  aspect-ratio:1/1.1;
+  border:none;
+  border-right:var(--hair);
+  padding:0;
+  position:relative;
+  min-height:44px;
+}
+.swatch:last-child{ border-right:none; }
+.swatch[aria-pressed="true"]::after{
+  content:""; position:absolute; inset:5px; border:1.5px solid var(--paper);
+}
+.swatch[aria-pressed="true"]::before{
+  content:""; position:absolute; inset:0; border:2px solid var(--ink);
+}
+.swatch-readout{
+  margin-top:var(--s4); border-top:var(--hair); padding-top:var(--s3);
+  display:grid; grid-template-columns:52px 1fr; gap:var(--s4); align-items:center;
+}
+.swatch-chip{ width:52px; height:52px; border:var(--rule); }
+.swatch-meta .hex{ font-family:var(--sans); font-size:14px; font-weight:600; letter-spacing:0.04em; }
+.swatch-meta .note{ font-family:var(--serif); font-style:italic; font-size:14px; color:var(--ink-soft); margin-top:2px; }
+
+.classifieds{ margin-top:var(--s6); }
+.class-grid{ column-count:2; column-gap:var(--s5); column-rule:var(--hair); }
+.class-item{ break-inside:avoid; padding-bottom:var(--s4); margin-bottom:var(--s4); border-bottom:var(--hair); }
+.class-item:last-child{ border-bottom:none; }
+.class-item h4{
+  font-family:var(--sans); font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+  margin:0 0 var(--s2); color:var(--ink);
+}
+.class-item p{ margin:0; font-size:14px; line-height:1.55; }
+
+.registry{ margin-top:var(--s4); }
+.reg-row{
+  display:flex; justify-content:space-between; align-items:center; gap:var(--s3);
+  border:var(--hair); padding:var(--s3) var(--s4); margin-bottom:var(--s2);
+  min-height:48px;
+}
+.reg-info{ min-width:0; }
+.reg-info .lab{ font-family:var(--sans); font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft); }
+.reg-info .val{ font-family:var(--sans); font-size:14px; font-weight:600; letter-spacing:0.02em; margin-top:2px; word-break:break-word; overflow-wrap:anywhere; }
+.copy-btn{
+  border:var(--rule); background:var(--paper);
+  font-family:var(--sans); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+  padding:var(--s2) var(--s3); min-height:44px; min-width:76px;
+  transition:background 150ms ease, color 150ms ease;
+}
+.copy-btn:hover{ background:var(--ink); color:var(--paper); }
+.copy-btn.done{ background:var(--seal); color:var(--paper); border-color:var(--seal); }
+
+/* ===================================================================
+   [6] RSVP COUPON
+   =================================================================== */
+.coupon{
+  border:1.5px dashed var(--ink);
+  padding:var(--s6);
+  position:relative;
+}
+.cut-line{
+  font-family:var(--sans); font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--ink-soft); text-align:center; margin-bottom:var(--s5);
+}
+.coupon-head{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  border-bottom:var(--rule); padding-bottom:var(--s3); margin-bottom:var(--s5);
+}
+.coupon-head .t{ font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:clamp(22px,4vw,32px); letter-spacing:-0.01em; }
+.coupon-head .n{ font-family:var(--sans); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); }
+
+.form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s5); }
+.field{ display:flex; flex-direction:column; gap:var(--s2); }
+.field.full{ grid-column:1 / -1; }
+.field label{
+  font-family:var(--sans); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft);
+}
+.field input, .field select, .field textarea{
+  font-family:var(--serif); font-size:16px; color:var(--ink);
+  background:var(--paper);
+  border:none; border-bottom:var(--rule);
+  padding:var(--s3) 0;
+  min-height:44px;
+  width:100%;
+  -webkit-appearance:none; appearance:none;
+}
+.field textarea{ border:var(--rule); padding:var(--s3); resize:vertical; min-height:88px; line-height:1.5; }
+.field select{ background-image:none; }
+.field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--seal); }
+
+.toggle-row{ display:flex; gap:0; border:var(--rule); }
+.toggle-opt{
+  flex:1; text-align:center; min-height:48px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--sans); font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+  background:var(--paper); color:var(--ink); border:none;
+}
+.toggle-opt + .toggle-opt{ border-left:var(--rule); }
+.toggle-opt[aria-pressed="true"]{ background:var(--ink); color:var(--paper); }
+.toggle-opt[aria-pressed="true"].regret{ background:var(--seal); border-color:var(--seal); }
+
+.submit-row{ grid-column:1/-1; display:flex; align-items:center; gap:var(--s4); margin-top:var(--s2); flex-wrap:wrap; }
+.btn-seal{
+  background:var(--seal); color:var(--paper);
+  border:2px solid var(--seal);
+  font-family:var(--sans); font-size:13px; letter-spacing:0.12em; text-transform:uppercase;
+  padding:0 var(--s6); min-height:52px;
+  transition:transform 160ms ease;
+}
+.btn-seal:hover{ transform:translateY(-1px); }
+.btn-seal:active{ transform:translateY(0); }
+
+/* confirmation seal + ticket */
+.confirm-stage{ display:none; }
+.confirm-stage.show{ display:block; }
+.form-stage.hide{ display:none; }
+
+.ink-seal{
+  width:150px; height:150px; margin:0 auto var(--s5);
+  border:2px solid var(--seal);
+  color:var(--seal);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+  position:relative;
+  transform:scale(0.3) rotate(-14deg); opacity:0;
+  transition:transform 520ms cubic-bezier(.2,1.3,.4,1), opacity 300ms ease;
+}
+.ink-seal::before{ content:""; position:absolute; inset:8px; border:1px solid var(--seal); }
+.ink-seal.stamped{ transform:scale(1) rotate(-8deg); opacity:1; }
+.ink-seal .w{ font-family:var(--display); font-weight:800; font-size:26px; letter-spacing:0.02em; }
+.ink-seal .s{ font-family:var(--sans); font-size:9px; letter-spacing:0.18em; text-transform:uppercase; margin-top:6px; }
+
+.ticket-note{ text-align:center; font-family:var(--serif); font-style:italic; color:var(--ink-soft); margin-bottom:var(--s5); }
+
+/* boarding pass */
+.pass{ border:var(--rule); display:grid; grid-template-columns:1fr 150px; max-width:620px; margin:0 auto; }
+.pass-main{ padding:var(--s5); }
+.pass-stub{ border-left:1.5px dashed var(--ink); padding:var(--s4); display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:var(--s3); }
+.pass-air{ font-family:var(--gothic); font-size:22px; line-height:1; }
+.pass-head{ display:flex; justify-content:space-between; align-items:baseline; border-bottom:var(--hair); padding-bottom:var(--s3); margin-bottom:var(--s3); }
+.pass-cls{ font-family:var(--sans); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--seal); }
+.pass-route{ display:flex; align-items:center; gap:var(--s4); margin:var(--s3) 0; }
+.pass-city{ font-family:var(--display); font-weight:800; font-size:30px; line-height:1; }
+.pass-city small{ display:block; font-family:var(--sans); font-size:10px; letter-spacing:0.1em; color:var(--ink-soft); margin-top:4px; text-transform:uppercase; }
+.pass-arrow{ font-family:var(--sans); color:var(--ink-soft); }
+.pass-data{ display:grid; grid-template-columns:repeat(3,1fr); border-top:var(--hair); margin-top:var(--s3); }
+.pass-data > div{ padding:var(--s3) 0; }
+.pass-data > div + div{ border-left:var(--hair); padding-left:var(--s3); }
+.pass-data .k{ font-family:var(--sans); font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); }
+.pass-data .v{ font-family:var(--sans); font-size:13px; font-weight:600; margin-top:3px; }
+#admitCanvas{ width:112px; height:112px; border:var(--hair); }
+.pass-stub .code{ font-family:var(--sans); font-size:9px; letter-spacing:0.14em; color:var(--ink-soft); text-align:center; word-break:break-all; }
+.save-pass{ margin:var(--s5) auto 0; display:block; }
+
+/* ===================================================================
+   [7] GUESTBOOK + VINYL
+   =================================================================== */
+.guest-form{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s4); border:var(--rule); padding:var(--s5); margin-bottom:var(--s6); }
+.guest-form .field.full textarea{ min-height:72px; }
+.dispatches{ column-count:3; column-gap:var(--s5); }
+.dispatch{ break-inside:avoid; border-top:var(--rule); padding-top:var(--s3); margin-bottom:var(--s5); }
+.dispatch .msg{ font-size:15px; line-height:1.55; }
+.dispatch .msg::first-letter{ font-family:var(--display); font-weight:700; font-size:2.4em; float:left; line-height:0.8; padding:4px 6px 0 0; }
+.dispatch .by{ font-family:var(--sans); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-top:var(--s3); }
+.empty-note{ font-family:var(--serif); font-style:italic; color:var(--ink-soft); }
+
+#vinyl{
+  position:fixed; right:var(--s4); bottom:var(--s4); z-index:40;
+  width:66px; height:66px;
+  border:var(--rule);
+  background:var(--ink);
+  pointer-events:auto;
+  display:flex; align-items:center; justify-content:center;
+  padding:0;
+}
+#vinyl .disc{
+  width:54px; height:54px;
+  border:1px solid #2a2a2a;
+  background:#141414;
+  position:relative;
+  animation:spin 2.6s linear infinite;
+}
+#vinyl .disc::before{
+  content:""; position:absolute; inset:7px; border:1px solid #3a3a3a;
+}
+#vinyl .disc::after{
+  content:""; position:absolute; inset:0; margin:auto; width:12px; height:12px;
+  background:var(--paper);
+  top:0; bottom:0; left:0; right:0;
+}
+#vinyl .label{
+  position:absolute; inset:0; margin:auto; width:20px; height:20px;
+  background:var(--seal); z-index:2;
+}
+#vinyl.paused .disc{ animation-play-state:paused; }
+#vinyl .state{
+  position:absolute; bottom:-16px; left:50%; transform:translateX(-50%);
+  font-family:var(--sans); font-size:8px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--ink-soft); white-space:nowrap;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* ---------- colophon ---------- */
+.colophon{
+  text-align:center; padding:var(--s7) 0 var(--s8);
+  font-family:var(--sans); font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.colophon .mark{ font-family:var(--display); font-style:italic; font-size:18px; color:var(--ink); text-transform:none; letter-spacing:0; margin-bottom:var(--s3); }
+
+/* ===================================================================
+   RESPONSIVE — mobile-first perfection @ 390
+   =================================================================== */
+@media (max-width:860px){
+  .wrap{ padding:0 var(--s4); }
+  .hero-grid{ grid-template-columns:1fr; gap:var(--s5); }
+  .lede-cols{ column-count:1; }
+  .ledger-grid{ grid-template-columns:1fr; gap:var(--s5); }
+  .forecast-grid{ grid-template-columns:1fr; gap:var(--s5); }
+  .class-grid{ column-count:1; }
+  .form-grid{ grid-template-columns:1fr; }
+  .guest-form{ grid-template-columns:1fr; }
+  .dispatches{ column-count:1; }
+  .pass{ grid-template-columns:1fr; }
+  .pass-stub{ border-left:none; border-top:1.5px dashed var(--ink); flex-direction:row; }
+  .dateline-bar{ grid-template-columns:1fr; }
+  .dateline-bar > div + div{ border-left:none; border-top:var(--hair); }
+  .prog-row{ grid-template-columns:84px 1fr; }
+  .prog-dot{ display:none; }
+}
+@media (max-width:560px){
+  #cover{ flex-direction:column; }
+  .fold{ width:100%; height:50%; }
+  .fold .corner{ display:none; }
+  #cover.open .fold.left{ transform:translateY(-101%); }
+  #cover.open .fold.right{ transform:translateY(101%); }
+  .cover-title{ font-size:clamp(40px,13vw,72px); }
+  .masthead-top{ font-size:9px; letter-spacing:0.08em; }
+  .swatch-readout{ grid-template-columns:44px 1fr; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; }
+  #vinyl .disc{ animation:none !important; }
+}
+</style>
+</head>
+
+<body class="locked">
+
+<!-- paper grain : real SVG fractal noise -->
+<div id="grain" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noise)"/>
+  </svg>
+</div>
+
+<!-- ===================== [1] COVER ===================== -->
+<div id="cover" aria-label="Sealed edition cover">
+  <div class="fold left"><span class="corner">No. 01</span></div>
+  <div class="fold right"><span class="corner">Priceless</span></div>
+
+  <div class="cover-stage">
+    <div class="cover-kicker">Special Edition · Delivered to</div>
+    <div class="cover-guest" id="coverGuest">HONOURED GUEST</div>
+    <div class="cover-title" id="coverTitle">The Wedding Times</div>
+    <div class="cover-seats" id="coverSeats">TWO SEATS RESERVED</div>
+    <button class="seal-btn" id="breakSeal" aria-label="Break the wax seal and read the edition">
+      <span class="wax" id="sealMonogram">A &amp; R</span>
+      Break Seal<br>&amp; Read
+    </button>
+    <div class="seal-caption">Press the wax to open</div>
+  </div>
+</div>
+
+<!-- ===================== THE PAPER ===================== -->
+<main id="paper">
+<div class="wrap">
+
+  <!-- [2] MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <div id="mh-left">Vol. MMXXVI · Issue XIV</div>
+      <div id="mh-right">Weather: Clear &amp; Fair</div>
+    </div>
+    <h1 class="masthead-name" id="mastheadName">The Wedding Times</h1>
+    <div class="dateline-bar">
+      <div id="dl-1"><b>VOL. MMXXVI</b> · NO. 01</div>
+      <div id="dl-2"></div>
+      <div id="dl-3">EDITION: <b>PRICELESS</b></div>
+    </div>
+  </header>
+
+  <!-- [3] FRONT-PAGE HERO -->
+  <section>
+    <h2 class="hero-headline" id="heroHeadline">Future Mr. &amp; Mrs. Surname</h2>
+    <div class="hero-grid">
+      <figure class="figure">
+        <div class="frame portrait-tall">
+          <img id="heroPortrait" alt="The couple" />
+          <div class="couple-sig"><span class="plate"><span class="names" id="coupleNames">Amélie &amp; Rowan</span></span></div>
+        </div>
+        <figcaption>FIG. 01 — The betrothed, photographed at first light.</figcaption>
+      </figure>
+      <div class="lede-wrap">
+        <div class="lede-kicker" id="ledeKicker">Breaking News · Front Page · The Love Desk</div>
+        <div class="lede-cols" id="ledeBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="double-rule" style="margin:48px 0;"></div>
+
+  <!-- [4] PROGRAMME & LEDGER -->
+  <section>
+    <div class="section-label"><span>The Programme &amp; Location Ledger</span><span id="ledgerDate"></span></div>
+    <div class="ledger-grid">
+      <div>
+        <div class="programme" id="programme"></div>
+      </div>
+      <div>
+        <div class="countdown-box">
+          <div class="cap">Time Until The Ceremony</div>
+          <div class="countdown" id="countdown">
+            <div class="cd-cell"><div class="cd-num" id="cd-d">00</div><div class="cd-lab">Days</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-h">00</div><div class="cd-lab">Hrs</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-m">00</div><div class="cd-lab">Min</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-s">00</div><div class="cd-lab">Sec</div></div>
+          </div>
+        </div>
+        <div class="ledger-actions">
+          <a class="btn-ink" id="mapsBtn" href="#" target="_blank" rel="noopener">Open in Google Maps <span class="arrow">↗</span></a>
+          <button class="btn-ink" id="icsBtn" type="button">Add to Calendar (.ics) <span class="arrow">↓</span></button>
+        </div>
+        <figure class="figure" style="margin-top:24px;">
+          <div class="frame" style="aspect-ratio:4/3;"><img id="venuePhoto" alt="The venue" /></div>
+          <figcaption id="venueCap">FIG. 02 — The venue.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="double-rule" style="margin:48px 0;"></div>
+
+  <!-- [5] WARDROBE & CLASSIFIEDS -->
+  <section>
+    <div class="section-label"><span>Weather, Wardrobe &amp; The Classifieds</span><span>Sect. C</span></div>
+    <div class="forecast-grid">
+      <div class="panel">
+        <div class="panel-head">Wardrobe Forecast <span class="sub">Dress Code</span></div>
+        <div class="panel-body">
+          <div class="weather-line" id="weatherLine"></div>
+          <div class="swatches" id="swatches" role="group" aria-label="Dress code palette"></div>
+          <div class="swatch-readout">
+            <div class="swatch-chip" id="swatchChip"></div>
+            <div class="swatch-meta">
+              <div class="hex" id="swatchHex">#000000</div>
+              <div class="note" id="swatchNote">Tap a swatch to preview.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">Gift Registry <span class="sub">Tap to Copy</span></div>
+        <div class="panel-body">
+          <p style="margin:0 0 16px; font-size:14px; line-height:1.55; color:var(--ink-soft); font-style:italic;" id="registryNote"></p>
+          <div class="registry" id="registry"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="classifieds">
+      <div class="section-label" style="margin-top:48px;"><span>The Classifieds — Notices &amp; Enquiries</span><span>FAQ</span></div>
+      <div class="class-grid" id="classifieds"></div>
+    </div>
+  </section>
+
+  <div class="double-rule" style="margin:48px 0;"></div>
+
+  <!-- [6] RSVP COUPON -->
+  <section>
+    <div class="section-label"><span>The Reply Coupon</span><span>Return by post or press</span></div>
+    <div class="coupon">
+      <div class="cut-line" id="cutLine">✂ — — — — — — — — — — —  CLIP &amp; RETURN  — — — — — — — — — — —</div>
+
+      <div class="form-stage" id="formStage">
+        <div class="coupon-head">
+          <div class="t">Répondez<br>S'il Vous Plaît</div>
+          <div class="n">FORM R-01<br>OFFICIAL REPLY</div>
+        </div>
+        <form class="form-grid" id="rsvpForm">
+          <div class="field">
+            <label for="f-name">Name of Guest</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="f-seats">Seats (max reserved)</label>
+            <select id="f-seats" name="seats"></select>
+          </div>
+          <div class="field full">
+            <label>Shall you attend?</label>
+            <div class="toggle-row" id="attendToggle">
+              <button type="button" class="toggle-opt" data-val="yes" aria-pressed="true">Joyfully Accepts</button>
+              <button type="button" class="toggle-opt regret" data-val="no" aria-pressed="false">Regretfully Declines</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-diet">Dietary Note</label>
+            <input id="f-diet" name="diet" type="text" placeholder="e.g. vegetarian, nut allergy" />
+          </div>
+          <div class="field">
+            <label for="f-song">Song Request</label>
+            <input id="f-song" name="song" type="text" placeholder="A tune for the dancefloor" />
+          </div>
+          <div class="submit-row">
+            <button class="btn-seal" type="submit">Stamp &amp; Confirm</button>
+            <span class="meta" style="font-style:italic; font-family:var(--serif); text-transform:none; letter-spacing:0;">Your reply is recorded to this edition.</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="confirm-stage" id="confirmStage">
+        <div class="ink-seal" id="inkSeal"><div class="w">Confirmed</div><div class="s">The Wedding Times</div></div>
+        <p class="ticket-note" id="ticketNote">Your seats are held. Present this pass at the door.</p>
+        <div class="pass">
+          <div class="pass-main">
+            <div class="pass-head">
+              <div class="pass-air" id="passAir">WT ✦ AIR</div>
+              <div class="pass-cls">Admit · First Class</div>
+            </div>
+            <div class="pass-route">
+              <div class="pass-city" id="passFrom">GST<small>The Guest</small></div>
+              <div class="pass-arrow">✈ — — —</div>
+              <div class="pass-city" id="passTo">WED<small id="passToSub">The Wedding</small></div>
+            </div>
+            <div class="pass-data">
+              <div><div class="k">Passenger</div><div class="v" id="passName">—</div></div>
+              <div><div class="k">Seats</div><div class="v" id="passSeats">—</div></div>
+              <div><div class="k">Date</div><div class="v" id="passDate">—</div></div>
+            </div>
+          </div>
+          <div class="pass-stub">
+            <div class="pass-air" style="font-size:16px;">BOARDING</div>
+            <canvas id="admitCanvas" width="336" height="336" aria-label="Admit code"></canvas>
+            <div class="code" id="passCode">—</div>
+          </div>
+        </div>
+        <button class="btn-seal save-pass" id="savePass" type="button">Save Admit Pass (PNG)</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="double-rule" style="margin:48px 0;"></div>
+
+  <!-- [7] GUESTBOOK -->
+  <section>
+    <div class="section-label"><span>Letters to the Editor</span><span>Guestbook Dispatches</span></div>
+    <form class="guest-form" id="guestForm">
+      <div class="field">
+        <label for="g-name">From</label>
+        <input id="g-name" type="text" placeholder="Your name" required />
+      </div>
+      <div class="field">
+        <label for="g-loc">Writing from</label>
+        <input id="g-loc" type="text" placeholder="City (optional)" />
+      </div>
+      <div class="field full">
+        <label for="g-msg">Your Dispatch</label>
+        <textarea id="g-msg" placeholder="A wish for the happy couple…" required></textarea>
+      </div>
+      <div class="submit-row">
+        <button class="btn-seal" type="submit">Publish Letter</button>
+      </div>
+    </form>
+    <div class="dispatches" id="dispatches"></div>
+  </section>
+
+  <div class="colophon">
+    <div class="mark" id="colophonMark">Amélie &amp; Rowan</div>
+    <div id="colophonLine">The Wedding Times · Printed with love · Set in Playfair, Newsreader &amp; Unifraktur</div>
+  </div>
+
+</div>
+</main>
+
+<!-- vinyl widget -->
+<button id="vinyl" class="paused" aria-label="Play ambient record" title="Spin the record">
+  <span class="disc"><span class="label"></span></span>
+  <span class="state" id="vinylState">Paused</span>
+</button>
+
+<script>
+/* ===================================================================
+   CONFIG — white-label everything here
+   =================================================================== */
+const CONFIG = {
+  couple:{
+    one:"Amélie",
+    two:"Rowan",
+    surname:"Castellane",
+    monogram:"A & R",
+    signature:"Amélie & Rowan"
+  },
+  event:{
+    // Local date-time of the CEREMONY (ISO, no timezone => local to guest device not used; we fix offset below)
+    isoStart:"2027-06-19T15:30:00+01:00",
+    isoEnd:"2027-06-19T23:00:00+01:00",
+    dateLong:"Saturday, the Nineteenth of June · Two Thousand Twenty-Seven",
+    dateShort:"19 JUN 2027",
+    city:"Provence, France",
+    cityLine:"AIX-EN-PROVENCE · SATURDAY"
+  },
+  masthead:{
+    name:"The Wedding Times",
+    volume:"Vol. MMXXVI · Issue XIV",
+    weather:"Weather: Clear & Fair · 24°C"
+  },
+  venue:{
+    name:"Château de Lumière",
+    address:"1200 Route des Oliviers, 13100 Aix-en-Provence, France",
+    caption:"FIG. 02 — Château de Lumière, the olive terrace."
+  },
+  headline:"Future Mr. & Mrs. Castellane",
+  story:[
+    "It began, as the best stories do, entirely by accident — a spilled coffee, a borrowed umbrella, and a train that was, for once, gloriously late. What followed has kept this desk reporting for the better part of a decade.",
+    "Our correspondents confirm that the pair were last seen choosing a single colour of paint for seven hours, and emerging, remarkably, still in love. Sources close to the couple describe the union as \"inevitable.\"",
+    "Now, after countless shared mornings and a dog named after a poet, they invite you to witness the headline none of us saw coming — and all of us expected. Full coverage, inside this edition."
+  ],
+  portraits:{
+    hero:"https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1100&auto=format&fit=crop",
+    venue:"https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1100&auto=format&fit=crop"
+  },
+  schedule:[
+    {time:"15:30", title:"The Ceremony",       note:"Olive Terrace · seating from 15:00"},
+    {time:"16:15", title:"Champagne & Lawn",    note:"Toasts, photographs, soft shade"},
+    {time:"18:00", title:"The Wedding Dinner",  note:"Long tables under the planes"},
+    {time:"20:00", title:"First Dance",         note:"Followed by the band"},
+    {time:"23:00", title:"Last Orders",         note:"Carriages & the long goodnight"}
+  ],
+  dressCode:{
+    label:"Garden Formal · Black Tie Optional",
+    weather:"Forecast: warm, dry, a cool evening breeze off the hills.",
+    swatches:[
+      {hex:"#4A5A47", name:"Olive",   note:"Deep garden greens — our favourite."},
+      {hex:"#6B7A8F", name:"Slate",   note:"A soft blue-grey, easy in the light."},
+      {hex:"#C9B79C", name:"Oat",     note:"Warm neutrals that love the stone."},
+      {hex:"#8B1E24", name:"Claret",  note:"A single bold note — the seal red."},
+      {hex:"#2E2E2E", name:"Charcoal",note:"Classic, quiet, never wrong."}
+    ]
+  },
+  faqs:[
+    {q:"Parking",          a:"Complimentary valet from 14:30 at the east gate. A shuttle runs from the village square on the hour."},
+    {q:"Unplugged Ceremony",a:"Please keep phones and cameras pocketed during the vows. Our photographer has every angle — you need only be present."},
+    {q:"Adults-Only",      a:"We adore your little ones, but this is a grown-ups' evening. A trusted sitter list is available on request."},
+    {q:"Travel & Stay",    a:"A block of rooms is held at the Hôtel du Parc under \"Castellane.\" The last shuttle departs at 23:30."}
+  ],
+  registry:{
+    note:"Your presence is the only gift we ask. For those who insist, a note below — tap to copy.",
+    items:[
+      {label:"Honeymoon Fund (Bank)", value:"IBAN FR76 3000 1007 9412 3456 7890 185"},
+      {label:"GCash",                 value:"0917 555 0120 · A. Castellane"},
+      {label:"Registry Link",         value:"thewedding.times/registry/a-and-r"}
+    ]
+  },
+  rsvp:{ defaultSeats:2 },
+  guestbookSeed:[
+    {name:"The Village Chronicle", loc:"Aix", msg:"Finally. We have been expecting this announcement for years. Congratulations to the happy pair."},
+    {name:"Marguerite & Co.",      loc:"Lyon", msg:"Wishing you a lifetime of late trains and borrowed umbrellas. With all our love."}
+  ]
+};
+
+/* ===================================================================
+   boot
+   =================================================================== */
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* URL params */
+const params = new URLSearchParams(location.search);
+const guestName = (params.get('guest')||'').trim();
+const seatsParam = Math.max(1, Math.min(12, parseInt(params.get('seats'),10) || CONFIG.rsvp.defaultSeats));
+const guestDisplay = guestName || 'Honoured Guest';
+
+/* ---- cover ---- */
+$('#coverGuest').textContent = guestDisplay.toUpperCase();
+$('#coverSeats').textContent = seatsParam + (seatsParam===1?' SEAT RESERVED':' SEATS RESERVED') + ' · NO. 01';
+$('#coverTitle').textContent = CONFIG.masthead.name;
+$('#sealMonogram').textContent = CONFIG.couple.monogram;
+
+/* ---- masthead ---- */
+document.title = CONFIG.masthead.name + ' — Special Edition for ' + guestDisplay;
+$('#mastheadName').textContent = CONFIG.masthead.name;
+$('#mh-left').textContent = CONFIG.masthead.volume;
+$('#mh-right').textContent = CONFIG.masthead.weather;
+$('#dl-2').innerHTML = '<b>'+CONFIG.event.city.toUpperCase()+'</b> · '+CONFIG.event.dateShort;
+$('#ledgerDate').textContent = CONFIG.event.dateShort;
+
+/* ---- hero ---- */
+$('#heroHeadline').textContent = CONFIG.headline;
+$('#coupleNames').textContent = CONFIG.couple.signature;
+$('#heroPortrait').src = CONFIG.portraits.hero;
+$('#heroPortrait').alt = CONFIG.couple.signature + ', the betrothed';
+$('#ledeBody').innerHTML = CONFIG.story.map(p=>'<p>'+p+'</p>').join('');
+
+/* ---- venue ---- */
+$('#venuePhoto').src = CONFIG.portraits.venue;
+$('#venuePhoto').alt = CONFIG.venue.name;
+$('#venueCap').textContent = CONFIG.venue.caption;
+
+/* ---- programme ---- */
+$('#programme').innerHTML = CONFIG.schedule.map(it=>`
+  <div class="prog-row">
+    <div class="prog-time">${it.time}</div>
+    <div class="prog-title">${it.title}<small>${it.note}</small></div>
+    <div class="prog-dot">●</div>
+  </div>`).join('');
+
+/* ---- maps ---- */
+$('#mapsBtn').href = 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CONFIG.venue.name+', '+CONFIG.venue.address);
+
+/* ---- colophon ---- */
+$('#colophonMark').textContent = CONFIG.couple.signature;
+
+/* ===================================================================
+   [1] cover : break seal → part the folds
+   =================================================================== */
+const cover = $('#cover');
+function openEdition(){
+  const paper = $('#paper');
+  if(reduceMotion){
+    cover.style.display='none';
+    document.body.classList.remove('locked');
+    paper.classList.add('revealed');
+    return;
+  }
+  cover.classList.add('open');
+  paper.classList.add('revealed');
+  document.body.classList.remove('locked');
+  setTimeout(()=>{ cover.style.display='none'; }, 900);
+}
+$('#breakSeal').addEventListener('click', openEdition);
+
+/* ===================================================================
+   [4] countdown + .ics
+   =================================================================== */
+const target = new Date(CONFIG.event.isoStart).getTime();
+function pad(n){ return String(n).padStart(2,'0'); }
+function tick(){
+  const diff = target - Date.now();
+  if(diff<=0){
+    $('#cd-d').textContent='00'; $('#cd-h').textContent='00';
+    $('#cd-m').textContent='00'; $('#cd-s').textContent='00';
+    $('.countdown-box .cap').textContent='The Day Has Arrived';
+    return;
+  }
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff%86400000/3600000);
+  const m=Math.floor(diff%3600000/60000);
+  const s=Math.floor(diff%60000/1000);
+  $('#cd-d').textContent=pad(d); $('#cd-h').textContent=pad(h);
+  $('#cd-m').textContent=pad(m); $('#cd-s').textContent=pad(s);
+}
+tick(); setInterval(tick,1000);
+
+function icsStamp(iso){
+  // → YYYYMMDDTHHMMSSZ (UTC)
+  const dt = new Date(iso);
+  return dt.getUTCFullYear()
+    + pad(dt.getUTCMonth()+1) + pad(dt.getUTCDate()) + 'T'
+    + pad(dt.getUTCHours()) + pad(dt.getUTCMinutes()) + pad(dt.getUTCSeconds()) + 'Z';
+}
+$('#icsBtn').addEventListener('click', ()=>{
+  const uid = 'wt-'+Date.now()+'@thewedding.times';
+  const esc = t => String(t).replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Wedding Times//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:'+uid,
+    'DTSTAMP:'+icsStamp(new Date().toISOString()),
+    'DTSTART:'+icsStamp(CONFIG.event.isoStart),
+    'DTEND:'+icsStamp(CONFIG.event.isoEnd),
+    'SUMMARY:'+esc('The Wedding of '+CONFIG.couple.signature),
+    'DESCRIPTION:'+esc('You are invited. '+CONFIG.event.dateLong),
+    'LOCATION:'+esc(CONFIG.venue.name+', '+CONFIG.venue.address),
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'the-wedding-times.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(a.href);
+  const b=$('#icsBtn'); const t=b.innerHTML; b.innerHTML='Saved to Calendar ✓';
+  setTimeout(()=>b.innerHTML=t,1800);
+});
+
+/* ===================================================================
+   [5] dress code swatches
+   =================================================================== */
+const swWrap = $('#swatches');
+$('#weatherLine').textContent = CONFIG.dressCode.label + ' · ' + CONFIG.dressCode.weather;
+CONFIG.dressCode.swatches.forEach((sw,i)=>{
+  const b=document.createElement('button');
+  b.className='swatch'; b.style.background=sw.hex;
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.setAttribute('aria-label', sw.name+' '+sw.hex);
+  b.addEventListener('click', ()=>{
+    $$('.swatch',swWrap).forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+    $('#swatchChip').style.background=sw.hex;
+    $('#swatchHex').textContent=sw.hex.toUpperCase()+' · '+sw.name;
+    $('#swatchNote').textContent=sw.note;
+  });
+  swWrap.appendChild(b);
+});
+// init readout with first swatch
+(function(){ const f=CONFIG.dressCode.swatches[0];
+  $('#swatchChip').style.background=f.hex;
+  $('#swatchHex').textContent=f.hex.toUpperCase()+' · '+f.name;
+  $('#swatchNote').textContent=f.note;
+})();
+
+/* ---- registry : tap to copy ---- */
+$('#registryNote').textContent = CONFIG.registry.note;
+const reg = $('#registry');
+CONFIG.registry.items.forEach(it=>{
+  const row=document.createElement('div'); row.className='reg-row';
+  row.innerHTML=`<div class="reg-info"><div class="lab">${it.label}</div><div class="val">${it.value}</div></div>`;
+  const btn=document.createElement('button'); btn.className='copy-btn'; btn.type='button'; btn.textContent='Copy';
+  btn.addEventListener('click', async ()=>{
+    try{ await navigator.clipboard.writeText(it.value); }
+    catch(e){ const ta=document.createElement('textarea'); ta.value=it.value; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    btn.textContent='Copied'; btn.classList.add('done');
+    setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('done'); },1600);
+  });
+  row.appendChild(btn); reg.appendChild(row);
+});
+
+/* ---- classifieds / FAQ ---- */
+$('#classifieds').innerHTML = CONFIG.faqs.map(f=>`
+  <div class="class-item"><h4>${f.q}</h4><p>${f.a}</p></div>`).join('');
+
+/* ===================================================================
+   [6] RSVP coupon
+   =================================================================== */
+const seatSel = $('#f-seats');
+for(let i=1;i<=seatsParam;i++){
+  const o=document.createElement('option'); o.value=i; o.textContent=i+(i===1?' seat':' seats'); seatSel.appendChild(o);
+}
+seatSel.value = Math.min(seatsParam, seatsParam);
+$('#f-name').value = guestName;
+
+let attend='yes';
+$$('#attendToggle .toggle-opt').forEach(b=>{
+  b.addEventListener('click',()=>{
+    $$('#attendToggle .toggle-opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); attend=b.dataset.val;
+  });
+});
+
+/* admit code : deterministic QR-style matrix on canvas (self-contained, always renders) */
+function hash32(str){ let h=2166136261>>>0; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function drawAdmit(seed){
+  const c=$('#admitCanvas'), ctx=c.getContext('2d');
+  const S=c.width, N=25, q=2, cell=Math.floor(S/(N+q*2)), off=Math.floor((S-cell*N)/2);
+  ctx.fillStyle='#F4F1EA'; ctx.fillRect(0,0,S,S);
+  ctx.fillStyle='#141414';
+  // PRNG from seed
+  let x=hash32(seed)||123456789;
+  const rnd=()=>{ x^=x<<13; x^=x>>>17; x^=x<<5; x>>>=0; return x/4294967296; };
+  const finder=(gx,gy)=>{
+    for(let i=0;i<7;i++)for(let j=0;j<7;j++){
+      const edge=(i===0||i===6||j===0||j===6);
+      const core=(i>=2&&i<=4&&j>=2&&j<=4);
+      if(edge||core) ctx.fillRect(off+(gx+j)*cell, off+(gy+i)*cell, cell, cell);
+    }
+  };
+  const inFinder=(r,col)=>(
+    (r<8&&col<8) || (r<8&&col>=N-8) || (r>=N-8&&col<8)
+  );
+  for(let r=0;r<N;r++)for(let col=0;col<N;col++){
+    if(inFinder(r,col)) continue;
+    // timing lines
+    if(r===6||col===6){ if((r+col)%2===0) ctx.fillRect(off+col*cell,off+r*cell,cell,cell); continue; }
+    if(rnd()>0.5) ctx.fillRect(off+col*cell, off+r*cell, cell, cell);
+  }
+  finder(0,0); finder(0,N-7); finder(N-7,0);
+}
+
+const rsvpForm = $('#rsvpForm');
+rsvpForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = ($('#f-name').value||guestDisplay).trim() || guestDisplay;
+  const seats = seatSel.value;
+  const diet = $('#f-diet').value.trim();
+  const song = $('#f-song').value.trim();
+  const code = 'WT-'+ (hash32(name+seats+CONFIG.event.isoStart)).toString(36).toUpperCase().padStart(7,'0').slice(0,7);
+
+  // persist
+  try{ localStorage.setItem('wt-rsvp', JSON.stringify({name,seats,attend,diet,song,code,at:Date.now()})); }catch(e){}
+
+  // fill pass
+  $('#passName').textContent = name.toUpperCase();
+  $('#passSeats').textContent = (attend==='yes'? seats : '0');
+  $('#passDate').textContent = CONFIG.event.dateShort;
+  $('#passCode').textContent = code;
+  $('#passAir').textContent = CONFIG.masthead.name.split(' ').map(w=>w[0]).join('').toUpperCase()+' ✦ AIR';
+  $('#passTo').innerHTML = 'WED<small>'+CONFIG.venue.name+'</small>';
+  $('#ticketNote').textContent = attend==='yes'
+    ? 'Your '+seats+(seats==1?' seat is':' seats are')+' held. Present this pass at the door.'
+    : 'Your regrets are noted with a sigh. This pass is a keepsake.';
+  drawAdmit(code+name);
+
+  // swap stages + stamp
+  $('#formStage').classList.add('hide');
+  $('#confirmStage').classList.add('show');
+  const seal=$('#inkSeal');
+  if(reduceMotion){ seal.classList.add('stamped'); }
+  else{ requestAnimationFrame(()=>setTimeout(()=>seal.classList.add('stamped'),60)); }
+  $('#confirmStage').scrollIntoView({behavior:reduceMotion?'auto':'smooth', block:'center'});
+});
+
+/* save pass as PNG (compose the whole ticket onto a canvas) */
+$('#savePass').addEventListener('click', ()=>{
+  const W=1240,H=560,c=document.createElement('canvas'); c.width=W; c.height=H;
+  const x=c.getContext('2d');
+  x.fillStyle='#F4F1EA'; x.fillRect(0,0,W,H);
+  x.strokeStyle='#141414'; x.lineWidth=2; x.strokeRect(14,14,W-28,H-28);
+  const name=$('#passName').textContent, seats=$('#passSeats').textContent,
+        date=$('#passDate').textContent, code=$('#passCode').textContent;
+  x.fillStyle='#141414';
+  x.font='28px "JetBrains Mono", monospace';
+  x.fillText($('#passAir').textContent, 54, 80);
+  x.fillStyle='#8B1E24'; x.font='16px "JetBrains Mono", monospace';
+  x.fillText('ADMIT · FIRST CLASS', 54, 112);
+  x.fillStyle='#141414';
+  x.font='800 70px "Playfair Display", Georgia, serif';
+  x.fillText('GST', 54, 210);
+  x.fillText('WED', 360, 210);
+  x.font='18px "JetBrains Mono", monospace'; x.fillStyle='#5A5751';
+  x.fillText('✈  — — — — —', 170, 192);
+  x.fillStyle='#141414';
+  const rows=[['PASSENGER',name],['SEATS',seats],['DATE',date]];
+  rows.forEach((r,i)=>{ const px=54+i*230;
+    x.fillStyle='#5A5751'; x.font='14px "JetBrains Mono", monospace'; x.fillText(r[0], px, 300);
+    x.fillStyle='#141414'; x.font='600 24px "JetBrains Mono", monospace'; x.fillText(r[1], px, 334);
+  });
+  x.font='14px "JetBrains Mono", monospace'; x.fillStyle='#5A5751';
+  x.fillText('THE WEDDING TIMES · '+CONFIG.event.city.toUpperCase(), 54, H-54);
+  // divider + stub with admit matrix
+  x.setLineDash([10,8]); x.beginPath(); x.moveTo(W-360,30); x.lineTo(W-360,H-30); x.stroke(); x.setLineDash([]);
+  const src=$('#admitCanvas');
+  x.drawImage(src, W-300, 120, 240, 240);
+  x.fillStyle='#141414'; x.font='600 22px "JetBrains Mono", monospace';
+  x.textAlign='center'; x.fillText('BOARDING', W-180, 90);
+  x.font='16px "JetBrains Mono", monospace'; x.fillStyle='#5A5751';
+  x.fillText(code, W-180, 400); x.textAlign='left';
+
+  const a=document.createElement('a');
+  a.href=c.toDataURL('image/png');
+  a.download='admit-pass-'+code+'.png';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+/* restore prior RSVP */
+(function(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('wt-rsvp')||'null');
+    if(saved && saved.code){
+      $('#passName').textContent=saved.name.toUpperCase();
+      $('#passSeats').textContent=(saved.attend==='yes'?saved.seats:'0');
+      $('#passDate').textContent=CONFIG.event.dateShort;
+      $('#passCode').textContent=saved.code;
+      $('#passTo').innerHTML='WED<small>'+CONFIG.venue.name+'</small>';
+      drawAdmit(saved.code+saved.name);
+      $('#formStage').classList.add('hide');
+      $('#confirmStage').classList.add('show');
+      $('#inkSeal').classList.add('stamped');
+      $('#ticketNote').textContent='Your reply is on file. Present this pass at the door.';
+    }
+  }catch(e){}
+})();
+
+/* ===================================================================
+   [7] guestbook (localStorage)
+   =================================================================== */
+const GB_KEY='wt-guestbook';
+function loadGB(){
+  let arr=[]; try{ arr=JSON.parse(localStorage.getItem(GB_KEY)||'[]'); }catch(e){}
+  if(!Array.isArray(arr)) arr=[];
+  return arr;
+}
+function renderGB(){
+  const arr=loadGB();
+  const all=[...arr, ...CONFIG.guestbookSeed];
+  const el=$('#dispatches');
+  if(all.length===0){ el.innerHTML='<p class="empty-note">No letters yet. Be the first to write to the editor.</p>'; return; }
+  el.innerHTML=all.map(d=>`
+    <div class="dispatch">
+      <div class="msg">${escapeHTML(d.msg)}</div>
+      <div class="by">— ${escapeHTML(d.name)}${d.loc?(', '+escapeHTML(d.loc)):''}</div>
+    </div>`).join('');
+}
+function escapeHTML(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+$('#guestForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name=$('#g-name').value.trim(), loc=$('#g-loc').value.trim(), msg=$('#g-msg').value.trim();
+  if(!name||!msg) return;
+  const arr=loadGB(); arr.unshift({name,loc,msg,at:Date.now()});
+  try{ localStorage.setItem(GB_KEY, JSON.stringify(arr.slice(0,100))); }catch(e){}
+  e.target.reset(); renderGB();
+});
+renderGB();
+
+/* ===================================================================
+   vinyl widget — pauseable
+   =================================================================== */
+const vinyl=$('#vinyl');
+vinyl.addEventListener('click', ()=>{
+  const paused=vinyl.classList.toggle('paused');
+  $('#vinylState').textContent= paused?'Paused':'Now Spinning';
+});
+</script>
+</body>
+</html>
