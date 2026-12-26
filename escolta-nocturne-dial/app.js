@@ -64,7 +64,7 @@ const Gate = (() => {
     knob.setAttribute('aria-label', t('gate_aria', { g: nm, n: MAX }));
   }
   function done() { el.remove(); document.documentElement.classList.remove('locked'); size(); paintScene(); if (location.hash && $(location.hash)) $(location.hash).scrollIntoView(); else $('#disc').focus({ preventScroll: true }); $('#disc').blur(); }
-  knob.addEventListener('click', () => { if (open) return; open = true; Music.start(); if (RM) return done(); el.classList.add('open'); setTimeout(done, 1500); });
+  knob.addEventListener('click', () => { if (open) return; open = true; Music.start(); el.classList.add('open'); setTimeout(done, RM ? 720 : 1800); });
   if (location.hash === '#rsvp' || location.hash === '#open') { open = true; }
   return { paint, skip: () => { if (open) done(); } };
 })();
