@@ -149,7 +149,7 @@ const Music = (() => {
     if (!ctx) ctx = new AC(); try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} ctx.resume(); if (loaded) return set(); if (busy) return; busy = true;
     try {
       const r = await fetch(C.music); if (!r.ok) throw 0; const raw = await r.arrayBuffer(), buf = await new Promise((y, n) => ctx.decodeAudioData(raw, y, n));
-      lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; g = ctx.createGain(); g.gain.value = 0; const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(lp); lp.connect(g); g.connect(ctx.destination); s.start(); loaded = true; set();
+      lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; g = ctx.createGain(); g.gain.value = 0; const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; if (C.music_loop) [s.loopStart, s.loopEnd] = C.music_loop; s.connect(lp); lp.connect(g); g.connect(ctx.destination); s.start(); loaded = true; set();
     } catch (e) { on = false; ui(1); } busy = false;
   }
   b.addEventListener('click', () => { if (on) { on = false; ui(); set(); } else start(); });

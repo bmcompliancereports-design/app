@@ -6,7 +6,7 @@ window.INVITE = {
   couple: ['Isabela', 'Mateo'],
   date: '2027-12-12', tz: '+08:00', reply_by: '2027-11-01',
   venue: { name: 'Salón Estrella', map: 'Escolta Street, Binondo, Manila' },
-  music: 'assets/theme.mp3',
+  music: 'assets/evening.mp3', music_loop: [4.01, 82.01], // seconds; both points sit on a bar line
   /* The studio bar. Set show to false on a site that has been sold. */
   studio: { show: true, intake: 'https://tally.so/r/rDEQ6R' },
   seats: { fallback: 2, max: 10 },
