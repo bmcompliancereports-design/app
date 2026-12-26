@@ -144,6 +144,8 @@ p{text-wrap:pretty}
 .nav a:first-child{border-top:0}
 .nav a[aria-current]{color:var(--burnt-sienna)}
 
+.header{position:fixed;left:0;right:0;transition:background-color .4s,color .4s}.header.bare{background:transparent}.header.dark{color:var(--parchment-vellum)}
+.header.dark .mono,.header.dark .lang button,.header.dark .lang button[aria-pressed=true]{color:var(--parchment-vellum)}.header.dark .nav{color:var(--stone-ink)}
 /* ---- layout ---- */
 section{padding:calc(var(--b)*7) var(--gut);max-width:1360px;margin:0 auto;position:relative}
 section+section::before{content:"";position:absolute;top:0;left:var(--gut);right:var(--gut);height:1px;background:var(--hair)}
@@ -154,15 +156,25 @@ section+section::before{content:"";position:absolute;top:0;left:var(--gut);right
 .plate figcaption span:first-child{color:var(--stone-ink)}
 
 @media(max-width:699px){.plate figcaption{font-size:.6875rem;letter-spacing:0;white-space:nowrap}#playLbl{display:none}#player{padding:0 15px 0 17px}}
-/* ---- MODULE D ---- */
-.hero{padding-top:calc(var(--b)*1.5)}
-.hero .ph{height:min(54svh,480px)}
-.hero img{object-position:46% 30%}
-.sprig{position:absolute;pointer-events:none;z-index:2}
-.hero .sprig{width:150px;right:-34px;top:-14px;transform:rotate(9deg)}
-h1{font:300 clamp(4.1rem,19.5vw,5.6rem)/.86 var(--serif);letter-spacing:-.035em;margin-top:calc(var(--b)*2.5)}
-h1 span{display:block}h1 .and{font-style:italic;font-weight:300;letter-spacing:-.02em;color:var(--olive-moss)}
-.hero .dear{margin-top:calc(var(--b)*2)}
+/* ---- MODULE D: the scene ---- */
+.scene{position:relative;height:340vh;height:340svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+h1{position:absolute;z-index:1;left:var(--gut);right:var(--gut);top:calc(var(--head) + 3.2svh);font:400 min(25.2vw,19svh)/.86 var(--serif);letter-spacing:-.045em;color:#33271d}
+h1 .ln{display:block;white-space:nowrap}h1 .and{font-style:italic;font-weight:300;letter-spacing:-.02em;padding-right:.06em}
+.gl h1{color:transparent}
+.plants{position:absolute;inset:0;pointer-events:none}
+.plant{position:absolute;width:auto;aspect-ratio:5/7;transform-origin:50% 100%;will-change:transform;clip-path:inset(100% -40% -10% -40%)}
+.opened .plant{clip-path:inset(-10% -40% -10% -40%);transition:clip-path 2.6s .75s cubic-bezier(.3,.6,.2,1)}
+.opened .pl1{transition-delay:1s}.opened .pl2{transition-delay:.9s}
+.pl0{height:min(47svh,calc(100svh - 176px - var(--head) - 43.4vw - 5svh));left:2vw;bottom:166px}.pl1{display:none}.pl2{height:min(35svh,calc(80svh - 146px - var(--head) - 34vw));left:54vw;bottom:166px}
+.hud{position:absolute;left:0;right:0;bottom:0;height:167px;padding:14px var(--gut) 0;display:grid;grid-template-columns:auto 1fr;gap:0 20px;align-content:start;border-top:1px solid var(--weathered-taupe)}
+.hour{font:300 3.6rem/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.beats{display:grid;padding-top:3px}.beat{grid-area:1/1;font:400 1.3125rem/1.25 var(--serif);opacity:0;transform:translateY(10px);transition:opacity .45s,transform .7s var(--ease)}.beat.on{opacity:1;transform:none;transition-delay:.15s}
+.scr{grid-column:1/-1;margin-top:12px;transition:opacity .4s}.moved .scr{opacity:0}
+
+.invite{padding-top:calc(var(--b)*8)}
+.dear{font:300 clamp(2rem,1.2rem + 3.6vw,4rem)/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance;overflow-wrap:anywhere;margin-bottom:calc(var(--b)*3)}
+.rv{transition:opacity .9s,transform 1.1s var(--ease)}.rv:not(.in){opacity:0;transform:translateY(26px)}
 .facts{margin-top:calc(var(--b)*2);border-top:1px solid var(--weathered-taupe)}
 .facts div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);align-items:baseline}
 .facts dd{font:600 1.1875rem/1.4 var(--serif)}
@@ -173,7 +185,7 @@ h1 span{display:block}h1 .and{font-style:italic;font-weight:300;letter-spacing:-
 .count .mono{margin-top:4px;display:block}
 
 .story .txt{margin-top:calc(var(--b)*2);display:grid;gap:calc(var(--b)*1.4);max-width:34em}
-.story .plate{margin-top:calc(var(--b)*3)}.story .ph{aspect-ratio:3/2}
+.story .plate{margin-top:calc(var(--b)*3)}.story .ph{aspect-ratio:600/640;background:var(--parchment-vellum)}.crack,.plan{width:100%;height:100%}.crack .bot{aspect-ratio:auto}
 .sign{font:400 2.1rem/1.2 var(--script);color:var(--olive-moss)}
 
 .ledger{margin-top:calc(var(--b)*3);border-top:1px solid var(--weathered-taupe)}
@@ -181,9 +193,11 @@ h1 span{display:block}h1 .and{font-style:italic;font-weight:300;letter-spacing:-
 .ledger time{font:500 .8125rem/1.8rem var(--mono);color:var(--stone-ink);letter-spacing:.02em}
 .ledger .dial{width:70px;height:26px;margin-top:6px}
 .ledger p{color:var(--taupe-ink);font-size:.9375rem}
-.ledger .where{color:var(--olive-moss);font-weight:500}
+.ledger .where{color:var(--olive-moss);font-weight:600;font-size:.9375rem;min-height:44px;text-align:left;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:5px;margin:-4px 0 -6px;transition:color .3s}.ledger li{cursor:pointer}.ledger .lit .where{color:#7F3A22;text-decoration-color:currentColor}
 .venue{margin-top:calc(var(--b)*4);display:grid;gap:calc(var(--b)*2)}
-.venue .ph{aspect-ratio:4/3}.venue img{object-position:50% 60%}
+.venue .ph{aspect-ratio:600/480;background:var(--parchment-vellum)}
+.plan .ar{fill:rgba(155,74,46,0);transition:fill .5s}.plan .lit .ar{fill:rgba(155,74,46,.24);stroke:var(--burnt-sienna)}
+.plan text{font:500 14px var(--sans);fill:var(--stone-ink);paint-order:stroke;stroke:var(--parchment-vellum);stroke-width:5px;stroke-linejoin:round}
 .venue .btns{margin-top:calc(var(--b)*1.5)}
 .venue h3{font-size:1.9rem;font-weight:400}
 
@@ -308,14 +322,21 @@ dialog::backdrop{background:rgba(31,28,24,.72)}
 .msg{min-height:1.65em;font-size:.9375rem;color:var(--olive-moss);font-weight:600}
 .lnk{min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:4px;font-size:.9375rem}
 
-footer{position:relative;max-width:1360px;margin:0 auto;padding:calc(var(--b)*6) var(--gut) calc(var(--b)*9);text-align:center;display:grid;justify-items:center;gap:var(--b)}
-footer::before{content:"";position:absolute;top:0;left:var(--gut);right:var(--gut);height:1px;background:var(--hair)}
-footer .lede{max-width:22em}
-footer .sign{font-size:2.8rem}
+/* ---- night ---- */
+footer{position:relative;height:210vh;height:210svh;margin-top:calc(var(--b)*4)}
+.nstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--parchment-vellum);touch-action:pan-y}
+.no-gl footer{height:100svh}.no-gl .nstage{background:#1C241D;--ink:#C9BC98;--paper:#1C241D}
+.nplant{position:absolute;width:auto;aspect-ratio:5/7;opacity:.5}.gl .nplant{visibility:hidden}
+.np0{height:70svh;left:-4vw;top:16svh}.np1{display:none}.np2{height:52svh;left:46vw;top:4svh}
+.ntxt{position:absolute;left:var(--gut);right:var(--gut);bottom:112px;opacity:0;transform:translateY(20px);transition:opacity .9s,transform 1.2s var(--ease)}
+.on .ntxt,.no-gl .ntxt{opacity:1;transform:none}
+.nlead{font:300 clamp(2.4rem,1.2rem + 5vw,5.4rem)/1.02 var(--serif);letter-spacing:-.02em;max-width:11em;text-wrap:balance;text-shadow:0 0 26px #151b16,0 0 8px #151b16}
+.nsign{font:400 clamp(2.1rem,1.6rem + 1.6vw,3.2rem)/1.3 var(--script);color:#EBD3A2;margin-top:14px}
+.nstage .mono{color:#D8CFBB}.nhint{position:absolute;left:var(--gut);bottom:46px;max-width:60vw}.no-gl .nhint{display:none}
 
 /* ---- MODULE B: player ---- */
 #player{position:fixed;z-index:30;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));height:48px;padding:0 18px 0 16px;border-radius:24px;background:var(--olive-moss);color:var(--parchment-vellum);display:flex;align-items:center;gap:11px;font:600 .9375rem/1 var(--sans);border:1px solid var(--parchment-vellum)}
-#player svg{width:14px;height:14px;fill:currentColor}
+#player.lite{background:var(--parchment-vellum);color:var(--olive-moss);border-color:var(--olive-moss)}#player svg{width:14px;height:14px;fill:currentColor}
 #player .pa{display:none}#player.on .pa{display:block}#player.on .pl{display:none}
 .wave{display:flex;gap:3px;align-items:center;height:18px}
 .wave i{width:2px;height:100%;background:currentColor;transform:scaleY(.18);transition:transform .3s}
@@ -330,7 +351,6 @@ footer .sign{font-size:2.8rem}
   .sheet{padding:44px 48px}.leafpg{padding:36px 34px}
   .pick span{font-size:1rem}
   .insp{grid-template-columns:1fr 1fr;gap:0 36px;padding:20px 32px 32px}.insp .bar{grid-column:1/-1}.insp .big{width:100%}.insp .tx{align-self:center}
-  .hero .ph{height:560px}
 }
 @media(min-width:1000px){
   :root{--gut:56px;--head:64px}
@@ -340,13 +360,14 @@ footer .sign{font-size:2.8rem}
   .nav{position:static;visibility:visible;opacity:1;transform:none;background:none;border:0;padding:0;display:flex;gap:26px;order:1}
   .nav a{border:0;min-height:44px;font:500 .9375rem/1 var(--sans)}
   .nav a:hover{color:var(--burnt-sienna)}.lang{order:2}
-  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 56px;padding-top:32px;align-items:end;min-height:calc(100svh - var(--head))}
-  .hero .plate{order:2;grid-row:1/3;grid-column:2;align-self:stretch;display:flex;flex-direction:column}
-  .hero .ph{height:auto;flex:1;min-height:520px}
-  .hero .intro{grid-column:1;grid-row:1/3}
-  .hero .sprig{width:270px;right:-70px;top:-30px}
-  h1{font-size:clamp(6rem,9.6vw,9.2rem);margin-top:0}
-  .hero .btns .btn{flex:0 1 auto}
+  h1{font-size:min(16.4vw,31svh);line-height:.8;top:calc(var(--head) + 1.5svh)}h1 .r{text-align:right}
+  .pl0{height:62svh;left:12vw;bottom:-4svh}.pl1{display:block;height:58svh;left:39vw;bottom:-19svh}.pl2{height:47svh;left:59vw;bottom:-4svh}
+  .hud{left:auto;right:var(--gut);bottom:96px;width:236px;height:auto;padding:0;border:0;grid-template-columns:1fr}
+  .hour{font-size:5.4rem}.beats{margin-top:8px;min-height:84px}.beat{font-size:1.5rem}
+  .invite{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 72px;align-items:start}.invite .facts{margin-top:0}.invite .btns .btn{flex:0 1 auto}
+  .nav{color:inherit}.header.dark .nav{color:var(--parchment-vellum)}.header.dark .nav a[aria-current]{color:#EBD3A2}
+  .np0{height:96svh;left:33vw;top:3svh}.np1{display:block;height:78svh;left:2vw;top:30svh}.np2{height:80svh;left:65vw;top:-2svh}
+  .ntxt{bottom:92px}
   .story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 72px;align-items:end}
   .story .plate{margin:0;order:-1}
   .day{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 72px}
@@ -372,11 +393,24 @@ footer .sign{font-size:2.8rem}
 }
 @media(max-width:999px){.rsvp .hd .bot{display:none}.done .stamp{order:-1}}
 @media(max-width:374px){.plate figcaption{flex-direction:column;gap:0}}
-@media(max-width:359px){:root{--gut:16px}.brand{font-size:.9375rem;letter-spacing:.04em}.header{gap:2px}.face{padding:22px 24px}.face .ttl{font-size:1.72rem}.face .top{font-size:.6875rem;letter-spacing:0}.swatches{gap:5px}.sw span{font-size:.8125rem}h1{font-size:3.8rem}}
+@media(max-width:359px){:root{--gut:16px}.brand{font-size:.9375rem;letter-spacing:.04em}.header{gap:2px}.face{padding:22px 24px}.face .ttl{font-size:1.72rem}.face .top{font-size:.6875rem;letter-spacing:0}.swatches{gap:5px}.sw span{font-size:.8125rem}}
 @media(max-height:700px) and (max-width:699px){.face .names{display:none}.face .label{margin-top:12px;padding:9px 14px}.face .label b{font-size:1.25rem;line-height:1.1}.face .spec{height:43%;top:8%}.knot{top:50.5%}.knot #seal{width:104px;height:104px;margin:-52px 0 0 -52px}.hint{top:60px}}
 @media(max-height:600px) and (max-width:359px){.face .spec{height:38%}.knot{top:45.5%}}
 @media(max-height:560px) and (min-width:560px){.folio{inset:12px}.face{width:calc(100vw - 24px);padding:24px 30px}.face::after{height:100%}.face .top,.face .names{display:none}.face .spec{left:23%;top:8%;height:84%}.knot{top:50%}.face .low{grid-area:auto;position:absolute;left:62%;right:30px;top:0;bottom:0;width:auto;grid-template-rows:1fr 1fr}.face .ttl{font-size:clamp(1.4rem,3.3vw,2.4rem);align-self:end;padding-bottom:26px}.face .label{align-self:start;margin-top:20px;padding:9px 14px}.face .label b{font-size:1.2rem;line-height:1.1}.hint{top:72px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(prefers-reduced-motion:reduce){.scene{height:100svh}.plant{clip-path:none}.rv:not(.in){opacity:1;transform:none}footer{height:100svh}.scr,.nhint{display:none}}
+
+#player.mini #playLbl{display:none}#player.mini{padding:0 15px 0 17px}
+
+@media(orientation:landscape) and (max-height:520px) and (max-width:999px){
+  h1{font-size:26svh;top:calc(var(--head) + 2svh)}
+  .hud{height:auto;right:auto;width:46vw;bottom:14px;padding-top:0;border:0}.hour{font-size:2.8rem}.scr{display:none}
+  .pl0{height:78svh;left:53vw;bottom:-6svh}.pl2{height:62svh;left:75vw;bottom:-4svh}
+  .np0{height:104svh;left:48vw;top:4svh}.np2{height:86svh;left:74vw;top:0}.ntxt{bottom:66px}.nlead{font-size:2.3rem}.nsign{font-size:1.9rem;margin-top:4px}.nhint{bottom:22px}
+}
+.ntxt::before{content:"";position:absolute;z-index:-1;inset:-70px -60px -90px;background:radial-gradient(closest-side,rgba(18,24,19,.86),rgba(18,24,19,.6) 60%,rgba(18,24,19,0))}
+@media(max-width:699px){.scr{max-width:calc(100% - 84px)}}
 </style>
 </head>
 <body class="sealed">
@@ -408,11 +442,10 @@ const CONFIG = {
     note: { en: "Ridge roads fill up by noon on Saturdays. From Makati, leave by 11:00 AM.", fil: "Puno na ang mga daan sa Tagaytay pagsapit ng tanghali tuwing Sabado. Mula Makati, umalis bago mag-11 ng umaga." },
   },
 
-  /* Photos: any https URL or relative path. Swap these for your own portraits. */
+  /* Optional photos (https URL or relative path). Leave src empty and the drawn plates are used. */
   photos: {
-    hero:  { src: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&crop=focalpoint&fp-x=.36&fp-y=.42&w=1400&h=1500&q=80", alt: { en: "The couple standing arm in arm in late golden light, her veil falling behind her", fil: "Magkayakap ang magkasintahan sa ginintuang liwanag ng hapon" } },
-    story: { src: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&h=800&q=80", alt: { en: "Two hands joined, with the couple's shadows cast on the lawn behind them", fil: "Magkahawak na kamay, at ang anino ng dalawa sa damuhan" } },
-    venue: { src: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&h=900&q=80", alt: { en: "A garden path between flowering hedges", fil: "Daanan sa hardin sa pagitan ng mga namumulaklak na halaman" } },
+    story: { src: "", alt: { en: "The couple in the courtyard", fil: "Ang magkasintahan sa patyo" } },
+    venue: { src: "", alt: { en: "The garden villa", fil: "Ang villa sa hardin" } },
   },
 
   /* Leave audioUrl empty for the built-in nylon-string guitar, or give an MP3 URL. */
@@ -431,12 +464,12 @@ const CONFIG = {
   },
 
   schedule: [
-    { t: "14:30", time: "2:30 PM", h: { en: "Gates open", fil: "Pagbubukas ng tarangkahan" }, w: { en: "Stone arcade", fil: "Arkong bato" }, p: { en: "Cold salabat and calamansi while everyone finds a seat.", fil: "Malamig na salabat at kalamansi habang umuupo ang lahat." } },
-    { t: "15:00", time: "3:00 PM", h: { en: "Ceremony", fil: "Seremonya" }, w: { en: "The Courtyard", fil: "Ang Patyo" }, p: { en: "Forty minutes, with the west wall behind us. Phones away, please.", fil: "Apatnapung minuto, sa harap ng kanlurang pader. Pakitago muna ang telepono." } },
-    { t: "16:00", time: "4:00 PM", h: { en: "Merienda and portraits", fil: "Merienda at larawan" }, w: { en: "Lower lawn", fil: "Ibabang damuhan" }, p: { en: "Bibingka from the clay oven. Families first for photographs.", fil: "Bibingka mula sa pugon. Mauuna ang mga pamilya sa larawan." } },
-    { t: "17:24", time: "5:24 PM", h: { en: "Sunset toast", fil: "Tagay sa takipsilim" }, w: { en: "West wall", fil: "Kanlurang pader" }, p: { en: "We raise a glass as the last light leaves the stone.", fil: "Sabay-sabay tayong tatagay sa huling sinag sa bato." } },
-    { t: "18:00", time: "6:00 PM", h: { en: "Garden dinner", fil: "Hapunan sa hardin" }, w: { en: "Under the acacia", fil: "Sa lilim ng akasya" }, p: { en: "Long tables, served family style. Speeches between courses.", fil: "Mahahabang mesa, salu-salong pagkain. May talumpati sa pagitan ng mga putahe." } },
-    { t: "20:00", time: "8:00 PM", h: { en: "Music and dancing", fil: "Tugtugan at sayawan" }, w: { en: "The Courtyard", fil: "Ang Patyo" }, p: { en: "Live band until ten. Last shuttle down the ridge at 10:15.", fil: "May banda hanggang alas-diyes. Huling shuttle pababa sa 10:15." } },
+    { t: "14:30", at: "arcade", time: "2:30 PM", h: { en: "Gates open", fil: "Pagbubukas ng tarangkahan" }, w: { en: "Stone arcade", fil: "Arkong bato" }, p: { en: "Cold salabat and calamansi while everyone finds a seat.", fil: "Malamig na salabat at kalamansi habang umuupo ang lahat." } },
+    { t: "15:00", at: "court", time: "3:00 PM", h: { en: "Ceremony", fil: "Seremonya" }, w: { en: "The Courtyard", fil: "Ang Patyo" }, p: { en: "Forty minutes, with the west wall behind us. Phones away, please.", fil: "Apatnapung minuto, sa harap ng kanlurang pader. Pakitago muna ang telepono." } },
+    { t: "16:00", at: "lawn", time: "4:00 PM", h: { en: "Merienda and portraits", fil: "Merienda at larawan" }, w: { en: "Lower lawn", fil: "Ibabang damuhan" }, p: { en: "Bibingka from the clay oven. Families first for photographs.", fil: "Bibingka mula sa pugon. Mauuna ang mga pamilya sa larawan." } },
+    { t: "17:24", at: "wall", time: "5:24 PM", h: { en: "Sunset toast", fil: "Tagay sa takipsilim" }, w: { en: "West wall", fil: "Kanlurang pader" }, p: { en: "We raise a glass as the last light leaves the stone.", fil: "Sabay-sabay tayong tatagay sa huling sinag sa bato." } },
+    { t: "18:00", at: "acacia", time: "6:00 PM", h: { en: "Garden dinner", fil: "Hapunan sa hardin" }, w: { en: "Under the acacia", fil: "Sa lilim ng akasya" }, p: { en: "Long tables, served family style. Speeches between courses.", fil: "Mahahabang mesa, salu-salong pagkain. May talumpati sa pagitan ng mga putahe." } },
+    { t: "20:00", at: "court", time: "8:00 PM", h: { en: "Music and dancing", fil: "Tugtugan at sayawan" }, w: { en: "The Courtyard", fil: "Ang Patyo" }, p: { en: "Live band until ten. Last shuttle down the ridge at 10:15.", fil: "May banda hanggang alas-diyes. Huling shuttle pababa sa 10:15." } },
   ],
 
   /* c = cloth, ink = line on cloth, c2/ink2 = the barong's trousers */
@@ -508,7 +541,13 @@ const CONFIG = {
     "nav.attire": { en: "Attire", fil: "Kasuotan" },
     "nav.herbarium": { en: "Herbarium", fil: "Herbaryo" },
     "nav.rsvp": { en: "RSVP", fil: "Tugon" },
-    "hero.plate": { en: "Plate I — The Courtyard", fil: "Plate I — Ang Patyo" },
+    "hero.b1": { en: "The gates are open. Come in out of the sun.", fil: "Bukas na ang tarangkahan. Tuloy kayo." },
+    "hero.b2": { en: "Vows at three, with the west wall behind us.", fil: "Sumpaan sa alas-tres, sa harap ng kanlurang pader." },
+    "hero.b3": { en: "Stay until the light leaves the stone.", fil: "Manatili hanggang mawala ang liwanag sa bato." },
+    "hero.scroll": { en: "Scroll to move the sun", fil: "Mag-scroll para gumalaw ang araw" },
+    "plan.t": { en: "Plate III — Plan of the grounds", fil: "Plate III — Plano ng lugar" },
+    "plan.court": { en: "Courtyard", fil: "Patyo" }, "plan.wall": { en: "West wall", fil: "Kanlurang pader" }, "plan.arcade": { en: "Arcade", fil: "Arkada" }, "plan.lawn": { en: "Lower lawn", fil: "Damuhan" }, "plan.acacia": { en: "Acacia", fil: "Akasya" }, "plan.gate": { en: "Gate", fil: "Tarangkahan" },
+    "ui.show": { en: "Show on the plan", fil: "Ituro sa plano" },
     "hero.dear": { en: "{g}, come stand in the late sun with us. We are getting married.", fil: "{g}, samahan mo kami sa huling sikat ng araw. Ikakasal na kami." },
     "hero.date": { en: "Date", fil: "Petsa" }, "hero.time": { en: "Time", fil: "Oras" }, "hero.place": { en: "Place", fil: "Lugar" },
     "hero.rsvp": { en: "Reply to the invitation", fil: "Tumugon sa imbitasyon" },
@@ -519,7 +558,7 @@ const CONFIG = {
     "story.1": { en: "They met in June 2021 in a stone courtyard in Intramuros. He had come with lime and a trowel to mend two hundred years of cracks. She had come with a notebook, to ask him not to.", fil: "Nagkakilala sila noong Hunyo 2021 sa isang patyong bato sa Intramuros. Dala niya ang apog at kutsara para tapalan ang dalawang daang taon ng bitak. Dala naman ni Marisol ang kuwaderno, para pakiusapan siyang huwag." },
     "story.2": { en: "There was jasmine in the mortar. They agreed on a compromise: he would work around the roots, and she would come back every afternoon to check.", fil: "May sampaguitang tumutubo sa pagitan ng mga bato. Nagkasundo sila: iiwasan niya ang mga ugat, at babalik si Marisol tuwing hapon para tingnan." },
     "story.3": { en: "The wall was finished in September. She kept coming back.", fil: "Natapos ang pader noong Setyembre. Bumabalik pa rin siya." },
-    "story.plate": { en: "Plate II — Two shadows, 5:02 PM", fil: "Plate II — Dalawang anino, 5:02 PM" },
+    "story.plate": { en: "Plate II — Found in the mortar", fil: "Plate II — Natagpuan sa bitak" },
     "day.h": { en: "One wall, one afternoon", fil: "Isang pader, isang hapon" },
     "day.plate": { en: "Plate III — The garden path", fil: "Plate III — Ang daanan sa hardin" },
     "attire.h": { en: "Garden Formal, Modern Filipiniana", fil: "Pormal sa Hardin, Makabagong Filipiniana" },
@@ -579,8 +618,9 @@ const CONFIG = {
     "pass.admit": { en: "Admit {n}", fil: "{n} Upuan" },
     "pass.guest": { en: "Specimen of", fil: "Para kay" },
     "pass.seat": { en: "Reserved seats", fil: "Nakalaang upuan" },
-    "foot.t": { en: "5:24 PM, sunset", fil: "5:24 PM, takipsilim" },
-    "foot.p": { en: "The sun is off the wall. Dinner is under the acacia.", fil: "Wala nang araw sa pader. Nasa lilim ng akasya ang hapunan." },
+    "foot.p": { en: "After dark, Dama de Noche opens.", fil: "Pagsapit ng dilim, bumubukadkad ang Dama de Noche." },
+    "foot.hint": { en: "Move the lantern to find the garden", fil: "Igalaw ang parol para makita ang hardin" },
+    "foot.see": { en: "See you in the courtyard", fil: "Magkita tayo sa patyo" },
     "ics.t": { en: "Wedding of Marisol & Andrés", fil: "Kasal nina Marisol at Andrés" },
     "ics.d": { en: "Gates open 2:30 PM. Ceremony 3:00 PM. Garden Formal, Modern Filipiniana.", fil: "Bukas ang tarangkahan 2:30 PM. Seremonya 3:00 PM. Pormal sa Hardin, Makabagong Filipiniana." },
   },
@@ -617,13 +657,25 @@ const CONFIG = {
 </header>
 
 <main class="page">
-  <section class="hero" id="courtyard">
-    <figure class="plate"><div class="ph"><img id="heroImg" width="1400" height="1750" fetchpriority="high" alt=""></div>
-      <figcaption class="mono"><span data-t="hero.plate"></span><span id="coords"></span></figcaption>
-      <svg class="bot md sprig" aria-hidden="true"><use href="#bot-cadena"/></svg></figure>
-    <div class="intro">
+  <div class="scene" id="courtyard">
+    <div class="stage" id="stage">
       <h1 id="h1"></h1>
-      <p class="lede dear" id="dear"></p>
+      <div class="plants" aria-hidden="true">
+        <svg class="bot plant pl1" data-tex="ylang"><use href="#bot-ylang"/></svg>
+        <svg class="bot plant pl2" data-tex="dama"><use href="#bot-dama"/></svg>
+        <svg class="bot plant pl0" data-tex="sampaguita"><use href="#bot-sampaguita"/></svg>
+      </div>
+      <div class="hud">
+        <p class="hour" id="hour" aria-hidden="true"></p>
+        <div class="beats"><p class="beat on" data-t="hero.b1"></p><p class="beat" data-t="hero.b2"></p><p class="beat" data-t="hero.b3"></p></div>
+        <p class="mono scr" data-t="hero.scroll"></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="invite" id="invite">
+    <p class="dear" id="dear"></p>
+    <div>
       <dl class="facts" id="facts"></dl>
       <div class="count" id="count" role="timer"></div>
       <div class="btns"><a class="btn primary" href="#rsvp" data-t="hero.rsvp"></a><button class="btn" type="button" data-ics data-t="hero.cal"></button></div>
@@ -632,14 +684,14 @@ const CONFIG = {
 
   <section class="story" id="story">
     <div><h2 data-t="story.h"></h2><div class="txt" id="storyTxt"></div></div>
-    <figure class="plate"><div class="ph"><img id="storyImg" width="1200" height="800" loading="lazy" alt=""></div><figcaption class="mono"><span data-t="story.plate"></span></figcaption></figure>
+    <figure class="plate"><div class="ph" id="storyArt"></div><figcaption class="mono"><span data-t="story.plate"></span></figcaption></figure>
   </section>
 
   <section class="day" id="schedule">
     <h2 data-t="day.h"></h2>
     <ol class="ledger" id="ledger"></ol>
     <div class="venue">
-      <figure class="plate"><div class="ph"><img id="venueImg" width="1200" height="900" loading="lazy" alt=""></div><figcaption class="mono"><span data-t="day.plate"></span></figcaption></figure>
+      <figure class="plate"><div class="ph" id="venueArt"></div><figcaption class="mono"><span data-t="plan.t"></span></figcaption></figure>
       <div><h3 id="venueName"></h3><p id="venueAddr"></p><p id="venueNote"></p>
       <div class="btns"><a class="btn" id="gmap" target="_blank" rel="noopener">Google Maps</a><a class="btn" id="waze" target="_blank" rel="noopener">Waze</a><button class="btn" type="button" data-ics data-t="hero.cal"></button></div></div>
     </div>
@@ -694,7 +746,17 @@ const CONFIG = {
       <div id="rsvpDone" hidden tabindex="-1"></div>
     </div>
   </section>
-  <footer><p class="mono" id="footTime"></p><p class="lede" data-t="foot.p"></p><p class="sign" id="footSign"></p></footer>
+  <footer id="night">
+    <div class="nstage" id="nstage">
+      <div class="plants" aria-hidden="true">
+        <svg class="bot nplant np1" data-tex="ylang"><use href="#bot-ylang"/></svg>
+        <svg class="bot nplant np2" data-tex="cadena"><use href="#bot-cadena"/></svg>
+        <svg class="bot nplant np0" data-tex="dama"><use href="#bot-dama"/></svg>
+      </div>
+      <div class="ntxt"><p class="nlead" data-t="foot.p"></p><p class="nsign" id="footSign"></p><p class="mono" data-t="foot.see"></p></div>
+      <p class="mono nhint" data-t="foot.hint"></p>
+    </div>
+  </footer>
 </main>
 
 <button id="player" type="button"><svg class="pl" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1v12l10-6z"/></svg><svg class="pa" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.4v12H2zM8.6 1H12v12H8.600z"/></svg><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span id="playLbl"></span></button>
@@ -757,7 +819,7 @@ $("#barong").innerHTML =
 { const p = [], n = 9, d = 3; for (let i = 0; i <= n * 2; i++) p.push(`${(i / (n * 2) * 100).toFixed(2)}% ${i % 2 ? 0 : d}px`); for (let i = 1; i < 18; i++) p.push(`calc(100% - ${i % 2 ? 0 : d}px) ${(i / 18 * 100).toFixed(1)}%`); for (let i = n * 2; i >= 0; i--) p.push(`${(i / (n * 2) * 100).toFixed(2)}% calc(100% - ${i % 2 ? 0 : d}px)`); for (let i = 17; i > 0; i--) p.push(`${i % 2 ? 0 : d}px ${(i / 18 * 100).toFixed(1)}%`); document.documentElement.style.setProperty("--pink", `polygon(${p.join(",")})`); }
 
 /* ---------- render (runs again on every language change) ---------- */
-let swatch = 0, faqOpen = 0;
+let swatch = 0, faqOpen = 0, wall = null;
 const names = () => `${C.couple.a} <span aria-hidden="true">&amp;</span><span class="vh">&amp;</span> ${C.couple.b}`;
 const andw = () => lang === "fil" ? "at" : "&amp;";
 function render() {
@@ -772,13 +834,13 @@ function render() {
   gate.setAttribute("aria-label", L(C.title));
   $("#nav").setAttribute("aria-label", t("ui.index"));
   $("#nav").innerHTML = ["story", "schedule", "attire", "herbarium", "rsvp"].map(k => `<a href="#${k}">${t("nav." + k)}</a>`).join("");
-  $("#h1").innerHTML = `<span>${esc(C.couple.a)}</span><span><span class="and" style="display:inline">${andw()}</span> ${esc(C.couple.b)}</span>`;
-  $("#coords").textContent = C.venue.coords;
+  $("#h1").innerHTML = `<span class="ln"><span class="w">${esc(C.couple.a)}</span></span><span class="ln r"><span class="w and">${andw()}</span> <span class="w">${esc(C.couple.b)}</span></span>`;
   $("#dear").textContent = t("hero.dear", { g: gname() });
   $("#facts").innerHTML = [["date", L(C.event.dateLong)], ["time", L(C.event.timeLine)], ["place", `${C.venue.name}, ${L(C.event.placeShort)}`]].map(([k, v]) => `<div><dt class="mono">${t("hero." + k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-  for (const k of ["hero", "story", "venue"]) { const im = $("#" + k + "Img"); im.alt = L(C.photos[k].alt); if (!im.getAttribute("src")) im.src = C.photos[k].src; }
+  for (const k of ["story", "venue"]) { const p = C.photos[k], h = $("#" + k + "Art"); h.innerHTML = p.src ? `<img src="${esc(p.src)}" alt="${esc(L(p.alt))}" loading="lazy">` : k === "story" ? crackArt() : planArt(); }
+  $("#clock").dataset.d = "";
   $("#storyTxt").innerHTML = ["1", "2", "3"].map(k => `<p>${esc(t("story." + k))}</p>`).join("");
-  $("#ledger").innerHTML = C.schedule.map(s => `<li><div><time datetime="${s.t}">${s.time}</time>${dial(s.t)}</div><div><h3>${esc(L(s.h))}</h3><p class="where">${esc(L(s.w))}</p><p>${esc(L(s.p))}</p></div></li>`).join("");
+  $("#ledger").innerHTML = C.schedule.map(s => `<li data-at="${s.at}"><div><time datetime="${s.t}">${s.time}</time>${dial(s.t)}</div><div><h3>${esc(L(s.h))}</h3><button type="button" class="where" aria-label="${esc(L(s.w))}. ${t("ui.show")}">${esc(L(s.w))}</button><p>${esc(L(s.p))}</p></div></li>`).join("");
   $("#venueName").textContent = C.venue.name; $("#venueAddr").textContent = C.venue.address; $("#venueNote").textContent = L(C.venue.note);
   $("#gmap").href = `https://www.google.com/maps/search/?api=1&query=${C.venue.lat}%2C${C.venue.lng}`;
   $("#waze").href = `https://waze.com/ul?ll=${C.venue.lat}%2C${C.venue.lng}&navigate=yes`;
@@ -788,12 +850,34 @@ function render() {
   $("#reg").innerHTML = C.registry.map((r, i) => `<li><div><b>${esc(r.bank)}</b><span class="num">${esc(r.num)}</span><small>${esc(r.name)}</small></div><button type="button" class="copy" data-i="${i}" aria-label="${t("ui.copy")} ${esc(r.bank)}">${t("ui.copy")}</button></li>`).join("");
   renderCards();
   $("#seatCap").textContent = seatCap === 1 ? t("rsvp.cap1") : t("rsvp.cap", { n: seatCap });
-  $("#footTime").textContent = t("foot.t");
   $("#footSign").innerHTML = `${esc(C.couple.a)} ${andw()} ${esc(C.couple.b)}`;
   $$(".err").forEach(e => { e.textContent = e.dataset.k ? t(e.dataset.k) : ""; });
-  tick(true); playerUI(); spy();
+  tick(true); playerUI(); spy(); locate(place); if (wall) wall.names();
   if (reply) showDone(false);
 }
+/* Plate II: jasmine rooted in a crack of the wall */
+function crackArt() {
+  return `<svg class="crack" viewBox="0 0 600 640" role="img" aria-label="${esc(t("story.plate"))}"><g fill="none" stroke="#7A7267" stroke-width=".9"><path d="M0 128H214M262 128H600M0 262H148M330 262H600M0 398H238M352 398H600M0 532H300M388 532H600"/><path d="M118 0V128M402 0V128M250 128V178M520 128V262M70 262V398M452 262V398M196 398V532M508 398V532M96 532V640M420 532V640"/></g><path d="M238 0C230 40 262 70 244 112C232 144 276 158 268 196C262 232 306 240 300 282C294 326 338 330 330 374C324 414 372 420 362 466C356 508 398 520 390 566C386 600 404 616 402 640" fill="none" stroke="#1F1C18" stroke-width="2.4"/><path d="M244 112C222 122 214 116 196 132M300 282C324 288 334 280 352 292M330 374C306 384 296 380 280 398M362 466C386 470 392 462 414 472" fill="none" stroke="#1F1C18" stroke-width="1.1"/><path d="M322 372C300 440 340 470 318 520M326 372C350 430 330 480 360 540M324 372C322 420 296 450 290 492" fill="none" stroke="#3A4738" stroke-width="1" /><svg class="bot" x="190" y="10" width="280" height="392" overflow="visible"><use href="#bot-sampaguita"/></svg></svg>`;
+}
+/* Plate III: measured plan. Areas light up from the schedule. */
+function planArt() {
+  const L3 = (k, x, y, a = "middle", rot = "") => `<text x="${x}" y="${y}" text-anchor="${a}" ${rot}>${esc(t("plan." + k))}</text>`;
+  const arc = Array.from({ length: 9 }, (_, i) => `<path d="M${86 + i * 34} 372a17 17 0 0 1 34 0M${86 + i * 34} 372v14"/>`).join("");
+  const crown = (() => { let d = ""; for (let i = 0; i < 17; i++) { const a0 = i / 17 * 6.283, a1 = (i + 1) / 17 * 6.283, R = 56; d += `${i ? "" : `M${(480 + Math.cos(a0) * R).toFixed(1)} ${(132 + Math.sin(a0) * R).toFixed(1)}`}A13 13 0 0 1 ${(480 + Math.cos(a1) * R).toFixed(1)} ${(132 + Math.sin(a1) * R).toFixed(1)}`; } return d; })();
+  let lawn = "", k = 9; const rn = () => (k = k * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 90; i++) { const x = 428 + rn() * 118, y = 236 + rn() * 176; lawn += `M${x.toFixed(0)} ${y.toFixed(0)}l-2 -6M${x.toFixed(0)} ${y.toFixed(0)}l3 -5`; }
+  return `<svg class="plan" viewBox="0 0 600 480" role="img" aria-label="${esc(t("plan.t"))}"><g fill="none" stroke="#3A4738" stroke-width="1.1"><rect x="30" y="34" width="540" height="412" stroke-dasharray="7 5" stroke="#7A7267"/>
+  <g data-pl="court"><rect class="ar" x="86" y="86" width="306" height="270"/><path d="M86 154H392M86 221H392M86 288H392M162 86V356M239 86V356M316 86V356" stroke-width=".45"/></g>
+  <g data-pl="wall"><rect class="ar" x="62" y="76" width="20" height="296"/><path d="M62 96l20-20M62 126l20-20M62 156l20-20M62 186l20-20M62 216l20-20M62 246l20-20M62 276l20-20M62 306l20-20M62 336l20-20M62 366l20-20" stroke-width=".6"/></g>
+  <g data-pl="arcade"><rect class="ar" x="86" y="356" width="306" height="46"/>${arc}</g>
+  <g data-pl="lawn"><rect class="ar" x="416" y="222" width="140" height="200"/><path d="${lawn}" stroke-width=".55"/></g>
+  <g data-pl="acacia"><path class="ar" d="${crown}Z"/><circle cx="480" cy="132" r="5"/><path d="M480 132L446 104M480 132L516 108M480 132L508 168M480 132L452 164" stroke-width=".7"/><rect x="430" y="184" width="100" height="9" stroke-width=".8"/><rect x="430" y="200" width="100" height="9" stroke-width=".8"/></g>
+  <path d="M206 446V430M272 446V430M206 430A33 33 0 0 1 239 446A33 33 0 0 1 272 430"/><path d="M239 438V412" stroke="#9B4A2E" stroke-dasharray="3 3"/>
+  <path d="M530 60V30M530 30l-5 9M530 30l5 9" stroke="#1F1C18"/></g><g class="lb">${L3("court", 239, 226)}${L3("wall", 52, 224, "middle", 'transform="rotate(-90 52 224)"')}${L3("arcade", 239, 398)}${L3("lawn", 486, 326)}${L3("acacia", 480, 72)}${L3("gate", 239, 466)}<text x="541" y="50">N</text></g></svg>`;
+}
+let place = "court";
+function locate(k) { place = k; $$("[data-pl]").forEach(e => e.classList.toggle("lit", e.dataset.pl === k)); $$("#ledger li").forEach(e => e.classList.toggle("lit", e.dataset.at === k)); }
+$("#ledger").addEventListener("click", e => { const li = e.target.closest("li"); if (li) { locate(li.dataset.at); if (e.target.closest(".where") && innerWidth < 1000) $("#venueArt").scrollIntoView({ block: "center", behavior: rm.matches ? "auto" : "smooth" }); } });
+$("#ledger").addEventListener("pointerover", e => { const li = e.target.closest("li"); if (li && e.pointerType === "mouse") locate(li.dataset.at); });
 /* a small sundial per row: gnomon plus the shadow it throws at that hour */
 function dial(hhmm) {
   const [h, m] = hhmm.split(":").map(Number), mins = h * 60 + m, set = 1044, x = mins >= set ? null : Math.min(60, 9 + 11 / Math.tan((set - mins) / 360 * Math.PI / 2 + .13));
@@ -825,17 +909,27 @@ addEventListener("keydown", e => { if (e.key === "Escape" && $("#nav").classList
 document.addEventListener("click", e => { if (!e.target.closest(".header")) menu(false); });
 let current = "";
 function spy() { $$("#nav a").forEach(a => a.getAttribute("href") === "#" + current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
-if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) current = e.target.id; }); spy(); }, { rootMargin: "-45% 0px -50% 0px" }); $$("main section").forEach(s => io.observe(s)); }
+if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) current = e.target.id; }); spy(); }, { rootMargin: "-45% 0px -50% 0px" }); $$("main section").forEach(s => io.observe(s));
+  const ho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ho.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" }); $$("main h2, .dear, .plate, .ledger").forEach(e => { e.classList.add("rv"); ho.observe(e); }); }
 
 /* ---------- scroll is time of day ---------- */
-let scrollN = 0, scrollPx = 0;
+let scrollN = 0, scrollPx = 0, heroP = 0, nightP = 0, sceneOn = true, nightOn = false;
 const minsOf = iso => { const m = iso.match(/T(\d\d):(\d\d)/); return m[1] * 60 + +m[2]; };
-const dawn = minsOf(C.event.gates), dusk = minsOf(C.event.sunset);
+const dawn = minsOf(C.event.gates), dusk = minsOf(C.event.sunset), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const clockText = m => { m = Math.round(m); const h = Math.floor(m / 60); return `${(h + 11) % 12 + 1}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+let beat = -1;
+/* The opening scene runs from gates to sunset; the page rests in golden hour; the last screen is night. */
 function onScroll() {
-  const max = document.documentElement.scrollHeight - innerHeight; scrollPx = Math.max(0, scrollY); scrollN = max > 0 ? Math.min(1, scrollPx / max) : 0;
-  const m = Math.round(dawn + (dusk - dawn) * scrollN), h = Math.floor(m / 60);
-  $("#clock").textContent = `${(h + 11) % 12 + 1}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+  const max = document.documentElement.scrollHeight - innerHeight, vh = innerHeight; scrollPx = Math.max(0, scrollY); scrollN = max > 0 ? clamp(scrollPx / max) : 0;
+  const S = $("#courtyard").getBoundingClientRect(), N = $("#night").getBoundingClientRect(), run = S.height - vh;
+  heroP = run > 40 ? clamp(-S.top / run) : 0; sceneOn = S.bottom > 0; nightOn = N.top < vh;
+  nightP = clamp((vh * .62 - N.top) / (vh * .8));
+  const m = dawn + (dusk - dawn) * heroP + (N.top < vh ? clamp((vh - N.top) / Math.max(1, N.height)) * 156 : 0), txt = clockText(m);
+  $("#clock").textContent = txt; $("#hour").textContent = txt.replace(/ .M/, "");
   $("#sun").style.transform = `translateX(${(scrollN * (innerWidth - 9)).toFixed(1)}px)`;
+  const b = heroP < .15 ? 0 : heroP < .46 ? 1 : 2; if (b !== beat) { beat = b; $$(".beat").forEach((e, i) => e.classList.toggle("on", i === b)); }
+  const flat = document.documentElement.classList.contains("no-gl"), dark = flat ? N.top < 28 : nightP > .5, H = $(".header").classList; H.toggle("bare", S.bottom > vh * .55 || dark); H.toggle("dark", dark); $("#player").classList.toggle("lite", flat ? N.top < vh - 60 : dark); $("#player").classList.toggle("mini", !sceneOn);
+  $("#stage").classList.toggle("moved", heroP > .04); $("#nstage").classList.toggle("on", nightP > .72);
 }
 addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
 
@@ -929,7 +1023,9 @@ $("#seal").addEventListener("click", () => {
   audio.on();                                   // same user gesture: iOS lets it play
   const finish = () => { gate.remove(); $("#h1").tabIndex = -1; $("#h1").style.outline = "none"; $("#h1").focus({ preventScroll: true }); };
   const reveal = () => { document.body.classList.remove("sealed"); inertEls.forEach(e => { e.inert = false; }); if (location.hash.length < 2) scrollTo(0, 0); onScroll(); };
+  document.body.classList.add("opened");
   if (rm.matches) { reveal(); finish(); return; }
+  setTimeout(() => wall.carve(), 760);
   gate.classList.add("break");
   setTimeout(reveal, 420);
   setTimeout(() => gate.classList.add("open"), 580);
@@ -1037,8 +1133,8 @@ function showDone(fresh) {
   $("#editReply").onclick = () => { $("#rName").value = r.name; seats = Math.min(r.seats, seatCap); seatUI(); $("#rDiet").value = r.diet || ""; $("#rSong").value = r.song || ""; $(`[name="att"][value="${r.att}"]`).checked = true; $(`[name="pb"][value="${r.motif}"]`).checked = true; attUI(); reply = null; store.del(rKey); box.hidden = true; box.innerHTML = ""; $("#rsvpForm").hidden = false; $("#rName").focus(); };
   if (fresh) { box.focus({ preventScroll: true }); $("#rsvp .sheet").scrollIntoView({ block: "start", behavior: rm.matches ? "auto" : "smooth" }); }
 }
-function botImage(id, w, h, ink, paper) {
-  return new Promise((res, rej) => { const s = $("#bot-" + id), k = w / 300; const src = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${s.getAttribute("viewBox")}"><style>path,circle{vector-effect:non-scaling-stroke;stroke:${ink};stroke-linecap:round;stroke-linejoin:round;fill:none}.b{fill:${paper};stroke-width:${1.1 * k}px}.l{stroke-width:${1.1 * k}px}.f{stroke-width:${.5 * k}px}</style>${s.innerHTML}</svg>`; const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src); });
+function botImage(id, w, h, ink, paper, stretch) {
+  return new Promise((res, rej) => { const s = $("#bot-" + id), k = stretch ? 1.9 : w / 300; const src = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${s.getAttribute("viewBox")}" ${stretch ? 'preserveAspectRatio="none"' : ""}><style>path,circle{vector-effect:non-scaling-stroke;stroke:${ink};stroke-linecap:round;stroke-linejoin:round;fill:none}.b{fill:${paper};stroke-width:${1.1 * k}px}.l{stroke-width:${1.1 * k}px}.f{stroke-width:${.5 * k}px}</style>${s.innerHTML}</svg>`; const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src); });
 }
 async function drawPass(cv, r) {
   const W = 1080, H = 1620, x = cv.getContext("2d"), INK = "#1F1C18", OL = "#3A4738", SI = "#9B4A2E", TA = "#554E45", PA = "#F7F3EB";
@@ -1068,18 +1164,18 @@ async function drawPass(cv, r) {
   x.fillStyle = "#FFFDF8"; x.fillRect(ox - cell * 3, oy - cell * 3 + 6, 0, 0); x.fillStyle = INK; m.forEach((rw, j) => rw.forEach((d, i) => { if (d) x.fillRect(ox + i * cell, oy + j * cell, cell, cell); }));
 }
 
-/* ---------- WebGL wall ---------- */
+/* ---------- WebGL: one wall, carved, planted, sunlit, then dark ---------- */
 const FRAG = `precision highp float;
-uniform float u_time,u_scroll,u_travel,u_dpr;uniform vec2 u_resolution,u_mouse;
+uniform float u_time,u_scroll,u_travel,u_dpr,u_hero,u_night,u_grow,u_carve,u_can,u_stage,u_nstage,u_isScene,u_isNight,u_calm;
+uniform vec2 u_resolution,u_mouse,u_lan;uniform vec4 u_name,u_p0,u_p1,u_p2,u_n0,u_n1,u_n2;uniform vec3 u_sway;
+uniform sampler2D t_name,t_sam,t_yla,t_dam,t_cad;
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec2 h2(vec2 p){float n=h1(p);return vec2(n,h1(p+n+17.3));}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;a*=.5;}return s;}
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-// one pinnate frond along +x, leaflets both sides; returns coverage
 float frond(vec2 p,float soft,float ln){
-  p.y+=.22*p.x*p.x; float side=step(0.,p.y); float y=abs(p.y),c=0.;
-  float x=p.x+side*.045; float st=.115; float id=floor((x-y*.75)/st);
+  p.y+=.22*p.x*p.x;float side=step(0.,p.y);float y=abs(p.y),c=0.;float x=p.x+side*.045;float st=.115;float id=floor((x-y*.75)/st);
   for(int k=0;k<2;k++){float i=id+float(k);float rx=(i+.5)*st;float u=rx/ln;if(u>-.05&&u<1.){
     float L=.40*sin(3.1416*clamp(u*.86+.12,0.,1.))+.03;vec2 q=vec2(x-rx,y);q=mat2(.62,-.785,.785,.62)*q;
     float t=clamp(q.x/L,0.,1.);float w=.036*sin(3.1416*pow(t,.7))+.001;float d=max(abs(q.y)-w,max(-q.x,q.x-L));c=max(c,smoothstep(soft,-soft,d));}}
@@ -1091,66 +1187,137 @@ float fronds(vec2 p,float soft,float sd,float tm){vec2 i=floor(p),f=fract(p);flo
 float leaves(vec2 p,float soft,float tm){vec2 i=floor(p),f=fract(p);float c=0.;
   for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 o=vec2(x,y),h=h2(i+o+3.7);vec2 q=rot(h.x*3.6+.12*sin(tm*.8+h.y*6.3))*(f-o-h);
     float t=clamp(q.x/.52+.5,0.,1.);float d=max(abs(q.y)-.19*sin(3.1416*pow(t,.8)),abs(q.x)-.26);c=max(c,smoothstep(soft,-soft,d));}return c;}
+// plaster height: trowel sweeps, and the courses of adobe block telegraphing through the lime
+float relief(vec2 w){float a=vn(w*vec2(.011,.026)+vn(w*.006)*3.)*1.1+vn(w*vec2(.05,.085))*.42+vn(w*.21)*.08;
+  float row=floor(w.y/148.);vec2 b=vec2(fract(w.x/296.+.5*mod(row,2.)+.13*h1(vec2(row,1.)))*296.,fract(w.y/148.)*148.);vec2 e=min(b,vec2(296.,148.)-b)+(vn(w*.045)-.5)*9.;
+  float seam=1.-smoothstep(0.,7.,min(e.x,e.y));return a-seam*.34*smoothstep(.35,.65,vn(w*.0065+3.));}
+float inb(vec2 u){vec2 s=step(vec2(0.),u)*step(u,vec2(1.));return s.x*s.y;}
+// shadow a plant throws on the wall: sheared by the sun, softer the higher it stands
+float shadeOf(sampler2D t,vec2 c,vec4 r,float sx,float ky,float sw,float grow){
+  float h=(r.y-c.y)/ky;if(h<0.||h>r.w*1.12)return 0.;float x=c.x-r.x-(sx*h+sw*h)-3.;vec2 uv=vec2(x/r.z,h/r.w);if(uv.x<-.125||uv.x>1.125)return 0.;uv=uv*.8+.1;
+  float k=h/r.w;float lod=1.+3.3*k;vec2 o=.8*(1.5+13.*k)/r.zw;float s=0.;
+  s+=texture2D(t,uv,lod).g*2.;s+=texture2D(t,uv+o*vec2(.8,.3),lod).g;s+=texture2D(t,uv+o*vec2(-.8,-.3),lod).g;s+=texture2D(t,uv+o*vec2(-.3,.8),lod).g;s+=texture2D(t,uv+o*vec2(.3,-.8),lod).g;
+  return s/6.*smoothstep(grow+.01,grow-.10,k)*mix(1.,.72,k);}
+vec4 nplant(sampler2D t,vec2 c,vec4 r,vec2 lan){vec2 uv=vec2((c.x-r.x)/r.z,(r.y-c.y)/r.w);vec4 q=vec4(0.);uv=uv*.8+.1;
+  if(inb(uv)>.5){vec4 s=texture2D(t,uv);q.x=s.r;q.y=s.g;}
+  vec2 d=(c-lan);vec2 c2=c-d*.085;vec2 u2=vec2((c2.x-r.x)/r.z,(r.y-c2.y)/r.w);u2=u2*.8+.1;if(inb(u2)>.5)q.z=texture2D(t,u2,2.6).g;return q;}
 void main(){
-  vec2 px=gl_FragCoord.xy;float H=u_resolution.y;vec2 uv=px/u_resolution;
-  vec2 wall=vec2(px.x,px.y-u_travel);                       // wall coordinates: scroll with the page
-  float s=u_scroll,tm=u_time;
-  vec2 p=vec2(px.x,px.y-u_travel*.42)/(H*.40);               // shadows drift slower than the stone
-  p+=u_mouse*vec2(.07,-.05);
-  p=rot(-.18-.42*s)*p; p.x*=mix(1.,.62,s);                   // sun drops: shadows swing and lengthen
-  vec2 br=vec2(fbm(p*.7+tm*.05),fbm(p*.7+9.-tm*.04))-.5;     // breeze
-  p+=br*.16;
-  float open=fbm(p*.62+vec2(2.3,1.1)+.04*sin(tm*.2));
-  float mA=smoothstep(.36,.58,open),mB=smoothstep(.62,.40,open);
-  float a=fronds(p*.92+vec2(.3,.1),mix(.012,.026,s),1.3,tm)*mA;
-  float b=leaves(p*2.7+4.,.085,tm)*mix(.35,1.,mB);
-  float hz=smoothstep(.42,.72,fbm(p*1.5+tm*.03));
-  float shade=1.-(1.-a*.80)*(1.-b*.42)*(1.-hz*.28);
-  vec3 base=vec3(.937,.918,.882);
-  vec3 lit=base*mix(vec3(1.012,1.,.972),vec3(1.03,.955,.85),s*s);
-  vec3 dk=base*mix(vec3(.815,.81,.80),vec3(.80,.735,.69),s*s);
-  float rake=smoothstep(1.35,0.,distance(uv,vec2(mix(.05,.95,s),mix(1.05,.55,s))));
-  lit+=vec3(.026,.014,-.014)*rake;
+  vec2 px=gl_FragCoord.xy;float H=u_resolution.y;vec2 uv=px/u_resolution;vec2 css=vec2(px.x,H-px.y)/u_dpr;
+  vec2 w=vec2(css.x,css.y+u_travel);float s=u_scroll,tm=u_time,late=u_hero*(1.-.42*u_calm);
+  vec2 p=vec2(px.x,px.y-u_travel*u_dpr*.42)/(H*.40);p+=u_mouse*vec2(.07,-.05);p=rot(-.18-.42*s)*p;p.x*=mix(1.,.62,s);
+  p+=(vec2(fbm(p*.7+tm*.05),fbm(p*.7+9.-tm*.04))-.5)*.16;
+  float shade=0.;
+  if(u_can>.01){float open=fbm(p*.62+vec2(2.3,1.1)+.04*sin(tm*.2));float a=fronds(p*.92+vec2(.3,.1),mix(.012,.026,s),1.3,tm)*smoothstep(.36,.58,open);
+    float b=leaves(p*2.7+4.,.085,tm)*mix(.35,1.,smoothstep(.62,.40,open));shade=(1.-(1.-a*.78)*(1.-b*.40)*(1.-smoothstep(.42,.72,fbm(p*1.5+tm*.03))*.26))*u_can;}
+  // the sun: where shadows go, how low it is
+  float sx=mix(-.42,1.18,late)+u_mouse.x*.05,ky=mix(.80,1.16,late);vec3 L=normalize(vec3(-sx*.9,-.62,mix(1.05,.46,late)));
+  vec2 c=vec2(css.x,css.y-u_stage);
+  if(u_isScene>.5){
+    float a=shadeOf(t_sam,c,u_p0,sx,ky,u_sway.x,u_grow),b=shadeOf(t_dam,c,u_p2,sx,ky,u_sway.z,u_grow),d=u_p1.z>1.?shadeOf(t_yla,c,u_p1,sx,ky,u_sway.y,u_grow):0.;
+    float k=1.-(1.-a*.92)*(1.-b*.86)*(1.-d*.86);shade=1.-(1.-shade)*(1.-k);}
+  float r0=relief(w);vec2 gr=vec2(relief(w+vec2(1.6,0.))-r0,relief(w+vec2(0.,1.6))-r0);
+  vec3 base=vec3(.937,.918,.882);float t2=late*late;
+  vec3 lit=base*mix(vec3(1.012,1.,.972),vec3(1.03,.95,.845),t2),dk=base*mix(vec3(.80,.795,.785),vec3(.735,.645,.60),t2);
+  float rake=smoothstep(1.35,0.,distance(uv,vec2(mix(.95,.0,late),mix(1.05,.62,late))));lit+=vec3(.03,.017,-.012)*rake;
+  float bump=dot(gr,L.xy)*mix(.85,1.35,late)*(1.-.62*u_calm);lit*=1.-clamp(bump,-.16,.16)*1.1;dk*=1.-clamp(bump,-.16,.16)*.35;
   vec3 col=mix(lit,dk,shade);
-  float lime=fbm(wall/u_dpr*vec2(.006,.011))-.47;col*=1.+lime*.075;        // limewash brush mottling
-  vec2 g=wall/u_dpr;float gr=(h1(floor(wall))-.5)*.9+(vn(g*.55)-.5)*1.1+(vn(g*vec2(.12,.2))-.5)*.6;col+=gr*.035;
+  col*=1.+(fbm(w*vec2(.006,.011))-.47)*.07;
+  float grain=(h1(floor(w*u_dpr))-.5)*.9+(vn(w*.55)-.5)*1.1+(vn(w*vec2(.12,.2))-.5)*.6;col+=grain*.035;
+  // the inscription: V-cut letters, facets lit by the same sun
+  if(u_isScene>.5){vec2 n=vec2((c.x-u_name.x)/u_name.z,1.-(c.y-u_name.y)/u_name.w);
+    if(inb(n)>.5){vec2 e=1.15/u_name.zw;float cv=smoothstep(0.,.16,u_carve*1.18-n.x-(1.-n.y)*.0+(vn(w*.08)-.5)*.08);
+      vec4 T=texture2D(t_name,n);float m=smoothstep(.25,.75,T.g)*cv;
+      float dx=texture2D(t_name,n+vec2(e.x,0.)).r-texture2D(t_name,n-vec2(e.x,0.)).r,dy=texture2D(t_name,n-vec2(0.,e.y)).r-texture2D(t_name,n+vec2(0.,e.y)).r;
+      vec3 N=normalize(vec3(vec2(dx,dy)*5.2,1.));float lam=max(dot(N,L),0.);
+      vec3 pig=mix(vec3(.235,.200,.165),vec3(.335,.225,.150),t2);pig*=1.+grain*.16+(vn(w*.05)-.5)*.14;
+      vec3 cut=pig*(.42+1.35*lam*(1.-shade*.72))+vec3(1.,.82,.58)*pow(lam,5.)*.20*(1.-shade);
+      float rim=texture2D(t_name,n+vec2(L.x,-L.y)*2.1/u_name.zw).g*(1.-T.g)*cv;                    // chipped far edge catches light
+      col+=rim*vec3(.10,.085,.06)*(1.-shade);
+      float lip=texture2D(t_name,n-vec2(L.x,-L.y)*1.6/u_name.zw).g*(1.-T.g)*cv;col*=1.-lip*.13;
+      col=mix(col,cut,m*.97);}}
+  // after dark
+  float N1=u_night;vec2 lan=u_lan;
+  if(N1>.001){
+    vec3 nc=vec3(.092,.118,.096)*(1.+(fbm(w*.006)-.5)*.5)+grain*.012;vec2 dl=css-lan;float D=length(dl);float R=min(u_resolution.x/u_dpr*.52,330.);
+    float fl=1.+.035*sin(tm*9.1)*sin(tm*5.3)+.03*sin(tm*2.7);float f=exp(-D*D/(R*R*.62))*fl,core=exp(-D*D/(R*R*.035));
+    float lb=1.-clamp(dot(gr,normalize(dl+.001))*-3.2,-.45,.45);
+    float line=0.,cov=0.,sh=0.;
+    if(u_isNight>.5){vec2 q=vec2(css.x,css.y-u_nstage),ln=lan-vec2(0.,u_nstage);vec4 A=nplant(t_dam,q,u_n0,ln),B=nplant(t_cad,q,u_n2,ln);line=max(A.x,B.x*(1.-A.y));cov=max(A.y,B.y);sh=max(A.z,B.z);
+      if(u_n1.z>1.){vec4 E=nplant(t_yla,q,u_n1,ln);line=max(line,E.x*(1.-cov));cov=max(cov,E.y);sh=max(sh,E.z);}}
+    sh*=1.-cov;
+    nc+=vec3(.50,.315,.145)*f*lb*(1.-sh*.72);nc+=vec3(.55,.40,.20)*core*.55;
+    nc=mix(nc,nc*.55+vec3(.085,.115,.075)*f*1.5,cov*.9);
+    nc+=line*(vec3(.62,.66,.52)*.13+vec3(1.,.86,.58)*(f*1.02));
+    float am=smoothstep(0.,1.,N1);vec3 dusk=col*vec3(.66,.56,.50);col=mix(mix(col,dusk,smoothstep(0.,.45,N1)),nc,smoothstep(.22,1.,am));}
+  // sun-motes by day, fireflies by night
   float mot=0.;float asp=u_resolution.x/H;
   for(int i=0;i<30;i++){float f=float(i);vec2 h=h2(vec2(f*1.37,f*2.71+.5));float z=.4+.6*h1(vec2(f,4.2));
-    vec2 c=vec2(fract(h.x+tm*.006*z+.03*sin(tm*.21+f)+u_mouse.x*.012*z),fract(h.y+tm*.009*z+u_travel/H*.12*z));
-    vec2 d=(uv-c)*vec2(asp,1.);float r=mix(.0022,.0085,z*z*h.y+.1);float q=length(d);
-    mot+=smoothstep(r,r*.35,q)*(.35+.65*sin(tm*.5+f*2.4)*sin(tm*.5+f*2.4))*z*smoothstep(0.,.06,c.y)*smoothstep(1.,.94,c.y);}
-  col=mix(col,vec3(1.,.835,.53),clamp(mot,0.,1.)*.62);
+    vec2 q=vec2(fract(h.x+tm*.006*z+.03*sin(tm*.21+f)+u_mouse.x*.012*z),fract(h.y+tm*.009*z+u_travel*u_dpr/H*.12*z));
+    vec2 d=(uv-q)*vec2(asp,1.);float r=mix(.0022,.0085,z*z*h.y+.1)*mix(1.,.62,N1);float g=length(d);float tw=sin(tm*(.5+N1*.7)+f*2.4);
+    mot+=(smoothstep(r,r*.35,g)+N1*.5*exp(-g*g/(r*r*9.)))*(.35*(1.-N1)+.65*tw*tw)*z*smoothstep(0.,.06,q.y)*smoothstep(1.,.94,q.y);}
+  col=mix(col,vec3(1.,.835,.53),clamp(mot,0.,1.)*mix(.6,.85,N1));
   gl_FragColor=vec4(col,1.);}`;
-const wall = (() => {
-  const cv = $("#wall"), root = document.documentElement; let gl, U, raf = 0, t0 = 0, clock = 0, last = 0, mx = 0, my = 0, tx = 0, ty = 0, sc = 0, scale = 1, slow = 0, frames = 0, dead = false;
+wall = (() => {
+  const cv = $("#wall"), root = document.documentElement, stage = $("#stage"), nst = $("#nstage");
+  let gl, U, raf = 0, clock = 0, last = 0, mx = 0, my = 0, tx = 0, ty = 0, scale = 1, slow = 0, frames = 0, dead = false, hp = 0, np = 0, carveT = -1, growT = -1, nameTex, gen = 0;
+  let lan = [0, 0], lanT = [0, 0], lanAt = -1e9, wind = 0, lastX = 0; const R = {}, plants = $$(".plant"), sway = [0, 0, 0];
   function leavesCSS() { let s = "", k = 5; const r = () => (k = k * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 95; i++) { const x = r() * 800, y = r() * 1200; if (Math.sin(x / 130) + Math.cos(y / 170 + 1) < -.1) continue; s += `<ellipse cx="${x | 0}" cy="${y | 0}" rx="${50 + r() * 46 | 0}" ry="${11 + r() * 11 | 0}" transform="rotate(${-60 + r() * 70 | 0} ${x | 0} ${y | 0})"/>`; } $("#cssLeaves").innerHTML = s; }
-  function fallback() { dead = true; stop(); if (!$("#cssLeaves").childNodes.length) leavesCSS(); root.classList.add("no-gl"); }
+  function fallback() { dead = true; stop(); if (!$("#cssLeaves").childNodes.length) leavesCSS(); root.classList.add("no-gl"); root.classList.remove("gl"); plants.forEach(p => { p.style.transform = ""; }); onScroll(); }
+  const pot = n => 2 ** Math.round(Math.log2(n));
+  function tex(unit, src, mip) { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); if (src) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); for (const k of ["S", "T"]) gl.texParameteri(gl.TEXTURE_2D, gl["TEXTURE_WRAP_" + k], gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip && src ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip && src) gl.generateMipmap(gl.TEXTURE_2D); return t; }
+  /* Specimens as textures. R: ink line, G: coverage. */
+  async function plantTex(unit, id, g) {
+    const im = await botImage(id, 1024, 1024, "rgb(255,255,0)", "rgb(0,255,0)", true); if (g !== gen || dead) return; const c = document.createElement("canvas"); c.width = c.height = 1024; const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 1024, 1024); x.drawImage(im, 102.4, 102.4, 819.2, 819.2); tex(unit, c, true);
+  }
+  /* Names as a depth map: distance to the edge of each stroke is how deep the chisel went. */
+  function names() {
+    if (!gl || dead) return; const H = $("#h1"), S = stage.getBoundingClientRect(), hb = H.getBoundingClientRect(); if (!hb.width) return; const pad = 26, x0 = hb.left - S.left - pad, y0 = hb.top - S.top - pad * 1.4, W = hb.width + pad * 2, Hh = hb.height + pad * 2.8;
+    const k = Math.min(1900 / W, 2.2), w = Math.round(W * k), h = Math.round(Hh * k), c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d", { willReadFrequently: true }); x.fillStyle = "#000"; x.fillRect(0, 0, w, h); x.fillStyle = "#fff"; x.textBaseline = "alphabetic"; const fs = parseFloat(getComputedStyle(H).fontSize);
+    $$(".w", H).forEach(e => { const cs = getComputedStyle(e), r = e.getBoundingClientRect(), ls = parseFloat(cs.letterSpacing) || 0; x.font = `${cs.fontStyle} ${cs.fontWeight} ${fs * k}px ${cs.fontFamily}`; const m = x.measureText("H"), asc = m.fontBoundingBoxAscent ?? fs * k * .924, dsc = m.fontBoundingBoxDescent ?? fs * k * .287, mid = (r.top + r.height / 2 - S.top - y0) * k, base = mid + (asc - dsc) / 2; let px = (r.left - S.left - x0) * k; const s = e.textContent; for (let i = 0; i < s.length; i++) { x.fillText(s[i], px, base); px += (x.measureText(s.slice(i, i + 2)).width - (s[i + 1] ? x.measureText(s[i + 1]).width : 0)) + ls * k; } });
+    const id = x.getImageData(0, 0, w, h), D = id.data, n = w * h, f = new Float32Array(n), INF = 1e9; for (let i = 0; i < n; i++) { const a = D[i * 4]; f[i] = a > 250 ? INF : a > 127 ? ((a - 127) / 255) ** 2 : 0; }
+    const m = Math.max(w, h), v = new Int32Array(m), z = new Float32Array(m + 1), g = new Float32Array(m), pass = (o, st, len) => { let any = false; for (let i = 0; i < len; i++) { g[i] = f[o + i * st]; if (g[i] > 0) any = true; } if (!any) return; let q = 0; v[0] = 0; z[0] = -INF; z[1] = INF; for (let i = 1; i < len; i++) { let s; do { const p = v[q]; s = (g[i] + i * i - g[p] - p * p) / (2 * i - 2 * p); } while (s <= z[q] && --q > -1); q++; v[q] = i; z[q] = s; z[q + 1] = INF; } q = 0; for (let i = 0; i < len; i++) { while (z[q + 1] < i) q++; const p = v[q]; f[o + i * st] = (i - p) * (i - p) + g[p]; } };
+    for (let i = 0; i < w; i++) pass(i, w, h); for (let j = 0; j < h; j++) pass(j * w, 1, w);
+    const cap = fs * k * .062, o = new Float32Array(n); for (let i = 0; i < n; i++) o[i] = Math.min(1, Math.sqrt(f[i]) / cap) * 255;
+    for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) { const q = j * w + i; if (D[q * 4] || D[q * 4 + 4] || D[q * 4 - 4]) { const e = D[q * 4 + 3]; D[q * 4 + 1] = D[q * 4]; D[q * 4 + 2] = (o[q] * 4 + (o[q - 1] + o[q + 1] + o[q - w] + o[q + w]) * 2 + o[q - w - 1] + o[q - w + 1] + o[q + w - 1] + o[q + w + 1]) / 16; D[q * 4 + 3] = e; } else D[q * 4 + 2] = 0; }
+    for (let i = 0; i < n; i++) { D[i * 4 + 1] = D[i * 4]; D[i * 4] = D[i * 4 + 2]; } x.putImageData(id, 0, 0); if (nameTex) gl.deleteTexture(nameTex); nameTex = tex(0, c, false); R.name = [x0, y0, W, Hh];
+  }
+  function layout() { const rel = (e, host) => { if (getComputedStyle(e).display === "none") return [0, 0, 0, 0]; const h = e.parentElement; const cs = getComputedStyle(e), ph = h.clientHeight, H = parseFloat(cs.height), W = parseFloat(cs.width), l = parseFloat(cs.left), t = parseFloat(cs.top); return [l, t + H, W, H]; }; R.p = [".pl0", ".pl1", ".pl2"].map(s => rel($(s))); R.n = [".np0", ".np1", ".np2"].map(s => rel($(s))); }
   function init() {
     if (gl) return true;
-    try { gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" }); } catch {} if (!gl) return false;
-    const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT); if (!hp || !hp.precision) return false;
+    try { gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" }); } catch {} if (!gl) return false;
+    const pf = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT); if (!pf || !pf.precision) return false;
     const sh = (ty, src) => { const o = gl.createShader(ty); gl.shaderSource(o, src); gl.compileShader(o); return o; }, pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}")); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}")); const fs = sh(gl.FRAGMENT_SHADER, FRAG); gl.attachShader(pr, fs); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { if (/[?&]debug/.test(location.search)) console.warn(gl.getShaderInfoLog(fs)); return false; }
     gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    U = {}; for (const k of ["time", "scroll", "travel", "dpr", "resolution", "mouse"]) U[k] = gl.getUniformLocation(pr, "u_" + k); return true;
+    U = new Proxy({}, { get: (o, k) => k in o ? o[k] : (o[k] = gl.getUniformLocation(pr, k)) });
+    ["t_name", "t_sam", "t_yla", "t_dam", "t_cad"].forEach((k, i) => { tex(i, null); gl.uniform1i(U[k], i); }); const g = ++gen; ["sampaguita", "ylang", "dama", "cadena"].forEach((id, i) => plantTex(i + 1, id, g).catch(() => {})); nameTex = null; return true;
   }
   const dpr = () => Math.min(window.devicePixelRatio || 1, 1.5) * scale;
-  function size() { if (!gl) return; const w = Math.round(cv.clientWidth * dpr()), h = Math.round(cv.clientHeight * dpr()); if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } }
+  function size() { if (!gl || dead) return; const w = Math.round(cv.clientWidth * dpr()), h = Math.round(cv.clientHeight * dpr()); if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } layout(); }
+  let rw = 0, rt; function resized() { size(); if (innerWidth !== rw) { rw = innerWidth; clearTimeout(rt); rt = setTimeout(names, 120); } }
+  const ease = x => { x = clamp(x); return 1 - (1 - x) ** 3; };
   function frame(now) {
     raf = requestAnimationFrame(frame); const dt = Math.min(100, now - last); last = now; clock += dt / 1000;
-    if (frames++ > 20 && scale > .55) { slow = slow * .94 + dt * .06; if (slow > 27) { scale = Math.max(.55, scale * .8); slow = 16; frames = 0; size(); } }   // step resolution down on slow GPUs
-    const k = 1 - Math.exp(-dt / 220); mx += (tx - mx) * k; my += (ty - my) * k; sc += (scrollN - sc) * (1 - Math.exp(-dt / 160));
-    const r = dpr(); gl.uniform1f(U.time, clock + 40); gl.uniform1f(U.scroll, sc); gl.uniform1f(U.travel, scrollPx * r); gl.uniform1f(U.dpr, r); gl.uniform2f(U.resolution, cv.width, cv.height); gl.uniform2f(U.mouse, mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (frames++ > 20 && scale > .6) { slow = slow * .94 + dt * .06; if (slow > 27) { scale = Math.max(.6, scale * .82); slow = 16; frames = 0; size(); } }   // step resolution down on slow GPUs
+    const k = 1 - Math.exp(-dt / 220), k2 = 1 - Math.exp(-dt / 170); mx += (tx - mx) * k; my += (ty - my) * k; hp += (heroP - hp) * k2; np += (nightP - np) * k2; wind *= Math.exp(-dt / 900);
+    if (now - lanAt > 2600) { lanT = [innerWidth * (.6 + .24 * Math.sin(clock * .43)), innerHeight * (.36 + .13 * Math.sin(clock * .61 + 1))]; } const kl = 1 - Math.exp(-dt / (now - lanAt > 2600 ? 900 : 130)); lan[0] += (lanT[0] - lan[0]) * kl; lan[1] += (lanT[1] - lan[1]) * kl;
+    for (let i = 0; i < 3; i++) sway[i] = .016 * Math.sin(clock * .8 + i * 2.1) + .009 * Math.sin(clock * 1.7 + i) + wind * (.6 + .3 * i);
+    if (sceneOn) [0, 1, 2].forEach(i => { const e = [".pl0", ".pl1", ".pl2"][i]; plantEl[i].style.transform = `skewX(${(-Math.atan(sway[i]) * 57.296).toFixed(3)}deg)`; });
+    const r = dpr(), f1 = (n, v) => gl.uniform1f(U[n], v), f4 = (n, v) => gl.uniform4f(U[n], v[0], v[1], v[2], v[3]); const s = stage.getBoundingClientRect(), ns = nst.getBoundingClientRect(), leave = clamp((innerHeight - s.bottom) / (innerHeight * .8));
+    f1("u_time", clock + 40); f1("u_scroll", .62 * hp); f1("u_travel", scrollPx); f1("u_dpr", r); f1("u_hero", hp); f1("u_night", np); f1("u_grow", ease((growT < 0 ? 0 : now - growT) / 2600) * 1.12); const q = clamp((carveT < 0 ? 0 : now - carveT) / 2300); f1("u_carve", q * q * (3 - 2 * q)); f1("u_can", .58 * leave * (1 - np)); f1("u_calm", leave); f1("u_stage", s.top); f1("u_nstage", ns.top); f1("u_isScene", sceneOn && R.name ? 1 : 0); f1("u_isNight", nightOn ? 1 : 0);
+    gl.uniform2f(U.u_resolution, cv.width, cv.height); gl.uniform2f(U.u_mouse, mx, my); gl.uniform2f(U.u_lan, lan[0], lan[1]); gl.uniform3f(U.u_sway, sway[0], sway[1], sway[2]); if (R.name) f4("u_name", R.name); R.p.forEach((v, i) => f4("u_p" + i, v)); R.n.forEach((v, i) => f4("u_n" + i, v)); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+  const plantEl = [$(".pl0"), $(".pl1"), $(".pl2")];
   function stop() { cancelAnimationFrame(raf); raf = 0; }
   function start() { if (raf || document.hidden || dead || rm.matches) return; size(); last = performance.now(); slow = 16; frames = 0; raf = requestAnimationFrame(frame); }
-  function boot() { dead = false; if (rm.matches || !init()) { fallback(); return; } root.classList.remove("no-gl"); start(); }
+  function boot() { dead = false; if (rm.matches || !init()) { fallback(); return; } root.classList.remove("no-gl"); root.classList.add("gl"); start(); const f = `${getComputedStyle($("#h1")).fontWeight} 90px "Cormorant Garamond"`; Promise.race([Promise.all([document.fonts.load(f, "Añ&"), document.fonts.load(`italic 300 90px "Cormorant Garamond"`, "&at")]), new Promise(r => setTimeout(r, 3000))]).catch(() => {}).then(names); document.fonts.ready.then(names); }
   cv.addEventListener("webglcontextlost", e => { e.preventDefault(); fallback(); });
-  cv.addEventListener("webglcontextrestored", () => { gl = null; boot(); });
-  addEventListener("resize", size); document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
-  addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  cv.addEventListener("webglcontextrestored", () => { gl = null; R.name = null; boot(); });
+  addEventListener("resize", resized); document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  const point = e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; const v = e.clientX - lastX; lastX = e.clientX; if (Math.abs(v) < 90) wind = Math.max(-.07, Math.min(.07, wind + v * .0007)); if (nightOn) { lanT = [e.clientX, e.clientY]; lanAt = performance.now(); } };
+  addEventListener("pointermove", point, { passive: true }); addEventListener("pointerdown", e => { lastX = e.clientX; point(e); }, { passive: true });
   if (rm.addEventListener) rm.addEventListener("change", boot);
-  return { boot };
+  return { boot, names, carve() { carveT = growT = performance.now(); } };
 })();
 
 render(); onScroll(); wall.boot();
