@@ -66,7 +66,7 @@
       </div>
       <fieldset id="fdye"><legend data-t="dye"></legend><div></div></fieldset>
       <label class="f"><span><b data-t="msg"></b> <small data-t="opt"></small></span><textarea id="msg" rows="3" maxlength="140" aria-describedby="msgn"></textarea></label><p class="note"><span id="msgn" data-t="msgn"></span><span id="count"></span></p>
-      <p class="err" id="esend" role="alert"></p><button class="btn fill" id="send"></button>
+      <p class="note" id="kept"></p><p class="err" id="esend" role="alert"></p><button class="btn fill" id="send"></button>
     </form>
   </section>
 
@@ -76,11 +76,17 @@
 
   <section id="card" hidden><div class="wrap"><div><h2 id="ch" tabindex="-1"></h2><p class="lead" id="cp"></p><div class="acts"><button type="button" class="btn fill" id="save" data-t="save"></button><button type="button" class="btn" id="edit" data-t="edit"></button></div></div><img id="cimg" alt=""></div></section>
 </main>
-<footer><div class="wrap"><p id="fs" data-t="sample"></p><p data-t="credit"></p><div class="links"><a href="#run" data-t="top"></a><button type="button" id="host" data-t="host"></button><button type="button" id="clear" data-t="clear" hidden></button></div></div></footer>
+<footer><div class="wrap"><p id="fs" data-t="sample"></p><p data-t="credit"></p><div class="links"><a id="made" target="_blank" rel="noopener" data-t="made" hidden></a><a href="#run" data-t="top"></a><button type="button" id="host" data-t="host"></button><button type="button" id="clear" data-t="clear" hidden></button></div></div></footer>
 
 <dialog id="desk" aria-labelledby="dh"><div class="dbox"><div class="dtop"><h2 id="dh" data-t="hh"></h2><button type="button" id="dx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><p data-t="hp"></p>
   <form id="dpass"><label class="f"><span data-t="pass"></span><input id="pw" type="password" autocomplete="off"></label><p class="err" id="dpe" role="alert"></p><div class="acts"><button class="btn fill" data-t="open"></button><button type="button" class="btn" id="peek" data-t="peek"></button></div></form><div id="dbody" hidden></div></div></dialog>
+<aside id="studio" aria-label="G. Studio" hidden inert><p data-t="bar_p"></p><div class="row"><button type="button" id="s-try" data-t="wn"></button><a id="s-go" target="_blank" rel="noopener" data-t="bar_go"></a></div><button type="button" id="s-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></aside>
+<dialog id="tryd" aria-labelledby="try-h"><div class="tbox"><canvas id="try-c" role="img"></canvas><div class="tform"><div class="dtop"><h2 id="try-h" data-t="wn"></h2><button type="button" id="try-x" class="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><p data-t="try_p"></p>
+  <form id="tryf" novalidate><div class="two"><label class="f"><span data-t="try_a"></span><input id="try-a" maxlength="40" autocomplete="off" aria-describedby="try-e try-n"></label><label class="f"><span data-t="try_b"></span><input id="try-b" maxlength="40" autocomplete="off"></label></div><p class="err" id="try-e" role="alert"></p><p class="note" id="try-n" data-t="try_n"></p>
+  <fieldset class="hues"><legend data-t="try_c"></legend><div id="hues"></div><label class="own"><input type="color" id="try-own" value="#1a2744"><span data-t="try_own"></span></label></fieldset>
+  <label class="f"><span><b data-t="try_g"></b> <small data-t="opt"></small></span><input id="try-g" maxlength="48" autocomplete="off"></label>
+  <div class="acts"><button class="btn fill" data-t="try_go"></button><button class="btn" type="button" id="try-copy" data-t="try_copy"></button></div></form></div></div></dialog>
 <div id="toast" role="status"></div>
-<script src="config.js"></script><script src="loom.js"></script><script src="scene.js"></script><script src="assets/qrcode.js"></script><script src="app.js"></script>
+<script src="config.js"></script><script src="dye.js"></script><script src="brand.js"></script><script src="loom.js"></script><script src="scene.js"></script><script src="assets/qrcode.js"></script><script src="app.js"></script>
 </body>
 </html>
