@@ -21,3 +21,6 @@ Until this is done, replies stay on the guest's own device and the page says so.
 
 ## Replace before sending to guests
 Couple photos (stock), names, story, entourage, greetings and gift accounts (samples).
+
+## Credits
+Wood: "Dark Wood", Poly Haven (CC0).
