@@ -212,7 +212,7 @@ footer .wrap{padding-block:40px 112px}
 #music:focus-visible{outline:3px solid var(--r);outline-offset:3px}
 
 /* previews for prospective couples: monogram, make-your-pass, studio bar */
-.mono,.bar .mono{display:none;min-height:0;min-width:48px;align-items:center;height:48px;padding:0 var(--pad);font:400 30px/1 var(--display);color:var(--rt);text-transform:uppercase;text-decoration:none;white-space:nowrap}.mono img{height:30px;width:auto;max-width:140px;object-fit:contain}
+.mono,.bar .mono{display:none;min-height:0;min-width:48px;align-items:center;height:48px;padding:0 var(--pad);font:400 30px/1 var(--display);color:var(--rt);text-transform:uppercase;text-decoration:none;white-space:nowrap}.mono img{height:30px;width:auto;max-width:140px;object-fit:contain}.mono img.plate{box-sizing:content-box;padding:5px}
 #foot .mono{display:inline-flex;padding:0;height:auto;font-size:72px;margin-bottom:24px}#foot .mono img{height:72px;max-width:240px}
 .ticket{position:absolute;z-index:1;right:var(--pad);bottom:calc(84px + env(safe-area-inset-bottom));width:112px;text-align:left;color:var(--w);font-weight:600;font-size:15px;line-height:20px;perspective:700px}
 .ticket canvas{width:100%;height:auto;margin-top:10px;transform:rotate(var(--rz,4deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s var(--ease)}.ticket span{display:block;text-decoration:underline;text-underline-offset:4px}
@@ -244,6 +244,7 @@ footer .wrap{padding-block:40px 112px}
 
 @media(max-width:959px){#music{width:48px;padding:0;justify-content:center}#music #musicLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:359px){.roll>*{grid-template-columns:76px minmax(0,1fr);gap:4px 16px}.routes h3{font-size:36px}.fabric button[aria-checked=true] span{writing-mode:vertical-rl;transform:rotate(180deg);left:16px;right:auto;white-space:nowrap;font-size:36px}}
+@media(max-width:319px){.cap .btn{max-width:calc(100vw - 112px);min-width:0;padding-inline:12px}.roll>*{grid-template-columns:62px minmax(0,1fr)}.roll span{overflow-wrap:anywhere}}
 @media(min-width:640px){.acts{grid-template-columns:1fr 1fr}.card{padding:44px 40px 40px}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.three label{border-top:0;border-left:var(--line)}.opts.three label:first-child{border-left:0}.done-top{grid-template-columns:1fr 200px}.roll>*{grid-template-columns:140px 1fr;gap:4px 32px}}
 @media(min-width:700px){.ticket{width:150px}#maker .maker{grid-template-columns:320px 1fr;gap:48px;padding:40px}.maker canvas{width:100%}.maker h2{margin-bottom:4px}#studio b{display:inline;font-weight:700}#studio{font-size:17px;line-height:24px}.top .name{top:6svh}.low .name,.has-bar .low .name{bottom:112px}.cap{font-size:20px;line-height:30px;right:auto}.top .cap{bottom:40px}.low .cap{top:40px;bottom:40px}}
 @media(min-width:960px){
@@ -500,11 +501,17 @@ const Preview = (() => {
   }
   const isLink = /^[a-z][a-z0-9+.-]*:/i.test(logoIn); P.logo = logoIn && !isLink ? [...get("logo", 40)].slice(0, 4).join("") : mono;
   if (isLink) try {
-    const u = new URL(logoIn); if (u.protocol === "https:" && CONFIG.studio.logoHosts.includes(u.hostname)) { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => { if (!i.naturalWidth) return; P.img = i; P.src = u.href; P.paint(); P.ready?.(); }; i.src = u.href; }
+    const u = new URL(logoIn); if (u.protocol === "https:" && CONFIG.studio.logoHosts.includes(u.hostname)) { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => { if (!i.naturalWidth) return; P.img = i; P.tone = tone(i); P.src = u.href; P.paint(); P.ready?.(); }; i.src = u.href; }
   } catch {}
-  P.paint = () => $$(".mono").forEach(e => { e.hidden = false; e.innerHTML = P.img ? `<img src="${esc(P.src)}" alt="${esc(CONFIG.title)}" crossorigin="anonymous">` : esc(P.logo); e.setAttribute("aria-label", CONFIG.title + ", back to the top"); });
+  /* a logo that would sink into its background gets a paper or ink plate behind it */
+  const PAPER = [243, 239, 230], INK = [13, 12, 11], toLin = c => c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), lumOf = c => { const [r, g, b] = toLin(c); return .2126 * r + .7152 * g + .0722 * b; }, gap = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  const tone = i => { try { const c = document.createElement("canvas"); c.width = c.height = 32; const x = c.getContext("2d"); x.drawImage(i, 0, 0, 32, 32); const d = x.getImageData(0, 0, 32, 32).data; let sum = 0, n = 0; for (let k = 0; k < d.length; k += 4) if (d[k + 3] > 60) { sum += lumOf([d[k], d[k + 1], d[k + 2]]); n++; } return n ? sum / n : null; } catch { return null; } };
+  const rgbOf = v => { if (v[0] === "#") { const h = v.length === 4 ? v.replace(/[^#]/g, "$&$&") : v; return [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)); } return v.match(/[\d.]+/g).slice(0, 3).map(Number); };
+  P.plate = surface => { if (P.tone == null || gap(P.tone, lumOf(rgbOf(surface))) >= 2.5) return ""; return gap(P.tone, lumOf(PAPER)) >= gap(P.tone, lumOf(INK)) ? `rgb(${PAPER})` : `rgb(${INK})`; };
+  const under = e => { for (; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (!/^transparent$|, 0\)$/.test(c)) return c; } return "rgb(13,12,11)"; };
+  P.paint = () => $$(".mono").forEach(e => { e.hidden = false; e.innerHTML = P.img ? `<img src="${esc(P.src)}" alt="${esc(CONFIG.title)}" crossorigin="anonymous">` : esc(P.logo); const pic = $("img", e), plate = pic && P.plate(under(e)); if (plate) { pic.style.background = plate; pic.className = "plate"; } e.setAttribute("aria-label", CONFIG.title + ", back to the top"); });
   /* the monogram on canvas, set by its top right corner or top left corner */
-  P.draw = (c, x, y, h, color, right) => { if (P.img) { const w = Math.min(h * 2.4, h * P.img.naturalWidth / P.img.naturalHeight), hh = w * P.img.naturalHeight / P.img.naturalWidth; c.drawImage(P.img, right ? x - w : x, y, w, hh); } else { c.font = `400 ${h / .73}px "League Gothic"`; c.fillStyle = color; c.textAlign = right ? "right" : "left"; c.fillText(P.logo.toUpperCase(), x, y + h); c.textAlign = "left"; } };
+  P.draw = (c, x, y, h, color, right) => { if (P.img) { const w = Math.min(h * 2.4, h * P.img.naturalWidth / P.img.naturalHeight), hh = w * P.img.naturalHeight / P.img.naturalWidth; const X = right ? x - w : x, plate = P.plate(C.red), g = h * .16; if (plate) { c.fillStyle = plate; c.fillRect(X - g, y - g, w + 2 * g, hh + 2 * g); } c.drawImage(P.img, X, y, w, hh); } else { c.font = `400 ${h / .73}px "League Gothic"`; c.fillStyle = color; c.textAlign = right ? "right" : "left"; c.fillText(P.logo.toUpperCase(), x, y + h); c.textAlign = "left"; } };
   return P;
 })();
 /* capitals with an accent need headroom above the line */
@@ -512,7 +519,7 @@ const ACC = t => Preview.brand && /\p{M}/u.test(t.normalize("NFD")) ? .2 : 0;
 const BIG = Preview.brand ? { wide: Preview.lines, tall: Preview.lines, top: "A wedding weekend by the sea" } : { wide: ["The Amalfi", "Beach Club"], tall: ["The Amalfi", "Beach", "Club"], top: CONFIG.couple.fullNames };
 const PASS = Preview.brand ? CONFIG.couple.initials && (Preview.logo.replace(/[^\p{L}\p{N}]/gu, "").toUpperCase() || "VIP") : "ABC";
 const EVENTS = CONFIG.weekend.events;
-const RESERVATION = `Reservation for: ${GUEST || "Our honored guest"} \u2022 Party of ${SEATS}`;
+const RESERVATION = `Reservation for: ${GUEST || "Our honored guest"} \u2022 Party\u00A0of\u00A0${SEATS}`;
 const icon = { pin: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15 3 7.5 8 1l5 6.5zM8 5.5v4M6 7.5h4"/></svg>', cal: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h13v11h-13zM1.5 7h13M5 1v4M11 1v4"/></svg>' };
 
 /* ---------- sun position (standard low-precision solar formula) ---------- */
@@ -922,7 +929,7 @@ const Gate = (() => {
     const ry = wide ? H - m - 8 - (lines.length - 1) * lh : by - 28 - (lines.length - 1) * lh; lines.forEach((l, i) => c.fillText(l, m, ry + i * lh));
     /* title: every line fills the measure, together they fill the sheet */
     const topY = m + (small ? 0 : fs * 1.5 + 20), room = Math.min(ry - lh, by) - (wide ? 28 : 36) - topY, T = wide ? BIG.wide : BIG.tall, gap = wide ? 22 : 14;
-    if (!small) { c.font = B(fs, 700); c.fillText(BIG.top, m, m + fs * .8); if (wide) { c.textAlign = "right"; c.fillText(`${CONFIG.dateLine}, ${CONFIG.place}`, W - m, m + fs * .8); c.textAlign = "left"; } }
+    if (!small) { c.font = B(fitText(c, BIG.top, wide ? w * .55 : Preview.on ? w - 74 : w, fs, z => B(z, 700)), 700); c.fillText(BIG.top, m, m + fs * .8); c.font = B(fs, 700); if (wide) { c.textAlign = "right"; c.fillText(`${CONFIG.dateLine}, ${CONFIG.place}`, W - m, m + fs * .8); c.textAlign = "left"; } }
     let sz = T.map(t => { c.font = F(100); return 100 * w / c.measureText(t.toUpperCase()).width; }); const CAP = .73, avail = room - gap * (T.length - 1), total = sz.reduce((a, b, i) => a + b * (CAP + ACC(T[i])), 0), k = Math.min(T.length < 3 && !wide ? 2 : 1.25, avail / total);
     if (Preview.brand && wide) { /* names share one size, first line left, second line right */ const u = Math.min(...T.map(t => 100 * w / c.measureText(t.toUpperCase()).width), avail / T.reduce((a, t) => a + CAP + ACC(t), 0)); let y = topY; c.font = F(u); T.forEach((t, i) => { y += u * (CAP + ACC(t)); c.textAlign = i ? "right" : "left"; c.fillText(t.toUpperCase(), i ? W - m : m - u * .012, y); y += gap; }); c.textAlign = "left"; }
     else { let y = topY; T.forEach((t, i) => { const h = sz[i] * (CAP + ACC(t)) * k, sq = Math.min(1, k); y += h; c.save(); c.translate(m, y); c.scale(Math.min(1, k), k); c.font = F(sz[i]); c.fillText(t.toUpperCase(), -sz[i] * .012, 0); c.restore(); y += gap; }); }
