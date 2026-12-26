@@ -314,6 +314,13 @@ dialog::backdrop{background:rgba(31,28,24,.72)}
 .done .btns{width:100%;max-width:400px}
 .done .btn{width:100%}
 .after{width:100%;display:grid;justify-items:center;gap:12px}
+.sending{display:grid;gap:14px}
+.sending h3{font-size:1.9rem;font-weight:400;overflow-wrap:anywhere}
+.tray{position:relative;border-block:1px solid var(--olive-moss);margin-top:6px;min-height:236px}
+.tray iframe{display:block;width:100%;height:236px;border:0;color-scheme:light;position:relative}
+.tray #trayMsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
+.sending .alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}
+.sending .lnk{padding:0 10px 0 0}
 .msg{min-height:1.65em;font-size:.9375rem;color:var(--olive-moss);font-weight:600}
 .lnk{min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:4px;font-size:.9375rem}
 
@@ -462,10 +469,12 @@ const CONFIG = {
      Birds, breeze, crickets, stone and paper are synthesised and always play with it. */
   audioUrl: "",
 
-  /* RSVP delivery. Set endpoint to a URL that accepts a JSON POST (Formspree, Tally webhook,
-     Apps Script, Supabase function). While empty, replies stay on the guest's phone and the
-     guest is given a button to send the reply to you themselves. */
-  rsvp: { endpoint: "", defaultSeats: 2, maxSeats: 12, codePrefix: "CDP" },
+  /* RSVP delivery. tally: the id of a published Tally form (the last part of its link). The guest's
+     answers are handed to it as hidden fields named name, reply, seats, dietary, song, flower,
+     pass_code and invited_as, and the guest presses its button once to send them.
+     endpoint: instead of Tally, a URL that accepts a JSON POST. With both empty, replies stay on
+     the guest's phone and the guest is given a button to send the reply to you themselves. */
+  rsvp: { tally: "WJ0agj", endpoint: "", defaultSeats: 2, maxSeats: 12, codePrefix: "CDP" },
 
   specimens: {
     sampaguita: { name: "Sampaguita", latin: "Jasminum sambac", note: { en: "The national flower. Opens at dusk and is strung into garlands before sunrise.", fil: "Pambansang bulaklak. Bumubukadkad sa takipsilim at tinutuhog bago sumikat ang araw." } },
@@ -613,6 +622,14 @@ const CONFIG = {
     "rsvp.songPh": { en: "Title and artist", fil: "Pamagat at mang-aawit" },
     "rsvp.motif": { en: "Flower for your card", fil: "Bulaklak sa iyong card" },
     "rsvp.go": { en: "Confirm my reply", fil: "Kumpirmahin ang tugon" },
+    "send.h": { en: "One tap left, {g}.", fil: "Isang pindot na lang, {g}." },
+    "send.p": { en: "Press the button below and your reply goes to the couple. Your card follows.", fil: "Pindutin ang button sa ibaba para makarating ang tugon sa magkasintahan. Kasunod na ang card mo." },
+    "send.pNo": { en: "Press the button below and your reply goes to the couple.", fil: "Pindutin ang button sa ibaba para makarating ang tugon sa magkasintahan." },
+    "send.wait": { en: "Bringing out the reply tray", fil: "Inihahanda ang tugon" },
+    "send.slow": { en: "The send button hasn't loaded. Check your connection and try again.", fil: "Hindi pa lumalabas ang button. Tingnan ang koneksiyon at subukan muli." },
+    "send.again": { en: "Try again", fil: "Subukan muli" },
+    "send.skip": { en: "Send it another way", fil: "Ipadala sa ibang paraan" },
+    "send.frame": { en: "Send your reply to the couple", fil: "Ipadala ang tugon sa magkasintahan" },
     "rsvp.stamp": { en: "Confirmed • Admit {n}", fil: "Kumpirmado • {n} Upuan" },
     "rsvp.stampNo": { en: "With regrets • With love", fil: "Paumanhin • Nagmamahal" },
     "rsvp.okH": { en: "Your place is set, {g}.", fil: "Handa na ang upuan mo, {g}." },
@@ -1119,7 +1136,7 @@ function render() {
   $("#footSign").innerHTML = `${esc(C.couple.a)} ${andw()} ${esc(C.couple.b)}`;
   $$(".err").forEach(e => { e.textContent = e.dataset.k ? t(e.dataset.k) : ""; });
   tick(true); playerUI(); spy(); locate(place); if (wall) wall.names();
-  if (reply) showDone(false);
+  if (reply) (C.rsvp.tally && !C.rsvp.endpoint && !reply.sent && !reply.other ? showSend : showDone)(false);
 }
 /* Plate II: jasmine rooted in a crack of the wall */
 function crackArt() {
@@ -1448,8 +1465,27 @@ $("#rsvpForm").addEventListener("submit", async e => {
   reply = { name, att, seats: Math.min(seats, seatCap), diet: yes ? $("#rDiet").value.trim() : "", song: yes ? $("#rSong").value.trim() : "", motif: $('[name="pb"]:checked').value, code: codeOf(name), at: new Date().toISOString() };
   store.set(rKey, reply); sendState = "local";
   if (C.rsvp.endpoint) { $("#rGo").disabled = true; try { const r = await fetch(C.rsvp.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(reply) }); sendState = r.ok ? "sent" : "fail"; } catch { sendState = "fail"; } $("#rGo").disabled = false; reply.sent = sendState === "sent"; store.set(rKey, reply); }
-  showDone(true);
+  if (C.rsvp.tally && !C.rsvp.endpoint) showSend(true); else showDone(true);
 });
+/* Tally step: the answers travel as hidden fields; Tally tells this page when the reply is in. */
+let sendOff = null;
+function showSend(fresh) {
+  const r = reply, yes = r.att === "yes", box = $("#rsvpDone"), T = "https://tally.so"; if (sendOff) sendOff();
+  const q = new URLSearchParams({ alignLeft: 1, hideTitle: 1, transparentBackground: 1, name: r.name, reply: yes ? "Attending" : "Not attending", seats: yes ? r.seats : 0, dietary: r.diet, song: r.song, flower: yes ? C.specimens[r.motif].name : "", pass_code: r.code, invited_as: guest });
+  $("#rsvpForm").hidden = true; box.hidden = false;
+  box.innerHTML = `<div class="sending"><h3>${esc(t("send.h", { g: r.name }))}</h3><p>${t(yes ? "send.p" : "send.pNo")}</p><div class="tray"><p class="mono" id="trayMsg" role="status">${t("send.wait")}</p><iframe title="${esc(t("send.frame"))}" src="${T}/embed/${encodeURIComponent(C.rsvp.tally)}?${esc(q.toString())}"></iframe></div><button type="button" class="btn" id="sendAgain" hidden>${t("send.again")}</button><div class="alt"><button type="button" class="lnk" id="sendSkip">${t("send.skip")}</button><button type="button" class="lnk" id="editReply">${t("rsvp.edit")}</button></div></div>`;
+  const fr = $("iframe", box), slow = setTimeout(() => { $("#trayMsg").textContent = t("send.slow"); $("#sendAgain").hidden = false; }, 12000);
+  const on = e => {
+    if (e.origin !== T || e.source !== fr.contentWindow || typeof e.data !== "string") return; let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (!m || typeof m.event !== "string" || !m.event.startsWith("Tally.")) return;
+    if (m.event === "Tally.FormSubmitted") { sendOff(); sendState = "sent"; reply.sent = true; store.set(rKey, reply); showDone(true); }
+    else { clearTimeout(slow); $("#trayMsg").textContent = ""; $("#sendAgain").hidden = true; }
+  };
+  addEventListener("message", on); sendOff = () => { removeEventListener("message", on); clearTimeout(slow); sendOff = null; };
+  $("#sendAgain").onclick = () => showSend(false); $("#sendSkip").onclick = () => { sendOff(); reply.other = true; store.set(rKey, reply); showDone(true); }; $("#editReply").onclick = editReply;
+  if (fresh) { box.focus({ preventScroll: true }); $("#rsvp .sheet").scrollIntoView({ block: "start", behavior: rm.matches ? "auto" : "smooth" }); }
+}
+function editReply() { const r = reply, box = $("#rsvpDone"); if (sendOff) sendOff(); $("#rName").value = r.name; seats = Math.min(r.seats, seatCap); seatUI(); $("#rDiet").value = r.diet || ""; $("#rSong").value = r.song || ""; $(`[name="att"][value="${r.att}"]`).checked = true; $(`[name="pb"][value="${r.motif}"]`).checked = true; attUI(); reply = null; store.del(rKey); box.hidden = true; box.innerHTML = ""; $("#rsvpForm").hidden = false; $("#rName").focus(); }
 function replyText() { const r = reply, y = r.att === "yes"; return [`${t("ics.t")}`, `${r.name}: ${t(y ? "rsvp.yes" : "rsvp.no")}`, y && `${t("rsvp.seats")}: ${r.seats}`, y && r.diet && `${t("rsvp.diet").replace(/ \(.*/, "")} ${r.diet}`, y && r.song && `${t("rsvp.song").replace(/ \(.*/, "")}: ${r.song}`, y && r.code].filter(Boolean).join("\n"); }
 function stampSVG(txt, motif) { return `<svg class="stamp" viewBox="0 0 186 186" role="img" aria-label="${esc(txt)}"><defs><path id="ring" d="M93 93m0 71a71 71 0 1 1 .01 0"/></defs><circle class="rg" cx="93" cy="93" r="90" stroke-width="2.400"/><circle class="rg" cx="93" cy="93" r="84.500" stroke-width=".8"/><circle class="rg" cx="93" cy="93" r="59" stroke-width="1"/><text><textPath href="#ring" textLength="424" lengthAdjust="spacing">${esc((txt + " • " + txt + " • ").toUpperCase())}</textPath></text><svg x="60" y="47" width="66" height="92" class="bot sm" overflow="visible"><use href="#bot-${motif}"/></svg></svg>`; }
 function showDone(fresh) {
@@ -1465,7 +1501,7 @@ function showDone(fresh) {
     if (navigator.share) { try { if (passBlob && navigator.canShare) { const f = new File([passBlob], file(), { type: "image/png" }); if (navigator.canShare({ files: [f] })) d.files = [f]; } await navigator.share(d); return; } catch (e) { if (e.name === "AbortError") return; } }
     $("#rMsg").textContent = (await copyText(d.text)) ? t("rsvp.copied") : d.text;
   };
-  $("#editReply").onclick = () => { $("#rName").value = r.name; seats = Math.min(r.seats, seatCap); seatUI(); $("#rDiet").value = r.diet || ""; $("#rSong").value = r.song || ""; $(`[name="att"][value="${r.att}"]`).checked = true; $(`[name="pb"][value="${r.motif}"]`).checked = true; attUI(); reply = null; store.del(rKey); box.hidden = true; box.innerHTML = ""; $("#rsvpForm").hidden = false; $("#rName").focus(); };
+  $("#editReply").onclick = editReply;
   if (fresh) { box.focus({ preventScroll: true }); $("#rsvp .sheet").scrollIntoView({ block: "start", behavior: rm.matches ? "auto" : "smooth" }); }
 }
 function botImage(id, w, h, ink, paper, stretch) {
