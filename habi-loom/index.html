@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Habí. Tala and Elias, 19 February 2028</title>
+<meta name="description" content="Pull the thread. Tala and Elias are getting married in Vigan, and your row in the cloth is waiting.">
+<meta property="og:title" content="Habí. Tala and Elias, 19 February 2028">
+<meta property="og:description" content="Pull the thread. Your row in the cloth is waiting.">
+<meta property="og:image" content="https://habi-loom.vercel.app/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B101B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%231A2744' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23E9DFC9' d='M0 0h4v4H0zM4 4h4v4H4z'/%3E%3Cpath fill='%238C342B' d='M0 7h8v1H0z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="shut">
+<a class="skip" href="#sheet" data-t="skip"></a>
+<header id="bar">
+  <a class="mark" href="#run" aria-label="Habí">Habí</a>
+  <div class="lang" role="group"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fil" lang="fil">FIL</button></div>
+  <button type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s1" d="M5 9v6"/><path class="s2" d="M9.7 5v14"/><path class="s3" d="M14.3 8v8"/><path class="s4" d="M19 10v4"/></svg></button>
+  <a class="go" href="#reply" data-t="reply"></a>
+</header>
+
+<div id="gate">
+  <div class="pan top" aria-hidden="true"></div>
+  <div class="pan bot"><div class="who"><p data-t="for"></p><h1 id="gname"></h1><p id="gseats"></p></div><div class="how"><p class="b" data-t="pull"></p><p data-t="pullnote"></p></div></div>
+  <canvas id="rope" aria-hidden="true"></canvas>
+  <button type="button" id="open"></button>
+</div>
+
+<canvas id="loom" aria-hidden="true"></canvas>
+<main>
+  <section id="run">
+    <div class="stage"><div class="say" id="say" aria-hidden="true"></div><p class="tip" id="tip" aria-hidden="true"></p></div>
+    <div class="list"><h2 id="lt"></h2><p id="lp"></p><h3 data-t="hours"></h3><ol id="hours"></ol></div>
+  </section>
+
+  <section id="sheet">
+    <div class="wrap">
+      <div class="story"><h2 data-t="how"></h2><p class="lead" data-t="howp"></p></div>
+      <div class="facts">
+        <div><h3 data-t="where"></h3><p class="big" id="vname"></p><p data-t="wherep"></p><a class="btn" id="map" target="_blank" rel="noopener" data-t="map"></a></div>
+        <div><h3 data-t="when"></h3><p class="big" data-t="day"></p><p data-t="whenp"></p><p class="left" id="left"></p><button type="button" class="btn" id="ics" data-t="ics"></button></div>
+      </div>
+    </div>
+    <div class="dress">
+      <div class="dtext"><h2 data-t="dress"></h2><p data-t="dressp"></p><div id="dyes" role="group"></div><div id="wear" aria-live="polite"></div></div>
+      <div class="bolt"><canvas id="bolt" role="img"></canvas></div>
+    </div>
+    <div class="wrap"><h2 data-t="ask"></h2><div id="faqs"></div></div>
+  </section>
+
+  <section id="reply">
+    <form id="form" novalidate>
+      <h2 data-t="rh"></h2><p class="lead" data-t="rp"></p>
+      <label class="f"><span data-t="name"></span><input id="fname" name="name" autocomplete="name" maxlength="48" aria-describedby="ename"></label><p class="err" id="ename" role="alert"></p>
+      <fieldset id="going"><legend data-t="going"></legend><label><input type="radio" name="going" value="1"><span data-t="yes"></span></label><label><input type="radio" name="going" value="0"><span data-t="no"></span></label></fieldset><p class="err" id="egoing" role="alert"></p>
+      <div class="only" id="only">
+        <div class="f"><span id="sl" data-t="seats"></span><div class="step" role="group" aria-labelledby="sl"><button type="button" id="less">&minus;</button><output id="seats"></output><button type="button" id="more">+</button><small id="cap"></small></div></div>
+        <label class="f"><span><b data-t="diet"></b> <small data-t="opt"></small></span><input id="diet" maxlength="80" autocomplete="off"></label>
+      </div>
+      <fieldset id="fdye"><legend data-t="dye"></legend><div></div></fieldset>
+      <label class="f"><span><b data-t="msg"></b> <small data-t="opt"></small></span><textarea id="msg" rows="3" maxlength="140" aria-describedby="msgn"></textarea></label><p class="note"><span id="msgn" data-t="msgn"></span><span id="count"></span></p>
+      <p class="err" id="esend" role="alert"></p><button class="btn fill" id="send"></button>
+    </form>
+  </section>
+
+  <section id="cloth">
+    <div class="stage"><div class="read" id="read" aria-live="polite"></div><div class="nav"><button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div>
+  </section>
+
+  <section id="card" hidden><div class="wrap"><div><h2 id="ch" tabindex="-1"></h2><p class="lead" id="cp"></p><div class="acts"><button type="button" class="btn fill" id="save" data-t="save"></button><button type="button" class="btn" id="edit" data-t="edit"></button></div></div><img id="cimg" alt=""></div></section>
+</main>
+<footer><div class="wrap"><p id="fs" data-t="sample"></p><p data-t="credit"></p><div class="links"><a href="#run" data-t="top"></a><button type="button" id="host" data-t="host"></button><button type="button" id="clear" data-t="clear" hidden></button></div></div></footer>
+
+<dialog id="desk" aria-labelledby="dh"><div class="dbox"><div class="dtop"><h2 id="dh" data-t="hh"></h2><button type="button" id="dx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><p data-t="hp"></p>
+  <form id="dpass"><label class="f"><span data-t="pass"></span><input id="pw" type="password" autocomplete="off"></label><p class="err" id="dpe" role="alert"></p><div class="acts"><button class="btn fill" data-t="open"></button><button type="button" class="btn" id="peek" data-t="peek"></button></div></form><div id="dbody" hidden></div></div></dialog>
+<div id="toast" role="status"></div>
+<script src="config.js"></script><script src="loom.js"></script><script src="scene.js"></script><script src="assets/qrcode.js"></script><script src="app.js"></script>
+</body>
+</html>
