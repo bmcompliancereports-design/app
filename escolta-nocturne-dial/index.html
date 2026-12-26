@@ -15,12 +15,12 @@
 <a class="skip" href="#place" data-t="skip"></a>
 
 <div id="gate"><div class="leaf l"><canvas></canvas></div><div class="leaf r"><canvas></canvas></div><i class="seam"></i>
-  <p class="g-title" aria-hidden="true"><span>Escolta</span><span>Nocturne</span></p>
+  <p class="g-title" aria-hidden="true"><span></span><span></span></p>
   <button id="knob" type="button"></button>
   <div class="g-foot"><p class="g-cta" data-t="gate_cta"></p><p class="g-note" data-t="gate_note"></p></div>
 </div>
 
-<header class="top"><a class="mast" href="#evening" data-t="tag"></a>
+<header class="top"><a class="mast" href="#evening"><i class="mono" aria-hidden="true" hidden></i><span data-t="tag"></span></a>
   <div class="ctl"><button id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="wv" d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/><path class="off" d="M4 12h.01M8 12h.01M12 12h.01M16 12h.01M20 12h.01"/></svg></button><button id="lang" type="button"></button><a class="btn sm" href="#rsvp" data-t="reply"></a></div></header>
 
 <main>
@@ -53,19 +53,26 @@
     <label class="f"><span><span data-t="song"></span> <i data-t="opt"></i></span><input id="f-song" maxlength="80"></label></div>
     <p class="err" id="e-send" role="alert"></p><button class="btn" id="send" type="submit"></button><p class="kept" data-t="where_kept"></p></form>
   <div id="done" hidden tabindex="-1"><h3 id="done-h"></h3><div class="press" id="press"><div class="slot"></div><div class="feed"><canvas id="ticket" width="1200" height="1800" role="img"></canvas><i class="shine"></i></div></div>
-    <div class="acts"><button class="btn" id="save" type="button" data-t="ticket"></button><button class="btn line" id="change" type="button" data-t="change"></button></div></div></div></section>
+    <div class="acts"><button class="btn" id="save" type="button" data-t="ticket"></button><button class="btn line" id="change" type="button" data-t="change"></button><button class="btn line" id="peek" type="button" data-t="peek" hidden></button></div></div></div></section>
 
 <section id="telegram" class="paper"><div class="in tg"><div class="th"><h2 data-t="tg_h"></h2><p data-t="tg_p"></p>
   <form id="tform" novalidate><label class="f"><span data-t="tg_msg"></span><textarea id="t-msg" maxlength="180" rows="4"></textarea></label><p class="count n" id="t-left"></p>
   <div class="pairf"><label class="f"><span data-t="name"></span><input id="t-name" maxlength="40" autocomplete="name"></label><label class="f"><span data-t="tg_city"></span><input id="t-city" maxlength="30" autocomplete="address-level2"></label></div>
   <button class="btn" type="submit" id="t-send" data-t="tg_send"></button><p class="err" id="t-err" role="alert"></p></form></div><div class="strips" id="strips"></div></div></section>
 
-<section id="ask"><div class="in ask"><div><h2 data-t="ask_h"></h2><div id="faq"></div></div><div class="gifts"><h2 data-t="gift_h"></h2><p id="gift-p"></p><div id="gifts"></div></div></div></section>
+<section id="ask"><div class="in ask"><div><h2 data-t="ask_h"></h2><div id="faq"></div></div><div class="gifts" id="giftbox"><h2 data-t="gift_h"></h2><p id="gift-p"></p><div id="gifts"></div></div></div></section>
 </main>
-<footer><div class="in"><p class="end" data-t="end"></p><div class="fl"><p id="sample" data-t="sample"></p><div class="links"><a href="#evening" data-t="top"></a><button type="button" id="host" data-t="host"></button><button type="button" id="clear" data-t="clear"></button></div></div></div></footer>
+<footer><div class="in"><p class="end" data-t="end"></p><div class="fl"><p id="sample" data-t="sample"></p><div class="links"><a href="#evening" data-t="top"></a><button type="button" id="host" data-t="host"></button><button type="button" id="clear" data-t="clear"></button><a id="made" target="_blank" rel="noopener" data-t="made" hidden></a></div></div></div></footer>
 
 <dialog id="desk" aria-labelledby="desk-h"><div class="dbar"><h2 id="desk-h" data-t="h_h"></h2><button type="button" id="d-close" class="btn line" data-t="h_close"></button></div><div id="d-body"></div></dialog>
+<aside id="bar" aria-label="G. Studio" hidden inert><p data-t="bar_p"></p><div class="row"><button type="button" id="b-try" data-t="bar_try"></button><a class="btn sm" id="b-go" target="_blank" rel="noopener" data-t="bar_go"></a></div><button type="button" id="b-x">×</button></aside>
+<dialog id="tryd" aria-labelledby="try-h"><div class="dbar"><h2 id="try-h" data-t="try_h"></h2><button type="button" id="try-x" class="btn line" data-t="h_close"></button></div><form id="tryf" novalidate>
+  <div class="tdoors" aria-hidden="true"><span></span><span></span><b></b></div>
+  <div class="pairf"><label class="f"><span data-t="try_a"></span><input id="try-a" maxlength="28" autocomplete="off"></label><label class="f"><span><span data-t="try_b"></span> <i data-t="opt"></i></span><input id="try-b" maxlength="28" autocomplete="off"></label></div><p class="err" id="try-e" role="alert"></p><p class="tnote" data-t="try_n"></p>
+  <fieldset class="hues"><legend data-t="try_c"></legend><div id="hues"></div></fieldset><label class="own"><input type="color" id="try-own" value="#13362f"><span data-t="try_own"></span></label>
+  <label class="f"><span><span data-t="try_g"></span> <i data-t="opt"></i></span><input id="try-g" maxlength="48" autocomplete="off"></label>
+  <div class="acts"><button class="btn" type="submit" data-t="try_go"></button><button class="btn line" type="button" id="try-copy" data-t="try_copy"></button></div></form></dialog>
 <div id="toast" role="status"></div>
 <noscript><p style="padding:40px;background:#13362F;color:#F2ECE1;position:fixed;inset:0;z-index:99">Isabela and Mateo invite you to one evening on the Escolta. Sunday, 12 December 2027, doors at 16:00, Salón Estrella, Escolta Street, Manila. Please turn on JavaScript to reply.</p></noscript>
-<script src="config.js"></script><script src="assets/qrcode.js"></script><script src="app.js"></script>
+<script src="config.js"></script><script src="brand.js"></script><script src="assets/qrcode.js"></script><script src="app.js"></script>
 </body></html>
