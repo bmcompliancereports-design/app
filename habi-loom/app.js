@@ -170,6 +170,11 @@ function faqs() {
   if (mine) C.gifts.forEach(g => { const e = mk('button', 'gift'), s = mk('span', '', fill(g.to)); e.type = 'button'; e.append(s, mk('b', '', g.value)); e.onclick = async () => { try { await navigator.clipboard.writeText(g.value); toast(t('copied')); } catch (q) { toast(t('nocopy')); } }; b.append(e); }); f.append(d); [...f.children].forEach((e, i) => e.open = !!open[i]);
 }
 
+/* Photos weave in row by row the first time they are seen */
+const figs = $$('[data-ph]'); figs.forEach(f => { const p = (C.photos || {})[f.dataset.ph]; if (!p) { f.remove(); return; } const i = mk('img'), u = n => `assets/photos/${p.src}-${n}.jpg`; i.loading = 'lazy'; i.decoding = 'async'; i.width = p.w; i.height = p.h; i.sizes = f.classList.contains('full') ? '(min-width:900px) 100vw, 190vw' : '(min-width:900px) 46vw, 100vw'; i.srcset = `${u('s')} ${p.w > p.h ? 1350 : 900}w, ${u('l')} ${p.w > p.h ? 2000 : 1360}w`; i.src = u('s'); f.append(i, mk('figcaption', '')); });
+const phIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; phIO.unobserve(e.target); const i = e.target.querySelector('img'), go = () => { e.target.classList.add('in'); setTimeout(() => e.target.classList.add('set'), 1700); }; i.complete && i.naturalWidth ? go() : (i.onload = go, i.onerror = () => e.target.remove()); }), { threshold: .18 }); figs.forEach(f => f.isConnected && phIO.observe(f));
+const captions = () => figs.forEach(f => { if (!f.isConnected) return; const p = C.photos[f.dataset.ph][L]; f.firstChild.alt = fill(p[0]); f.lastChild.textContent = p[1] ? fill(p[1]) : ''; });
+
 /* ---------- the reply ---------- */
 const form = $('#form'); let seats = MAX, sending = false, rowDye = C.rowDyes[0].dye;
 async function rpc(fn, body) { const k = new AbortController(), to = setTimeout(() => k.abort(), 12000); try { const r = await fetch(`${C.api.url}/rest/v1/rpc/${fn}`, { method: 'POST', signal: k.signal, headers: { apikey: C.api.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_event: C.slug, ...body }) }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(to); } }
@@ -233,7 +238,7 @@ function speak() {
   $('#gname') && ($('#gname').textContent = GUEST || t('guest'), $('#gseats').textContent = seatsText(MAX)); $('#open') && $('#open').setAttribute('aria-label', t('gate', { g: GUEST || t('guest'), n: seatsText(MAX) }));
   $('#tip').textContent = t('drag'); $('#lt').textContent = t('s0'); $('#lp').textContent = t('s0p'); $('#hours').replaceChildren(...C.hours.map(h => { const l = mk('li'), d = mk('div'); d.append(mk('b', '', h[L][0]), mk('p', '', h[L][1])); l.append(mk('time', '', h.time), d); return l; }));
   $('#less').setAttribute('aria-label', t('less')); $('#more').setAttribute('aria-label', t('more')); $('#prev').setAttribute('aria-label', t('prev')); $('#next').setAttribute('aria-label', t('next')); $('#dx').setAttribute('aria-label', t('close')); $$('#fdye em').forEach((e, i) => { e.style.fontStyle = 'normal'; e.textContent = C.rowDyes[i][L]; });
-  if (!C.sample) $('#fs').hidden = true; ['#ename', '#egoing', '#esend', '#dpe'].forEach(e => bad(e)); $('#fname').removeAttribute('aria-invalid'); station = -1; left(); faqs(); wear(); draw(); card(); show(sel.i, true); if (desk.open && !body.hidden) table();
+  if (!C.sample) $('#fs').hidden = true; ['#ename', '#egoing', '#esend', '#dpe'].forEach(e => bad(e)); $('#fname').removeAttribute('aria-invalid'); station = -1; left(); captions(); faqs(); wear(); draw(); card(); show(sel.i, true); if (desk.open && !body.hidden) table();
 }
 $$('.lang button').forEach(b => b.onclick = () => { L = b.dataset.lang; store.set('lang', L); speak(); });
 
