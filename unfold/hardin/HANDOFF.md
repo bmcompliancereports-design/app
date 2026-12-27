@@ -21,7 +21,7 @@ All generated in the owner's ElevenLabs account, flow "Unfold: Amaya at Elias". 
 | Files | Made with |
 |---|---|
 | `master`, `amaya`, `elias`, `hands`, `rain`, `cafe`, `forest`, `garden` | gpt-image-2.6-sunburst at 2K, `master` used as reference for the rest |
-| `kuha-1` to `kuha-4` | gpt-image-2.6-sunburst, one framing and four poses. Wedding bands in `kuha-3` and the missing hair flowers in `forest` are local retouches |
+| `kuha-1` to `kuha-4` | gpt-image-2.6-sunburst, one framing and four poses. Wedding bands in `kuha-3` and the missing hair flowers in `forest` and the plain polo in `cafe` are local retouches |
 | `*-mid`, `*-soft` | local pre-blurred copies, used for focus. Regenerate them when a photo is replaced |
 | `couple` | `master` with background removed (birefnet) |
 | `orchid`, `jade`, `magnolia`, `leaves`, `flame`, `sampaguita` | gpt-image-2.5-sunburst, transparent. `-blur` files are local blurs |
