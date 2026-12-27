@@ -48,7 +48,7 @@ Music: original, synthesised in the browser. Fog texture, ridge drawing and mono
 
 ## Test evidence (headless Chromium, synthetic data)
 
-Passed: open by wipe and by button; small wipe stays closed; replay is silent; mute remembered; details in one tap; `?to=` and `?guest=` rendered as text; calendar times, CRLF and 75-octet folding; copy; tabs by keyboard; lightbox and Escape focus return; RSVP validation, draft, save, edit, decline, reset; wish shown only with consent; deadline closed, event day and past states; blocked storage, CDN and WebGL; reduced motion; print; contrast of at least 4.5:1 on the colour pairs tested. Layout at 320×568, 390×844, 430×932, 768×1024, 844×390 and 1440×900.
+Passed: open by wipe and by button; small wipe stays closed; replay is silent; mute remembered; details in one tap; `?to=` and `?guest=` rendered as text; calendar times, CRLF and 75-octet folding; copy; tabs by keyboard; lightbox and Escape focus return; RSVP validation, draft, save, edit, decline, reset; wish shown only with consent; deadline closed, event day and past states; blocked storage, CDN and WebGL; reduced motion; print; contrast of at least 4.5:1 on the colour pairs tested. Layout at 320×568, 390×844, 430×932, 768×1024, 844×390 and 1440×900, plus 195×422 (200% zoom; the cover scrolls there).
 Lab only: LCP 156 ms from a local file; page is about 0.67 MB gzipped.
 
 **UNVERIFIED:** real iOS Safari, Android Chrome, Messenger in-app browser, screen readers, calendar import on a phone, Waze and Maps results (the venues are fictional), text over every possible crop, field performance, the group chat test with people.
