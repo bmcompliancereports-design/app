@@ -54,7 +54,7 @@ const OPEN={
  hold(s,p){const a=s.q('.a'),c=io(seg(p,0,.55)),q=io(seg(p,.55,1)),h=s.h/2*(p<.55?c:1-q);   // the frame narrows until it is dark, then widens on the film
   a.style.visibility=p<.55?'':'hidden';a.style.transform=`scale(${1+.09*c})`;s.q('.cover').style.boxShadow=`inset 0 ${px(h)} 0 #0d0c0b, inset 0 ${px(-h)} 0 #0d0c0b`;bars(s,h)},
  wipe(s,p){s.q('.word').style.opacity=1-seg(p,.05,.6);s.q('canvas').style.opacity=1-seg(p,.72,1)},
- break(s,p){const wx=Math.min(1,p/.4);if(Math.abs(wx-(s.wx||0))>.002){s.wx=wx;LIFE&&LIFE.refresh(s)}const y=s.A.y+s.d.seam*s.A.h,a=s.q('.a'),b=s.q('.b'),c=seg(p,0,.36),f=seg(p,.36,.56),l=io(seg(p,.44,.8)),u=io(seg(p,.66,1));
+ break(s,p){const wx=Math.min(1,p/.4);if(Math.abs(wx-(s.wx||0))>.14||(wx!=(s.wx||0)&&(wx==0||wx==1))){s.wx=wx;LIFE&&LIFE.refresh(s)}const y=s.A.y+s.d.seam*s.A.h,a=s.q('.a'),b=s.q('.b'),c=seg(p,0,.36),f=seg(p,.36,.56),l=io(seg(p,.44,.8)),u=io(seg(p,.66,1));
   clip(a,0,0,s.h-y,0);clip(b,y,0,0,0);b.style.transformOrigin=a.style.transformOrigin=`50% ${px(y)}`;b.style.transform=`translateY(${px(-u*(y+20))}) rotateX(${l*96}deg)`;b.style.visibility=l>.985?'hidden':'';b.lastElementChild.style.opacity=l*.5;
   a.style.transform=`translateY(${px(-u*(y+20))})`;
   s.qa('.part').forEach((e,k)=>{const m=k?1:-1;e.style.clipPath=k?'polygon(47% 0,54% 16%,45% 31%,53% 47%,46% 62%,54% 78%,49% 100%,100% 100%,100% 0)':'polygon(47% 0,54% 16%,45% 31%,53% 47%,46% 62%,54% 78%,49% 100%,0 100%,0 0)';
