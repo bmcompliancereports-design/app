@@ -12,5 +12,12 @@
     }
    ]
   }
+ ],
+ "redirects": [
+  {
+   "source": "/",
+   "destination": "/seven/",
+   "permanent": false
+  }
  ]
 }
