@@ -2,7 +2,7 @@ import subprocess,time,math,io
 from playwright.sync_api import sync_playwright
 from PIL import Image
 sv=subprocess.Popen(['python3','-m','http.server','8501','-d','../public'],stdout=-3,stderr=-3);time.sleep(.8)
-JS="([i])=>{const w=document.querySelector('#wall').clientHeight;scrollTo(0,i*w-72)}"
+JS="([i])=>{const w=document.querySelector('#wall').clientHeight;scrollTo(0,i*w-28)}"
 ID=['habi','hamog','escolta','amalfi','hardin','intramuros','piedra'];IDX=[1,2,2,3,4,4,5]
 with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);pg=c.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)))
@@ -29,7 +29,7 @@ with sync_playwright() as p:
             q=pg.evaluate("(()=>{const r=document.querySelector('#piedra .s1').getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]})()")
             for n in range(3):T('touchStart',*q);pg.wait_for_timeout(40);T('touchEnd',0,0);pg.wait_for_timeout(260);a.append(op(i)); 
             sh.append(pg.screenshot())
-        pg.wait_for_timeout(2300);print(i,'short try stays shut' if a is False else a,'| opened:',op(i),'| scrolled by itself:',pg.evaluate("k=>Math.round(scrollY-(k*document.querySelector('#wall').clientHeight-72))",k))
+        pg.wait_for_timeout(2300);print(i,'short try stays shut' if a is False else a,'| opened:',op(i),'| scrolled by itself:',pg.evaluate("k=>Math.round(scrollY-(k*document.querySelector('#wall').clientHeight-28))",k))
     # scroll must pass through a closed sheet
     pg.evaluate("sessionStorage.clear()");pg.evaluate("document.querySelector('#hardin~.tag.hardin .shut').click()");pg.evaluate(JS,[4]);pg.wait_for_timeout(1500);y=pg.evaluate('scrollY');drag(line((200,380),(204,80),12));pg.wait_for_timeout(800);print('vertical swipe on a closed sheet scrolls by',pg.evaluate('scrollY')-y,'opened',op('hardin'));print('script errors',er)
     O=Image.new('RGB',(7*286,618))

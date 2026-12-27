@@ -58,3 +58,14 @@ The owner asked for all seven covers whole on the first screen, a tidier arrange
 3. Each cover carries its name in small Bodoni, as the owner asked, not its gesture. The name steps back while that cover shows "G. Studio".
 4. The headline is smaller on phones, two lines, to give the covers the room.
 5. The opening file itself is still not edited.
+
+## Phase 05, 28 December 2026
+1. **Four places, two positions.** The first screen carries Collection, The Studio, Rates & Details and Inquire on the paper itself. In the second half the same four stay at the top and take the colour of the page under them. The collection stays free of a permanent bar.
+2. **The letter** is one sheet folded in three, on Casa de Piedra's real stone. It finishes opening as it is reached. "Bons" is set in type. No signature was invented.
+3. **Features are shown, not listed.** Words in a sentence change the screen beside it. Every screen is a capture of a real sample invitation.
+4. **The host page** is Habí's own sample desk with its own made-up guests. The list beside it holds rows from the file it really downloads.
+5. **Make one out to somebody** builds a real link to the Habí sample. Nothing is stored here.
+6. **Prices** are three sheets of one pile. Longer paper, larger work. One size, one left edge.
+7. **How it works** follows one sample, Habí, through all four stages.
+8. **Removed for lack of proof:** "3 to 5 days", "We'll reply by email", a plain "Yes" about planners. They return when the owner confirms them.
+9. No Messenger button. No verified address exists.

@@ -51,5 +51,8 @@ Shown after a visit or after closing the close view, only if that invitation was
 ## Sound
 Only one page is ever open, so two invitations cannot play together. The hub's opening sound is stopped before an invitation opens.
 
+## Phase 05
+Collection, The Studio, Rates & Details and Inquire appear on the first screen, in the index and at the top of the second half. Each moves focus to its heading, and Back returns to where the visitor was.
+
 ## After the correction pass
 Actions are named Open invitation, View details and Close preview. The index also leads to Rates and Inquire. Every opening and every cut can be cancelled at any moment. See `CORRECTIONS.md`.

@@ -87,3 +87,13 @@ Opened on 27 December 2026 in a cloud browser at the addresses the collection us
 | Hardin | Yes | Names, two open buttons |
 | Casa Intramuros | Yes | Doors, open button |
 | Casa de Piedra | Yes | "Tita Cora", 2 seats |
+
+## Phase 05, 28 December 2026
+| Check | Result |
+|---|---|
+| `test_corrections.py`, fourteen groups | 601 of 601 pass |
+| New `studio` group at eight sizes, 320 to 1920 wide | 81 of 81, part of the above. Navigation, places in reach, prices whole and aligned, no text under 14 px, nothing off screen, seven feature screens, link builder, nine questions, reduced motion |
+| `test_navigation.py` | 46 of 46 pass |
+| `test_hands.py`, `test_entrance.py` | No script errors. 844 x 390 is still tight |
+| Real iPhone, Messenger's browser, screen reader | UNTESTED |
+| A reply delivered end to end | UNVERIFIED. No reply was sent |

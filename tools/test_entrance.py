@@ -23,7 +23,7 @@ with sync_playwright() as p:
         pg=b.new_context(viewport={'width':w,'height':h},is_mobile=True,has_touch=True).new_page();pg.goto('http://127.0.0.1:8509/seven/?piece=habi');pg.wait_for_timeout(1800);pg.evaluate("unfoldLiving.start=()=>false");n=0
         for z in(0,1):
             for k in range(1,6):
-                pg.evaluate("k=>scrollTo(0,k*document.querySelector('#wall').clientHeight-72)",k);pg.wait_for_timeout(1500 if not z else 300)
+                pg.evaluate("k=>scrollTo(0,k*document.querySelector('#wall').clientHeight-28)",k);pg.wait_for_timeout(1500 if not z else 300)
                 if z:pg.evaluate("k=>document.querySelectorAll('.sheet')[k-1].querySelectorAll('.foot>button').forEach(b=>b.click())",k);pg.wait_for_timeout(5200)
                 im=Image.open(io.BytesIO(pg.screenshot())).convert('RGB');im=im.resize((212,int(212*h/w)));O.paste(im.crop((0,0,212,min(im.height,382))) if r==0 else im.resize((176,382)),(n*216,r*386));n+=1
         print(w,h,pg.evaluate("""()=>{const o=[];document.querySelectorAll('.tag.opened .slip a,.tag.opened .slip button').forEach(e=>{const s=e.closest('.sheet').getBoundingClientRect(),r=e.getBoundingClientRect();if(r.bottom>s.bottom||r.right>s.right)o.push(e.closest('.tag').className+' '+e.textContent+' cut');e.closest('.sheet').querySelectorAll('.framed').forEach(f=>{if(f.id==e.closest('.tag').classList[1])return;const q=f.getBoundingClientRect();if(e.closest('.tag').classList[1]=='hamog'&&r.bottom>q.top+1&&r.right>q.left)o.push('hamog under door')})});const a=document.querySelector('.tag.hardin').getBoundingClientRect(),b=document.querySelector('.tag.intramuros').getBoundingClientRect();if(a.bottom>b.top)o.push('hardin/intramuros '+(a.bottom-b.top));return o}"""));pg.close()

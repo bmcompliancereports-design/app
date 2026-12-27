@@ -131,17 +131,21 @@ function dress(s){if(s.on)return;s.on=1;const id=s.d.id,src=`art/${id}${wide?'':
  if(s.d.cord)s.q('.cord img').src='art/habi-cord.webp';if(s.d.seal)s.qa('.part img').forEach(e=>e.src='art/piedra-seal.webp')}
 
 /* going to a sheet: sticky sheets all report the same top, so places are counted, not measured */
-const order=()=>[...book.children],PEEK=72,topOf=el=>{let y=0;for(const c of order()){if(c==el)return Math.max(0,y-PEEK);y+=c.offsetHeight}return y};
+const order=()=>[...book.children],PEEK=28,topOf=el=>{let y=0;for(const c of order()){if(c==el)return Math.max(0,y-PEEK);y+=c.offsetHeight}return y};
 const goTo=id=>{const at=document.getElementById(id),el=at&&(at.closest('.sheet')||at);if(el)scrollTo({top:book.contains(el)?topOf(el):el.getBoundingClientRect().top+scrollY,behavior:calm?'auto':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.go)return;e.preventDefault();const id=a.getAttribute('href').slice(1),s=S.find(s=>s.d.id==id);goTo(id);if(s&&e.detail==0){a.blur();later(s,calm?120:900)}});
 let queued=0;function onScroll(){queued=0;const y=scrollY+H*.5;document.body.classList.add('scrolling');clearTimeout(onScroll.t);onScroll.t=setTimeout(()=>{document.body.classList.remove('scrolling');LIFE&&LIFE.look()},260);
  let acc=0,now=null;for(const c of order()){if(y>=acc)now=c;acc+=c.offsetHeight}if(y>acc)now=null;if(now!=nowSheet||!onScroll.n){onScroll.n=1;nowSheet=now;spare()}
  const s=S.find(s=>s.sh==now);ways.classList.toggle('show',!!s);if(s)ways.style.setProperty('--now',s.d.place?(ROOMS[s.d.room]||{}).ink:isOpen(s)?s.d.mark||'#F5F0E6':(!wide&&s.d.mark)||s.d.ink);ways.querySelectorAll('i').forEach((a,k)=>a.classList.toggle('here',S[k].sh==now));if(s)theme.content=s.d.place?(ROOMS[s.d.room]||{}).ground:s.d.tone;
  const R=dial.getBoundingClientRect();if(!calm&&R.bottom>0&&R.top<H)dial.firstElementChild.style.transform=`rotate(${((H-R.top)/H*70-40).toFixed(2)}deg)`;
- mem('seven.at',scrollY/H)}
+ paperwork();mem('seven.at',scrollY/H)}
+/* the second half: a letter that finishes opening, three sheets that slide out, and a line of places that takes the colour of the page it is on */
+const nav=$('#nav'),pages=[...document.querySelectorAll('#rest>section')],leaf=$('.letter .paper'),pile=$('.pile');
+function paperwork(){const at=pages.find(e=>e.getBoundingClientRect().bottom>60)||pages.at(-1),c=at.dataset.g.split(',');if(nav.g!=at){nav.g=at;nav.style.cssText=`--g:${c[0]};--i:${c[1]}`;const k=at.id=='studio'?'studio':at.id=='yours'?'inquire':'rates';nav.querySelectorAll('a').forEach(a=>a.dataset.go==k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(!nowSheet)theme.content=c[0]}
+ if(calm)return;for(const[e,a,b]of[[leaf,.92,.30],[pile,.86,.42]]){const r=e.getBoundingClientRect();if(r.bottom<-40||r.top>H+40)continue;e.style.setProperty('--p',out(cl((a-r.top/H)/(a-b))).toFixed(3))}}
 /* pictures drawn by hand are kept for this sheet and its neighbours only */
 function spare(){const o=order(),i=nowSheet?o.indexOf(nowSheet):o.length,near=s=>Math.abs(o.indexOf(s.sh)-i)<2;S.forEach(s=>{if(s.d.how=='wipe'&&!s.open&&s.wiped!==undefined){const c=s.q('canvas');if(!near(s)&&!s.cells.size&&c.width){c.width=c.height=0;s.wiped=null}else if(near(s)&&!c.width)fog(s,true)}});LIFE&&LIFE.spare(near)}
-const dial=$('.how .dial'),theme=$('meta[name=theme-color]');
+const dial=$('.steps .dial'),theme=$('meta[name=theme-color]');
 addEventListener('scroll',()=>{if(!queued)queued=requestAnimationFrame(onScroll)},{passive:true});
 
 const sheets=[...book.querySelectorAll('.sheet')];
@@ -150,7 +154,7 @@ let rz,lw=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{i
 
 /* ================= the original opening, untouched, playing in its own page ================= */
 const frame=$('#opening');let O=null;
-const behind=on=>[...sheets,$('#rest'),ways].forEach(e=>e.inert=on);   // until the paper opens, only the paper can be reached
+const behind=on=>[...sheets,$('#rest'),ways,$('#front')].forEach(e=>e.inert=on);   // until the paper opens, only the paper can be reached
 function hits(){if(!O||!document.body.classList.contains('open'))return;const c=[...O.document.querySelectorAll('.card')];$('#hits').innerHTML='';ALL.forEach((d,i)=>{const e=c.find(e=>(e.getAttribute('aria-label')||e.textContent).startsWith(d.name));if(!e)return;const r=e.getBoundingClientRect();if(r.top>H||r.left>W)return;const a=document.createElement('a');a.href='#'+d.id;a.setAttribute('aria-label',`${d.name}. ${d.verb} ${d.object}`);a.style.cssText=`left:${px(r.left)};top:${px(r.top)};width:${px(r.width)};height:${px(r.height)}`;$('#hits').append(a)})}
 function ready(){if(document.body.classList.contains('open'))return;document.body.classList.remove('shut');document.body.classList.add('open');behind(false);
  /* the opening stays as a picture. Its own links and buttons are put away, so nothing is offered twice */
@@ -162,7 +166,7 @@ function ready(){if(document.body.classList.contains('open'))return;document.bod
    [folds it begins and ends on, row] on a phone. On a laptop the words take two folds and the covers the other four */
 const ROWS={m:[[['habi',0,2],['hamog',2,6]],[['amalfi',0,4],['escolta',4,6]],[['hardin',0,2],['intramuros',2,4],['piedra',4,6]]],d:[[['habi',2,3],['hamog',3,5],['escolta',5,6]],[['amalfi',2,3.42],['hardin',3.42,4.24],['intramuros',4.24,5.06],['piedra',5.06,6]]]},TALL={m:[.31,.3,.39],d:[.5,.5]};
 function compose(){const D=O.document,W=O.innerWidth,H=O.innerHeight,m=W<H||H<521,u=(m?Math.min(W,W<H?W:460):H)/100,w=D.querySelector('#what'),k=m?'m':'d';if(!w)return;
- O.eval('layout()');const top=m?w.offsetTop+w.offsetHeight+22:w.children[0].offsetHeight+H*.035,gut=m?2.4*u:Math.max(12,W*.011),side=m?6*u:W*.042,fold=(m?100*u:W)/6,room=Math.max(m?56*u:200,H-88-top)-gut*(ROWS[k].length-1);
+ O.eval('layout()');const top=m?w.offsetTop+w.offsetHeight+22:w.children[0].offsetHeight+H*.035,gut=m?2.4*u:Math.max(12,W*.011),side=m?6*u:W*.042,fold=(m?100*u:W)/6,room=Math.max(m?56*u:200,H-90-top)-gut*(ROWS[k].length-1);
  const put={};let y=top;ROWS[k].forEach((r,n)=>{const h=room*TALL[k][n];r.forEach(([id,a,b])=>{const l=a?a*fold+gut/2:side,q=b==6?6*fold-side:b*fold-gut/2;put[id]=[l/u,(m?y:y+2.5*u)/u,(q-l)/u,h/u]});y+=h+gut});
  O.eval(`(L=>PIECES.forEach(p=>{if(L[p.id])p.${k}=L[p.id]}))(${JSON.stringify(put)});layout()`)}
 function meet(){O=frame.contentWindow;const D=O.document,st=D.createElement('style');st.textContent=`#start,#pages,#again,#info,.card.blank{visibility:hidden!important;pointer-events:none!important}#scroll.open{overflow:hidden!important}#what .h::after{content:none!important}#what .do{display:none!important}
@@ -193,6 +197,12 @@ pick.innerHTML=ALL.map((d,i)=>`<label style="--i:url(${pic(d,1)})"><input type="
 const GER={Pull:'a pull',Wipe:'a wipe',Turn:'a turn',Roll:'a film',Part:'a garden',Push:'a push',Break:'a seal'};
 function sketch(){const v=(pick.querySelector(':checked')||{}).value,d=ALL.find(x=>x.id==v),n=names.value.trim();who.textContent='';if(n)who.textContent=n;else who.innerHTML='Yours<br>goes here.';way.textContent=d?`Opens with ${GER[d.verb]||'a touch'}.`:v===''?'Opens in a way nobody has tried yet.':'';skin.style.backgroundImage=d?`url(${pic(d,1)})`:'';skin.style.backgroundPosition=d?`${d.closer[0][0]*100}% ${d.closer[0][1]*100}%`:'';skin.classList.toggle('on',!!d)}
 pick.onchange=names.oninput=sketch;
+/* every picture here is a real screen of a real sample */
+const REAL={name:['habi','their name and their seats, before anything opens.','Habí’s cover, reserved for Ninang Cora, three seats'],schedule:['amalfi','each part of the weekend, with its day and hour.','The weekend in detail: welcome spritz, ceremony, farewell brunch'],way:['intramuros','Google Maps, Apple Maps or Waze, in one tap.','San Agustin Church and Casa Manila Patio, each with links to three map apps'],entourage:['hamog','ninong, ninang and abay, all in one place.','A list of ninong and ninang over a dark lake'],wear:['intramuros','the dress code, with cloth to match it to.','A dress guide with four cloths and the colour olive chosen'],calendar:['habi','one button puts the day in their calendar.','Casa Sinulid, Saturday, 19 February 2028, with an Add to calendar button'],reply:['amalfi','the reply form already knows who is answering.','A reply form with the name Ninang Cora filled in']};
+const see=$('#see'),real=$('#real'),shown_=k=>{const[id,say,alt]=REAL[k],d=ALL.find(x=>x.id==id),im=real.firstElementChild;see.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.see==k));if(im.dataset.k!=k){im.dataset.k=k;const src=`art/real-${k}.webp`,go=()=>{im.src=src;im.alt=alt;if(!calm)im.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:520,easing:'cubic-bezier(.65,0,.2,1)'})};if(im.src.endsWith(src))im.alt=alt;else{const n=new Image;n.onload=n.onerror=()=>im.dataset.k==k&&go();n.src=src;real.style.backgroundImage=`url(${im.getAttribute('src')})`}}real.lastElementChild.innerHTML=`<a href="${d?d.url:'#'}" target="_blank" rel="noopener">${d?d.name:''}</a>, ${say}`};
+see.onclick=e=>{const b=e.target.closest('button');if(b)shown_(b.dataset.see)};shown_('name');
+/* the sample really takes a name and a number of seats from its link. Nothing is kept here */
+{const n=$('#t-name'),o=$('#t-n'),a=$('#t-go'),f=$('#try'),base=ALL.find(d=>d.id=='habi');let k=2;const put=()=>{const w=n.value.replace(/\s+/g,' ').trim()||'Ninang Cora',u=new URL(base?base.url:'https://habi-loom.vercel.app/');u.searchParams.set('guest',w);u.searchParams.set('seats',k);a.href=u;a.textContent=`Open Habí for ${w}`;o.textContent=k;f.querySelector('[data-n="-1"]').disabled=k<2;f.querySelector('[data-n="1"]').disabled=k>9};n.oninput=put;f.onclick=e=>{const b=e.target.closest('[data-n]');if(b){k=cl(k+ +b.dataset.n,1,10);put()}};put()}
 $('#replay').onclick=()=>{try{sessionStorage.setItem('seven.replay','1');sessionStorage.removeItem('seven.at');history.replaceState({v:'hub',y:0},'',location.pathname)}catch(e){}scrollTo(0,0);location.reload()};
 behind(true);layout();lw=innerWidth;LIFE=window.unfoldLiving=living({S,wide:()=>wide,calm,current:()=>dim?null:nowSheet,isOpen});DISC=window.unfoldDiscover=discover({S,control,shown,wide:()=>wide,calm,topOf,isOpen,opened,mem,LIFE,quiet:v=>{dim=v;LIFE.look()}});S.forEach(s=>{if(opened.has(s.d.id)){s.mark('opened',true);s.q('.slip').inert=false;s.shown=1}draw(s);seen.observe(s.el);load.observe(s.el)});
 if(frame.contentDocument&&frame.contentDocument.readyState=='complete'&&frame.contentDocument.querySelector('#sheet'))meet();else frame.addEventListener('load',meet,{once:true});

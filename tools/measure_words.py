@@ -14,7 +14,7 @@ with sync_playwright() as p:
         pg=b.new_context(viewport={'width':w,'height':h},reduced_motion='reduce',is_mobile=w<900,has_touch=w<900).new_page();pg.goto(f'http://127.0.0.1:{port}/seven/?piece=habi');pg.wait_for_timeout(1500)
         pg.add_style_tag(content='#ways,#count,#tip{display:none!important}')
         for i,k in zip(ID,K):
-            pg.evaluate("k=>scrollTo({top:k*document.querySelector('#wall').clientHeight-72,behavior:'instant'})",k);pg.wait_for_timeout(700);
+            pg.evaluate("k=>scrollTo({top:k*document.querySelector('#wall').clientHeight-28,behavior:'instant'})",k);pg.wait_for_timeout(700);
             for part in('verb','object'):
                 on=im(pg.screenshot());sel=f"document.getElementById('{i}')"
                 js="([i,part,v])=>{const e=document.getElementById(i),s=e.closest('.sheet');const a=[...e.querySelectorAll('.word')].concat([...s.querySelectorAll('.ground')].filter(g=>g.textContent==e.querySelector('.word').textContent));a.forEach(x=>{const o=x.querySelector('i');if(part=='verb'){x.style.color=v?'transparent':'';o.style.color=v?getComputedStyle(o).getPropertyValue('--z')||o.dataset.c:'' }else o.style.color=v?'transparent':''})}"

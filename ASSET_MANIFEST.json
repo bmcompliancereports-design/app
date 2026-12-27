@@ -1,5 +1,5 @@
 {
- "count": 72,
+ "count": 82,
  "assets": [
   {
    "path": "public/share.jpg",
@@ -843,6 +843,106 @@
    "height": 1402,
    "transparency": false,
    "use": "Original cover, whole",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/real-calendar.webp",
+   "format": "webp",
+   "bytes": 30046,
+   "layers": "flattened",
+   "width": 780,
+   "height": 1280,
+   "use": "Phase 05. Capture of a real sample invitation, made-up guests",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/real-desk.webp",
+   "format": "webp",
+   "bytes": 45946,
+   "layers": "flattened",
+   "width": 780,
+   "height": 1688,
+   "use": "Phase 05. Capture of a real sample invitation, made-up guests",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/real-entourage.webp",
+   "format": "webp",
+   "bytes": 45640,
+   "layers": "flattened",
+   "width": 780,
+   "height": 1280,
+   "use": "Phase 05. Capture of a real sample invitation, made-up guests",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/real-name.webp",
+   "format": "webp",
+   "bytes": 192210,
+   "layers": "flattened",
+   "width": 780,
+   "height": 1280,
+   "use": "Phase 05. Capture of a real sample invitation, made-up guests",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/real-reply.webp",
+   "format": "webp",
+   "bytes": 35818,
+   "layers": "flattened",
+   "width": 780,
+   "height": 1280,
+   "use": "Phase 05. Capture of a real sample invitation, made-up guests",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/real-schedule.webp",
+   "format": "webp",
+   "bytes": 43168,
+   "layers": "flattened",
+   "width": 780,
+   "height": 1280,
+   "use": "Phase 05. Capture of a real sample invitation, made-up guests",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/real-share.webp",
+   "format": "webp",
+   "bytes": 55064,
+   "layers": "flattened",
+   "width": 960,
+   "height": 504,
+   "use": "Phase 05. Capture of a real sample invitation, made-up guests",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/real-way.webp",
+   "format": "webp",
+   "bytes": 33104,
+   "layers": "flattened",
+   "width": 780,
+   "height": 1280,
+   "use": "Phase 05. Capture of a real sample invitation, made-up guests",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/real-wear.webp",
+   "format": "webp",
+   "bytes": 32624,
+   "layers": "flattened",
+   "width": 780,
+   "height": 1280,
+   "use": "Phase 05. Capture of a real sample invitation, made-up guests",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/stone.webp",
+   "format": "webp",
+   "bytes": 343052,
+   "layers": "flattened",
+   "width": 1440,
+   "height": 1021,
+   "use": "Phase 05. Ground of the letter, made only from pixels of the Casa de Piedra photograph",
    "status": "VERIFIED"
   }
  ],
