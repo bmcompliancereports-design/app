@@ -63,7 +63,8 @@ Earlier tables above are kept as history. **Correction to them:** some navigatio
 
 | Check | Result |
 |---|---|
-| `test_corrections.py`, eleven groups, exact comparisons | 441 of 441 pass |
+| `test_corrections.py`, twelve groups, exact comparisons | 480 of 480 pass |
+| Covers stay shut when the browser is slow, frame times 0, 40 and 120 ms late | Pass. 11 failures before the fix |
 | `test_navigation.py`, 390 x 844 and 1440 x 900 | 46 of 46 pass. Invitation websites replaced by a stand-in |
 | Same checks on the reviewed commit `94489de` | 131 of 331 fail, so the tests do detect the faults |
 | Touch gestures on all seven, short tries, vertical swipe | Pass |

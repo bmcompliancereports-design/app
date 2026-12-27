@@ -3,7 +3,7 @@
 Reviewed commit: `94489de`. Work started from `c26e663`, which already held the entrance fix and part of the overlap fix. Branch `seven-ways`. Preview only. Phase 05 not started.
 
 **How to read "verified":** checked in headless Chromium, on a computer. No physical phone, Safari or screen reader was used by the tester.
-The same checks were run on the reviewed commit first. 131 of 331 failed there, some only because that version has no state names to read. On this version all 441 pass, plus 46 in the navigation walk.
+The same checks were run on the reviewed commit first. 131 of 331 failed there, some only because that version has no state names to read. On this version all 480 pass, plus 46 in the navigation walk.
 
 | # | Item | Status | What was found, and what changed |
 |---|---|---|---|
@@ -18,8 +18,12 @@ The same checks were run on the reviewed commit first. 131 of 331 failed there, 
 | 08 | Match cut cancellation | FIXED AND VERIFIED | Reproduced. A cut can be stopped from before its first wait. Stopping cleans up and goes nowhere. Finishing cleans up and arrives |
 | 09 | Focus | FIXED AND VERIFIED | The control that was pressed is remembered. If it cannot be seen, the nearest one that can is used. A visitor who has moved on keeps the focus. All seven, closed and open, two sizes |
 | 10 | More invitations | FIXED AND VERIFIED, with a limit | 8 and more broke the page before. 8, 12, 13 and 20 now work, including entries with unknown movements and missing details. Test entries exist only inside the test. **Limit:** the paper opening is locked and holds seven covers, so an eighth appears in the collection and not in the opening |
-| 11 | Graphics memory | FIXED AND VERIFIED | Numbers below. No leak was confirmed before, and none is claimed. **Also found on the live preview:** one browser returned empty frames without an error, and Casa de Piedra looked open while still closed. A frame is now looked at before it may cover the photograph. Reproduced in a test first, then fixed |
+| 11 | Graphics memory | FIXED AND VERIFIED | Numbers below. No leak was confirmed before, and none is claimed. As a precaution, an empty frame can no longer cover the photograph |
 | 12 | Test correctness | FIXED AND VERIFIED | Every check compares with an exact value. A failure ends with exit code 1. Stand-in pages and real websites are reported separately |
+
+## Found on the live preview, not in the review
+
+**Covers could open by themselves.** FIXED AND VERIFIED. On the first corrected preview, Casa de Piedra opened with nobody touching it, while the count still said 0/7. The movement clock compared two different clocks, so on a slow browser time ran backwards and the cover was thrown open. The fault dates from Phase 02 and could have happened on a slow phone. It was repeated in a test first: 11 covers opened by themselves. Now none do, with frame times up to 120 ms late.
 
 ## Graphics, measured
 

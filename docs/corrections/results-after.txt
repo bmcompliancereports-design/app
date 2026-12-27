@@ -1,3 +1,43 @@
+== slow
+PASS frame times 0 ms late: habi stays shut by itself
+PASS frame times 0 ms late: habi opens when asked
+PASS frame times 0 ms late: escolta stays shut by itself
+PASS frame times 0 ms late: escolta opens when asked
+PASS frame times 0 ms late: amalfi stays shut by itself
+PASS frame times 0 ms late: amalfi opens when asked
+PASS frame times 0 ms late: hardin stays shut by itself
+PASS frame times 0 ms late: hardin opens when asked
+PASS frame times 0 ms late: intramuros stays shut by itself
+PASS frame times 0 ms late: intramuros opens when asked
+PASS frame times 0 ms late: piedra stays shut by itself
+PASS frame times 0 ms late: piedra opens when asked
+PASS frame times 0 ms late: script errors
+PASS frame times 40 ms late: habi stays shut by itself
+PASS frame times 40 ms late: habi opens when asked
+PASS frame times 40 ms late: escolta stays shut by itself
+PASS frame times 40 ms late: escolta opens when asked
+PASS frame times 40 ms late: amalfi stays shut by itself
+PASS frame times 40 ms late: amalfi opens when asked
+PASS frame times 40 ms late: hardin stays shut by itself
+PASS frame times 40 ms late: hardin opens when asked
+PASS frame times 40 ms late: intramuros stays shut by itself
+PASS frame times 40 ms late: intramuros opens when asked
+PASS frame times 40 ms late: piedra stays shut by itself
+PASS frame times 40 ms late: piedra opens when asked
+PASS frame times 40 ms late: script errors
+PASS frame times 120 ms late: habi stays shut by itself
+PASS frame times 120 ms late: habi opens when asked
+PASS frame times 120 ms late: escolta stays shut by itself
+PASS frame times 120 ms late: escolta opens when asked
+PASS frame times 120 ms late: amalfi stays shut by itself
+PASS frame times 120 ms late: amalfi opens when asked
+PASS frame times 120 ms late: hardin stays shut by itself
+PASS frame times 120 ms late: hardin opens when asked
+PASS frame times 120 ms late: intramuros stays shut by itself
+PASS frame times 120 ms late: intramuros opens when asked
+PASS frame times 120 ms late: piedra stays shut by itself
+PASS frame times 120 ms late: piedra opens when asked
+PASS frame times 120 ms late: script errors
 == states
 PASS seal, tap 1: still closed
 PASS seal, tap 1: instructions seen
@@ -82,46 +122,6 @@ PASS Back from that index
 PASS Escape pressed twice, quickly
 PASS never left the page
 PASS after all of it the materials wake again: quiet mode is off
-PASS script errors
-== cuts
-PASS Back 0 ms into a cut, while its picture is decoding
-PASS    and it stays on Habí
-PASS    then Forward
-PASS    lands on the suggested sheet
-PASS Back 120 ms into a cut, while its picture is decoding
-PASS    and it stays on Habí
-PASS    then Forward
-PASS    lands on the suggested sheet
-PASS Back 400 ms into a cut, while its picture is decoding
-PASS    and it stays on Habí
-PASS    then Forward
-PASS    lands on the suggested sheet
-PASS Back 900 ms into a cut, while its picture is decoding
-PASS    and it stays on Habí
-PASS    then Forward
-PASS    lands on the suggested sheet
-PASS Back 0 ms into a cut, while it is moving
-PASS    and it stays on Habí
-PASS    then Forward
-PASS    lands on the suggested sheet
-PASS Back 120 ms into a cut, while it is moving
-PASS    and it stays on Habí
-PASS    then Forward
-PASS    lands on the suggested sheet
-PASS Back 400 ms into a cut, while it is moving
-PASS    and it stays on Habí
-PASS    then Forward
-PASS    lands on the suggested sheet
-PASS Back 900 ms into a cut, while it is moving
-PASS    and it stays on Habí
-PASS    then Forward
-PASS    lands on the suggested sheet
-PASS Back and Forward during decoding
-PASS three suggestions in a row: only the last one arrives
-PASS index opened during a cut
-PASS skipped four times
-PASS    lands on the suggested sheet
-PASS nothing left running
 PASS script errors
 
 122 checks, 0 failed
@@ -361,39 +361,6 @@ PASS 1440 Inquire: Back returns to the same place
 PASS 1440 Inquire: Forward goes there again
 PASS 1440 inquiry address unchanged
 PASS 1440 prices unchanged
-== focus
-PASS 390 habi closed: focus returns to its name
-PASS 390 habi open: focus returns to View details
-PASS 390 hamog closed: focus returns to its name
-PASS 390 hamog open: focus returns to View details
-PASS 390 escolta closed: focus returns to its name
-PASS 390 escolta open: focus returns to View details
-PASS 390 amalfi closed: focus returns to its name
-PASS 390 amalfi open: focus returns to View details
-PASS 390 hardin closed: focus returns to its name
-PASS 390 hardin open: focus returns to View details
-PASS 390 intramuros closed: focus returns to its name
-PASS 390 intramuros open: focus returns to View details
-PASS 390 piedra closed: focus returns to its name
-PASS 390 piedra open: focus returns to View details
-PASS 390 a visitor who has moved on keeps the focus
-PASS script errors
-PASS 1440 habi closed: focus returns to its name
-PASS 1440 habi open: focus returns to View details
-PASS 1440 hamog closed: focus returns to its name
-PASS 1440 hamog open: focus returns to View details
-PASS 1440 escolta closed: focus returns to its name
-PASS 1440 escolta open: focus returns to View details
-PASS 1440 amalfi closed: focus returns to its name
-PASS 1440 amalfi open: focus returns to View details
-PASS 1440 hardin closed: focus returns to its name
-PASS 1440 hardin open: focus returns to View details
-PASS 1440 intramuros closed: focus returns to its name
-PASS 1440 intramuros open: focus returns to View details
-PASS 1440 piedra closed: focus returns to its name
-PASS 1440 piedra open: focus returns to View details
-PASS 1440 a visitor who has moved on keeps the focus
-PASS script errors
 == many
 PASS 8: title
 PASS 8: works and marks
@@ -436,10 +403,10 @@ PASS 20: index goes to the last one
 PASS 20: last page has every choice
 PASS 20: script errors
 == memory
-   trip 1 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
-   trip 2 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
-   trip 3 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
-   trip 4 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 1 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 4, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 2 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 4, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 3 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 4, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 4 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 4, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
 PASS pictures in graphics memory never above 8
 PASS never more than one clock, two movements
 PASS samples kept: 60 at most
@@ -459,7 +426,83 @@ PASS context lost: intramuros still opens
 PASS context lost: piedra still opens
 PASS script errors
 
-319 checks, 0 failed
+287 checks, 0 failed
+exit 0
+== cuts
+PASS Back 0 ms into a cut, while its picture is decoding
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 120 ms into a cut, while its picture is decoding
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 400 ms into a cut, while its picture is decoding
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 900 ms into a cut, while its picture is decoding
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 0 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 120 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 400 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 900 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back and Forward during decoding
+PASS three suggestions in a row: only the last one arrives
+PASS index opened during a cut
+PASS skipped four times
+PASS    lands on the suggested sheet
+PASS nothing left running
+PASS script errors
+== focus
+PASS 390 habi closed: focus returns to its name
+PASS 390 habi open: focus returns to View details
+PASS 390 hamog closed: focus returns to its name
+PASS 390 hamog open: focus returns to View details
+PASS 390 escolta closed: focus returns to its name
+PASS 390 escolta open: focus returns to View details
+PASS 390 amalfi closed: focus returns to its name
+PASS 390 amalfi open: focus returns to View details
+PASS 390 hardin closed: focus returns to its name
+PASS 390 hardin open: focus returns to View details
+PASS 390 intramuros closed: focus returns to its name
+PASS 390 intramuros open: focus returns to View details
+PASS 390 piedra closed: focus returns to its name
+PASS 390 piedra open: focus returns to View details
+PASS 390 a visitor who has moved on keeps the focus
+PASS script errors
+PASS 1440 habi closed: focus returns to its name
+PASS 1440 habi open: focus returns to View details
+PASS 1440 hamog closed: focus returns to its name
+PASS 1440 hamog open: focus returns to View details
+PASS 1440 escolta closed: focus returns to its name
+PASS 1440 escolta open: focus returns to View details
+PASS 1440 amalfi closed: focus returns to its name
+PASS 1440 amalfi open: focus returns to View details
+PASS 1440 hardin closed: focus returns to its name
+PASS 1440 hardin open: focus returns to View details
+PASS 1440 intramuros closed: focus returns to its name
+PASS 1440 intramuros open: focus returns to View details
+PASS 1440 piedra closed: focus returns to its name
+PASS 1440 piedra open: focus returns to View details
+PASS 1440 a visitor who has moved on keeps the focus
+PASS script errors
+
+71 checks, 0 failed
 exit 0
 --- m
 PASS look opens from closed cover

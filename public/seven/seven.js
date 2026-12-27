@@ -80,13 +80,13 @@ function rub(s,x0,y0,x1,y1){const g=s.g;if(!g)return;const k=s.k,r=Math.max(46,M
  return s.cells.size/108}
 
 /* ================= one clock for everything that moves ================= */
-let raf=0,lastN=0;const wake=()=>{if(!raf){lastN=performance.now();raf=requestAnimationFrame(tick)}};
-function tick(n){raf=0;const dt=Math.min(.034,(n-lastN)/1000)||.016;lastN=n;let busy=0;
+let raf=0,lastN=0;const wake=()=>{if(!raf){lastN=0;raf=requestAnimationFrame(tick)}};   // time is only ever measured from one frame to the next, never against another clock
+function tick(n){raf=0;const gap=lastN?(n-lastN)/1000:0,dt=gap>0?Math.min(.034,gap):.016;lastN=n;let busy=0;
  for(const s of S){if(s.hold){s.to=cl(s.to+dt/1.15);if(s.to>=.62){s.hold=0;finish(s)}busy=1}
   const e=s.to-s.p;if(Math.abs(e)<.0004&&Math.abs(s.v)<.002){if(s.p!=s.to){s.p=s.to;draw(s)}continue}
   if(calm&&!s.held){s.p=s.to;s.v=0}else{const w=s.held?30:s.d.how=='break'&&s.to==1?3.4:4.3;s.v+=(w*w*e-2*w*s.v)*dt;s.p=cl(s.p+s.v*dt,-.02,1.0)}   // critically damped: it settles, it never bounces
   draw(s);busy=1}
- if(busy)wake()}
+ if(busy&&!raf)raf=requestAnimationFrame(tick)}
 function draw(s){const p=cl(s.p);s.q('.cover').style.visibility=p>.997?'hidden':'';OPEN[s.d.how](s,p);s.el.style.setProperty('--p',io(seg(p,.35,1)).toFixed(3));if(s.ground)s.ground.style.opacity=1-seg(p,.15,.7);stage(s)}
 /* idle, gesture, partial, completing, opened, closing. The label leaves only when the cover really is going: a wax seal tapped once, or a half wiped glass, keeps its instructions and its button */
 function stage(s){const p=s.p,st=s.open?(p>.985?'opened':'completing'):s.auto?'completing':s.act||s.hold?'gesture':s.to>.03&&!s.nudge?'partial':p>.03&&!s.nudge?'closing':'idle';if(st!=s.state){s.state=s.el.dataset.state=st;if(s.tag)s.tag.dataset.state=st}
