@@ -115,7 +115,7 @@ h1 i{font-weight:200;letter-spacing:0;margin-right:.08em}
 @media(max-width:270px){ /* 200% zoom sa maliit na phone */
   .gate{overflow:auto}
   #tanawin{height:auto;min-height:100svh}.eks{min-height:100svh;height:auto;gap:24px}
-  h1{font-size:22vw}.himok{display:none}.btn{text-align:center;padding-inline:12px}
+  h1{font-size:22vw}h2,#regalo p,footer p.lg{font-size:30px;overflow-wrap:anywhere}.himok{display:none}.btn{text-align:center;padding-inline:12px}
   #dock a{font-size:13px;min-width:44px}#dock{padding-inline:2px;gap:0}#tunog{width:44px;height:44px;margin:0}
   footer nav .lnk{overflow-wrap:anywhere}
 }
@@ -657,8 +657,11 @@ function icsText(){
   const x=s=>s.replace(/\\/g,'\\\\').replace(/[;,]/g,'\\$&').replace(/\n/g,'\\n'),enc=new TextEncoder();
   const tiklop=l=>{let o='',n=0;for(const c of l){const b=enc.encode(c).length;if(n+b>75){o+='\r\n ';n=1}o+=c;n+=b}return o};
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//G. STUDIO//Hamog sa Taal//FIL','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:kasal-20261114@'+CONFIG.id+'.gstudio','SEQUENCE:'+CONFIG.rev,'DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(S),'DTEND:'+stamp(T),'SUMMARY:'+x(CONFIG.pamagat),'LOCATION:'+x(lok),'DESCRIPTION:'+x(paglalarawan()),'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P1D','DESCRIPTION:'+x('Bukas na: '+CONFIG.pamagat),'END:VALARM','END:VEVENT','END:VCALENDAR'].map(tiklop).join('\r\n')+'\r\n'}
-const ibaba=(blob,n)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4e3)};
-$('#ics').onclick=()=>{ibaba(new Blob([icsText()],{type:'text/calendar;charset=utf-8'}),'Rafael-at-Hiraya.ics');balita('Buksan ang na-download na file para idagdag sa kalendaryo.')};
+/* Sa preview ng Claude, dumadaan ang download sa sarili nitong tulay; sa karaniwang hosting, ordinaryong download */
+let tulay=null;const saClaude=!!window.claude?.use;if(saClaude)window.claude.use('downloads').then(d=>tulay=d).catch(()=>{});
+const ibaba=async(blob,n)=>{if(saClaude){if(!tulay)return false;try{await tulay.save({filename:n,data:blob});return true}catch(e){return false}}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4e3);return true};
+$('#ics').onclick=async()=>{const ok=await ibaba(new Blob([icsText()],{type:'text/calendar;charset=utf-8'}),'Rafael-at-Hiraya.ics');balita(ok?'Buksan ang na-download na file para idagdag sa kalendaryo.':'Hindi na-save ang file. Gamitin ang Google Calendar.')};
 $('#gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:CONFIG.pamagat,dates:stamp(S)+'/'+stamp(T),details:paglalarawan(),location:lok});
 if(kunwari){const d=$('.demo');d.hidden=false;d.textContent=`Sample: kunwaring ${petsaPH(now())} ang petsa ngayon.`}
 
@@ -675,7 +678,7 @@ function passHTML(s){const oo=s.d==='oo';
   <dl><div><dt>Sabado</dt><dd>14 Nobyembre 2026</dd></div>${CONFIG.events.map(e=>`<div><dt>${e.uri}, ${e.oras} ${e.kelan}</dt><dd>${esc(e.lugar)}<br><span class="muted" style="font-size:18px">${esc(e.address)}</span></dd></div>`).join('')}</dl>`:
   `<p style="font-size:21px">Salamat sa pagsagot. Mami-miss namin kayo, at dala namin ang inyong pagbati.</p>`}
   <small>Huling binago: ${petsaPH(s.t)}. ${oo?'Paalala lang ito at hindi tiket. ':''}${pansamantala?'Hindi ma-save sa device na ito, kaya pansamantala lang ang sagot.':'Sample lang ito. Sa device na ito lang naka-save ang sagot.'}</small></div></div>
-  <div class="pas-g">${oo?'<button class="btn" type="button" data-g="larawan">I-save bilang larawan</button><button class="lnk" type="button" data-g="print">I-print</button>':''}${saradoNa()?'':'<button class="lnk" type="button" data-g="baguhin">Baguhin ang sagot</button>'}<button class="lnk" type="button" data-g="burahin">Burahin ang sample</button></div>`}
+  <div class="pas-g">${oo?'<button class="btn" type="button" data-g="larawan">I-save bilang larawan</button>'+(saClaude?'':'<button class="lnk" type="button" data-g="print">I-print</button>'):''}${saradoNa()?'':'<button class="lnk" type="button" data-g="baguhin">Baguhin ang sagot</button>'}<button class="lnk" type="button" data-g="burahin">Burahin ang sample</button></div>`}
 function tugonUI(){
   const s=Tugon.load(),pass=$('#pass'),tap=yugto()==='tapos',sara=saradoNa();
   const ipakita=s&&!binabago;
