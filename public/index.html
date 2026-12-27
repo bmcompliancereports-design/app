@@ -168,7 +168,7 @@ html,body{height:100%;background:var(--carbon);overflow:hidden;font-family:Inter
 .card .sh{position:absolute;inset:3% 2% -2%;background:rgba(40,26,14,.5);filter:blur(18px);opacity:0;will-change:transform,opacity}
 #reel{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1}
 .film{position:absolute;inset:0;width:100%;height:100%}
-.filming~#skip,.filming~#snd{background:var(--paper) var(--grain) 0 0/220px 220px}.filming #what{opacity:1}.card.set:not(.on) .nm{opacity:1}
+.filming~#skip,.filming~#snd{background:var(--paper) var(--grain) 0 0/220px 220px;padding:6px 14px;border:8px solid transparent;border-width:8px 0;background-clip:padding-box}.filming #what{opacity:1}.card.set:not(.on) .nm{opacity:1}
 #snd{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));padding:14px;background:none;border:0;color:#cfc8ba;font:14px/1 Inter,sans-serif;cursor:pointer}
 @media (orientation:landscape){#scroll.open{overflow-y:hidden}}@media (orientation:portrait){#scroll.open{overflow-x:hidden}}
 /* what a client needs to know, and nothing more */
