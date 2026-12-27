@@ -49,3 +49,10 @@ Run at 390 x 844 and 1440 x 900. Invitation pages were replaced by a stand-in du
 | Touch gestures from Phase 02, run again | Pass |
 | Script errors | None |
 | Safari, Messenger's browser, screen reader | UNTESTED |
+
+## Real Safari height, 393 x 695
+| Check | Result |
+|---|---|
+| Entrance at seven moments, five sheets closed and opened | Looked at, corrected twice |
+| Actions on opened covers cut off or covered | None, at 393 x 695 and 390 x 844 |
+| Navigation walk and touch gestures, run again | Pass |

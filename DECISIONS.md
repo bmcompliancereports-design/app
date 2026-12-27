@@ -34,3 +34,12 @@ Seven Ways to Open. Carbon, ivory, vermilion. Bodoni and Inter. Original opening
 2. A suggestion lands on the closed cover, so the visitor still opens it by hand.
 3. Four lines of the requested copy were corrected to match the real invitations. See `NAVIGATION.md`.
 4. Habí and Casa de Piedra use their whole original covers up close and in cuts, because their working covers are split into layers.
+
+## Entrance, corrected 27 December 2026
+The owner saw the entrance on his iPhone and rejected it. Causes: earlier checks used an 844 px tall screen, while Safari left about 695. Phase 02 had also moved the covers, leaving two in view.
+1. Five covers are now in view on a phone while they trade places.
+2. The headline arrives with the covers, at 2.2 s instead of 6.7 s, so the paper is never left empty.
+3. The pressed word "unfold" fades as the headline arrives. They no longer overlap.
+4. Escolta stands clear of Habí, so "G. Studio" can be read.
+5. Large words follow the screen height. Every sheet was checked at 393 x 695.
+6. Opened Hamog and Casa Intramuros: all actions are in reach again.

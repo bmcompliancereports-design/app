@@ -36,7 +36,7 @@ function fit(s){if(s.d.place){const[l,t,ww,hh]=s.d.place[+wide];s.el.style.left=
  if(s.d.how=='wipe')fog(s,s.p<.5);
  OPEN[s.d.how](s,s.p)}
 /* the word is printed on the cover, so it leaves with the cover. [left %, top %, size] of the sheet, phone then wide. On a framed work the word crosses its edge: one copy lies on the paper, one on the cover */
-const WORD={habi:[[5.6,19],[4.2,31]],hamog:[[5.6,3.2],[4.2,5]],escolta:[[5.6,49.5],[63.5,16.8,'min(12.4vw,24vh)']],amalfi:[[5.6,3.2,'','high'],[4.2,12]],hardin:[[5.6,24],[4.2,40]],intramuros:[[26,67.6,'min(26vw,130px)'],[70.5,45,'min(11vw,21vh)']],piedra:[[5.6,66],[20.5,74.5,'min(13.4vw,24vh)','row']]};
+const WORD={habi:[[5.6,19],[4.2,31]],hamog:[[5.6,3.2],[4.2,5]],escolta:[[5.6,49.5],[63.5,16.8,'min(12.4vw,24vh)']],amalfi:[[5.6,3.2,'','high'],[4.2,12]],hardin:[[5.6,24],[4.2,40]],intramuros:[[21.5,67.6,'min(26vw,12vh)'],[70.5,45,'min(11vw,21vh)']],piedra:[[5.6,66],[20.5,74.5,'min(13.4vw,24vh)','row']]};
 
 /* ================= seven ways to open. p = 0 shut, 1 open. Each one is a pure function of p ================= */
 const clip=(e,t,r,b,l)=>e.style.clipPath=`inset(${px(t)} ${px(r)} ${px(b)} ${px(l)})`;
@@ -134,12 +134,14 @@ function hits(){if(!O||!document.body.classList.contains('open'))return;const c=
 function ready(){if(document.body.classList.contains('open'))return;document.body.classList.remove('shut');document.body.classList.add('open');setTimeout(hits,400);
  DISC.arrive()}
 /* the landing is composed here. The opening file itself is not edited: its card positions and words are set before it plays */
-const LAND={d:{habi:[7,44,37,46],hamog:[40,58,37,25],escolta:[82,49,28,37],amalfi:[103,42,62,42],hardin:[141,5,27,31]},m:{habi:[33,30,74,90],escolta:[6,66,40,54],hamog:[20,128,60,40],amalfi:[6,176,80,54]}};
+const LAND={d:{habi:[7,44,37,46],hamog:[40,58,37,25],escolta:[82,49,28,37],amalfi:[103,42,62,42],hardin:[141,5,27,31]},m:{habi:[38,30,35,44],escolta:[5,43,30,41],amalfi:[76,39,48,33],hamog:[47,70,48,32],hardin:[5,88,38,48],intramuros:[60,108,35,46],piedra:[6,142,60,74]}};
 function meet(){O=frame.contentWindow;const D=O.document,st=D.createElement('style');st.textContent=`#start,#pages,#again,#info{visibility:hidden!important;pointer-events:none!important}#scroll.open{overflow:hidden!important}#what .h::after{content:none!important}#what .do{display:none!important}
- #what{pointer-events:none}#wall .nm{opacity:0!important}#what .kick{font-weight:500;letter-spacing:.02em}#what h1{font:500 17.4vw/.88 Bodoni,serif!important;letter-spacing:-.035em!important;margin:10px 0 14px -.04em!important}#what .h p{margin:0}#what .q{font-weight:500!important}
+ #what{pointer-events:none;transition:opacity .7s!important}.lead #what{opacity:1!important}.pan b.emb,.pan .emb{transition:opacity .8s}.lead .pan b.emb,.lead .pan .emb{opacity:0!important}.lead #skip,.lead #snd{background:var(--paper) var(--grain) 0 0/220px 220px!important;color:var(--carbon)!important;padding:6px 14px;border:8px solid transparent;border-width:8px 0;background-clip:padding-box!important}#wall .nm{opacity:0!important}#what .kick{font-weight:500;letter-spacing:.02em}#what h1{font:500 min(16.6vw,9.6vh)/.88 Bodoni,serif!important;letter-spacing:-.035em!important;margin:10px 0 14px -.04em!important}#what .h p{margin:0}#what .q{font-weight:500!important}
  @media(orientation:landscape) and (min-height:521px){#what .t{left:4.2vw!important;top:4vh!important}#what .h{left:4.2vw!important;top:7.5vh!important}#what h1{font-size:min(9.3vw,17vh)!important;line-height:.9!important}#what h1 br.m{display:none}#what .q{position:absolute;left:.3em;top:calc(100% + 1.2vh);white-space:nowrap}#what .by{position:fixed;right:4.2vw;bottom:92px}.nm{white-space:nowrap}}`;D.head.append(st);
  try{O.eval(`(L=>PIECES.forEach(p=>{if(L.d[p.id])p.d=L.d[p.id];if(L.m[p.id])p.m=L.m[p.id]}))(${JSON.stringify(LAND)})`)}catch(e){}
  const w=D.querySelector('#what');if(w){w.children[0].innerHTML='<p class="kick">G. STUDIO PRESENTS</p>';w.children[1].innerHTML=`<h1>${COUNT} ways<br class="m"> to open<br>a wedding<br class="m"> invitation.</h1><p class="q">Which one feels like you?</p><p class="by">Interactive wedding invitations by G. Studio.</p>`;O.dispatchEvent(new O.Event('resize'))}
+ /* the headline takes over from the pressed word as the covers arrive, so the paper is never left empty */
+ const lead=()=>{let t=0;try{t=O.eval('t')}catch(e){}const on=t>=2.2;if(on!=D.body.classList.contains('lead'))D.body.classList.toggle('lead',on);if(!document.body.classList.contains('open'))requestAnimationFrame(lead)};lead();
  const wait=()=>D.querySelector('#scroll').classList.contains('open')&&D.querySelector('#skip').style.display=='none'?ready():setTimeout(wait,120);wait()}
 
 /* ================= the last page: a sketch of theirs ================= */
