@@ -55,6 +55,6 @@ The owner saw the entrance on his iPhone and rejected it. Causes: earlier checks
 The owner asked for all seven covers whole on the first screen, a tidier arrangement, and the word Unfold readable there. He supplied a Gemini sketch as direction for the arrangement only. Nothing was copied from it.
 1. The page is set on the paper's own six folds. The word on the folded paper rises to the head of the page, one letter on each fold.
 2. Every cover lies between two creases. Hamog and Amalfi keep their wide shape.
-3. Each cover carries its gesture in Bodoni. The word steps back while that cover shows "G. Studio".
+3. Each cover carries its name in small Bodoni, as the owner asked, not its gesture. The name steps back while that cover shows "G. Studio".
 4. The headline is smaller on phones, two lines, to give the covers the room.
 5. The opening file itself is still not edited.
