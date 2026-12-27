@@ -46,3 +46,5 @@ button,a{font:inherit;color:inherit}button{background:none;border:0;padding:0;cu
 @media(orientation:landscape) and (min-height:521px){#piedra .foot p{max-width:8em}.tag.hardin{top:85%}}
 @media(orientation:portrait) and (max-height:620px){.tag.intramuros{top:76%}.tag.hardin{top:52%}.tag .foot span{display:none}}
 @media(orientation:landscape) and (min-height:521px){.tag.hardin.opened{top:57%;width:auto}.tag.hardin.opened .slip,.tag.hardin.opened .slip div{display:block}.tag.hardin.opened .slip div>*{display:flex}}
+/* living layer: replaces the still picture only after its first frame is drawn */
+.alive{position:absolute;inset:0;width:100%;height:100%;display:none}.live .alive{display:block}.live .plate>.art,.live .plate>.disc,.live .part>img{visibility:hidden}

@@ -1,5 +1,5 @@
 {
- "count": 64,
+ "count": 68,
  "assets": [
   {
    "path": "public/share.jpg",
@@ -755,6 +755,50 @@
    "height": 1080,
    "transparency": false,
    "use": "Real first screen inside the invitation, captured from its own code",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/mask-hardin.webp",
+   "format": "webp",
+   "bytes": 76900,
+   "layers": "flattened",
+   "width": 876,
+   "height": 1168,
+   "transparency": false,
+   "use": "Mask made from the cover colours, read by living.js",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/mask-amalfi.webp",
+   "format": "webp",
+   "bytes": 26168,
+   "layers": "flattened",
+   "width": 1168,
+   "height": 876,
+   "transparency": false,
+   "use": "Mask made from the cover colours, read by living.js",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/mask-intramuros.webp",
+   "format": "webp",
+   "bytes": 23218,
+   "layers": "flattened",
+   "width": 876,
+   "height": 1168,
+   "transparency": false,
+   "use": "Mask made from the cover colours, read by living.js",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/mask-piedra.webp",
+   "format": "webp",
+   "bytes": 13286,
+   "layers": "flattened",
+   "width": 876,
+   "height": 1168,
+   "transparency": false,
+   "use": "Mask made from the cover colours, read by living.js",
    "status": "VERIFIED"
   }
  ],

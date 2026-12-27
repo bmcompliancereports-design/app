@@ -1,8 +1,9 @@
 import {INVITATIONS as ALL,ROOMS} from './registry.js';
+import {living} from './living.js';
 const $=(s,e=document)=>e.querySelector(s),book=$('#book'),ways=$('#ways'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,px=v=>v.toFixed(2)+'px';
 const WORDS=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'],COUNT=WORDS[ALL.length]||ALL.length;
-let W,H,wide;const FORM='https://tally.so/r/rDEQ6R?from=';
+let W,H,wide,nowSheet=null,LIFE=null;const FORM='https://tally.so/r/rDEQ6R?from=';
 const mem=(k,v)=>{try{return v===undefined?JSON.parse(sessionStorage.getItem(k)):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const opened=new Set(mem('seven.opened')||[]);
 document.title=`Unfold: ${COUNT.toLowerCase()} ways to open a wedding invitation`;
@@ -44,7 +45,7 @@ const OPEN={
   clip(a,0,0,s.h-y,0);clip(b,y,0,0,0);a.style.transform=`translateY(${px(-q*(y+20))})`;b.style.transform=`translateY(${px(q*(s.h-y+20))})`;
   c.style.transform=`translateX(${px(s.dir*(u*u*.55+u*.45)*(A.w+s.w)*.62)}) scaleY(${1-.55*seg(p,.02,.45)})`;c.style.visibility=p>.64?'hidden':'';},
  turn(s,p){const x=s.A.x+s.d.seam*s.A.w,a=s.q('.a'),b=s.q('.b'),q=io(seg(p,.4,1)),r=s.dir*io(seg(p,0,.72))*150;
-  clip(a,0,s.w-x,0,0);clip(b,0,0,0,x);a.style.transform=`translateX(${px(-q*(x+30))})`;b.style.transform=`translateX(${px(q*(s.w-x+30))})`;s.qa('.face').forEach(f=>f.style.transform=`rotate(${r}deg)`)},
+  clip(a,0,s.w-x,0,0);clip(b,0,0,0,x);a.style.transform=`translateX(${px(-q*(x+30))})`;b.style.transform=`translateX(${px(q*(s.w-x+30))})`;s.qa('.face').forEach(f=>f.style.transform=`rotate(${r}deg)`);const g=r*Math.PI/180;if(Math.abs(g-(s.ang||0))>.0005){s.ang=g;LIFE&&!LIFE.active.some(a=>a.s==s)&&LIFE.refresh(s)}},
  part(s,p){const x=s.A.x+s.d.seam*s.A.w,a=s.q('.a'),b=s.q('.b'),q=io(p);
   clip(a,0,s.w-x,0,0);clip(b,0,0,0,x);a.style.transformOrigin='0 0';b.style.transformOrigin='100% 0';
   a.style.transform=`translateX(${px(-q*(x+60))}) rotate(${5*Math.sin(q*Math.PI)}deg)`;b.style.transform=`translateX(${px(q*(s.w-x+60))}) rotate(${-5*Math.sin(q*Math.PI)}deg)`},
@@ -53,7 +54,7 @@ const OPEN={
  hold(s,p){const a=s.q('.a'),c=io(seg(p,0,.55)),q=io(seg(p,.55,1)),h=s.h/2*(p<.55?c:1-q);   // the frame narrows until it is dark, then widens on the film
   a.style.visibility=p<.55?'':'hidden';a.style.transform=`scale(${1+.09*c})`;s.q('.cover').style.boxShadow=`inset 0 ${px(h)} 0 #0d0c0b, inset 0 ${px(-h)} 0 #0d0c0b`;bars(s,h)},
  wipe(s,p){s.q('.word').style.opacity=1-seg(p,.05,.6);s.q('canvas').style.opacity=1-seg(p,.72,1)},
- break(s,p){const y=s.A.y+s.d.seam*s.A.h,a=s.q('.a'),b=s.q('.b'),c=seg(p,0,.36),f=seg(p,.36,.56),l=io(seg(p,.44,.8)),u=io(seg(p,.66,1));
+ break(s,p){const wx=Math.min(1,p/.4);if(Math.abs(wx-(s.wx||0))>.002){s.wx=wx;LIFE&&LIFE.refresh(s)}const y=s.A.y+s.d.seam*s.A.h,a=s.q('.a'),b=s.q('.b'),c=seg(p,0,.36),f=seg(p,.36,.56),l=io(seg(p,.44,.8)),u=io(seg(p,.66,1));
   clip(a,0,0,s.h-y,0);clip(b,y,0,0,0);b.style.transformOrigin=a.style.transformOrigin=`50% ${px(y)}`;b.style.transform=`translateY(${px(-u*(y+20))}) rotateX(${l*96}deg)`;b.style.visibility=l>.985?'hidden':'';b.lastElementChild.style.opacity=l*.5;
   a.style.transform=`translateY(${px(-u*(y+20))})`;
   s.qa('.part').forEach((e,k)=>{const m=k?1:-1;e.style.clipPath=k?'polygon(47% 0,54% 16%,45% 31%,53% 47%,46% 62%,54% 78%,49% 100%,100% 100%,100% 0)':'polygon(47% 0,54% 16%,45% 31%,53% 47%,46% 62%,54% 78%,49% 100%,0 100%,0 0)';
@@ -62,9 +63,10 @@ function bars(s,h){let e=s.bars;if(!e){e=s.bars=[0,1].map(k=>{const b=document.c
 
 /* the glass: the cover is painted once, then a soft finger takes it away */
 function fog(s,full){const c=s.q('canvas'),k=Math.min(devicePixelRatio||1,wide?1.25:2);if(!s.img||!s.img.complete||!s.img.naturalWidth)return;c.width=s.w*k;c.height=s.h*k;const g=s.g=c.getContext('2d');s.k=k;s.cells=new Set;if(!full){g.clearRect(0,0,c.width,c.height);return}
- g.globalCompositeOperation='source-over';g.drawImage(s.img,s.A.x*k,s.A.y*k,s.A.w*k,s.A.h*k)}
+ s.wiped=document.createElement('canvas');s.wiped.width=c.width;s.wiped.height=c.height;
+ s.compose=()=>{g.globalCompositeOperation='copy';if(s.over)g.drawImage(s.over.gc,0,0,s.over.W,s.over.H,0,0,c.width,c.height);else g.drawImage(s.img,s.A.x*k,s.A.y*k,s.A.w*k,s.A.h*k);g.globalCompositeOperation='destination-out';g.drawImage(s.wiped,0,0)};s.over=null;s.compose();LIFE&&LIFE.refresh(s)}
 function rub(s,x0,y0,x1,y1){const g=s.g;if(!g)return;const k=s.k,r=Math.max(46,Math.min(s.w,s.h)*.115),n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/(r*.22)));g.globalCompositeOperation='destination-out';
- for(let i=1;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n,q=g.createRadialGradient(x*k,y*k,0,x*k,y*k,r*k);q.addColorStop(0,'#000a');q.addColorStop(.6,'#0006');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect((x-r)*k,(y-r)*k,2*r*k,2*r*k);
+ for(let i=1;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n,q=g.createRadialGradient(x*k,y*k,0,x*k,y*k,r*k);q.addColorStop(0,'#000a');q.addColorStop(.6,'#0006');q.addColorStop(1,'#0000');for(const z of[g,s.wiped&&s.wiped.getContext('2d')])if(z){z.fillStyle=q;z.fillRect((x-r)*k,(y-r)*k,2*r*k,2*r*k)}
   for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)s.cells.add(cl(Math.floor((x+a*r*.6)/s.w*9),0,8)+','+cl(Math.floor((y+b*r*.6)/s.h*12),0,11))}
  return s.cells.size/108}
 
@@ -85,7 +87,7 @@ function marks(){[...ways.children].forEach((a,i)=>a.classList.toggle('done',ope
 /* ================= hands ================= */
 S.forEach(s=>{const{d,el}=s,area=d.how=='turn'?s.q('.grab'):el;let o=null;
  const at=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- area.addEventListener('pointerdown',e=>{if(isOpen(s)||e.button||e.target.closest('button,a'))return;const[x,y]=at(e);s.nudge=0;o={x,y,lx:x,ly:y,id:e.pointerId,p:s.p,a:0,last:s.c?Math.atan2(y-s.c[1],x-s.c[0]):0};
+ area.addEventListener('pointerdown',e=>{if(isOpen(s)||e.button||e.target.closest('button,a'))return;const[x,y]=at(e);s.nudge=0;if(LIFE&&d.how!='wipe')LIFE.start(s,[(x-s.A.x)/s.A.w,(y-s.A.y)/s.A.h]);o={x,y,lx:x,ly:y,id:e.pointerId,p:s.p,a:0,last:s.c?Math.atan2(y-s.c[1],x-s.c[0]):0};
   if(d.how=='hold'){s.hold=1;s.to=Math.max(s.p,.02);wake()}
   if(d.how=='break'){const[sx,sy,sw,sh]=d.seal,A=s.A,X=A.x+(sx+sw/2)*A.w,Y=A.y+(sy+sh/2)*A.h;if(Math.hypot(x-X,y-Y)<Math.max(70,sw*A.w*.75)){s.press=1;s.taps++;if(s.taps>=3)finish(s);else{s.to=.15*s.taps+.02;wake()}try{navigator.vibrate&&navigator.vibrate(8*s.taps)}catch(e){}}o=null;return}
   if(e.pointerType=='mouse'||d.how=='turn')try{area.setPointerCapture(e.pointerId)}catch(e){}});
@@ -94,8 +96,9 @@ S.forEach(s=>{const{d,el}=s,area=d.how=='turn'?s.q('.grab'):el;let o=null;
   if(d.how=='turn'){const a=Math.atan2(y-s.c[1],x-s.c[0]);let q=a-o.last;q-=Math.round(q/(2*Math.PI))*2*Math.PI;o.last=a;o.a+=q;if(Math.abs(o.a)>.03)s.dir=Math.sign(o.a);s.to=cl(o.p+Math.abs(o.a)/3.1)}
   else{const dx=x-o.x;if(Math.abs(dx)<5)return;if(d.how=='pull')s.dir=Math.sign(dx);s.to=cl(o.p+Math.abs(dx)/(Math.min(s.w,900)*.62))}
   s.held=1;wake()});
- const up=e=>{s.press=0;if(d.how=='hold'){if(s.hold){s.hold=0;s.to=0;wake()}o=null;return}if(!o)return;o=null;s.held=0;if(d.how=='wipe'){wake();return}s.to>.34?finish(s):(s.to=0,wake())};
+ const up=e=>{s.press=0;if(o&&d.how=='wipe'&&!isOpen(s)&&LIFE)LIFE.start(s,null,[o.lx,o.ly]);if(d.how=='hold'){if(s.hold){s.hold=0;s.to=0;wake()}o=null;return}if(!o)return;o=null;s.held=0;if(d.how=='wipe'){wake();return}s.to>.34?finish(s):(s.to=0,wake())};
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ el.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&LIFE&&LIFE.start(s,d.how=='wipe'?null:(([x,y])=>[(x-s.A.x)/s.A.w,(y-s.A.y)/s.A.h])(at(e))));
  el.addEventListener('contextmenu',e=>d.how=='hold'&&e.preventDefault());
  s.q('.foot button').onclick=e=>{s.byKey=e.detail==0;if(d.how=='wipe'&&!calm){let u=0,x0=-20,y0=s.h*.2;const f=()=>{if(isOpen(s))return;u+=.016;const x=s.w*(.5+.62*Math.sin(u*9-1.5)),y=s.h*(.2+u*.52);const c=rub(s,x0,y0,x,y);x0=x;y0=y;s.to=Math.min(.6,c||0);wake();c>.46||u>1.3?finish(s):requestAnimationFrame(f)};f()}else finish(s)};
  s.q('.shut').onclick=()=>{shut(s);s.q('.foot button').focus({preventScroll:true})}});
@@ -114,15 +117,15 @@ function dress(s){if(s.on)return;s.on=1;const id=s.d.id,src=`art/${id}${wide?'':
 const order=()=>[...book.children],PEEK=72,topOf=el=>{let y=0;for(const c of order()){if(c==el)return Math.max(0,y-PEEK);y+=c.offsetHeight}return y};
 const goTo=id=>{const at=document.getElementById(id),el=at&&(at.closest('.sheet')||at);if(el)scrollTo({top:topOf(el),behavior:calm?'auto':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();goTo(a.getAttribute('href').slice(1))});
-let queued=0;function onScroll(){queued=0;const y=scrollY+H*.5;document.body.classList.add('scrolling');clearTimeout(onScroll.t);onScroll.t=setTimeout(()=>document.body.classList.remove('scrolling'),260);
- let acc=0,now=null;for(const c of order()){if(y>=acc)now=c;acc+=c.offsetHeight}if(y>acc)now=null;
+let queued=0;function onScroll(){queued=0;const y=scrollY+H*.5;document.body.classList.add('scrolling');clearTimeout(onScroll.t);onScroll.t=setTimeout(()=>{document.body.classList.remove('scrolling');LIFE&&LIFE.look()},260);
+ let acc=0,now=null;for(const c of order()){if(y>=acc)now=c;acc+=c.offsetHeight}if(y>acc)now=null;nowSheet=now;
  const s=S.find(s=>s.sh==now);ways.classList.toggle('show',!!s);if(s)ways.style.setProperty('--now',s.d.place?(ROOMS[s.d.room]||{}).ink:isOpen(s)?'#F5F0E6':(wide&&s.d.inkWide)||s.d.ink);[...ways.children].forEach((a,k)=>a.classList.toggle('here',S[k].sh==now));
  const R=dial.getBoundingClientRect();if(!calm&&R.bottom>0&&R.top<H)dial.firstElementChild.style.transform=`rotate(${((H-R.top)/H*70-40).toFixed(2)}deg)`;
  mem('seven.at',scrollY/H)}
 const dial=$('.how .dial');
 addEventListener('scroll',()=>{if(!queued)queued=requestAnimationFrame(onScroll)},{passive:true});
 
-function layout(){W=innerWidth;H=$('#wall').clientHeight;wide=matchMedia('(orientation:landscape) and (min-height:521px)').matches;S.forEach(fit);onScroll()}
+function layout(){W=innerWidth;H=$('#wall').clientHeight;wide=matchMedia('(orientation:landscape) and (min-height:521px)').matches;S.forEach(fit);if(LIFE)S.forEach(LIFE.refresh);onScroll()}
 let rz,lw=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!=lw||wide){lw=innerWidth;layout();hits()}},120)});
 
 /* ================= the original opening, untouched, playing in its own page ================= */
@@ -156,6 +159,6 @@ const GER={Pull:'a pull',Wipe:'a wipe',Turn:'a turn',Roll:'a film',Part:'a garde
 function sketch(){const v=(pick.querySelector(':checked')||{}).value,d=ALL.find(x=>x.id==v),n=names.value.trim();who.textContent='';if(n)who.textContent=n;else who.innerHTML='Yours<br>goes here.';way.textContent=d?`Opens with ${GER[d.verb]||'a touch'}.`:v===''?'Opens in a way nobody has tried yet.':'';skin.style.backgroundImage=d?`url(art/${d.id}-s.webp)`:'';skin.style.backgroundPosition=d?`${d.closer[0][0]*100}% ${d.closer[0][1]*100}%`:'';skin.classList.toggle('on',!!d)}
 pick.onchange=names.oninput=sketch;
 $('#replay').onclick=()=>{try{sessionStorage.removeItem('unfold.seen');sessionStorage.removeItem('seven.at')}catch(e){}scrollTo(0,0);location.reload()};
-layout();lw=innerWidth;marks();S.forEach(s=>{if(opened.has(s.d.id)){s.mark('opened',true);s.q('.slip').inert=false;s.shown=1;draw(s)}seen.observe(s.el);load.observe(s.el)});
+layout();lw=innerWidth;LIFE=window.unfoldLiving=living({S,wide:()=>wide,calm,current:()=>nowSheet,isOpen});marks();S.forEach(s=>{if(opened.has(s.d.id)){s.mark('opened',true);s.q('.slip').inert=false;s.shown=1;draw(s)}seen.observe(s.el);load.observe(s.el)});
 if(frame.contentDocument&&frame.contentDocument.readyState=='complete'&&frame.contentDocument.querySelector('#sheet'))meet();else frame.addEventListener('load',meet,{once:true});
 document.fonts.ready.then(()=>S.forEach(fit));

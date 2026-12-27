@@ -1,4 +1,4 @@
-# QA report, Phase 02 prototype
+# QA report, Phases 02 and 03
 
 Headless Chromium only. No physical device.
 
@@ -15,3 +15,16 @@ Headless Chromium only. No physical device.
 | Script errors | None |
 | Rendered and looked at, 390, 430 and 1440 | Done, two passes. See `docs/prototype` |
 | LCP, INP, CLS, frame rate, screen reader, measured contrast | UNTESTED |
+
+## Phase 03
+
+| Check | Result |
+|---|---|
+| All seven movements drawn at rest and mid-movement, phone and desktop | Pass, looked at |
+| Picture at rest matches the photograph | Escolta, Intramuros exact. Hamog, Amalfi, Piedra within 0.11 of 255. Habí and Hardin not cleanly measured: the opening hint was moving in the comparison |
+| Sudden jumps in the recording | None. The only large changes are the four sheet changes |
+| Most movements at once | 2 |
+| Stops after leaving the sheet | Pass |
+| Touch gestures on all seven | Pass |
+| Reduced motion, and no WebGL | Covers still open, no script errors |
+| Frame time with software rendering | 17 to 67 ms. Not a measure of a real phone |

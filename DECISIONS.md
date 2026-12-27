@@ -21,3 +21,10 @@ Seven Ways to Open. Carbon, ivory, vermilion. Bodoni and Inter. Original opening
 - Card names collided on the landing. Hidden there, still read by screen readers.
 - Two interiors were cropped through the names. Captured again at the right shape.
 - Benefits overlapped on wide screens, and prices ran into their labels. Reset.
+
+## Phase 03
+1. Movement is kept small, because every cover is one flat picture. Larger movement would look like rubber.
+2. Light does most of the work: on brass, capiz, paper, wax and sun. That stays true to a photograph.
+3. Casa Intramuros answers its own line, "Someone left the light on inside." Someone walks past.
+4. The dial's light no longer turns with the dial.
+5. The leftover cord shadow in the cloth was removed. The cord now carries its own.

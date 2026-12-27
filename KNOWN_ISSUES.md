@@ -10,6 +10,9 @@
 - The second half has simple interactions only. The sketch does not pass names to the inquiry form.
 - No sound for the seven gestures yet.
 
+- Material movement was tested with software rendering only. Speed on an iPhone is unknown.
+- Up to eight pictures stay in graphics memory at once.
+
 ## Existing site
 - Card positions are typed by hand for two layouts. Films and stop times assume exactly seven.
 - Six invitations open in frames. If one ever forbids framing, the room stays blank.

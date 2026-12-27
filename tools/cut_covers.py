@@ -13,7 +13,7 @@ for i in range(1,n):
     if st[i,4]<2500:m[l==i]=0
 print('cord bbox',cv2.boundingRect(m),w,h)
 A=cv2.GaussianBlur(cv2.dilate(m,np.ones((3,3))),(0,0),1.1)
-fat=cv2.dilate(m,cv2.getStructuringElement(2,(91,91)));fat=np.maximum.reduce([fat,np.roll(fat,40,0),np.roll(fat,85,0)]);fat[:int(.345*h)]=0;fat[int(.735*h):]=0
+fat=cv2.dilate(m,cv2.getStructuringElement(2,(119,119)));fat=np.maximum.reduce([fat,np.roll(fat,40,0),np.roll(fat,85,0),np.roll(np.roll(fat,120,0),40,1),np.roll(np.roll(fat,120,0),-40,1)]);fat[:int(.345*h)]=0;fat[int(.735*h):]=0
 # cloth: borrow real weave from a clean area of the same cover, seamlessly toned
 base=cv2.GaussianBlur(a,(0,0),40);
 y0,y1=int(.36*h),int(.70*h);hole=fat[y0:y1]
@@ -21,7 +21,7 @@ s=a.copy();sm=cv2.resize(a,(w//8,h//8),interpolation=cv2.INTER_AREA);hm=cv2.resi
 t0=cv2.GaussianBlur(a[int(.30*h):int(.34*h)].astype(np.float32).mean(0,keepdims=True),(0,0),60);t1=cv2.GaussianBlur(a[int(.722*h):int(.732*h)].astype(np.float32).mean(0,keepdims=True),(0,0),60);t1=t1*.35+t0*.65;ky=np.clip((np.arange(h)/h-.34)/.39,0,1)[:,None,None];lo=t0*(1-ky)+t1*ky
 src=a[int(.27*h):int(.37*h)].astype(np.float32);hi=src-cv2.GaussianBlur(src,(0,0),30);t=hi.shape[0]
 hi=np.concatenate([hi,hi[::-1]]);tile=np.concatenate([hi]*(h//hi.shape[0]+1))[:h]
-pl=np.clip(lo+tile,0,255);k=(cv2.GaussianBlur(fat,(0,0),9).astype(np.float32)/255)[...,None];plate=(a*(1-k)+pl*k).astype(np.uint8)
+pl=np.clip(lo+tile,0,255);k=(cv2.GaussianBlur(fat,(0,0),16).astype(np.float32)/255)[...,None];plate=(a*(1-k)+pl*k).astype(np.uint8)
 save('habi',plate,82)
 bb=(0,int(.38*h),w,int(.69*h));c=np.dstack([a,A])[bb[1]:bb[3]];cv2.imwrite(O+'habi-cord.webp',c,[cv2.IMWRITE_WEBP_QUALITY,86]);J={'habi':{'cord':[bb[1]/h,bb[3]/h]}}
 # --- Piedra: seal cut on its real outline
