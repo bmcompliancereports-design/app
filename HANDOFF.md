@@ -6,11 +6,14 @@ Status: **demo-ready**. Not staging-verified, not production-verified.
 
 - **Couple, one sentence:** Rafael proposed above Taal on a cold morning in 2025 (from the supplied story). Status: supplied sample copy.
 - **Object and gesture:** fog, wiped away by hand. Cover: fog over a real photo of Taal. Useful interaction: wiping opens the invitation. Keepsake: the guest pass carries the same view, cleared.
+- **Venues:** Capilla de Hiraya and Hinabi Pavilion are sample names; a web search found no such venues.
 - **Replaces:** T'nalak Dreamweaver. All weave motifs, weave wording and the kulintang score are gone. Names, parents, date, venues, sponsors and hashtag are unchanged.
 - **Tokens:** hamog `#EDF1EE` surface · papel `#FAFBF9` raised · abo `#10282F` text · kulimlim `#49626A` muted · lawa `#1D5260` action · araw `#F2C34B` focus and accent.
 - **Type:** Ysabeau Office (OFL), 200 to 700 with italic, Latin subset embedded.
 - **Material and light:** fog; light from the upper left; no drop shadows.
 - **One scene:** a single WebGL Taal sits behind the whole page and moves through one day with the scroll: dawn (cover), clearing fog (story), golden afternoon (ceremony), night with house lights (reception, sponsors), new dawn (wishes, gift, close). Edit `ORAS` for the light and `HINTO` for what each section shows.
+- **Text hierarchy:** one leader per screen, five shared levels (`--a1` title 46/84, `--a2` item 30/44, `--a3` key 22/26, `--a4` body 18, `--a5` note 17; phone/desktop px). Weight rises as important text gets smaller. Events read: what, when, where, action.
+- **Sun, moon, lanterns:** the sun sets behind the far land during the ceremony, the moon rises for the reception, and each wish is a lantern on the lake. A guest who answers gets the brightest one, on their own device only.
 - **Excluded:** weave geometry, gold hairlines, card grids, glitter, dark canvas.
 
 ### Signature interactions
@@ -47,13 +50,15 @@ All photos are from Pexels, resized and embedded. They are stand-ins, not the co
 | Couple, bride, dance (one shoot) | 16446632, 16446631, 16446633 |
 | Gallery only (other people) | 18678216, 1603884, 31044421 |
 
-Music: original, synthesised in the browser. Fog texture, depth and light maps (traced from the two Taal photos) and monogram: made for this project. Night lights are drawn; the photos are daytime.
+Music: a 60 second guitar track generated with ElevenLabs Music (`eleven_music_v2_5`) on the client's account, embedded as 56 kbps mono MP3. Check that plan's licence before commercial use, or set `CONFIG.audioSrc` to a licensed file. Night crickets are synthesised.
+Fog texture, depth and light maps (traced from the two Taal photos) and monogram: made for this project. Night lights are drawn; the photos are daytime.
 
 ## Test evidence (headless Chromium, synthetic data)
 
 Passed: open by wipe and by button; small wipe stays closed; replay is silent; mute remembered; details in one tap; `?to=` and `?guest=` rendered as text; calendar times, CRLF and 75-octet folding; copy; tabs by keyboard; lightbox and Escape focus return; RSVP validation, draft, save, edit, decline, reset; wish shown only with consent; deadline closed, event day and past states; blocked storage, CDN and WebGL; reduced motion; print; contrast of at least 4.5:1 on the colour pairs tested. Layout at 320×568, 390×844, 430×932, 768×1024, 844×390 and 1440×900, plus 195×422 (200% zoom; the cover scrolls there).
-Also passed: drawing, its draft, consent and reset. Text contrast measured on rendered pixels at 596 text positions while scrolling, at 390×844 and 1440×900: none below 4.5:1 (3:1 for large text), taken at the 5th percentile.
-Page is about 0.74 MB gzipped. The scene runs at about 30 fps when idle, stops when covered or hidden, and lowers its resolution on slow devices. Real-phone smoothness is not measured.
+Also passed: drawing, its draft, consent and reset. Text contrast measured on rendered pixels at 672 text positions while scrolling, at 390×844 and 1440×900: none below 4.5:1 (3:1 for large text), taken at the 5th percentile.
+Music: real audio signal measured after opening; pause, resume, blocked autoplay (starts on the next tap) and the Web Audio fallback all pass. The track itself has not been listened to by a person yet.
+Page is about 1.16 MB gzipped, over the 1 MB target because the music is embedded in the single file. The scene runs at about 30 fps when idle, stops when covered or hidden, and lowers its resolution on slow devices. Real-phone smoothness is not measured.
 Tilt works only where the browser needs no permission (Android, on a real HTTPS site). On iPhone and in the Claude preview, depth follows touch or mouse.
 
 **UNVERIFIED:** real iOS Safari, Android Chrome, Messenger in-app browser, screen readers, calendar import on a phone, Waze and Maps results (the venues are fictional), field performance, the group chat test with people.
