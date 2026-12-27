@@ -10,6 +10,7 @@ Status: **demo-ready**. Not staging-verified, not production-verified.
 - **Tokens:** hamog `#EDF1EE` surface · papel `#FAFBF9` raised · abo `#10282F` text · kulimlim `#49626A` muted · lawa `#1D5260` action · araw `#F2C34B` focus and accent.
 - **Type:** Ysabeau Office (OFL), 200 to 700 with italic, Latin subset embedded.
 - **Material and light:** fog; light from the upper left; no drop shadows.
+- **One scene:** a single WebGL Taal sits behind the whole page and moves through one day with the scroll: dawn (cover), clearing fog (story), golden afternoon (ceremony), night with house lights (reception, sponsors), new dawn (wishes, gift, close). Edit `ORAS` for the light and `HINTO` for what each section shows.
 - **Excluded:** weave geometry, gold hairlines, card grids, glitter, dark canvas.
 
 ### Signature interactions
@@ -18,6 +19,8 @@ Status: **demo-ready**. Not staging-verified, not production-verified.
 |---|---|---|---|---|---|
 | Hawiin ang hamog | Drag, or the button | Fog parts, 2.3 s | Forced open at 3 s; missing GSAP or WebGL opens at once | Opens at once | `h1` |
 | Mga kulay ng kasuotan | Tap or keyboard | Strip widens: name, HEX, advice | Last tap wins | Instant | Stays on the strip |
+| Bilang ng araw | Scroll to the date | Days left stand behind the volcano | Fades as you scroll on | Same, still | None |
+| Sumulat sa hamog | Draw with finger or mouse (optional; typed message is the accessible path) | Drawing is kept on the guest pass, and in the wishes with consent | Draft kept across reload | Same | None |
 | Guest pass | Submit RSVP | Form becomes the pass; save as image, print, edit | Draft kept across reload; blocked storage is stated | Instant | Guest's name |
 
 ## Modules
@@ -44,15 +47,17 @@ All photos are from Pexels, resized and embedded. They are stand-ins, not the co
 | Couple, bride, dance (one shoot) | 16446632, 16446631, 16446633 |
 | Gallery only (other people) | 18678216, 1603884, 31044421 |
 
-Music: original, synthesised in the browser. Fog texture, ridge drawing and monogram: made for this project.
+Music: original, synthesised in the browser. Fog texture, depth and light maps (traced from the two Taal photos) and monogram: made for this project. Night lights are drawn; the photos are daytime.
 
 ## Test evidence (headless Chromium, synthetic data)
 
 Passed: open by wipe and by button; small wipe stays closed; replay is silent; mute remembered; details in one tap; `?to=` and `?guest=` rendered as text; calendar times, CRLF and 75-octet folding; copy; tabs by keyboard; lightbox and Escape focus return; RSVP validation, draft, save, edit, decline, reset; wish shown only with consent; deadline closed, event day and past states; blocked storage, CDN and WebGL; reduced motion; print; contrast of at least 4.5:1 on the colour pairs tested. Layout at 320×568, 390×844, 430×932, 768×1024, 844×390 and 1440×900, plus 195×422 (200% zoom; the cover scrolls there).
-Lab only: LCP 156 ms from a local file; page is about 0.67 MB gzipped.
+Also passed: drawing, its draft, consent and reset. Text contrast measured on rendered pixels at 596 text positions while scrolling, at 390×844 and 1440×900: none below 4.5:1 (3:1 for large text), taken at the 5th percentile.
+Page is about 0.74 MB gzipped. The scene runs at about 30 fps when idle, stops when covered or hidden, and lowers its resolution on slow devices. Real-phone smoothness is not measured.
+Tilt works only where the browser needs no permission (Android, on a real HTTPS site). On iPhone and in the Claude preview, depth follows touch or mouse.
 
-**UNVERIFIED:** real iOS Safari, Android Chrome, Messenger in-app browser, screen readers, calendar import on a phone, Waze and Maps results (the venues are fictional), text over every possible crop, field performance, the group chat test with people.
+**UNVERIFIED:** real iOS Safari, Android Chrome, Messenger in-app browser, screen readers, calendar import on a phone, Waze and Maps results (the venues are fictional), field performance, the group chat test with people.
 
 ## Rollback
 
-The earlier T'nalak version is the zip the client supplied. It was never in this repository, so reverting this commit removes the invitation entirely.
+The earlier T'nalak version is the zip the client supplied. It was never in this repository, so it cannot be restored from here. The first Hamog version (before the full-day scene) is commit `bfa6729`.
