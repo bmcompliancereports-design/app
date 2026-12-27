@@ -9,7 +9,8 @@ G. Studio Unfold. Static site, no build step. Serve the folder over HTTPS.
 | Photos | `assets/photos/<name>-800.webp` and `<name>-1600.webp` |
 
 ## Turn on shared RSVP
-Until this is done, replies stay on the guest's own device and the page says so.
+Already on for this wedding (tables `casa_*`). With `url` and `key` empty, replies stay on the guest's own device and the page says so.
+For another couple, use a separate database, or rename the `casa_*` tables and functions:
 1. Run `backend/schema.sql` in the Supabase SQL editor.
 2. Add the host key (stored only as a hash):
    `insert into casa_host(key_hash) values (encode(sha256(convert_to('YOUR LONG PASSPHRASE','UTF8')),'hex'));`

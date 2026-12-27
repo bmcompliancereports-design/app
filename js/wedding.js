@@ -84,7 +84,7 @@ window.WEDDING = {
 
   /* RSVP. With `url` and `key` set, replies go to the shared database (see backend/schema.sql).
      Left empty, the page runs in preview: replies stay on the device and the page says so. */
-  rsvp: { url: '', key: '' },
+  rsvp: { url: 'https://ybpsttrlbnopmnohnsib.supabase.co', key: 'sb_publishable_PZxlL7bG5HhH-Apmcq0N6w_P1l3VNv-' },
   openLinkSeats: 4,   /* preview only: seats offered on a plain link or a ?to=Pangalan link */
   previewGuests: [    /* preview only: try ?g=SANTOS-7K2P */
     { code: 'SANTOS-7K2P', name: 'Ginoo at Ginang Santos', seats: 2 },

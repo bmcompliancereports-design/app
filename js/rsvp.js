@@ -163,9 +163,17 @@
   /* ---------- start ---------- */
   document.addEventListener('casa:phase', function (e) { phase = e.detail; paint(); });
   phase = K.phase(); paint(); book();
+  // Never greet a known guest as a stranger: the name waits for the list, then settles in. Remembered for the next visit.
+  var gn = $('#guestName'), NAMES = 'casa_name_v1', wait = 0;
+  function reveal() { clearTimeout(wait); gn.style.transition = 'opacity .7s ease'; gn.style.opacity = ''; }
+  if (live && g.code) {
+    var was = K.store(NAMES);
+    if (was && was.code === g.code && was.name) { g.name = was.name; K.showGuest(); }
+    else { gn.style.opacity = 0; wait = setTimeout(reveal, 5000); }
+  }
   api.guest().then(function (r) {
-    if (!r) { if (live && g.code) K.toast('Hindi po namin makilala ang link na ito.'); return; }
-    if (live) { g.known = true; } if (r.name) g.name = r.name; g.seats = r.seats || g.seats; K.showGuest(); name.value = g.name; paint();
+    if (!r) { reveal(); if (live && g.code) K.toast('Hindi po namin makilala ang link na ito.'); return; }
+    if (live) { g.known = true; } if (r.name) g.name = r.name; g.seats = r.seats || g.seats; K.showGuest(); reveal(); if (live) K.store(NAMES, { code: g.code, name: g.name }); name.value = g.name; paint();
     if (r.reply && r.reply.attend) { g.reply = { id: myId(), name: r.name, attend: r.reply.attend, companions: r.reply.companions || [], diet: r.reply.diet || '', message: r.reply.message || '' }; if (phase !== 'after') done(g.reply, false); }
-  }, function () { if (live) $('#eSend').textContent = 'Hindi makuha ang inyong paanyaya. Pakisuri ang koneksyon at i-refresh ang pahina.'; });
+  }, function () { reveal(); if (live) $('#eSend').textContent = 'Hindi makuha ang inyong paanyaya. Pakisuri ang koneksyon at i-refresh ang pahina.'; });
 })();
