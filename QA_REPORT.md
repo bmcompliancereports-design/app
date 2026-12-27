@@ -91,8 +91,8 @@ Opened on 27 December 2026 in a cloud browser at the addresses the collection us
 ## Phase 05, 28 December 2026
 | Check | Result |
 |---|---|
-| `test_corrections.py`, fourteen groups | 601 of 601 pass |
-| New `studio` group at eight sizes, 320 to 1920 wide | 81 of 81, part of the above. Navigation, places in reach, prices whole and aligned, no text under 14 px, nothing off screen, seven feature screens, link builder, nine questions, reduced motion |
+| `test_corrections.py`, fourteen groups | 601 of 601 pass. After the last layout change the studio, index, paper and back groups were run again and pass |
+| New `studio` group, now nine sizes, 320 to 1920 wide | All pass after the last change. Navigation, places in reach, prices whole and aligned, no text under 14 px, nothing off screen, seven feature screens, link builder, nine questions, reduced motion |
 | `test_navigation.py` | 46 of 46 pass |
 | `test_hands.py`, `test_entrance.py` | No script errors. 844 x 390 is still tight |
 | Real iPhone, Messenger's browser, screen reader | UNTESTED |

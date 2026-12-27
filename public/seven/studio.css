@@ -1,6 +1,6 @@
 /* Phase 05. The studio, what an invitation does, what it costs, how it is made */
 /* four places, one line. It takes the colour of the page it lies on */
-#nav,#front{display:flex;justify-content:space-between;font-size:clamp(14px,3.75vw,16px);font-weight:500}@media(max-width:350px){#nav,#front{letter-spacing:-.025em}}#nav a,#front a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
+#nav,#front{display:flex;justify-content:space-between;font-size:clamp(14px,3.75vw,16px);font-weight:500}#nav a,#front a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
 #nav{position:sticky;top:0;z-index:6;height:48px;align-items:center;padding:0 var(--m);background:var(--g,#2f2d2a);color:var(--i,#F5F0E6);transition:background-color .5s,color .5s}#nav a[aria-current]{box-shadow:inset 0 -2px 0 -0px currentColor;min-height:32px}
 #front{position:absolute;left:var(--m);right:var(--m);bottom:28px;color:var(--carbon);opacity:0;visibility:hidden;transition:opacity .8s .3s}.open #front{opacity:1;visibility:visible}
 @media(hover:hover){#nav a:hover,#front a:hover{text-decoration:underline;text-underline-offset:6px}}
@@ -27,8 +27,8 @@
 .try .cta{background:var(--ivory);color:#141d38;max-width:100%;padding:12px 22px;line-height:1.25;overflow-wrap:anywhere}.try .fine{margin-top:14px;color:#d7d6da}.both .last{margin:64px 0 72px;color:#d7d6da}
 
 /* the quotation: three sheets of one pile. The first lies on top, and each one under it reaches a little further */
-.rate{background:#e0461f;color:var(--carbon);padding-bottom:84px!important}.sun{position:absolute;right:-46vw;top:-34vw;width:112vw;height:112vw;border-radius:50%;background:url(art/amalfi.webp) 0 0/auto;background-size:270vw auto;background-position:-145.7vw -22vw;clip-path:circle(47.6%)}.rate h2{margin-top:50vw}
-.pile{--p:1;margin:34px 0 0 calc(var(--m)*-1);position:relative}.pile>div{position:relative;background:#fbf8f1 var(--grain);padding:20px var(--m) 14px;height:124px;box-shadow:0 1px 1px #5a1a0a40,0 16px 22px -12px #5a1a0aa6}
+.rate{background:#e0461f;color:var(--carbon);padding-bottom:84px!important}.sun{position:absolute;right:-46vw;top:-56vw;width:112vw;height:112vw;border-radius:50%;background:url(art/amalfi.webp) 0 0/auto;background-size:270vw auto;background-position:-145.7vw -22vw;clip-path:circle(47.6%)}.rate h2{margin-top:37vw;position:relative;z-index:1}
+.pile{--p:1;margin:34px 0 0 calc(var(--m)*-1);position:relative}.pile>div{position:relative;background:#fbf8f1 var(--grain);padding:20px var(--m) 14px;height:clamp(124px,32vw,152px);box-shadow:0 1px 1px #5a1a0a40,0 16px 22px -12px #5a1a0aa6}
 .pile>div:nth-child(1){z-index:3;width:86%}.pile>div:nth-child(2){z-index:2;width:93%;background-color:#f1e8d8;transform:translateY(calc((var(--p) - 1)*104px))}.pile>div:nth-child(3){z-index:1;width:calc(100% + var(--m) - 8px);background-color:#e5d8c0;transform:translateY(calc((var(--p) - 1)*208px))}
 .pile dt{font-weight:500}.pile dd{margin:2px 0 0;font:500 clamp(58px,17.6vw,84px)/.96 Bodoni,serif;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:lining-nums}.pile small{font:500 16px/1 Inter,sans-serif;letter-spacing:0;vertical-align:.12em;display:inline-block;width:44px}.pile i{font:400 .5em/1 Peso;vertical-align:.46em;letter-spacing:0;margin-right:.05em}
 .ends{margin-top:38px;font-weight:500}.ends p{max-width:26em}.ends a{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;text-underline-offset:6px}
@@ -55,3 +55,4 @@
 @media(prefers-reduced-motion:reduce){#nav{transition:none}}
 #rest #t-end{font-size:clamp(40px,12.6vw,72px)}
 @media(orientation:landscape) and (min-height:521px){#rest #t-end{font-size:min(6.1vw,12vh)}#rest>.end{padding-top:calc(11vh + 56px)!important}}
+@media(max-width:350px){#nav,#front{letter-spacing:-.03em}#nav{padding:0 10px}#front{left:10px;right:10px}}
