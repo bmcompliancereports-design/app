@@ -9,7 +9,7 @@ Open `index.html` from a web server or straight from disk. Keep `assets/` next t
 - **Opens the garden:** two choices, with music or quiet. The view passes through the garland and the couple appears between their names.
 - **Touches the flowers:** they swing and drop petals.
 - **Scrolls the bloom:** 40 frames of a flower opening over the date.
-- **Scrolls the story:** three chapters open through a petal-shaped iris, and each photo pulls into focus. Rain parts around the finger, dust drifts, fireflies gather.
+- **Scrolls the story:** three chapters open through a petal-shaped iris, and each photo pulls into focus. Rain parts around the finger, dust drifts, leaves swerve away.
 - **Takes the photos:** a focus ring follows the finger, mouse or arrow keys. Each shot flashes, becomes a print, and the couple changes pose. Prints can be opened and saved. They are not kept after the page closes.
 - **Picks a dress colour:** each colour is a flower from the garland.
 - **Answers:** each guest is a sampaguita on a garland that swings when touched. It becomes the pass (image or print).
@@ -21,7 +21,7 @@ All generated in the owner's ElevenLabs account, flow "Unfold: Amaya at Elias". 
 | Files | Made with |
 |---|---|
 | `master`, `amaya`, `elias`, `hands`, `rain`, `cafe`, `forest`, `garden` | gpt-image-2.6-sunburst at 2K, `master` used as reference for the rest |
-| `kuha-1` to `kuha-4` | gpt-image-2.6-sunburst, one framing and four poses |
+| `kuha-1` to `kuha-4` | gpt-image-2.6-sunburst, one framing and four poses. Wedding bands in `kuha-3` and the missing hair flowers in `forest` are local retouches |
 | `*-mid`, `*-soft` | local pre-blurred copies, used for focus. Regenerate them when a photo is replaced |
 | `couple` | `master` with background removed (birefnet) |
 | `orchid`, `jade`, `magnolia`, `leaves`, `flame`, `sampaguita` | gpt-image-2.5-sunburst, transparent. `-blur` files are local blurs |
@@ -31,7 +31,7 @@ All generated in the owner's ElevenLabs account, flow "Unfold: Amaya at Elias". 
 
 ## Tests
 
-`node unfold/hardin/tests/hardin.test.cjs` runs 44 checks in headless Chromium: opening, bloom, story, focus, camera, reduced motion, RSVP and failures, event-day states, calendar, print, music, privacy, contrast and tap targets at six sizes, 200% text, no JavaScript, blocked storage. First view on a phone is about 880 KB, without music.
+`node unfold/hardin/tests/hardin.test.cjs` runs 47 checks in headless Chromium: opening, bloom, story, focus, camera, reduced motion, RSVP and failures, event-day states, calendar, print, music, privacy, contrast and tap targets at six sizes, 200% text, no JavaScript, blocked storage. First view on a phone is about 880 KB, without music.
 
 **UNVERIFIED:** real iPhone and Android, Messenger's browser, frame rate on older phones, the shutter sound (plays only while music is on), map pins, calendar import, screen readers, and how the music sounds. iPhone ignores volume set by a page, so there the music may start and stop without a fade.
 
