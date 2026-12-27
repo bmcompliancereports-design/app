@@ -73,8 +73,9 @@ a{color:inherit}
 .names .amp{left:58.3%;top:var(--ty);transform:translateX(-50%) scale(calc(1 - var(--o)*.3));opacity:calc(1 - var(--o)*1.6)}
 .stage{--ty:41%;--up:-3svh;--p:0;--sh:.31}
 .duo{position:absolute;left:51.5%;bottom:-1px;width:min(74svh,60vw);z-index:2;transform:translate3d(-50%,calc((1 - var(--o))*24% + var(--p)*7%),0) scale(calc(.9 + var(--o)*.1 + var(--p)*.12));transform-origin:50% 100%;opacity:calc(var(--o)*1.4 - .3)}
-.duo img{width:100%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 11%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 11%,#000 90%,transparent)}
-.duo::after{content:"";position:absolute;inset:45% -30% 0;background:linear-gradient(transparent,#111 94%)}
+.duo img{width:100%;height:auto}
+.lens{display:block;position:relative}.lens .soft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.duo::after{content:"";position:absolute;inset:54% -30% 0;background:linear-gradient(transparent,#111 94%)}
 .vines{position:absolute;inset:0;z-index:3;pointer-events:none}
 .fl{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w)*var(--u));margin-left:calc(var(--w)*var(--u)/-2);transform-origin:50% 0;will-change:transform;pointer-events:none}
 .fl img{width:100%;height:auto;transform:rotate(var(--r)) scaleX(var(--fx,1));pointer-events:auto;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
@@ -120,10 +121,31 @@ a{color:inherit}
 .js:not(.still) .story h2{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 var(--g);font-size:clamp(3rem,10vw,10rem);letter-spacing:-.06em;line-height:.88;font-weight:700}
 .js:not(.still) .scene{position:absolute;inset:0;visibility:hidden}
 .js:not(.still) .scene .ph{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
-.js:not(.still) .scene img{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;will-change:transform}
+.js:not(.still) .scene .lens{position:absolute;inset:34px -3% -3%;transform-origin:50% 0;will-change:transform}.js:not(.still) .scene img{width:100%;height:100%;max-width:none;object-position:var(--fp)}
+@media(min-width:761px){.js:not(.still) .scene:nth-of-type(2) .say{padding-left:57%}}
 .js:not(.still) .scene .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.93) 2%,rgba(10,10,10,.55) 34%,transparent 66%)}
 .js:not(.still) .scene .say{position:absolute;inset:auto 0 0;padding:0 var(--g) clamp(34px,6vw,76px);z-index:2}
 .js:not(.still) #air{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+/* camera */
+.cam{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;background:#0b0b0b}
+.view{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:none}
+.view img,#finder{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:51% 20%}.view.on img{visibility:hidden}
+.view::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(8,8,8,.9),rgba(8,8,8,.45) 20%,transparent 42%)}
+#ring{position:absolute;left:0;top:0;width:132px;height:132px;margin:-66px 0 0 -66px;padding:0;border:0;background:none;z-index:2;cursor:none;--k:#F4EFE6;will-change:transform}
+#ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--k);transition:border-color .2s}
+#ring::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--k)}
+#ring.hit{--k:var(--jade)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
+.cam-t{position:absolute;z-index:4;left:var(--g);bottom:clamp(26px,4vw,54px);width:min(30ch,26vw);pointer-events:none}.cam-t h2{margin-bottom:14px}.cam-t p{line-height:1.42;font-size:1.0625rem}
+.cam-b{position:absolute;z-index:4;inset:auto 0 clamp(26px,4vw,54px);display:grid;justify-items:center;pointer-events:none}
+#shoot{pointer-events:auto;width:84px;height:84px;border-radius:50%;border:3px solid var(--ink);background:none;padding:6px;cursor:pointer}
+#shoot::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--ink);transition:transform .12s}#shoot:hover::before{transform:scale(.93)}#shoot:active::before{transform:scale(.8)}
+#camSay{position:absolute;left:calc(50% + 66px);bottom:28px;max-width:18ch;line-height:1.3}
+.prints{position:absolute;right:var(--g);bottom:0;display:flex;align-items:flex-end;pointer-events:auto}
+.prints button{flex:none;width:clamp(84px,8.4vw,128px);padding:0;border:0;background:none;cursor:zoom-in;margin-left:-26px;rotate:var(--r);transition:translate .25s}.prints button:hover,.prints button:focus-visible{translate:0 -14px;z-index:2}
+.prints canvas{width:100%;height:auto;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+html:not(.js) .cam{height:auto}html:not(.js) .view{position:relative;aspect-ratio:3/2}html:not(.js) #ring,html:not(.js) .cam-b,html:not(.js) .cam-t p{display:none}
 
 /* details */
 .hang{position:absolute;top:0;right:0;width:min(58vw,820px);height:0;pointer-events:none}.hang img{position:absolute;top:0;height:auto;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}.hang img:nth-child(2){animation-delay:-3s}.hang img:nth-child(3){animation-delay:-5s}
@@ -166,7 +188,7 @@ a{color:inherit}
 dialog{border:0;padding:0;background:#0b0b0b;color:var(--ink);width:100vw;height:100dvh;max-width:none;max-height:none}
 dialog[open]{display:grid;grid-template-rows:auto 1fr auto}
 dialog header,dialog footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px var(--g)}
-.art{display:grid;place-items:center;min-height:0;padding:0 8px;touch-action:pan-y pinch-zoom}.art img{max-width:100%;max-height:100%;object-fit:contain;grid-area:1/1;min-height:0}
+.art{display:grid;place-items:center;min-height:0;padding:0 8px;touch-action:pan-y pinch-zoom}.art img,.art canvas{max-width:100%;max-height:100%;object-fit:contain;grid-area:1/1;min-height:0}
 
 /* rsvp */
 .rs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,110px);align-items:start;margin-top:clamp(28px,4vw,56px)}
@@ -194,8 +216,9 @@ fieldset{border:0;margin:0;padding:0}
 
 /* end */
 .end{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
-.end .bg{position:absolute;inset:0;z-index:-1}.end .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.end .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0c0c0c 8%,rgba(12,12,12,.72) 30%,transparent 62%,rgba(17,17,17,.0) 80%,#111)}
+.end .bg{position:absolute;inset:44px 0 0;z-index:-1;overflow:hidden}.end .bg img{transform-origin:50% 0;width:100%;height:100%;object-fit:cover;object-position:47% 40%}
+.end .bg img{transition:filter .5s .06s}.end.dark .bg img{filter:brightness(.1);transition:none}.end .bg::before{content:"";position:absolute;inset:0;z-index:1;background:#fff;opacity:0;pointer-events:none}.end.lit .bg::before{animation:flash .65s ease-out}@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.end .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0c0c0c 8%,rgba(12,12,12,.72) 30%,transparent 62%,transparent 91%,#111)}
 .end .in{padding:0 var(--g) clamp(26px,4vw,48px)}
 .end h2{font-size:clamp(3rem,11.5vw,12rem);font-weight:700;letter-spacing:-.065em;line-height:.86;margin-bottom:26px;overflow-wrap:anywhere}
 .end .in>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
@@ -212,13 +235,17 @@ fieldset{border:0;margin:0;padding:0}
   .names{font-size:33vw}.stage{--sh:.13}
   .stage{--ty:35%;--up:-12svh;--u:max(2.05vw,1svh)}.end{--u:2.05vw}
   .n1{left:2.5vw}.n2{right:4vw;top:calc(var(--ty) + 25.5vw)}.names .amp{left:3vw;top:calc(var(--ty) + 30vw);font-size:19vw;transform:none}
-  .duo{left:50%;width:min(118vw,68svh)}.duo::after{inset:30% -10% 0;background:linear-gradient(transparent,rgba(17,17,17,.82) 46%,#111 80%)}
+  .duo{left:50%;width:min(108vw,56svh)}.duo::after{inset:30% -10% 0;background:linear-gradient(transparent,rgba(17,17,17,.82) 46%,#111 80%)}
   .foot{display:block}.foot .hail{margin-bottom:18px;max-width:24ch}.foot .row{justify-content:flex-start}.foot .row .btn{flex:1 1 auto}
   .facts{margin-bottom:18px}
   .fl{left:var(--xm,var(--x));top:var(--ym,var(--y));--w:var(--wm)}
   .bloom canvas{width:min(128vw,66svh);top:60%}.bloom .digits{font-size:min(68vw,40svh);letter-spacing:-.05em;margin:0;place-items:start center;padding-top:calc(var(--bar) + 13svh)}.b3 .btn{padding-inline:15px;font-size:1rem}.b3 .row{gap:10px}
   .pair,.places,.dress .in,.ppl,.rs{grid-template-columns:minmax(0,1fr)}
   .pair figure{width:84%}.pair figure:nth-child(2){margin:0 0 0 auto}
+  .js:not(.still) .scene .lens{inset:30px -3% 30%}.js:not(.still) .scene .ph{background:#0a0a0a}.js:not(.still) .scene .ph::after{background:linear-gradient(to top,#0a0a0a 32%,rgba(10,10,10,.5) 41%,transparent 56%)}
+  .cam{height:auto;min-height:0;padding:0 0 34px;background:var(--bg)}.cam{--vh:max(64svh,340px)}.view{position:relative;inset:auto;height:var(--vh)}#ring{width:96px;height:96px;margin:-48px 0 0 -48px}#shoot{position:absolute;left:50%;top:calc(var(--vh) - 104px);translate:-50% 0;background:rgba(10,10,10,.3)}.view::after{background:linear-gradient(to top,var(--bg),transparent 16%)}
+  .cam-t{position:relative;inset:auto;width:auto;padding:6px var(--g) 0}.cam-t h2{margin-bottom:8px}.cam-b{position:static;margin-top:14px;padding:0 var(--g);gap:12px;justify-items:start}
+  #camSay{position:static;max-width:none;min-height:1.3em;order:-1;font-weight:500}.prints{position:static;min-height:104px;padding-left:12px}.prints button{width:78px;margin-left:-12px}
   .place+.place{border-left:0;border-top:1px solid var(--line);padding-left:0}.place{padding-right:0}
   .place .btn{flex:1 1 auto}
   .dress .vase{order:-1;width:74%;margin:auto}
@@ -227,12 +254,12 @@ fieldset{border:0;margin:0;padding:0}
   .after .btn{width:100%;margin-bottom:10px}
   .bar .clock span{display:none}
 }
-@media(max-width:760px) and (max-height:700px){.names{font-size:27vw}.stage{--ty:27%;--up:-5svh}.n2{top:calc(var(--ty) + 21vw)}.names .amp{top:calc(var(--ty) + 25vw);font-size:16vw}.foot .hail{font-size:1.15rem;margin-bottom:12px}.foot .btn{min-height:46px}.tip{display:none}.facts{font-size:.9375rem;gap:1px 12px;margin-bottom:12px}.facts dt{font-size:.8125rem;line-height:1.7}.facts dd{line-height:1.45}.open .names{--up:-1svh}.duo{width:min(94vw,50svh);bottom:6svh}.bloom .digits{font-size:29svh;padding-top:calc(var(--bar) + 9svh)}.bloom canvas{width:58svh;top:54%}.b3 .btn{min-height:46px;font-size:.875rem;padding-inline:12px}.count b{font-size:2.1rem}}
+@media(max-width:760px) and (max-height:700px){.names{font-size:27vw}.stage{--ty:27%;--up:-5svh}.n2{top:calc(var(--ty) + 21vw)}.names .amp{top:calc(var(--ty) + 25vw);font-size:16vw}.foot .hail{font-size:1.15rem;margin-bottom:12px}.foot .btn{min-height:46px}.tip{display:none}.facts{font-size:.9375rem;gap:1px 12px;margin-bottom:12px}.facts dt{font-size:.8125rem;line-height:1.7}.facts dd{line-height:1.45}.open .names{--up:-1svh}.duo{width:min(72vw,36svh);bottom:10svh}.bloom .digits{font-size:29svh;padding-top:calc(var(--bar) + 9svh)}.bloom canvas{width:58svh;top:54%}.b3 .btn{min-height:46px;font-size:.875rem;padding-inline:12px}.count b{font-size:2.1rem}}
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){.stage{--u:1.75vw;--ty:33%;--up:0svh;--sh:.3}.duo{left:51%;width:80vw}.duo::after{background:linear-gradient(transparent,#111 78%)}.bloom .digits{font-size:36svh;letter-spacing:-.05em;margin:0;place-items:start center;padding-top:calc(var(--bar) + 12svh)}.bloom canvas{width:min(104vw,72svh);top:60%}}
-@media(max-height:500px) and (min-width:600px){.stage,.pin{min-height:360px}.bloom canvas{width:96svh;top:56%}.stage{--ty:36%}.hail{font-size:1.1rem}.tip{display:none}.say h3{font-size:2rem}.say p{font-size:1rem}.foot .btn{min-height:44px}}
+@media(max-height:500px) and (min-width:600px){.stage,.pin{min-height:360px}.bloom canvas{width:96svh;top:56%}.stage{--ty:36%}.hail{font-size:1.1rem}.tip{display:none}.say h3{font-size:2rem}.say p{font-size:1rem}.foot .btn{min-height:44px}.cam{min-height:340px}.cam-t h2{font-size:1.9rem}.cam-t p{font-size:.9375rem;line-height:1.35}#shoot{width:68px;height:68px}.prints button{width:66px}}
 @media print{
   @page{margin:16mm}
-  body{background:#fff;color:#000}body.has-pass .cover,body.has-pass #rest>:not(#rsvp),body.has-pass .end,.bar,.lei,.after,.sample,.wishes,.toast,.skip,#rsvpLead{display:none!important}
+  body{background:#fff;color:#000}body.has-pass .cover,.cam,body.has-pass #rest>:not(#rsvp),body.has-pass .end,.bar,.lei,.after,.sample,.wishes,.toast,.skip,#rsvpLead{display:none!important}
   .sec{padding:0}.rs{display:block}.pass dt{color:#333}.pass div{border-color:#999}
 }
 </style>
@@ -252,7 +279,7 @@ fieldset{border:0;margin:0;padding:0}
   <script>if(!/^#(detalye|rsvp)$/.test(location.hash))document.getElementById('simula').className='cover gate'</script>
   <div class="stage" id="stage">
     <h1 class="names" id="names" tabindex="-1"><span class="n1">amaya</span> <span class="amp">&amp;</span> <span class="n2">elias</span></h1>
-    <div class="duo"><img src="assets/couple.webp" width="1200" height="1172" alt="Sina Amaya at Elias, magkadikit ang noo at nakapikit. Naka-ternong ivory si Amaya at naka-barong si Elias."></div>
+    <div class="duo"><img src="assets/couple.webp" data-lens="couple" width="1300" height="1450" alt="Sina Amaya at Elias, magkadikit ang noo at tumatawa. Naka-ternong ivory si Amaya at naka-barong si Elias."></div>
     <div class="vines" id="vines" data-unfold="discovery" aria-hidden="true"></div>
     <canvas id="petals" aria-hidden="true"></canvas>
     <div class="foot">
@@ -288,18 +315,25 @@ fieldset{border:0;margin:0;padding:0}
 <section class="sec w" aria-labelledby="h-couple">
   <h2 id="h-couple" style="margin-bottom:clamp(40px,7vw,100px)">Ang magkasintahan</h2>
   <div class="pair">
-    <figure><div class="iris"><img src="assets/amaya.webp" width="832" height="1040" loading="lazy" alt="Si Amaya, naka-ternong ivory, may hawak na waling-waling."></div><figcaption><h3>Amaya Luz Valencia</h3><p>Anak nina G. Ramon Valencia at Gng. Teresita Aquino-Valencia</p></figcaption></figure>
-    <figure><div class="iris"><img src="assets/elias.webp" width="832" height="1040" loading="lazy" alt="Si Elias, naka-barong na piña, may tayabak sa dibdib."></div><figcaption><h3>Elias Joaquin Navarro</h3><p>Anak nina G. Vicente Navarro at Gng. Pilar Domingo-Navarro</p></figcaption></figure>
+    <figure><div class="iris"><img src="assets/amaya.webp" data-lens="amaya" width="1400" height="1750" loading="lazy" alt="Si Amaya, naka-ternong ivory, inaayos ang buhok habang hawak ang burgundy na orkidyas."></div><figcaption><h3>Amaya Luz Valencia</h3><p>Anak nina G. Ramon Valencia at Gng. Teresita Aquino-Valencia</p></figcaption></figure>
+    <figure><div class="iris"><img src="assets/elias.webp" data-lens="elias" width="1400" height="1750" loading="lazy" alt="Si Elias, naka-barong na piña, isinasara ang butones ng manggas."></div><figcaption><h3>Elias Joaquin Navarro</h3><p>Anak nina G. Vicente Navarro at Gng. Pilar Domingo-Navarro</p></figcaption></figure>
   </div>
 </section>
 
 <section class="story" id="kuwento" aria-labelledby="h-story"><div class="pin" id="storyPin">
   <h2 id="h-story">Ang aming kuwento</h2>
-  <article class="scene" style="--fp:70% 40%"><div class="ph"><img src="assets/rain.webp" width="1280" height="720" loading="lazy" alt="Gabi at umuulan. Nagkatinginan sina Amaya at Elias habang sabay na inaabot ang iisang libro."></div><div class="say"><time datetime="2021">2021</time><h3>Unang pagkikita</h3><p>Maulan sa Escolta. Dalawang estranghero, iisang monograph ng Philippine architecture ang inabot.</p></div></article>
-  <article class="scene" style="--fp:31% 40%"><div class="ph"><img src="assets/cafe.webp" width="1280" height="720" loading="lazy" alt="Magkaharap sa kape sa tabi ng bintanang capiz. Tumatawa si Amaya, nakangiti si Elias."></div><div class="say"><time datetime="2023">2023</time><h3>Ang panliligaw</h3><p>Mula sa mga tahimik na kape sa Intramuros hanggang sa mahabang biyahe pa-Laguna, naging tahanan ang bawat usapan.</p></div></article>
-  <article class="scene" style="--fp:74% 50%"><div class="ph"><img src="assets/forest.webp" width="1280" height="720" loading="lazy" alt="Takipsilim sa gubat. Nakaluhod si Elias na may hawak na singsing sa harap ni Amaya."></div><div class="say"><time datetime="2025">2025</time><h3>Ang pangako</h3><p>Sa paanan ng Makiling, sa gitna ng katahimikan ng gubat, isang simpleng tanong at isang buong-pusong oo.</p></div></article>
+  <article class="scene" style="--fp:80% 40%"><div class="ph"><img src="assets/rain.webp" data-lens="rain" width="2048" height="1152" loading="lazy" alt="Gabi at umuulan sa tapat ng tindahan ng lumang libro. Basa ang buhok nina Amaya at Elias, natatawa habang hawak ang iisang libro."></div><div class="say"><time datetime="2021">2021</time><h3>Unang pagkikita</h3><p>Maulan sa Escolta. Dalawang estranghero, iisang monograph ng Philippine architecture ang inabot.</p></div></article>
+  <article class="scene" style="--fp:23% 40%"><div class="ph"><img src="assets/cafe.webp" data-lens="cafe" width="2048" height="1152" loading="lazy" alt="Sa tabi ng bintanang capiz, may kapeng ubos na. Nagkukuwento si Elias at tawang-tawa si Amaya."></div><div class="say"><time datetime="2023">2023</time><h3>Ang panliligaw</h3><p>Mula sa mga tahimik na kape sa Intramuros hanggang sa mahabang biyahe pa-Laguna, naging tahanan ang bawat usapan.</p></div></article>
+  <article class="scene" style="--fp:80% 50%"><div class="ph"><img src="assets/forest.webp" data-lens="forest" width="2048" height="1152" loading="lazy" alt="Sa maputik na daan sa gubat, nakaluhod si Elias na may hawak na singsing. Nakatakip ang mga kamay ni Amaya sa mukha."></div><div class="say"><time datetime="2025">2025</time><h3>Ang pangako</h3><p>Sa paanan ng Makiling, sa gitna ng katahimikan ng gubat, isang simpleng tanong at isang buong-pusong oo.</p></div></article>
   <canvas id="air" aria-hidden="true"></canvas>
 </div></section>
+
+<section class="cam" id="kunan" aria-labelledby="h-cam">
+  <div class="view" id="view"><img src="assets/kuha-1.webp" width="2048" height="1360" loading="lazy" alt="Magkatabi sina Amaya at Elias sa hardin sa gabi, nakatingin sa camera.">
+    <canvas id="finder" aria-hidden="true"></canvas><button type="button" id="ring" aria-label="Focus. Arrow keys para ilipat, Enter para kumuha."></button><div id="flash" aria-hidden="true"></div></div>
+  <div class="cam-t"><h2 id="h-cam">Kunan mo sila.</h2><p>Ikaw muna ang photographer. Ilipat ang bilog para luminaw, saka kumuha. Hindi sila mapakali.</p></div>
+  <div class="cam-b"><div class="prints" id="prints" role="group" aria-label="Mga kuha mo"></div><button type="button" id="shoot" aria-label="Kumuha ng litrato"></button><p id="camSay" aria-live="polite"></p></div>
+</section>
 
 <section class="sec w" id="detalye" style="overflow:clip" data-unfold="details" aria-labelledby="h-details">
   <div class="hang" aria-hidden="true"><img src="assets/jade.webp" width="460" height="1260" alt="" loading="lazy" style="width:15%;right:42%;margin-top:-9%"><img src="assets/orchid.webp" width="760" height="758" alt="" loading="lazy" style="width:42%;right:3%;margin-top:-9%"><img src="assets/jade.webp" width="460" height="1260" alt="" loading="lazy" style="width:12%;right:7%;margin-top:-12%"></div>
@@ -373,13 +407,13 @@ fieldset{border:0;margin:0;padding:0}
 </main>
 
 <footer class="end" id="wakas">
-  <div class="bg"><img src="assets/garden.webp" width="1280" height="720" loading="lazy" alt="Magkahawak-kamay sina Amaya at Elias, naglalakad sa hardin sa gabi."></div>
+  <div class="bg"><img src="assets/garden.webp" width="2048" height="1152" loading="lazy" alt="Magkahawak-kamay sina Amaya at Elias, naglalakad pauwi sa hardin. Nakayapak si Amaya at bitbit ang sapatos."></div>
   <div class="in"><h2 id="thanks">Kita-kits.</h2>
     <div><p>#AmayaAtElias2027<br><span class="mono" style="color:var(--soft)">Sample na imbitasyon. Kathang-isip ang magkasintahan at gawa ng AI ang mga larawan at musika.</span></p>
     <div class="row"><a class="btn main" href="#detalye" data-go="#detalye">Mga detalye</a><a class="btn" href="#rsvp" data-go="#rsvp" id="closePass" hidden>Ang pass ko</a><button type="button" class="btn" id="replay">Ulitin ang pagbubukas</button></div></div></div>
 </footer>
 
-<dialog id="box" aria-labelledby="boxCap"><header><p id="boxCount" class="mono"></p><button type="button" class="link" id="boxClose">Isara</button></header><div class="art" id="boxArt"></div><footer><button type="button" class="link" id="boxPrev">Nauna</button><p id="boxCap" style="text-align:center"></p><button type="button" class="link" id="boxNext">Susunod</button></footer></dialog>
+<dialog id="box" aria-labelledby="boxCap"><header><p id="boxCount" class="mono"></p><button type="button" class="link" id="boxClose">Isara</button></header><div class="art" id="boxArt"></div><footer><button type="button" class="link" id="boxPrev">Nauna</button><p style="text-align:center"><span id="boxCap"></span> <button type="button" class="link" id="boxSave" style="margin-left:12px" hidden>I-save</button></p><button type="button" class="link" id="boxNext">Susunod</button></footer></dialog>
 <div class="toast" id="toast" role="status"></div>
 <audio id="music" src="assets/hardin.mp3" loop preload="none"></audio>
 <script>
@@ -407,14 +441,21 @@ const EVENT = {
     { name: 'Sampaguita', bg: '#F4EFE6', ink: '#111111', img: 'assets/sampaguita.webp', css: 'none', say: 'Ivory, para lang sa Barong Tagalog ng mga ginoo. Iwasan ang purong puting gown.' }
   ],
   gallery: [
-    { src: 'assets/hands.webp', w: 832, h: 1040, title: 'Dalawang singsing, isang kuwintas', alt: 'Magkahawak na kamay na may singsing, pinuluputan ng sampaguita.' },
-    { src: 'assets/garden.webp', w: 1280, h: 720, title: 'Sa hardin, gabi', alt: 'Naglalakad ang magkasintahan sa hardin sa gabi.' },
-    { src: 'assets/master.webp', w: 1100, h: 1375, title: 'Noo sa noo', alt: 'Magkadikit ang noo ng magkasintahan, nakapikit.' },
-    { src: 'assets/rain.webp', w: 1280, h: 720, title: 'Escolta, 2021', alt: 'Magkasintahan sa ulan, hawak ang iisang libro.' },
-    { src: 'assets/amaya.webp', w: 832, h: 1040, title: 'Amaya', alt: 'Si Amaya, may hawak na waling-waling.' },
-    { src: 'assets/cafe.webp', w: 1280, h: 720, title: 'Intramuros, 2023', alt: 'Magkasintahan sa kape sa tabi ng bintanang capiz.' },
-    { src: 'assets/elias.webp', w: 832, h: 1040, title: 'Elias', alt: 'Si Elias, naka-barong na piña.' },
-    { src: 'assets/forest.webp', w: 1280, h: 720, title: 'Makiling, 2025', alt: 'Proposal sa gubat sa takipsilim.' }
+    { src: 'assets/hands.webp', w: 1400, h: 1750, title: 'Hawak-kamay', alt: 'Magkahawak-kamay ang magkasintahan, may sampaguita sa pulso at singsing sa daliri ni Amaya.' },
+    { src: 'assets/garden.webp', w: 2048, h: 1152, title: 'Pauwi, nakayapak', alt: 'Tumatawang naglalakad ang magkasintahan sa hardin sa gabi. Bitbit ni Amaya ang sapatos niya.' },
+    { src: 'assets/master.webp', w: 1400, h: 1750, title: 'Noo sa noo', alt: 'Magkadikit ang noo ng magkasintahan, tumatawa.' },
+    { src: 'assets/rain.webp', w: 2048, h: 1152, title: 'Escolta, 2021', alt: 'Basa sa ulan ang magkasintahan, hawak ang iisang libro.' },
+    { src: 'assets/amaya.webp', w: 1400, h: 1750, title: 'Amaya', alt: 'Si Amaya, inaayos ang buhok, may hawak na orkidyas.' },
+    { src: 'assets/cafe.webp', w: 2048, h: 1152, title: 'Intramuros, 2023', alt: 'Magkasintahan sa kape sa tabi ng bintanang capiz.' },
+    { src: 'assets/elias.webp', w: 1400, h: 1750, title: 'Elias', alt: 'Si Elias, naka-barong na piña.' },
+    { src: 'assets/forest.webp', w: 2048, h: 1152, title: 'Makiling, 2025', alt: 'Proposal sa maputik na daan sa gubat.' }
+  ],
+  /* Same tripod, four moments. The guest's shutter moves them along. */
+  poses: [
+    { n: 'kuha-1', title: 'Pormal muna', alt: 'Magkatabi sina Amaya at Elias, nakatingin sa camera.' },
+    { n: 'kuha-2', title: 'May ibinulong', alt: 'May ibinulong si Elias at tawang-tawa si Amaya.' },
+    { n: 'kuha-3', title: 'Halik sa noo', alt: 'Hinahalikan ni Elias ang noo ni Amaya.' },
+    { n: 'kuha-4', title: 'Wacky na', alt: 'Nagpapatawa ang dalawa sa camera, nakataas ang kamao ni Elias.' }
   ],
   sampleWishes: [
     { name: 'Ar. Lorenzo Soriano', wish: 'Isang karangalan ang makasaksi sa inyong pag-iisang dibdib. Mabuhay kayo, Amaya at Elias!' },
@@ -430,6 +471,14 @@ const el = (tag, text, cls) => { const n = document.createElement(tag); if (text
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
 const ramp = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const image = src => { const i = new Image(); i.decoding = 'async'; i.src = src; return i; };
+
+/* ---------- Focus: a sharp photo under two pre-blurred copies. Fading them is cheap on any phone. ---------- */
+const lenses = {};
+$$('[data-lens]').forEach(m => {
+  const k = m.dataset.lens, l = el('span', null, 'lens'); m.replaceWith(l); l.append(m);
+  const s = ['mid', 'soft'].map(b => { const n = `${k}-${b}`, i = el('img', null, 'soft'); i.alt = ''; if (k !== 'couple') i.loading = 'lazy'; i.src = `assets/${n}.webp`; l.append(i); return i; });
+  lenses[k] = { l, blur(d) { s[0].style.opacity = clamp(d * 2.2).toFixed(3); s[1].style.opacity = clamp(d * 2.2 - 1).toFixed(3); } };
+});
 
 /* ---------- Time: one model, event-local ---------- */
 const MONTHS = ['Enero','Pebrero','Marso','Abril','Mayo','Hunyo','Hulyo','Agosto','Setyembre','Oktubre','Nobyembre','Disyembre'];
@@ -542,7 +591,8 @@ stage.addEventListener('click', e => { const f = e.target.closest('.fl'); if (!f
 /* ---------- Cover: pass through the garland ---------- */
 const cover = $('#simula'), names = $('#names'), rest = [$('#rest'), $('#wakas')], openBtn = $('#open');
 let state = 'gate', opening = null;
-const setO = v => { O = v; stage.style.setProperty('--o', v.toFixed(4)); };
+const duoFocus = () => lenses.couple.blur(still ? 0 : Math.max(1 - ramp(O, .62, 1), ramp(P, .25, .95) * .8));
+const setO = v => { O = v; stage.style.setProperty('--o', v.toFixed(4)); duoFocus(); };
 function toGate() {
   state = 'gate'; opening = null; root.dataset.unfoldState = 'gate'; cover.classList.remove('open'); cover.classList.add('gate'); setO(0);
   openBtn.textContent = 'Buksan nang may musika'; $('#openQuiet').style.visibility = ''; root.classList.add('locked'); rest.forEach(n => { n.inert = true; });
@@ -569,7 +619,7 @@ $('#openQuiet').addEventListener('click', () => { open(); if (opening) openBtn.f
 document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); go(a.dataset.go); } });
 $('#home').addEventListener('click', e => { e.preventDefault(); scrollTo(0, 0); names.focus({ preventScroll: true }); });
 $('#replay').addEventListener('click', () => { scrollTo(0, 0); toGate(); openBtn.focus(); });
-scene(cover, p => { P = p; stage.style.setProperty('--p', p.toFixed(4)); });
+scene(cover, p => { P = p; stage.style.setProperty('--p', p.toFixed(4)); duoFocus(); });
 
 /* ---------- Bloom: 40 photographed frames, scrubbed ---------- */
 const flower = $('#flower'), fg = flower.getContext('2d'), sheets = []; let frame = -1;
@@ -592,22 +642,24 @@ function iris(node, cx, cy, R, turn = 0, n = 8) {
   const pts = []; for (let i = 0; i < 160; i++) { const a = i / 160 * Math.PI * 2, u = Math.abs(((a + turn) * n / Math.PI / 2 % 1 + 1) % 1 * 2 - 1), r = R * (.5 + .5 * Math.sqrt(1 - u ** 2.1) * (1 - .16 * u) + .05 * Math.max(0, 1 - u * 9)); pts.push(`${(cx + Math.cos(a) * r).toFixed(1)}px ${(cy + Math.sin(a) * r).toFixed(1)}px`); }
   node.style.clipPath = `polygon(${pts.join(',')})`;
 }
-$$('.iris').forEach((n, i) => scene(n, p => {
+$$('.iris').forEach((n, i) => { const lens = lenses[n.querySelector('[data-lens]').dataset.lens]; scene(n, p => {
+  lens.blur(still ? 0 : 1 - ramp(p, .5, .95));
   if (still || p > .995) { n.style.clipPath = ''; n.firstElementChild.style.transform = ''; return; }
   const w = n.offsetWidth, h = n.offsetHeight, e = ramp(p, 0, 1); iris(n, w / 2, h * .42, Math.hypot(w, h) * mix(.12, 1.35, e), (i ? 1 : -1) * (1 - e) * 1.1);
   n.firstElementChild.style.transform = `scale(${mix(1.3, 1, e).toFixed(3)})`;
-}, 'view'));
+}, 'view'); });
 
 /* ---------- Story: three weathers ---------- */
-const chap = $$('.scene').map((n, i) => ({ n, ph: $('.ph', n), img: $('img', n), say: $('.say', n), at: [.12, 1.35, 2.6][i] }));
+const chap = $$('.scene').map((n, i) => ({ n, ph: $('.ph', n), lens: lenses[$('img', n).dataset.lens], img: $('.lens', n), say: $('.say', n), at: [.12, 1.35, 2.6][i] }));
 let T = -1; const END_T = 3.75;
 scene($('#kuwento'), p => {
   if (still) return; T = p * END_T; const W = innerWidth, H = innerHeight, D = Math.hypot(W, H);
   chap.forEach((c, i) => {
     const e = ramp(T, c.at, c.at + .62), gone = chap[i + 1] ? T > chap[i + 1].at + .64 : false; c.n.style.visibility = e > 0 && !gone ? 'visible' : 'hidden'; if (e <= 0 || gone) return;
-    const m = W < 700, fx = (m ? [.5, .5, .5] : [.585, .285, .72])[i], fy = m ? .36 : .42; e >= 1 ? c.ph.style.clipPath = '' : iris(c.ph, W * fx, H * fy, D * 1.9 * e * e + 4, (1 - e) * 1.6);
+    const m = W < 700, fx = (m ? [.5, .5, .5] : [.68, .33, .68])[i], fy = m ? .27 : .36; e >= 1 ? c.ph.style.clipPath = '' : iris(c.ph, W * fx, H * fy, D * 1.9 * e * e + 4, (1 - e) * 1.6);
     const life = clamp((T - c.at) / 1.7); c.img.style.transform = `scale(${mix(1.22, 1.01, life).toFixed(4)}) translateX(${mix(1.4, -1.4, life).toFixed(2)}%)`;
     c.img.style.filter = chap[i + 1] && T > chap[i + 1].at - .05 ? `brightness(${mix(1, .22, ramp(T, chap[i + 1].at - .05, chap[i + 1].at + .3)).toFixed(3)})` : '';
+    c.lens.blur(Math.max(1 - ramp(T, c.at + .34, c.at + .74), chap[i + 1] ? ramp(T, chap[i + 1].at - .2, chap[i + 1].at + .2) : 0));
     const a = ramp(T, c.at + .42, c.at + .72), z = chap[i + 1] ? ramp(T, chap[i + 1].at - .16, chap[i + 1].at + .06) : 0; c.say.style.opacity = (a * (1 - z)).toFixed(3); c.say.style.transform = `translateY(${((1 - a) * 46 - z * 40).toFixed(1)}px)`;
   });
   $('#h-story').style.transform = `scale(${mix(1, 1.25, clamp(T / .7)).toFixed(3)})`;
@@ -626,8 +678,60 @@ function drawAir(t) {
 }
 $('#storyPin').style.touchAction = 'pan-y';
 
-/* ---------- Closing walk ---------- */
-const endImg = $('.end .bg img'); scene($('#wakas'), p => { if (!still) endImg.style.transform = `scale(${mix(1.3, 1.02, ramp(p, 0, 1)).toFixed(4)})`; }, 'view');
+/* ---------- The guest is the photographer ---------- */
+const view = $('#view'), finder = $('#finder'), ring = $('#ring'), POSES = EVENT.poses, IW = 2048, IH = 1360, HOME = [.487, .27];
+const cam = { i: 0, x: .3, y: .62, tx: HOME[0], ty: HOME[1], d: 1, near: false, dirty: true, mine: false, busy: false, vw: 0 }, reel = [], prints = [];
+const veil = [el('canvas'), el('canvas')];
+function loadPose(i) { if (reel[i]) return reel[i]; const r = reel[i] = { ok: false }; r.ready = Promise.all(['', '-mid', '-soft'].map(s => { const n = POSES[i].n + s, m = image(`assets/${n}.webp`); return (m.decode ? m.decode() : new Promise(k => { m.onload = k; })).then(() => m); })).then(m => { r.m = m; r.ok = true; cam.dirty = true; }).catch(() => { reel[i] = null; }); return r; }
+/* Paint source window (sx, sy, sw) into W x H, sharp around the focus point only. */
+function expose(g, W, H, m, sx, sy, sw, fx, fy, R) {
+  const k = W / sw, sh = H / k; g.drawImage(m[0], sx, sy, sw, sh, 0, 0, W, H);
+  [[.85, 1.35], [1.3, 2.3]].forEach(([a, b], j) => {
+    const c = veil[j], q = j ? 6 : 3, w = Math.ceil(W / q), h = Math.ceil(H / q), z = m[j + 1].naturalWidth / IW, v = c.getContext('2d'); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    v.globalCompositeOperation = 'copy'; v.drawImage(m[j + 1], sx * z, sy * z, sw * z, sh * z, 0, 0, w, h);
+    if (R > 1) { const x = (fx * IW - sx) * k / q, y = (fy * IH - sy) * k / q, o = v.createRadialGradient(x, y, R * a * k / q, x, y, R * b * k / q); o.addColorStop(0, '#000'); o.addColorStop(.5, 'rgba(0,0,0,.55)'); o.addColorStop(1, 'transparent'); v.globalCompositeOperation = 'destination-out'; v.fillStyle = o; v.fillRect(0, 0, w, h); }
+    g.drawImage(c, 0, 0, W, H);
+  });
+}
+function window_(w, h) { const s = Math.max(w / IW, h / IH); return { s, sx: (IW - w / s) * .51, sy: (IH - h / s) * .2, sw: w / s, sh: h / s }; }
+function drawCam() {
+  const r = reel[cam.i]; if (!cam.near || !r || !r.ok) return; const k = still ? 1 : .13, ox = cam.x, oy = cam.y, od = cam.d;
+  cam.x = mix(cam.x, cam.tx, k); cam.y = mix(cam.y, cam.ty, k); const far = Math.hypot(cam.tx - cam.x, cam.ty - cam.y); cam.d = mix(cam.d, cam.awake ? clamp(far * 5) : 1, still ? 1 : .12);
+  if (!cam.dirty && cam.vw === view.clientWidth + view.clientHeight && Math.abs(cam.x - ox) + Math.abs(cam.y - oy) + Math.abs(cam.d - od) < .0002) return; cam.dirty = false; cam.vw = view.clientWidth + view.clientHeight;
+  const { g, w, h } = fit(finder), q = window_(w, h); cam.R = .52 * Math.min(q.sw, q.sh) * (1 - .92 * cam.d);
+  expose(g, w, h, r.m, q.sx, q.sy, q.sw, cam.x, cam.y, cam.R); view.classList.add('on');
+  ring.style.transform = `translate(${((cam.x * IW - q.sx) * q.s).toFixed(1)}px,${((cam.y * IH - q.sy) * q.s).toFixed(1)}px) scale(${(1 + cam.d * .5).toFixed(3)})`; ring.classList.toggle('hit', cam.d < .12);
+}
+function aim(e) { const r = view.getBoundingClientRect(), q = window_(r.width, r.height); cam.mine = true; cam.tx = clamp(((e.clientX - r.left) / q.s + q.sx) / IW); cam.ty = clamp(((e.clientY - r.top) / q.s + q.sy) / IH); }
+view.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) aim(e); });
+view.addEventListener('pointerdown', aim);
+view.addEventListener('click', e => { if (e.pointerType === 'mouse' || e.detail === 0) shoot(); });
+view.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { [cam.tx, cam.ty] = HOME; } });
+ring.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); const q = window_(view.clientWidth, view.clientHeight); cam.tx = clamp(cam.tx + d[0] * .03, q.sx / IW, (q.sx + q.sw) / IW); cam.ty = clamp(cam.ty + d[1] * .045, q.sy / IH, (q.sy + q.sh) / IH); });
+/* Both rows of the shutter: only heard when the guest already asked for sound. */
+function clack() { try { const a = clack.a ||= new (window.AudioContext || window.webkitAudioContext)(), b = a.createBuffer(1, a.sampleRate * .16, a.sampleRate), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) { const t = i / a.sampleRate; c[i] = (Math.random() * 2 - 1) * (Math.exp(-t * 190) + (t > .075 ? .7 * Math.exp(-(t - .075) * 150) : 0)); } const s = a.createBufferSource(), v = a.createGain(); v.gain.value = .22; s.buffer = b; s.connect(v).connect(a.destination); s.start(); } catch {} }
+function develop() {
+  const q = window_(view.clientWidth, view.clientHeight), W = 1080, H = 1350, pw = 1000, ph = 1190, sh = Math.min(q.sh, IH) * .94, sw = Math.min(q.sw, sh * pw / ph), h2 = sw * ph / pw, c = el('canvas'), p = el('canvas'), g = c.getContext('2d'); c.width = W; c.height = H; p.width = pw; p.height = ph;
+  const mid = mix(cam.x, .5, .55), sx = clamp(mid * IW - sw / 2, 0, IW - sw), sy = clamp(cam.y * IH - h2 * .36, 0, IH - h2);
+  expose(p.getContext('2d'), pw, ph, reel[cam.i].m, sx, sy, sw, cam.x, cam.y, cam.R); g.fillStyle = '#F1ECE2'; g.fillRect(0, 0, W, H); g.drawImage(p, 40, 40);
+  g.font = '400 34px "DM Mono"'; g.textAlign = 'right'; g.fillStyle = '#FFB25A'; g.fillText(`${S.day} ${S.month} ${S.year}`, 1010, 1196); g.textAlign = 'left'; g.fillStyle = '#26221d'; g.font = '700 50px "Host Grotesk"'; g.fillText('amaya & elias', 42, 1306); return c;
+}
+function shoot() {
+  const r = reel[cam.i]; if (cam.busy || !r || !r.ok) return; cam.busy = true; const pose = POSES[cam.i], c = develop(), next = (cam.i + 1) % POSES.length, b = el('button'), it = { canvas: c, title: pose.title, alt: pose.alt };
+  if (sounding) clack(); const nx = loadPose(next), swap = () => { cam.i = next; cam.dirty = true; loadPose((next + 1) % POSES.length); };
+  if (still || !view.animate) nx.ready.then(swap); else { $('#flash').animate([{ opacity: 1 }, { opacity: 1, offset: .22 }, { opacity: 0 }], { duration: 620, easing: 'ease-out' }); Promise.all([nx.ready, new Promise(k => setTimeout(k, 110))]).then(swap); }
+  b.type = 'button'; b.setAttribute('aria-label', `Kuha mo: ${pose.title}. Palakihin.`); b.style.setProperty('--r', `${[-5, 3, -2, 6, -4][(shoot.n = (shoot.n || 0) + 1) % 5]}deg`); b.append(c); it.b = b; prints.push(it); b.addEventListener('click', () => { gi = prints.indexOf(it); openBox(prints, b); }); $('#prints').append(b);
+  if (prints.length > 5) prints.shift().b.remove();
+  if (!still && b.animate) { const a = b.getBoundingClientRect(), o = $('#shoot').getBoundingClientRect(); b.animate([{ transform: `translate(${o.left - a.left}px,${o.top - a.top}px) scale(.5)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: 'none', opacity: 1 }], { duration: 850, easing: 'cubic-bezier(.2,.8,.2,1)' }); c.animate([{ filter: 'brightness(.12) saturate(.2)' }, { filter: 'brightness(.35) saturate(.5)', offset: .4 }, { filter: 'none' }], { duration: 2400 }); }
+  $('#camSay').textContent = `${pose.title}.`; setTimeout(() => { cam.busy = false; }, 650);
+}
+$('#shoot').addEventListener('click', shoot);
+new IntersectionObserver(e => { cam.near = e[0].isIntersecting; if (cam.near) { loadPose(0).ready.then(() => loadPose(1)); cam.dirty = true; } }, { rootMargin: '500px' }).observe(view);
+new IntersectionObserver(e => { if (e[0].isIntersecting) cam.awake = true; }, { threshold: .55 }).observe(view);
+scene(view, p => { if (still || p > .995) { view.style.clipPath = ''; return; } const w = view.offsetWidth, h = view.offsetHeight, e = ramp(p, 0, 1); iris(view, w / 2, h * .36, Math.hypot(w, h) * mix(.1, 1.9, e * e), (1 - e) * 1.3); }, 'view');
+
+/* ---------- Closing walk: one last flash ---------- */
+const end = $('#wakas'), endImg = $('.end .bg img'); if (!still) end.classList.add('dark'); scene(end, p => { if (still || p > .62) { if (end.classList.contains('dark')) { end.classList.remove('dark'); if (!still) end.classList.add('lit'); } } if (!still) endImg.style.transform = `scale(${mix(1.3, 1.02, ramp(p, 0, 1)).toFixed(4)})`; }, 'view');
 
 /* ---------- Dress: pick a flower, wear its colour ---------- */
 const dress = $('#kasuotan'); let worn = -1;
@@ -642,14 +746,20 @@ EVENT.dress.forEach((d, i) => { const b = el('button', d.name); b.type = 'button
 new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); wear(1); } }, { rootMargin: '300px' }).observe(dress);
 
 /* ---------- Gallery ---------- */
-const G = EVENT.gallery, strip = $('#strip'), box = $('#box'); let gi = 0;
-G.forEach((g, i) => { const b = el('button'), m = el('img'); b.type = 'button'; b.setAttribute('aria-label', `${g.title}. Palakihin.`); m.width = g.w; m.height = g.h; m.loading = 'lazy'; m.src = g.src; m.alt = g.alt; b.append(m); b.addEventListener('click', () => { gi = i; showPhoto(); root.classList.add('modal'); box.showModal(); box.back = b; }); strip.append(b); });
+const G = EVENT.gallery, strip = $('#strip'), box = $('#box'); let gi = 0, roll = G;
+function openBox(list, back) { roll = list; showPhoto(); root.classList.add('modal'); box.showModal(); box.back = back; }
+G.forEach((g, i) => { const b = el('button'), m = el('img'); b.type = 'button'; b.setAttribute('aria-label', `${g.title}. Palakihin.`); m.width = g.w; m.height = g.h; m.loading = 'lazy'; m.src = g.src; m.alt = g.alt; b.append(m); b.addEventListener('click', () => { gi = i; openBox(G, b); }); strip.append(b); });
 const shots = $$('button', strip);
 function drift() { if (still) return; const W = innerWidth; shots.forEach(b => { const r = b.getBoundingClientRect(); if (r.right > -50 && r.left < W + 50) b.firstChild.style.setProperty('--sh', `${((r.left + r.width / 2) / W - .5) * -6}%`); }); }
 strip.addEventListener('scroll', drift, { passive: true });
 function slide(d) { const mid = strip.scrollLeft + strip.clientWidth / 2; let k = 0, best = 1e9; shots.forEach((b, i) => { const q = Math.abs(b.offsetLeft - strip.offsetLeft + b.offsetWidth / 2 - mid); if (q < best) { best = q; k = i; } }); const b = shots[clamp(k + d, 0, G.length - 1)]; strip.scrollTo({ left: b.offsetLeft - strip.offsetLeft + b.offsetWidth / 2 - strip.clientWidth / 2, behavior: still ? 'auto' : 'smooth' }); }
 $('#gPrev').addEventListener('click', () => slide(-1)); $('#gNext').addEventListener('click', () => slide(1));
-function showPhoto(step = 0) { gi = (gi + step + G.length) % G.length; const g = G[gi], m = image(g.src); m.alt = g.alt; $('#boxArt').replaceChildren(m); $('#boxCap').textContent = g.title; $('#boxCount').textContent = `${gi + 1} ng ${G.length}`; }
+function showPhoto(step = 0) {
+  const n = roll.length; gi = (gi + step + n) % n; const g = roll[gi]; let m;
+  if (g.canvas) { m = el('canvas'); m.width = g.canvas.width; m.height = g.canvas.height; m.getContext('2d').drawImage(g.canvas, 0, 0); m.setAttribute('role', 'img'); m.setAttribute('aria-label', g.alt); } else { m = image(g.src); m.alt = g.alt; }
+  $('#boxArt').replaceChildren(m); $('#boxCap').textContent = g.title; $('#boxCount').textContent = `${gi + 1} ng ${n}`; if ($('#boxSave')) $('#boxSave').hidden = !g.canvas; $('#boxPrev').style.visibility = $('#boxNext').style.visibility = n > 1 ? '' : 'hidden';
+}
+$('#boxSave').addEventListener('click', () => { const g = roll[gi]; try { g.canvas.toBlob(b => { if (!b) return toast('Hindi ma-save ang litrato.'); download(b, 'kuha-ko-amaya-elias.jpg'); toast('Na-download na ang kuha mo.'); }, 'image/jpeg', .93); } catch { toast('Hindi ma-save ang litrato mula sa file na ito.'); } });
 $('#boxClose').addEventListener('click', () => box.close()); $('#boxPrev').addEventListener('click', () => showPhoto(-1)); $('#boxNext').addEventListener('click', () => showPhoto(1));
 box.addEventListener('close', () => { root.classList.remove('modal'); box.back && box.back.focus({ preventScroll: true }); });
 box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showPhoto(-1); if (e.key === 'ArrowRight') showPhoto(1); });
@@ -687,15 +797,15 @@ let loopId = 0;
 function loop(t) {
   loopId = requestAnimationFrame(loop); runScenes(still ? 1 : .16);
   if (scrollY < cover.offsetHeight) { if (!still) { swing(t); drawPetals(); } }
-  drawAir(t); drawLei(t); $('#bar').classList.toggle('on', scrollY > cover.offsetHeight - innerHeight * .35 && root.dataset.unfoldState === 'open');
+  drawAir(t); drawCam(); drawLei(t); $('#bar').classList.toggle('on', scrollY > cover.offsetHeight - innerHeight * .35 && root.dataset.unfoldState === 'open');
 }
 function start() { cancelAnimationFrame(loopId); if (!document.hidden) loopId = requestAnimationFrame(loop); }
 document.addEventListener('visibilitychange', start);
 addEventListener('resize', measureVines);
-rm.addEventListener('change', () => { still = rm.matches; root.classList.toggle('still', still); if (still) { finishOpen(); $$('[style]', $('#kuwento')).forEach(n => { n.style.clipPath = n.style.transform = n.style.opacity = n.style.visibility = n.style.filter = ''; }); vines.forEach(v => { v.b.style.transform = ''; }); } measure(); scenes.forEach(s => { s.p = -1; }); });
+rm.addEventListener('change', () => { still = rm.matches; root.classList.toggle('still', still); if (still) { finishOpen(); $$('.soft').forEach(n => { n.style.opacity = ''; }); view.style.clipPath = ''; end.classList.remove('dark', 'lit'); $$('[style]', $('#kuwento')).forEach(n => { n.style.clipPath = n.style.transform = n.style.opacity = n.style.visibility = n.style.filter = ''; }); vines.forEach(v => { v.b.style.transform = ''; }); } measure(); scenes.forEach(s => { s.p = -1; }); });
 
 /* ---------- Toast, copy ---------- */
-let toastT; const toast = m => { $('#toast').textContent = m; clearTimeout(toastT); toastT = setTimeout(() => { $('#toast').textContent = ''; }, 3400); };
+let toastT; const toast = m => { (box.open ? box : document.body).append($('#toast')); $('#toast').textContent = m; clearTimeout(toastT); toastT = setTimeout(() => { $('#toast').textContent = ''; }, 3400); };
 async function copy(text, node) {
   let ok = false;
   try { await navigator.clipboard.writeText(text); ok = true; } catch {
@@ -735,7 +845,7 @@ function download(blob, name) { const a = el('a'); a.href = URL.createObjectURL(
 $$('[data-ics]').forEach(b => b.addEventListener('click', () => { download(new Blob([ics()], { type: 'text/calendar;charset=utf-8' }), 'kasal-amaya-elias.ics'); toast('Buksan ang na-download na file para idagdag sa kalendaryo.'); }));
 $$('[data-gcal]').forEach(a => { a.href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: `Kasal nina ${EVENT.couple}`, dates: `${z(START)}/${z(END)}`, ctz: EVENT.tz, location: `${V[0].name}, ${V[0].address}`, details: V.map(v => `${v.label}, ${fTime(ms(v.start))}: ${v.name}, ${v.address}`).join('\n') }); });
 /* Some previews (Claude's, for one) block downloads and printing. Offer only what works there. */
-const boxed = !!window.claude; if (boxed) $$('[data-ics],#savePass,#printPass').forEach(n => n.remove());
+const boxed = !!window.claude; if (boxed) $$('[data-ics],#savePass,#printPass,#boxSave').forEach(n => n.remove());
 
 /* ---------- Response ---------- */
 const form = $('#form');

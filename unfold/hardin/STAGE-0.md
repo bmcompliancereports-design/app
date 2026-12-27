@@ -15,11 +15,12 @@ Sample invitation with fictional names. Written before the page code.
 | Flowers | Waling-waling oxblood orchid, tayabak jade vine, magnolia, flame lily, anthurium, sampaguita |
 | Sound | One original instrumental, off until the guest chooses it |
 
-## Signature interactions, with two tests each
+## Signature interactions, with at least two tests each
 
 1. **Pagbukas.** The camera passes through the garland, the names part and the couple rises between them. Tests: a double tap or a skip ends in one settled state; a stalled animation still opens within 3000 ms.
 2. **Pamumukadkad.** Scrolling opens a real flower frame by frame, then each story chapter opens through a petal-shaped iris. Tests: scrolling back closes it to the same frame; reduced motion shows the finished flower and all three chapters with no pinning.
 3. **Kuwintas.** Each confirmed guest is a sampaguita strung on a garland that swings when touched, and it becomes the pass. Tests: party of 1 to 4 gives 1 to 4 blooms; reload and edit restore the same garland.
+4. **Kunan mo sila.** The guest is the photographer: a focus ring sharpens what it touches, each shot flashes, prints, and moves the couple to the next of four poses. Tests: the photo is sharp only where the guest points; a fast double press is one shot; keyboard only works; reduced motion shoots without a flash.
 
 ## Facts (unchanged from the first version)
 
