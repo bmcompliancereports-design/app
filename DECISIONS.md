@@ -50,3 +50,11 @@ The owner saw the entrance on his iPhone and rejected it. Causes: earlier checks
 3. "Pull the cord." is one line on laptops. Phones keep the approved position.
 4. A soft shade was added behind "Turn", inside the cover. The photograph file is unchanged.
 5. A picture that has not loaded no longer shows the inside of the invitation first.
+
+## First screen, recomposed 27 December 2026
+The owner asked for all seven covers whole on the first screen, a tidier arrangement, and the word Unfold readable there. He supplied a Gemini sketch as direction for the arrangement only. Nothing was copied from it.
+1. The page is set on the paper's own six folds. The word on the folded paper rises to the head of the page, one letter on each fold.
+2. Every cover lies between two creases. Hamog and Amalfi keep their wide shape.
+3. Each cover carries its gesture in Bodoni. The word steps back while that cover shows "G. Studio".
+4. The headline is smaller on phones, two lines, to give the covers the room.
+5. The opening file itself is still not edited.
