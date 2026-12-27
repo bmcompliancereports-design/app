@@ -32,9 +32,10 @@
 - Hamog's personal links depend on a server outside this workspace.
 
 ## Waiting for the owner
-Whether 3 to 5 days is right, how a reply to an inquiry is sent, and one test reply sent through each invitation to prove delivery. Package inclusions, time online, revisions, Messenger address, partner rates, how the founder signs.
+Whether 3 to 5 days is right, how a reply to an inquiry is sent, and one test reply sent through each invitation to prove delivery. When the hosting months start, the price of extra revision rounds, the custom domain budget, payment terms, Messenger address.
 
 ## Phase 05
 - Feature screens are pictures from 28 December 2026. If a sample invitation changes, they need to be taken again.
 - The sample desk opens from Habí's last page. No address leads straight to it, so the page explains the way in words.
 - Guests can change the seat number in a Habí link. The page says the invitation shows the number, not that it enforces it.
+- The packages describe the intended offer. Some items must be built or checked before production. The owner has the private validation report.

@@ -6,7 +6,7 @@
 | 02 Art direction and working prototype | Done. The owner moved on to Phase 03 on 27 December 2026 |
 | 03 Living collection and material interactions | Done. The owner moved on to Phase 04 on 27 December 2026 |
 | 04 Discovery, transitions and navigation | Built, reviewed by ChatGPT, corrected on 27 December 2026. The owner moved on to Phase 05 |
-| 05 Founder's letter and commercial experience | Built on 28 December 2026. **Waiting for the owner's approval** |
+| 05 Founder's letter and commercial experience | Built on 28 December 2026. Packages and prices revised the same day by the owner's directive. **Waiting for the owner's approval** |
 | 06 and 07 | Not started |
 
 **Reading of the instructions:** the execution override asks for Phase 01 and 02, while the Phase 01 text says to stop after it. The override was followed.

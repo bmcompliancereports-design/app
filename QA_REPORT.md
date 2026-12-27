@@ -97,3 +97,13 @@ Opened on 27 December 2026 in a cloud browser at the addresses the collection us
 | `test_hands.py`, `test_entrance.py` | No script errors. 844 x 390 is still tight |
 | Real iPhone, Messenger's browser, screen reader | UNTESTED |
 | A reply delivered end to end | UNVERIFIED. No reply was sent |
+
+## Commercial revision, 28 December 2026
+| Check | Result |
+|---|---|
+| `test_corrections.py`, all fourteen groups | 627 of 627 pass |
+| `test_navigation.py` | 46 of 46 pass |
+| Three prices seen together after tapping Rates & Details, nine sizes, 320 to 1920 wide | Pass |
+| Each package opens with all its lines inside the screen: 17, 17 and 13 | Pass |
+| No earlier price left in `/seven/` | Pass |
+| Replies, guest pages and list downloads of four samples | Checked against a local, empty copy of the database. Live service UNVERIFIED |

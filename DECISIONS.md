@@ -69,3 +69,13 @@ The owner asked for all seven covers whole on the first screen, a tidier arrange
 7. **How it works** follows one sample, Habí, through all four stages.
 8. **Removed for lack of proof:** "3 to 5 days", "We'll reply by email", a plain "Yes" about planners. They return when the owner confirms them.
 9. No Messenger button. No verified address exists.
+
+## Commercial revision, 28 December 2026
+Replaces item 6 of Phase 05 and every earlier price.
+1. Essential ₱4,500. Signature ₱7,500. Bespoke from ₱15,000. Only Bespoke says "from".
+2. Each sheet of the pile now unfolds to show what is included. Closed, the three prices still fit one phone screen.
+3. Signature has the emphasis through paper, size and scale: a dark sheet, the full width and the largest number. No bestseller claim.
+4. Revisions, minor corrections, separate quotes, hosting and domain are answered in Good to know, fifteen rows in all.
+5. QR images are shown only. The page says plainly that no payment is processed.
+6. "We'll reply by email" is back, because the inquiry form itself says so.
+7. The original `public/index.html` still has the earlier prices. It is the live site and waits for approval.
