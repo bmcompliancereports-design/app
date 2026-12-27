@@ -78,4 +78,4 @@ Replaces item 6 of Phase 05 and every earlier price.
 4. Revisions, minor corrections, separate quotes, hosting and domain are answered in Good to know, fifteen rows in all.
 5. QR images are shown only. The page says plainly that no payment is processed.
 6. "We'll reply by email" is back, because the inquiry form itself says so.
-7. The original `public/index.html` still has the earlier prices. It is the live site and waits for approval.
+7. The original `public/index.html` still has the earlier prices. The live site at unfold-gstudio.vercel.app is an older version and shows no prices. Neither was touched.
