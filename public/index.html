@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unfold: wedding invitations that open</title>
+<meta name="description" content="Seven interactive wedding invitations by G. Studio. Tap the word and walk in.">
+<link rel="preload" href="fonts/bodoni-500.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#111110">
+<meta property="og:title" content="Unfold: wedding invitations that open">
+<meta property="og:description" content="Tap the word and walk in.">
+<meta property="og:image" content="https://unfold-gstudio.vercel.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2")}
+:root{
+  --carbon:#111110;
+  --paper:#F5F0E6;
+  --grain:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22220%22%20height=%22220%22%20viewBox=%220%200%20220%20220%22%3E%3Cfilter%20id=%22n%22%20x=%220%22%20y=%220%22%20width=%22100%25%22%20height=%22100%25%22%3E%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.92%22%20numOctaves=%223%22%20seed=%227%22%20stitchTiles=%22stitch%22/%3E%3CfeColorMatrix%20type=%22matrix%22%20values=%220.22%200%200%200%200.18%200%200.19%200%200%200.14%200%200%200.14%200%200.08%200%200%200%200.095%200%22/%3E%3C/filter%3E%3Crect%20width=%22220%22%20height=%22220%22%20filter=%22url%28%23n%29%22/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--carbon);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--carbon)}
+/* one scroller. The folding sheet lives INSIDE it and is never removed: it becomes the first screen of the wall */
+#scroll{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
+#scroll.open{
+  background-color:var(--paper);
+  background-image:var(--grain);
+  background-size:220px 220px;
+  overflow:auto;
+  scrollbar-width:none;
+  touch-action:pan-x pan-y;
+}
+#scroll::-webkit-scrollbar{display:none}
+#wall{position:relative}
+#scroll.open #wall{
+  background-color:var(--paper);
+  background-image:var(--grain);
+  background-size:220px 220px;
+}
+#sheet{
+  position:absolute;left:0;top:0;border:0;padding:0;background:none;color:inherit;
+  cursor:pointer;perspective:1800px;display:block;overflow:hidden;outline:0;
+  transform-style:preserve-3d;
+}
+#sheet:focus-visible::after{content:"";position:absolute;left:50%;top:50%;width:120px;height:2px;margin:110px 0 0 -60px;background:var(--paper)}
+.open #sheet{cursor:default;pointer-events:none}
+
+/* Ambient table pool + dynamic contact shadow beneath the folded sheet */
+#pool{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 64% 46% at 50% 54%, rgba(46,42,37,.44) 0%, rgba(35,32,28,.28) 28%, rgba(24,22,20,.12) 56%, rgba(17,17,16,0) 86%);
+  will-change:opacity;
+}
+#shadow{
+  position:absolute;left:0;top:0;pointer-events:none;
+  background:radial-gradient(ellipse 48% 46% at 50% 50%, rgba(0,0,0,.96) 0%, rgba(0,0,0,.72) 42%, rgba(0,0,0,.22) 68%, rgba(0,0,0,0) 84%);
+  filter:blur(12px);
+  transform-origin:50% 50%;
+  will-change:transform,opacity;
+}
+
+/* Cotton-paper panels & flaps */
+.pan{
+  position:absolute;left:0;top:0;
+  background-color:var(--paper);
+  background-image:var(--grain);
+  background-size:220px 220px;
+  display:grid;place-items:center;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  will-change:transform;
+}
+.pan b{
+  grid-area:1/1;
+  font:500 1px/1 Bodoni,serif;
+  user-select:none;
+  pointer-events:none;
+  will-change:opacity;
+}
+.pan b.ink{color:var(--carbon);opacity:1}
+.pan b.emb{
+  color:#f3eee4;
+  opacity:0;
+  text-shadow:
+    -1.2px -1.2px 0.6px rgba(255,254,250,.98),
+    -0.5px -0.5px 0 rgba(255,254,250,.90),
+    1.3px 1.6px 1.9px rgba(56,40,24,.25),
+    2.5px 3.2px 5px rgba(56,40,24,.10);
+}
+
+/* Directional plane shade */
+.pan i.shade{position:absolute;inset:0;background:#2a1c10;opacity:0;pointer-events:none;will-change:opacity}
+
+/* Soft crease highlight & valley shadow bands */
+.pan .cr-l,.pan .cr-r,.pan .cr-h{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity}
+.pan.ev .cr-l{background:linear-gradient(90deg, rgba(42,26,12,.30) 0%, rgba(42,26,12,.10) 14%, rgba(42,26,12,0) 34%)}
+.pan.ev .cr-r{background:linear-gradient(270deg, rgba(255,253,248,.68) 0%, rgba(255,253,248,.18) 12%, rgba(255,253,248,0) 28%)}
+.pan.od .cr-l{background:linear-gradient(90deg, rgba(255,253,248,.76) 0%, rgba(255,253,248,.22) 12%, rgba(255,253,248,0) 28%)}
+.pan.od .cr-r{background:linear-gradient(270deg, rgba(42,26,12,.32) 0%, rgba(42,26,12,.11) 14%, rgba(42,26,12,0) 34%)}
+/* Outer left/right panels have free paper edges instead of a fold crease on their outer side */
+.pan.first .cr-l{background:linear-gradient(90deg, rgba(255,253,248,.52) 0%, rgba(255,253,248,0) 12%)}
+.pan.last .cr-r{background:linear-gradient(270deg, rgba(42,26,12,.18) 0%, rgba(42,26,12,0) 14%)}
+
+/* Flap hinge shading/highlight */
+.pan.flap-top .cr-h{background:linear-gradient(0deg, rgba(42,26,12,.28) 0%, rgba(42,26,12,.08) 10%, rgba(42,26,12,0) 26%)}
+.pan.flap-bot .cr-h{background:linear-gradient(180deg, rgba(255,253,248,.62) 0%, rgba(42,26,12,.14) 5%, rgba(42,26,12,0) 24%)}
+
+/* Thin visible paper-stock edge (fades out once sheet fills viewport) */
+.pan .edge{
+  position:absolute;inset:0;pointer-events:none;will-change:opacity;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,253,248,.90),
+    inset 0 -1.5px 0 rgba(52,36,20,.24);
+}
+.pan.first .edge{
+  box-shadow:
+    inset 2px 0 0 rgba(235,226,210,.95),
+    inset 3px 0 0 rgba(255,253,248,.7),
+    inset 0 1.5px 0 rgba(255,253,248,.90),
+    inset 0 -1.5px 0 rgba(52,36,20,.24);
+}
+.pan.last .edge{
+  box-shadow:
+    inset -2px 0 0 rgba(226,216,198,.92),
+    inset -3px 0 0 rgba(52,36,20,.16),
+    inset 0 1.5px 0 rgba(255,253,248,.90),
+    inset 0 -1.5px 0 rgba(52,36,20,.24);
+}
+.pan.flap-top .edge{
+  box-shadow:inset 0 2px 0 rgba(255,253,248,.92), inset 0 3px 0 rgba(52,36,20,.12);
+}
+.pan.flap-bot .edge{
+  box-shadow:inset 0 -2px 0 rgba(232,223,207,.92), inset 0 -3px 0 rgba(52,36,20,.16);
+}
+
+/* Dual-tone scored creases on the flat sheet/wall */
+.crease{position:absolute;pointer-events:none;opacity:0;will-change:opacity}
+.crease.v{background:linear-gradient(90deg, rgba(42,28,16,.11) 0, rgba(42,28,16,.11) 1px, rgba(255,253,248,.62) 1px, rgba(255,253,248,.62) 2px)}
+.crease.h{background:linear-gradient(180deg, rgba(42,28,16,.11) 0, rgba(42,28,16,.11) 1px, rgba(255,253,248,.62) 1px, rgba(255,253,248,.62) 2px)}
+
+.card{position:absolute;display:block;color:inherit;text-decoration:none;visibility:hidden;will-change:transform;transform-origin:50% 50%}
+.card .im{position:absolute;inset:0;background-size:cover;background-position:center;box-shadow:0 1px 2px #0004,0 16px 30px -12px #0007}
+.card .nm{position:absolute;left:0;top:calc(100% + 9px);font-size:14px;line-height:1.3;white-space:nowrap;opacity:0;transition:opacity .4s}
+.named .nm{opacity:1}
+.card:focus-visible{outline:2px solid var(--carbon);outline-offset:5px}
+.blank .im{background:#fbf8f1;display:grid;place-items:center;font:500 clamp(20px,2.4vw,32px)/1.1 Bodoni,serif;text-align:center}
+.settled .card{transition:transform .75s cubic-bezier(.22,.8,.2,1),opacity .45s}
+.away .card:not(.on){opacity:0;pointer-events:none}
+.card.on{z-index:5}.card.on .nm{opacity:0}
+#info{position:fixed;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.away #info{opacity:1;visibility:visible;transition:opacity .45s .4s,visibility 0s}
+#info h2{font:500 clamp(38px,5.4vw,72px)/1 Bodoni,serif}
+#info p{font-size:16px;line-height:1.5;margin:12px 0 18px;max-width:30em}
+#info a,#info button{display:inline-block;font:15px/1 Inter,sans-serif;padding:15px 20px;border:0;border-radius:0;text-decoration:none;cursor:pointer;background:var(--carbon);color:var(--paper)}
+#info button{background:none;color:var(--carbon)}
+#skip{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));padding:14px;background:none;border:0;color:#cfc8ba;font:14px/1 Inter,sans-serif;cursor:pointer}
+#again{position:fixed;right:16px;bottom:16px;padding:14px;background:var(--paper);background-image:var(--grain);background-size:220px 220px;border:0;color:var(--carbon);font:14px/1 Inter,sans-serif;cursor:pointer;display:none}
+#pile{position:absolute;visibility:hidden;pointer-events:none;z-index:18;will-change:transform}
+.ring{position:absolute;display:none;pointer-events:none;border-radius:50%;will-change:transform,opacity;background:radial-gradient(closest-side,transparent 70%,rgba(60,42,24,.20) 80%,rgba(60,42,24,.05) 86%,rgba(255,255,252,.95) 91%,transparent 100%)}
+.card .sh{position:absolute;inset:3% 2% -2%;background:rgba(40,26,14,.5);filter:blur(14px);opacity:0;will-change:transform,opacity}
+#snd{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));padding:14px;background:none;border:0;color:#cfc8ba;font:14px/1 Inter,sans-serif;cursor:pointer}
+@media (orientation:landscape){#scroll.open{overflow-y:hidden}}@media (orientation:portrait){#scroll.open{overflow-x:hidden}}
+/* what a client needs to know, and nothing more */
+#hint{position:fixed;left:0;right:0;text-align:center;color:#cfc8ba;font-size:15px;line-height:1;pointer-events:none;opacity:0;animation:hint .8s 1.1s forwards}
+@keyframes hint{to{opacity:1}}
+#what{position:absolute;opacity:0;transition:opacity .5s;font-size:16px;line-height:1.4;z-index:1}
+#what b{font-weight:400}#what span{display:block}
+#how{position:absolute;opacity:0;visibility:hidden;transition:opacity .5s}
+.named #what,.named #how{opacity:1;visibility:visible}.away #what,.away #how{opacity:0}
+#how h2{font:500 clamp(30px,4.4vh,44px)/1.05 Bodoni,serif;margin-bottom:18px}
+#how h3{font:400 16px/1.4 Inter,sans-serif;margin-top:16px}#how h3:first-of-type{margin-top:0}
+#how p{font-size:15px;line-height:1.45;color:#5b5346}
+#how .re{font:15px/1 Inter,sans-serif;background:none;border:0;padding:15px 0;min-height:44px;color:var(--carbon);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#how>div+div{margin-top:44px}
+@media (orientation:landscape){#how{display:grid;grid-template-columns:1fr 1fr;gap:7vh;align-items:start}#how>div+div{margin-top:0}}
+#start{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:19;padding:17px 20px;background:var(--carbon);color:var(--paper);font:15px/1 Inter,sans-serif;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .4s}
+.walled #start{opacity:1;visibility:visible}.away #start,.in #start{opacity:0!important;visibility:hidden!important}
+#start:focus-visible,#how .re:focus-visible{outline:2px solid var(--carbon);outline-offset:4px}
+#again{display:none!important}
+/* Pass 3: the room */
+#room{position:fixed;inset:0;z-index:20;visibility:hidden;transition:visibility 0s .3s}
+#room.on{visibility:visible;transition:none}
+#room .bar{position:absolute;left:0;right:0;top:0;height:calc(48px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;justify-content:space-between;background:var(--paper) var(--grain) 0 0/220px 220px;transform:translateY(-101%);transition:transform .35s cubic-bezier(.22,.8,.2,1)}
+#room.on .bar{transform:none;transition-delay:.45s}
+#room .bar button{font:15px/1 Inter,sans-serif;min-height:44px;padding:0 12px;background:none;border:0;color:var(--carbon);cursor:pointer}
+#room .bar button:focus-visible{outline:2px solid var(--carbon);outline-offset:-4px}
+#room .bar span{font:500 19px/1 Bodoni,serif;padding-right:12px;white-space:nowrap}
+#room .view{position:absolute;left:0;right:0;top:calc(48px + env(safe-area-inset-top));bottom:0;opacity:0;transition:opacity .22s}
+#room.ready .view{opacity:1;transition-duration:.45s}
+#room iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+#room .slow{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--paper);font-size:15px;line-height:1.4;padding:12px 16px;width:max-content;max-width:88vw}
+#room .slow:empty{display:none}#room .slow a{color:inherit}
+.in #info,.in #again{opacity:0!important;visibility:hidden!important}
+@media (prefers-reduced-motion:reduce){.settled .card,#room .bar,#room .view{transition-duration:.01s!important;transition-delay:0s!important}}
+</style></head><body>
+<noscript><style>#skip,#snd,#sheet{display:none}#nojs{position:fixed;inset:0;overflow:auto;background:#F5F0E6;padding:8vw;font:18px/2.2 Georgia,serif}</style><div id="nojs"><h1>Unfold</h1><p>Interactive wedding invitations by G. Studio.</p><ul><li><a href="https://habi-loom.vercel.app/?guest=Ninang+Cora&amp;seats=3">Habí</a></li><li><a href="https://hamog-gstudio.vercel.app/">Hamog</a></li><li><a href="https://escolta-nocturne-dial.vercel.app/">Escolta Nocturne</a></li><li><a href="https://amalfi-beach-club.vercel.app/?demo=clean">The Amalfi Beach Club</a></li><li><a href="https://hardin-gstudio.vercel.app/">Hardin</a></li><li><a href="https://casa-intramuros-gstudio.vercel.app/">Casa Intramuros</a></li><li><a href="https://casa-de-piedra-nine.vercel.app/?guest=Tita%20Cora&amp;seats=2">Casa de Piedra</a></li></ul></div></noscript>
+<div id="scroll"><div id="wall"><button id="sheet" aria-label="Unfold the gallery"></button></div></div>
+<p id="hint" aria-hidden="true">Tap to open</p><a id="start" target="_blank" rel="noopener" href="https://tally.so/r/rDEQ6R?from=unfold-button">Start your invitation</a><div id="info" role="dialog" aria-label="Invitation"><h2></h2><p></p><a target="_blank" rel="noopener">Open the invitation</a> <button type="button">Back to the wall</button></div>
+<button id="skip">Skip to gallery</button><button id="again">Replay</button>
+<script>
+/* ---------- content: an eighth piece = one more entry ---------- */
+// d = desktop [x,y,w,h] in 1% of viewport height. m = phone [x,y,w,h] in 1% of viewport width.
+const PIECES=[
+{id:'habi',name:'Habí',line:'Pull the thread. The invitation weaves itself.',url:'https://habi-loom.vercel.app/?guest=Ninang+Cora&seats=3',d:[14,14,46,58],m:[6,30,74,92]},
+{id:'hamog',name:'Hamog',line:'Wipe the mist off the glass and find the names.',url:'https://hamog-gstudio.vercel.app/',d:[66,10,30,20],m:[44,132,50,34]},
+{id:'escolta',name:'Escolta Nocturne',line:'Turn the brass dial. The doors do the rest.',url:'https://escolta-nocturne-dial.vercel.app/',d:[66,37,30,40],m:[6,150,34,46]},
+{id:'amalfi',name:'The Amalfi Beach Club',line:'A wedding weekend that opens like a film.',url:'https://amalfi-beach-club.vercel.app/?demo=clean',d:[102,19,48,32],m:[20,206,74,50]},
+{id:'hardin',name:'Hardin',line:'A garden at night, with two names in it.',url:'https://hardin-gstudio.vercel.app/',d:[102,59,26,28],m:[6,268,44,56]},
+{id:'intramuros',name:'Casa Intramuros',line:'Two capiz doors. Knock, then come in.',url:'https://casa-intramuros-gstudio.vercel.app/',d:[156,12,32,42],m:[56,284,38,54]},
+{id:'piedra',name:'Casa de Piedra',line:'Break the wax seal. The folio has your name on it.',url:'https://casa-de-piedra-nine.vercel.app/?guest=Tita%20Cora&seats=2',d:[194,20,45,58],m:[6,354,82,100]},
+{id:'yours',name:'',blank:1,url:'https://tally.so/r/rDEQ6R?from=unfold-card',d:[252,34,28,36],m:[30,474,44,56]}];
+const ART={"habi": "url(art/habi.webp) center/cover", "hamog": "url(art/hamog.webp) center/cover", "escolta": "url(art/escolta.webp) center/cover", "amalfi": "url(art/amalfi.webp) center/cover", "hardin": "url(art/hardin.webp) center/cover", "intramuros": "url(art/intramuros.webp) center/cover", "piedra": "url(art/piedra.webp) center/cover"};
+/* ---------- timing, seconds from tap ---------- */
+const T={open:[0,1.1],flaps:[.8,1.75],cards:[1.65,2.4],hang:[2.3,3.2],end:3.25},REST=66,CREASE_LAG=.04;
+const $=s=>document.querySelector(s),cl=x=>x<0?0:x>1?1:x,mix=(a,b,t)=>a+(b-a)*t;
+const seg=(t,[a,b])=>cl((t-a)/(b-a)),inOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-x,4);
+const scroll=$('#scroll'),wall=$('#wall'),sheet=$('#sheet'),info=$('#info');
+const el=(c,h='',p=wall)=>{const e=document.createElement('div');e.className=c;e.innerHTML=h;p.append(e);return e};
+
+/* ambient pool & contact shadow sit behind the folded paper */
+const pool=el('','',sheet);pool.id='pool';
+const shadow=el('','',sheet);shadow.id='shadow';
+
+const flaps=[-1,1].map((_,k)=>el(
+  `pan ${k==0?'flap-top':'flap-bot'}`,
+  '<span class="cr-h"></span><span class="edge"></span><i class="shade"></i>',
+  sheet
+));
+const faces=[...'unfold'].map((c,i)=>el(
+  `pan ${i%2==0?'ev':'od'}${i==0?' first':''}${i==5?' last':''}`,
+  `<b class="emb">${c}</b><b class="ink">${c}</b><span class="cr-l"></span><span class="cr-r"></span><span class="edge"></span><i class="shade"></i>`,
+  sheet
+));
+const faceParts=faces.map(e=>({
+  emb:e.querySelector('.emb'),
+  ink:e.querySelector('.ink'),
+  crL:e.querySelector('.cr-l'),
+  crR:e.querySelector('.cr-r'),
+  edge:e.querySelector('.edge'),
+  shade:e.querySelector('.shade')
+}));
+const flapParts=flaps.map(e=>({
+  crH:e.querySelector('.cr-h'),
+  edge:e.querySelector('.edge'),
+  shade:e.querySelector('.shade')
+}));
+
+const creases=[...Array(7)].map((_,i)=>el(`crease ${i<5?'v':'h'}`));
+const cards=PIECES.map(p=>{const a=document.createElement('a');a.className='card'+(p.blank?' blank':'');a.href=p.url;a.setAttribute('aria-label',p.blank?'Commission your own invitation':p.name);
+ a.innerHTML=`<div class="sh"></div><div class="im">${p.blank?'Yours<br>goes here.':''}</div><div class="nm">${p.name}</div>`;if(!p.blank)a.children[1].style.background=ART[p.id];if(p.blank){a.target='_blank';a.rel='noopener'}a.tabIndex=-1;wall.append(a);return a});
+const what=document.createElement('p');what.id='what';what.innerHTML='<b>Interactive wedding invitations by G. Studio.</b> <span>Tap any card to try the real thing.</span>';wall.append(what);
+const how=document.createElement('section');how.id='how';how.setAttribute('aria-label','How it works');
+how.innerHTML=`<div><h2>How it works</h2>
+<h3>Choose a card, or ask for your own idea.</h3><p>Every invitation is built by hand for one couple. There is no template editor.</p>
+<h3>Send us the details.</h3><p>Schedule, venue, entourage, photos and guest list.</p>
+<h3>We build it in 3 to 5 days.</h3><p>You check it on your own phone first.</p>
+<h3>Share one link.</h3><p>Send it on Messenger, Viber or WhatsApp. Replies come back to you in one list.</p></div>
+<div><h2>Good to know</h2>
+<h3>Do guests need an app?</h3><p>No. It opens in the browser on iPhone and Android.</p>
+<h3>Can it greet each guest by name?</h3><p>Yes. Each household gets its own link with its name and number of seats.</p>
+<h3>Are you a wedding planner?</h3><p>We have partner rates. Tell us in the form.</p>
+<button type="button" class="re">Play the opening again</button></div>`;wall.append(how);how.querySelector('button').onclick=()=>$('#again').click();
+let W,H,mob,box,t=0,relax=0,playing=0,done=0,on=null;
+function layout(){W=innerWidth;H=innerHeight;mob=W<H;const u=(mob?W:H)/100;
+ box=PIECES.map(p=>(mob?p.m:p.d).map(v=>v*u));
+ cards.forEach((c,i)=>{const[x,y,w,h]=box[i];c.style.left=x+'px';c.style.top=y+'px';c.style.width=w+'px';c.style.height=h+'px'});
+ const a=box[box.length-1];const hw=mob?W-12*u:Math.max(108*u,720),hx=mob?6*u:a[0]+a[2]+16*u,hy=mob?a[1]+a[3]+20*u:0;
+ how.style.cssText=`left:${hx}px;width:${hw}px;top:${hy}px`;if(!mob)how.style.top=Math.max(24,(H-how.offsetHeight)/2-10)+'px';
+ what.style.cssText=mob?`left:${6*u}px;top:${8*u}px;right:${6*u}px`:`left:${14*u}px;top:${Math.max(16,4.2*u-12)}px;white-space:nowrap;width:max-content`;what.lastChild.style.display=mob?'block':'inline';
+ $('#hint').style.top=H/2+(mob?H*.155:H*.17)+34+'px';
+ wall.style.width=(mob?W:hx+hw+16*u)+'px';wall.style.height=(mob?hy+how.offsetHeight+104:H)+'px';
+ sheet.style.width=W+'px';sheet.style.height=H+'px';
+ creases.forEach((c,i)=>{
+  if(i<5){c.style.left=((i+1)*W/6-.5)+'px';c.style.top='0px';c.style.width='2px';c.style.height=wall.style.height}
+  else{c.style.top=((i-4)*H/3-.5)+'px';c.style.left='0px';c.style.height='2px';c.style.width=wall.style.width}
+ });
+ seek(t)}
+
+/* one pure function: any time in, exact frame out. Resize, skip and replay all just call seek() */
+function seek(now){t=now;const pt=t/PACE;
+ const qAll=inOut(seg(pt,T.open)),f=seg(pt,T.flaps);
+ const s=mix(mob?.86:.62,1,qAll),pw=W/6*s,ph=H/3*mix(mob?.8:.9,1,qAll),y0=(H-ph)/2;
+ const maxLag=2*CREASE_LAG;
+
+ /* Per-panel staggered fold angles: center (i=2,3) leads; outer panels follow by 40ms per crease.
+    All 6 panels reach th=0 together at t=T.open[1] (1.1s), and cumulative vertex chaining keeps
+    every adjacent crease joined with zero gap at every angle. */
+ const th=[],vx=[0],vz=[0];
+ for(let i=0;i<6;i++){
+  const dist=i<3?2-i:i-3;
+  const lag=dist*CREASE_LAG;
+  const qi=inOut(seg(pt,[T.open[0]+lag,T.open[1]-(maxLag-lag)]));
+  const a=mix(REST-relax*7,0,qi)*Math.PI/180;
+  th[i]=a;
+  vx[i+1]=vx[i]+pw*Math.cos(a);
+  vz[i+1]=vz[i]+(i%2==0?1:-1)*pw*Math.sin(a);
+ }
+ const spanW=vx[6],x0=(W-spanW)/2;
+
+ /* Contact shadow beneath the folded sheet: sits tight when folded, expands and lifts as it opens */
+ const openLift=inOut(seg(pt,[0,1.25]));
+ const shadowFade=1-inOut(seg(pt,[.85,1.45]));
+ const shW=spanW*mix(1.06,1.18,openLift),shH=ph*mix(.28,.52,openLift);
+ const shY=y0+ph*mix(.88,1.02,openLift)-shH/2+relax*4;
+ shadow.style.width=shW+'px';
+ shadow.style.height=shH+'px';
+ shadow.style.transform=`translate3d(${(W-shW)/2}px,${shY}px,-40px) scale(${mix(1,1.12,openLift)})`;
+ shadow.style.opacity=(shadowFade*mix(.92,.45,openLift)*(1-relax*.08)).toFixed(3);
+ pool.style.opacity=shadowFade.toFixed(3);
+
+ /* Blind emboss transition: ink fades out while lit/shaded blind emboss emerges (pure opacity) */
+ const emboss=inOut(seg(pt,[1.05,2]));
+ const edgeFade=1-inOut(seg(pt,[.92,1.22]));
+ const fs=Math.min(pw*1.4,ph*1.05);
+
+ faces.forEach((e,i)=>{
+  const ev=i%2==0,p=faceParts[i],sinA=Math.sin(th[i]);
+  /* Adjacent crease angles for soft dynamic crease highlight & shadow */
+  const leftCrease=i>0?Math.sin((th[i-1]+th[i])*.5):sinA;
+  const rightCrease=i<5?Math.sin((th[i]+th[i+1])*.5):sinA;
+  e.style.width=(pw+.85)+'px';
+  e.style.height=ph+'px';
+  e.style.transformOrigin='0 0';
+  e.style.transform=`translate3d(${x0+vx[i]}px,${y0}px,${vz[i]}px) rotateY(${ev?-th[i]:th[i]}rad)`;
+  p.ink.style.fontSize=fs+'px';
+  p.emb.style.fontSize=fs+'px';
+  p.ink.style.opacity=(1-emboss).toFixed(3);
+  p.emb.style.opacity=emboss.toFixed(3);
+  p.shade.style.opacity=((ev?.30:.06)*sinA).toFixed(3);
+  p.crL.style.opacity=(leftCrease*.92).toFixed(3);
+  p.crR.style.opacity=(rightCrease*.92).toFixed(3);
+  p.edge.style.opacity=edgeFade.toFixed(3);
+ });
+
+ /* Top and bottom gatefold flaps */
+ flaps.forEach((e,k)=>{
+  const up=k==0,an=(1-inOut(f))*180,sinF=Math.sin(an*Math.PI/180),p=flapParts[k];
+  e.style.width=W+'px';
+  e.style.height=(H/3+2)+'px';
+  e.style.top=(up?0:H*2/3-2)+'px';
+  e.style.transformOrigin=`50% ${up?'100%':'0'}`;
+  e.style.transform=`rotateX(${up?an:-an}deg)`;
+  e.style.visibility=(an>89||qAll<1)?'hidden':'visible';
+  p.shade.style.opacity=(.40*sinF).toFixed(3);
+  p.crH.style.opacity=(.90*sinF).toFixed(3);
+  p.edge.style.opacity=cl(sinF*1.6).toFixed(3);
+ });
+
+ creases.forEach(c=>c.style.opacity=seg(pt,[1.7,2.1]));$('#skip').style.color=snd.style.color=pt>1.4?'#111110':'#cfc8ba';
+ hang(t)}
+
+function finish(){document.body.classList.add('walled');$('#hint').style.display='none';if(playing&&t<LAND[0])hush();playing=0;done=1;seek(T.end);pile.style.width=pile.style.height=0;pile.width=pile.height=1;pileKey='';cards.forEach(c=>c.firstChild.style.opacity=0);snd.style.display='none';scroll.classList.add('open','named');requestAnimationFrame(()=>requestAnimationFrame(()=>scroll.classList.add('settled')));
+ cards.forEach(c=>c.tabIndex=0);sheet.tabIndex=-1;$('#skip').style.display='none';$('#again').style.display='block'}
+function play(){if(done)return;if(playing){if(t>.25)finish();return}if(matchMedia('(prefers-reduced-motion:reduce)').matches)return finish();
+ playing=1;$('#hint').style.display='none';score();const s=performance.now(),r0=relax;(function f(n){if(!playing)return;relax=r0;const x=(n-s)/1000;if(x>=T.end)return finish();seek(Math.max(0,x));requestAnimationFrame(f)})(s)}
+/* the paper breathes once: on hover/focus, or 1.2s after load on touch */
+let br=0;function breathe(to){const a=relax,s=performance.now(),id=++br;(function f(n){if(playing||done||id!=br)return;const p=cl((n-s)/450);relax=mix(a,to,out(p));seek(0);if(p<1)requestAnimationFrame(f)})(s)}
+sheet.onclick=play;$('#skip').onclick=finish;
+sheet.onpointerenter=e=>e.pointerType=='mouse'&&breathe(1);sheet.onpointerleave=e=>e.pointerType=='mouse'&&breathe(0);
+if(matchMedia('(hover:none)').matches)setTimeout(()=>{breathe(1);setTimeout(()=>breathe(0),600)},1200);
+$('#again').onclick=()=>{close();drop();last=-1;document.body.classList.remove('walled');$('#hint').style.display='';scroll.className='';scroll.scrollTo(0,0);done=0;relax=0;sheet.tabIndex=0;cards.forEach(c=>c.tabIndex=-1);$('#skip').style.display=snd.style.display='';$('#again').style.display='none';seek(0)};
+/* approach: the card itself comes forward from where it hangs, and goes back there */
+function open(i){on=i;const[x,y,w,h]=box[i],p=PIECES[i],mw=mob?W*.88:W*.5,mh=mob?H*.6:H*.8,k=Math.min(mw/w,mh/h),nw=w*k,nh=h*k;
+ const cx=mob?W/2:W*.07+nw/2,cy=mob?H*.05+nh/2:H/2;
+ cards[i].classList.add('on');cards[i].style.transform=`translate(${cx+scroll.scrollLeft-(x+w/2)}px,${cy+scroll.scrollTop-(y+h/2)}px) scale(${k})`;
+ info.querySelector('h2').textContent=p.name;info.querySelector('p').textContent=p.line;info.querySelector('a').href=p.url;
+ info.style.cssText=mob?`left:6vw;right:6vw;top:${H*.05+nh+22}px`:`left:${W*.07+nw+W*.05}px;right:5vw;top:${H*.36}px`;
+ scroll.style.overflow='hidden';document.body.classList.add('away');$('#again').style.display='none';setTimeout(()=>info.querySelector('a').focus({preventScroll:true}),450)}
+function close(){if(on==null)return;const c=cards[on];gesture(on,0);c.style.transform='none';setTimeout(()=>c.classList.remove('on'),750);document.body.classList.remove('away');scroll.style.overflow='';$('#again').style.display='block';c.focus({preventScroll:true});on=null}
+let drag=null,moved=0;
+cards.forEach((c,i)=>{c.draggable=false;c.onclick=e=>{if(moved>6){e.preventDefault();return}if(PIECES[i].blank||e.metaKey||e.ctrlKey)return;e.preventDefault();if(on==null)go('card',i)}});
+info.querySelector('button').onclick=()=>history.back();addEventListener('keydown',e=>e.key=='Escape'&&on!=null&&history.back());
+scroll.addEventListener('wheel',e=>{if(done&&!mob&&on==null&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){scroll.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+scroll.onpointerdown=e=>{moved=0;if(done&&!mob&&on==null&&e.pointerType=='mouse')drag=[e.clientX,scroll.scrollLeft]};
+addEventListener('pointermove',e=>{if(drag){moved=Math.abs(e.clientX-drag[0]);scroll.scrollLeft=drag[1]-(e.clientX-drag[0])}});addEventListener('pointerup',()=>drag=null);
+addEventListener('resize',()=>{const w=innerWidth;if(done&&mob&&w==W)return;if(inside){stale=1;return}if(on!=null){history.back();close()}drop();layout()});
+/* ---------- Pass 2: each invitation has one small gesture ----------
+   A canvas, laid over the card only while it moves, redraws that card's own cover at progress p (0 closed, 1 just opened).
+   p=0 is the still cover, so nothing jumps when it starts or ends. */
+const SEAL=[[0.4915, 0.625], [0.4809, 0.6275], [0.4788, 0.6317], [0.4725, 0.6317], [0.4725, 0.6375], [0.4576, 0.6467], [0.4449, 0.6467], [0.4311, 0.6517], [0.4301, 0.6567], [0.4174, 0.6575], [0.4121, 0.6625], [0.4068, 0.6725], [0.4068, 0.7058], [0.4047, 0.7083], [0.4004, 0.7083], [0.4004, 0.7292], [0.4078, 0.745], [0.4248, 0.7575], [0.4492, 0.7642], [0.4672, 0.7758], [0.4799, 0.7817], [0.4915, 0.785], [0.5095, 0.7858], [0.5254, 0.7825], [0.5413, 0.7742], [0.5519, 0.7642], [0.571, 0.7567], [0.5879, 0.7458], [0.5879, 0.7433], [0.5922, 0.7408], [0.5922, 0.7375], [0.5964, 0.7342], [0.5985, 0.7133], [0.5975, 0.7058], [0.5911, 0.7033], [0.5911, 0.6683], [0.5858, 0.6592], [0.5805, 0.6542], [0.5689, 0.6475], [0.5371, 0.64], [0.5297, 0.6333], [0.5148, 0.6267]],B={"habi": ["art/habi-0.webp", "art/habi-1.webp", "art/habi-2.webp", "art/habi-3.webp", "art/habi-4.webp", "art/habi-5.webp", "art/habi-6.webp", "art/habi-7.webp", "art/habi-8.webp", "art/habi-9.webp"], "hamog": "art/hamog-open.webp", "escolta": "art/escolta-open.webp", "piedra": "art/piedra-open.webp"};
+const load=src=>{const i=new Image;i.decoding='async';i.src=src;return i};
+const COVER={},EXTRA={};
+PIECES.forEach(p=>{if(!p.blank)COVER[p.id]=load(ART[p.id].match(/url\((.*?)\)/)[1])});
+const extras=()=>{for(const k in B)EXTRA[k]=Array.isArray(B[k])?B[k].map(load):load(B[k]);};document.readyState=='complete'?extras():addEventListener('load',extras);   // covers first, then the small gestures
+const TAU=Math.PI*2,wipe=document.createElement('canvas');
+// g = context in cover pixels, I = cover, w/h = its size, x = extra frames, p = progress
+const GEST={
+ habi(g,I,w,h,x,p){const n=Math.round(p*x.length),k=w/960;if(n)g.drawImage(x[n-1],130*k,330*k,830*k,530*k)},
+ hamog(g,I,w,h,x,p){                                   // one soft wipe, following the finger-stroke
+  const m=.5;wipe.width=w*m;wipe.height=h*m;const k=wipe.getContext('2d');k.scale(m,m);k.drawImage(x,0,0,w,h);k.globalCompositeOperation='destination-in';
+  const a=-.5,L=w*1.25,soft=w*.25,e=p*(L+soft),cx=Math.cos(a)*L/2,cy=Math.sin(a)*L/2,gr=k.createLinearGradient(w/2-cx,h/2-cy,w/2+cx,h/2+cy);
+  const A=v=>`rgba(0,0,0,${cl((e-v)/soft)})`;for(let i=0;i<=12;i++)gr.addColorStop(i/12,A(i/12*L));
+  k.fillStyle=gr;k.fillRect(0,0,w,h);g.drawImage(wipe,0,0,w,h)},
+ escolta(g,I,w,h,x,p){const s=w/2,d=w*.017*p,R=w*.24,r=w*.191,cy=h/2;
+  if(d>.2){const l=g.createLinearGradient(0,0,0,h);l.addColorStop(0,'#8a4f1c');l.addColorStop(.45,'#ffd58c');l.addColorStop(1,'#a8601f');g.fillStyle=l;g.fillRect(s-d-2,0,d*2+4,h);
+   g.drawImage(x,0,0,x.width/2,x.height,-d,0,s,h);g.drawImage(x,x.width/2,0,x.width/2,x.height,s+d,0,s,h);
+   g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.5*p;const q=g.createLinearGradient(s-w*.1,0,s+w*.1,0);q.addColorStop(0,'#000');q.addColorStop(.5,'#c9822e');q.addColorStop(1,'#000');g.fillStyle=q;g.fillRect(s-w*.1,0,w*.2,h);g.restore()}
+  g.save();g.beginPath();g.arc(s,cy,R,0,TAU);g.clip();g.drawImage(I,0,0,w,h);g.restore();
+  g.save();g.beginPath();g.arc(s,cy,r,0,TAU);g.clip();g.translate(s,cy);g.rotate(p*.72);g.drawImage(I,-s,-cy,w,h);g.restore()},
+ amalfi(g,I,w,h,x,p){const b=h*.115*p;g.fillStyle='#111110';g.fillRect(0,0,w,b);g.fillRect(0,h-b,w,b+1)},   // the frame becomes a film
+ hardin(g,I,w,h,x,p){const a=.474*w,b=.524*w;g.fillStyle='#030303';              // the curtain hangs from the top, so it opens more lower down
+  for(let y=h*.27|0;y<h;y+=2){const u=cl((y/h-.27)/.4),d=u*u*(3-2*u)*w*.05*p;if(d<.1)continue;
+   g.fillRect(a-d-1,y,b-a+2*d+2,2);g.drawImage(I,0,y,a,2,-d,y,a,2);g.drawImage(I,b,y,w-b,2,b+d,y,w-b,2);g.drawImage(I,a,y,b-a,2,a,y,b-a,2)}},
+ intramuros(g,I,w,h,x,p){const a=.501*w,b=.5117*w,d=.038*w*p;if(d<.1)return;     // right-hand door swings in on its hinge
+  g.drawImage(I,.5028*w,0,.0067*w,h,a,0,b-a+d+2,h);
+  const n=24,sw=(w-b)/n;for(let i=0;i<n;i++){const f=i/n,X=b+d+(w-b-d)*f,X2=b+d+(w-b-d)*(i+1)/n,z=(1-f)*.012*h*p;g.drawImage(I,b+i*sw,0,sw,h,X,z,X2-X+.6,h-2*z)}
+  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.4*p;const l=g.createLinearGradient(a-w*.14,0,a+d+w*.15,0);l.addColorStop(0,'#000');l.addColorStop(.5,'#b06a20');l.addColorStop(1,'#000');g.fillStyle=l;g.fillRect(a-w*.14,0,d+w*.29,h);g.restore()},
+ piedra(g,I,w,h,x,p){if(p<.01)return;const k=w/944;g.scale(k,k);g.drawImage(x,350,715,250,260);const cx=472,ys=[735,775,806,838,868,905,960],xs=[474,462,481,465,483,468,476];
+  for(const s of[-1,1]){g.save();g.translate(cx,960);g.rotate(s*.055*p);g.translate(-cx+s*7*p,-960);
+   const half=()=>{g.beginPath();xs.forEach((v,i)=>g.lineTo(v,ys[i]));g.lineTo(cx+s*170,980);g.lineTo(cx+s*170,715);g.closePath();g.clip()};
+   const seal=()=>{g.beginPath();SEAL.forEach(v=>g.lineTo(v[0]*944,v[1]*1200));g.closePath()};
+   g.save();g.shadowColor='#2a120a88';g.shadowBlur=9*k;g.shadowOffsetX=4*k;g.shadowOffsetY=6*k;half();g.fillStyle='#6e2a17';seal();g.fill();g.restore();
+   half();seal();g.clip();g.drawImage(I,0,0,944,h/k);g.restore()}}};
+let act=null;                                             // only one card moves at a time
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function paint(a,p){const c=a.cv,im=a.im,iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(c.width/iw,c.height/ih),g=c.getContext('2d');
+ g.setTransform(s,0,0,s,(c.width-iw*s)/2,(c.height-ih*s)/2);g.drawImage(im,0,0);GEST[a.id](g,im,iw,ih,EXTRA[a.id],p)}
+function drop(){if(!act)return;cancelAnimationFrame(act.raf);clearTimeout(act.tm);act.cv.remove();act=null}
+function gesture(i,to,hold){const id=PIECES[i].id;if(!GEST[id]||still||!done)return;const im=COVER[id],ex=[].concat(EXTRA[id]||[]);
+ if(!im.naturalWidth||ex.some(e=>!e.naturalWidth))return;
+ if(act&&act.i!=i){if(!to)return;drop()}
+ if(!act){if(!to)return;const cv=document.createElement('canvas'),[,,w,h]=box[i],k=Math.min(1200/Math.max(w,h),Math.min(devicePixelRatio||1,2)*(mob?1.2:1.6));
+  cv.width=w*k;cv.height=h*k;cv.style.cssText='position:absolute;inset:0;width:100%;height:100%';act={i,id,cv,im,p:0};paint(act,0);cards[i].children[1].append(cv)}
+ const a=act,from=a.p,s=performance.now(),d=Math.max(120,(to?620:480)*Math.abs(to-from));clearTimeout(a.tm);cancelAnimationFrame(a.raf);
+ (function f(n){if(act!=a)return;const u=cl((n-s)/d);a.p=mix(from,to,inOut(u));paint(a,a.p);if(u<1)a.raf=requestAnimationFrame(f);
+  else if(!to)drop();else if(hold)a.tm=setTimeout(()=>on!=i&&gesture(i,0),hold)})(s)}
+cards.forEach((c,i)=>{if(PIECES[i].blank)return;
+ c.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&on==null&&!drag&&gesture(i,1));c.addEventListener('pointerleave',e=>e.pointerType=='mouse'&&on!=i&&gesture(i,0));
+ c.addEventListener('focus',()=>c.matches(':focus-visible')&&on==null&&gesture(i,1));c.addEventListener('blur',()=>on!=i&&gesture(i,0))});
+/* phones: when scrolling rests, the piece nearest the centre plays once */
+let rest,last=-1;scroll.addEventListener('scroll',()=>{if(!matchMedia('(hover:none)').matches)return;clearTimeout(rest);rest=setTimeout(()=>{if(!done||on!=null)return;
+ const mx=scroll.scrollLeft+W/2,my=scroll.scrollTop+H/2;let b=-1,bd=1e9;box.forEach(([x,y,w,h],i)=>{const d=mob?Math.abs(y+h/2-my):Math.abs(x+w/2-mx);if(!PIECES[i].blank&&d<bd){bd=d;b=i}});
+ if(b!=last&&bd<H*.3){last=b;gesture(b,1,650)}},140)},{passive:true});
+
+/* ---------- the deal, the burst, the landing ----------
+   Prints are dealt onto a pile faster and faster, everything stops, then all seven burst out and hit the wall one by one. */
+const PACE=1.42,DEAL=2.55;                                  // paper opens at its own calmer pace, then the dealing starts
+// [piece, centre x, centre y, zoom]. Ordered dark to light and back, so quick changes never strobe.
+const SHOTS=[['hardin',.5,.45,1],['escolta',.5,.5,1],['intramuros',.5,.5,1],['habi',.5,.5,1],['amalfi',.7,.5,1],['piedra',.5,.5,1],['hamog',.5,.5,1],
+ ['piedra',.5,.7,2.6],['amalfi',.74,.36,1.5],['habi',.5,.5,2.1],['intramuros',.27,.3,2],['escolta',.5,.5,1.9],['hardin',.24,.18,2.4],
+ ['escolta',.66,.4,3],['intramuros',.52,.5,2.8],['habi',.42,.14,2.7],['amalfi',.72,.7,1.9],['piedra',.55,.27,2.2],['hamog',.52,.5,1.7],
+ ['piedra',.5,.5,1],['amalfi',.7,.5,1],['habi',.5,.5,1]];
+const BEAT=[];{let b=DEAL;SHOTS.forEach((_,i)=>{BEAT.push(b);b+=Math.max(.07,.24-i*.022)})}
+const HOLD=BEAT[BEAT.length-1]+.07,BURST=HOLD+.42;          // the last print rests: quiet before the hit
+const ORDER=[6,5,4,3,2,1,0],LAND=[];ORDER.forEach((id,j)=>LAND[id]=BURST+.46+j*.1+(id==0?.2:0));   // Habí, the biggest, lands last
+T.end=LAND[0]+.85;
+const ANG=SHOTS.map((_,i)=>i==SHOTS.length-1?0:((i*47)%11-5)*.011),TILT=[0,-.10,.07,-.05,.09,-.08,.06];
+const pile=document.createElement('canvas');pile.id='pile';wall.append(pile);let pileKey='';
+const rings=PIECES.map(()=>el('ring'));
+function dealt(){return {w:mob?W*.56:H*.40,h:mob?W*.70:H*.50}}
+function drawPile(t){
+ const D=dealt(),pad=1.36,dpr=Math.min(devicePixelRatio||1,2),cw=Math.round(D.w*pad*dpr),ch=Math.round(D.h*pad*dpr);
+ let n=-1;while(n+1<BEAT.length&&BEAT[n+1]<=t)n++;
+ const vis=n>=0&&t<BURST;pile.style.visibility=vis?'visible':'hidden';if(!vis)return;
+ const q=cl((t-BEAT[n])/.07),key=n+'|'+q.toFixed(2)+'|'+cw;
+ const hold=cl((t-HOLD)/(BURST-HOLD)),grow=mix(.9,1.06,seg(t,[DEAL,HOLD]))*(1-.09*hold*hold*hold);   // swells while dealing, draws in before the burst
+ pile.style.transform=`translate(-50%,-50%) scale(${grow})`;
+ if(key==pileKey)return;pileKey=key;
+ if(pile.width!=cw||pile.height!=ch){pile.width=cw;pile.height=ch;pile.style.width=D.w*pad+'px';pile.style.height=D.h*pad+'px'}
+ pile.style.left=W/2+'px';pile.style.top=H/2+'px';
+ const g=pile.getContext('2d'),w=D.w*dpr,h=D.h*dpr;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);
+ for(let i=Math.max(0,n-5);i<=n;i++){const[id,cx,cy,z]=SHOTS[i],I=COVER[id];if(!I||!I.naturalWidth)continue;
+  const top=i==n,s=top?mix(1.09,1,out(q)):1,iw=I.naturalWidth,ih=I.naturalHeight,k=Math.max(w/iw,h/ih)*z,sw=w/k,sh=h/k;
+  g.setTransform(s*Math.cos(ANG[i]),s*Math.sin(ANG[i]),-s*Math.sin(ANG[i]),s*Math.cos(ANG[i]),cw/2+((i*29)%7-3)*2*dpr*(i==SHOTS.length-1?0:1),ch/2+((i*17)%7-3)*2*dpr*(i==SHOTS.length-1?0:1));
+  g.shadowColor='rgba(40,26,14,.34)';g.shadowBlur=(top?18:7)*dpr;g.shadowOffsetY=(top?9:3)*dpr;g.fillStyle='#fbf8f1';g.fillRect(-w/2,-h/2,w,h);g.shadowColor='transparent';
+  g.drawImage(I,cl(cx-sw/iw/2<0?0:cx+sw/iw/2>1?1-sw/iw:cx-sw/iw/2)*iw,cl(cy-sh/ih/2<0?0:cy+sh/ih/2>1?1-sh/ih:cy-sh/ih/2)*ih,sw,sh,-w/2,-h/2,w,h)}
+}
+function hang(t){
+ drawPile(t);
+ const D=dealt();let sx=0,sy=0,punch=0;
+ cards.forEach((c,i)=>{const[x,y,w,h]=box[i];
+  if(PIECES[i].blank){const v=t>=T.end-.3;c.style.visibility=v?'visible':'hidden';c.style.opacity=t>=T.end?'':seg(t,[T.end-.3,T.end]);c.style.transform='none';return}
+  const L=LAND[i],hit=.15,big=i==0,ring=rings[i],a=t-L;
+  c.style.visibility=t>=BURST?'visible':'hidden';c.style.zIndex=t>=T.end?PIECES.length-i:20-i;
+  if(t>=BURST&&t<T.end){
+   const e=out(cl((t-BURST)/(L-hit-BURST))),s=cl((t-L+hit)/hit),fall=s*s*s,k0=Math.min(D.w/w,D.h/h),lift=big?1.3:1.2;
+   const up=mix(k0*.97,lift,e),z=a<0?mix(up,1,fall):1-(big?.03:.02)*Math.exp(-13*a)*Math.cos(26*a);
+   const dx=(W/2-(x+w/2))*(1-e),dy=(H/2-(y+h/2))*(1-e),r=TILT[i]*(1-e)+(a<0?(i%2?.035:-.03)*e*(1-fall):0);
+   c.style.transform=`translate(${dx}px,${dy}px) rotate(${r}rad) scale(${z})`;
+   const air=a<0?e*(1-fall):0;c.firstChild.style.opacity=(.25+.75*air).toFixed(3);c.firstChild.style.transform=`translate(${air*w*.05}px,${air*h*.13}px) scale(${1+air*.04})`;
+  }else c.style.transform='none';
+  if(t<T.end&&a>=0&&a<(big?.85:.5)){                                 // a pressure wave pushed through the paper, like the blind emboss
+   const u=a/(big?.85:.5),R=Math.max(w,h)*(big?3.4:1.9);ring.style.display='block';ring.style.width=ring.style.height=R+'px';
+   ring.style.left=x+w/2-R/2+'px';ring.style.top=y+h/2-R/2+'px';ring.style.transform=`scale(${mix(.3,1,out(u))})`;ring.style.opacity=((big?1:.6)*(1-u)*(1-u)).toFixed(3)
+  }else ring.style.display='none';
+  if(a>=0&&a<.6){const m=(big?(mob?9:14):(mob?2:3.5))*Math.exp(-(big?7.5:14)*a);sx+=m*Math.sin(a*74+i)*.6;sy+=m*Math.cos(a*62);if(big)punch=.02*Math.exp(-9*a)}
+ });
+ const quiet=t<LAND[6]||t>=T.end;wall.style.transform=quiet?'none':`translate(${sx.toFixed(2)}px,${sy.toFixed(2)}px) scale(${(1+punch).toFixed(4)})`;
+ wall.style.transformOrigin=quiet?'':`${W/2}px ${H/2}px`;
+ scroll.style.backgroundColor=t>1.75*PACE?'#F0EBDF':'';     // so a shake never shows the dark room at the edges
+}
+/* ---------- sound: made in the browser, no files. It starts on the guest's own tap. ---------- */
+let ac=null,bus=null,quietly=0;
+const snd=document.createElement('button');snd.id='snd';snd.textContent='Sound on';snd.setAttribute('aria-pressed','true');document.body.append(snd);
+snd.onclick=()=>{quietly=!quietly;snd.textContent=quietly?'Sound off':'Sound on';snd.setAttribute('aria-pressed',String(!quietly));if(bus)bus.gain.value=quietly?0:1};
+function score(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{
+ ac=ac||new AC();ac.resume&&ac.resume();if(bus)bus.disconnect();bus=ac.createGain();bus.gain.value=quietly?0:1;const cp=ac.createDynamicsCompressor();bus.connect(cp);cp.connect(ac.destination);
+ const t0=ac.currentTime+.02,sr=ac.sampleRate,nb=ac.createBuffer(1,sr*2,sr),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const noise=(at,len,type,f0,f1,q,vol,att)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t0+at);f.frequency.exponentialRampToValueAtTime(f1,t0+at+len);
+  g.gain.setValueAtTime(.0001,t0+at);g.gain.exponentialRampToValueAtTime(vol,t0+at+att);g.gain.exponentialRampToValueAtTime(.0001,t0+at+len);s.connect(f);f.connect(g);g.connect(bus);s.start(t0+at,Math.random(),len+.05)};
+ const thud=(at,f0,f1,len,vol)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f0,t0+at);o.frequency.exponentialRampToValueAtTime(f1,t0+at+len*.6);g.gain.setValueAtTime(.0001,t0+at);g.gain.exponentialRampToValueAtTime(vol,t0+at+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+at+len);o.connect(g);g.connect(bus);o.start(t0+at);o.stop(t0+at+len+.05)};
+ noise(.1,1.4,'bandpass',900,3200,.7,.07,.6);noise(1.5,.9,'bandpass',2600,700,.7,.09,.35);                     // paper opening, then the flaps
+ BEAT.forEach((b,i)=>{noise(b,.045,'bandpass',2400+(i%5)*260,1500,1.4,.10+i*.006,.003)});                       // each print slaps the pile
+ noise(BURST-.02,.5,'bandpass',500,2600,.6,.22,.09);                                                            // the burst
+ ORDER.forEach((id,j)=>{if(id==0)return;thud(LAND[id],150-j*7,58,.2,.42);noise(LAND[id],.06,'lowpass',2600,500,.7,.2,.003)});
+ thud(LAND[0],96,30,1.15,.95);thud(LAND[0],190,52,.22,.55);noise(LAND[0],.34,'lowpass',1700,110,.7,.42,.004);   // Habí: the boom
+}catch(e){}}
+function hush(){if(bus&&ac){try{bus.gain.setTargetAtTime(0,ac.currentTime,.03)}catch(e){}}}
+
+/* ---------- Pass 3: walking into the invitation ----------
+   Three places: wall, card, inv. The browser's own history is the source of truth, so Back always means one step out. */
+const room=document.createElement('div');room.id='room';room.setAttribute('role','dialog');room.setAttribute('aria-modal','true');
+room.innerHTML='<div class="bar"><button type="button">Back to the wall</button><span></span></div><div class="view"></div><p class="slow" role="status"></p>';document.body.append(room);
+const view=room.querySelector('.view'),slow=room.querySelector('.slow');let inside=null,timers=[],stale=0;
+const put=(st,replace)=>{const q=st.v=='wall'?'':`?piece=${PIECES[st.i].id}${st.v=='inv'?'&open':''}`,f=replace?'replaceState':'pushState';
+ try{history[f](st,'',location.pathname+q)}catch(e){history[f](st,'')}};
+let wallKey=null;const mark=()=>{try{wallKey=navigation.currentEntry.key}catch(e){}};
+const go=(v,i)=>{if(on==null&&!inside)mark();const st={v,i,n:Date.now()+Math.random()};put(st);render(st)};
+function render(st){if(!st||!st.v||dead.has(st.n))st={v:'wall'};if(!done)finish();
+ if(inside&&st.v!='inv')leave(st.v=='card');
+ if(st.v=='wall'){if(on!=null)close();return}
+ if(on!=null&&on!=st.i)close();
+ if(on==null){const[x,y,w,h]=box[st.i];if(mob?(y+h<scroll.scrollTop||y>scroll.scrollTop+H):(x+w<scroll.scrollLeft||x>scroll.scrollLeft+W))scroll.scrollTo(mob?0:x+w/2-W/2,mob?y+h/2-H/2:0);
+  open(st.i);setTimeout(()=>on==st.i&&gesture(st.i,1),420)}
+ if(st.v=='inv'&&!inside)enter(st.i)}
+function enter(i){const p=PIECES[i],c=cards[i],[x,y,w,h]=box[i],k=Math.max(W/w,H/h)*1.01,calm=still;
+ inside={i,back:c.style.transform};room.querySelector('span').textContent=p.name;room.setAttribute('aria-label',p.name);document.body.classList.add('in');
+ c.style.transform=`translate(${W/2+scroll.scrollLeft-(x+w/2)}px,${H/2+scroll.scrollTop-(y+h/2)}px) scale(${k})`;
+ const f=document.createElement('iframe');f.title=p.name+', live invitation';f.allow='autoplay; fullscreen; clipboard-write; web-share; accelerometer; gyroscope';
+ let ok=0;const show=()=>{if(ok&&inside&&inside.f==f){room.classList.add('ready');slow.textContent=''}};
+ f.onload=()=>{ok=1;if(inside&&inside.landed)show()};
+ inside.f=f;room.classList.add('on');
+ timers=[setTimeout(()=>{if(inside&&inside.f==f){inside.landed=1;show()}},calm?50:820),
+  setTimeout(()=>{if(!ok&&inside)slow.textContent='Opening'},1500),
+  setTimeout(()=>{if(!ok&&inside){slow.innerHTML='This is taking a while. <a target="_blank" rel="noopener">Open it on its own page</a>';slow.firstElementChild.href=p.url}},6000)];
+ f.src=p.url;view.append(f);room.querySelector('button').focus({preventScroll:true})}
+function leave(toCard){timers.forEach(clearTimeout);const r=inside;inside=null;room.classList.remove('ready','on');slow.textContent='';document.body.classList.remove('in');
+ cards[r.i].style.transform=r.back;setTimeout(()=>r.f.remove(),260);r.f.style.pointerEvents='none';                   // removing the frame also stops its music
+ if(stale){stale=0;const keep=r.i;close();drop();layout();if(toCard)open(keep)}else if(toCard)setTimeout(()=>info.querySelector('a').focus({preventScroll:true}),60)}
+addEventListener('popstate',e=>render(e.state));
+/* Out of the invitation and straight back to the wall, however far the guest wandered inside it.
+   The view changes at once; the history is then wound back to the wall's own entry. */
+const dead=new Set;
+room.querySelector('button').onclick=()=>{const st=history.state,n=window.navigation;if(st&&st.n)dead.add(st.n);render({v:'wall'});
+ const settle=()=>setTimeout(()=>{if(on==null&&(!history.state||history.state.v!='wall'))put({v:'wall'},1)},500);
+ if(n&&n.entries&&n.currentEntry){const e=n.entries().slice(0,n.currentEntry.index).reverse().find(e=>e.key==wallKey);if(e){n.traverseTo(e.key);settle();return}}
+ history.go(-2);settle()};
+info.querySelector('a').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||on==null)return;e.preventDefault();go('inv',on)};
+/* the opening plays once per visit; the wall is where you left it */
+const mem=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};
+addEventListener('pagehide',()=>{if(done){mem('unfold.seen','1');mem('unfold.at',JSON.stringify([scroll.scrollLeft/W,scroll.scrollTop/W]))}});
+function arrive(){const q=new URLSearchParams(location.search),i=PIECES.findIndex(p=>!p.blank&&p.id==q.get('piece'));
+ if(i>=0){const inv=q.has('open');finish();if(history.state&&history.state.v&&history.state.v!='wall'){render(history.state);return}
+  put({v:'wall'},1);go('card',i);if(inv)setTimeout(()=>on==i&&!inside&&go('inv',i),still?50:700);return}
+ put({v:'wall'},1);if(mem('unfold.seen')){finish();try{const a=JSON.parse(mem('unfold.at'));scroll.scrollTo(a[0]*W,a[1]*W)}catch(e){}}}
+
+layout();arrive();
+</script></body></html>
