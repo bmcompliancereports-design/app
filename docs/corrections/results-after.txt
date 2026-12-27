@@ -126,6 +126,23 @@ PASS script errors
 
 122 checks, 0 failed
 exit 0
+== blank
+PASS empty frames: habi shows its photograph
+PASS empty frames: hamog is covered
+PASS empty frames: escolta shows its photograph
+PASS empty frames: amalfi shows its photograph
+PASS empty frames: hardin shows its photograph
+PASS empty frames: intramuros shows its photograph
+PASS empty frames: piedra shows its photograph
+PASS empty frames: script errors
+PASS context dead from the start: habi shows its photograph
+PASS context dead from the start: hamog is covered
+PASS context dead from the start: escolta shows its photograph
+PASS context dead from the start: amalfi shows its photograph
+PASS context dead from the start: hardin shows its photograph
+PASS context dead from the start: intramuros shows its photograph
+PASS context dead from the start: piedra shows its photograph
+PASS context dead from the start: script errors
 == paper
 PASS before opening, Tab stays on the paper
 PASS Skip to gallery: focus has left the opening
@@ -419,10 +436,10 @@ PASS 20: index goes to the last one
 PASS 20: last page has every choice
 PASS 20: script errors
 == memory
-   trip 1 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 10, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
-   trip 2 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 10, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
-   trip 3 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 10, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
-   trip 4 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 10, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 1 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 2 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 3 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 4 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
 PASS pictures in graphics memory never above 8
 PASS never more than one clock, two movements
 PASS samples kept: 60 at most
@@ -442,7 +459,7 @@ PASS context lost: intramuros still opens
 PASS context lost: piedra still opens
 PASS script errors
 
-303 checks, 0 failed
+319 checks, 0 failed
 exit 0
 --- m
 PASS look opens from closed cover

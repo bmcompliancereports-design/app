@@ -63,7 +63,7 @@ Earlier tables above are kept as history. **Correction to them:** some navigatio
 
 | Check | Result |
 |---|---|
-| `test_corrections.py`, ten groups, exact comparisons | 425 of 425 pass |
+| `test_corrections.py`, eleven groups, exact comparisons | 441 of 441 pass |
 | `test_navigation.py`, 390 x 844 and 1440 x 900 | 46 of 46 pass. Invitation websites replaced by a stand-in |
 | Same checks on the reviewed commit `94489de` | 131 of 331 fail, so the tests do detect the faults |
 | Touch gestures on all seven, short tries, vertical swipe | Pass |
@@ -72,3 +72,16 @@ Earlier tables above are kept as history. **Correction to them:** some navigatio
 | Script errors | None |
 
 Details in `CORRECTIONS.md`. Real websites: see the table below.
+
+### Real invitation websites, separate from the stand-in tests
+Opened on 27 December 2026 in a cloud browser at the addresses the collection uses. First screen only. No form was sent.
+
+| Invitation | Loaded | Seen on its first screen |
+|---|---|---|
+| Habí | Yes | "Ninang Cora", 3 seats |
+| Hamog | Yes | Names, open button |
+| Escolta Nocturne | Yes | "Our guest", admit 2 |
+| The Amalfi Beach Club | Yes | Title, Roll the film |
+| Hardin | Yes | Names, two open buttons |
+| Casa Intramuros | Yes | Doors, open button |
+| Casa de Piedra | Yes | "Tita Cora", 2 seats |

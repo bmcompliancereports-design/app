@@ -180,7 +180,17 @@ def memory(b):
     for i in ID:go(pg,i,700);press(pg,i,'.foot>button');pg.wait_for_timeout(3600 if i=='hamog' else 2200);eq(f'context lost: {i} still opens',opened(pg,i),True)
     eq('script errors',pg.er,[]);pg.context.close()
 
-ALL={'states':states,'back':back,'paper':paper,'pairs':pairs,'labels':labels,'index':index,'cuts':cuts,'focus':focus,'many':many,'memory':memory}
+def blank(b):
+    # the graphics card answers, but every frame comes back empty. Seen once in a real cloud browser
+    for name,init in(('empty frames',"WebGL2RenderingContext.prototype.drawArrays=function(){}"),('context dead from the start',"const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){const x=g.call(this,k,o);if(k=='webgl2'&&x)x.getExtension('WEBGL_lose_context').loseContext();return x}")):
+        pg=page(b,init=init)
+        for i in ID:
+            go(pg,i,2300)
+            if i=='hamog':eq(f'{name}: hamog is covered',pg.evaluate("(()=>{const c=document.querySelector('#hamog canvas:not(.alive)');return c.width>0&&c.getContext('2d').getImageData(c.width/2,c.height/2,1,1).data[3]})()"),255)
+            else:eq(f'{name}: {i} shows its photograph',pg.evaluate("i=>{const e=document.getElementById(i),a=e.querySelector('.art');return[e.classList.contains('live'),a.naturalWidth>0,getComputedStyle(a).visibility]}",i),[False,True,'visible'])
+        eq(f'{name}: script errors',pg.er,[]);pg.context.close()
+
+ALL={'blank':blank,'states':states,'back':back,'paper':paper,'pairs':pairs,'labels':labels,'index':index,'cuts':cuts,'focus':focus,'many':many,'memory':memory}
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     for k in(ONLY or ALL):

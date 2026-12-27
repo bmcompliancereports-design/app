@@ -68,8 +68,11 @@ export function living({S,wide,calm,current,isOpen}){
  const gc=document.createElement('canvas');let gl=null;try{gl=!calm&&gc.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:false,powerPreference:'low-power'})}catch(e){}
  const memory=()=>{const c=[...document.querySelectorAll('canvas')].filter(c=>c.width*c.height),w=S.filter(s=>s.wiped).map(s=>s.wiped),all=[...c,...w,gc];return{canvases:c.length+w.length,sizes:c.map(c=>c.width+'x'+c.height),MB:+(all.reduce((a,c)=>a+c.width*c.height*4,0)/1048576).toFixed(1)}};
  const api={on:!!gl,active:[],stats:[],spare(){},measure:()=>({on:false,textures:0,waiting:0,loops:0,active:0,samples:0,...memory()}),start(){},look(){},refresh(){},at(){},spawn(){},turn(){},fogged(){return null}};if(!gl)return api;
- let dead=false;gc.addEventListener('webglcontextlost',e=>{/* the graphics context is gone: every cover goes back to its photograph, and stays there */
-  dead=true;api.on=false;cancelAnimationFrame(raf);raf=0;tm.forEach(clearTimeout);api.active.length=0;tex.clear();S.forEach(s=>{if(s.lv){clearTimeout(s.lv.tm);s.lv.pl.concat(s.lv.pt).forEach(c=>c.width=c.height=0)}s.el.classList.remove('live');s.over=null;s.compose&&s.compose()});gc.width=gc.height=1});
+ let dead=false;const still=()=>{if(dead)return;/* the graphics context is gone: every cover goes back to its photograph, and stays there */
+  dead=true;api.on=false;cancelAnimationFrame(raf);raf=0;tm.forEach(clearTimeout);api.active.length=0;tex.clear();S.forEach(s=>{if(s.lv){clearTimeout(s.lv.tm);s.lv.pl.concat(s.lv.pt).forEach(c=>c.width=c.height=0)}s.el.classList.remove('live');s.over=null;s.compose&&s.compose()});gc.width=gc.height=1};gc.addEventListener('webglcontextlost',e=>{e.preventDefault();still()});
+ /* some browsers hand back an empty frame without saying so. A still frame is looked at before it may cover the photograph */
+ const eye=document.createElement('canvas');eye.width=eye.height=1;const ec=eye.getContext('2d',{willReadFrequently:true});let blanks=0;
+ const drawn=(W,H)=>{ec.globalCompositeOperation='copy';ec.drawImage(gc,W>>1,H>>1,1,1,0,0,1,1);if(ec.getImageData(0,0,1,1).data[3]>200)return true;if(gl.isContextLost()||++blanks>3)still();return false};
  const DUR={habi:1.4,hamog:4,escolta:1.6,amalfi:5.6,hardin:6.4,intramuros:4.4,piedra:2.6},progs={},tex=new Map,MASK={hardin:1,amalfi:1,intramuros:1,piedra:1};
  const sh=(k,src)=>{const o=gl.createShader(k);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
  const prog=n=>{if(progs[n])return progs[n];const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 v=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(v,0,1);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,HEAD+BODY[n]+'o=vec4(clamp(c,0.,1.),al);}'));gl.linkProgram(p);const u={};for(const k of['T','M','R','A','t','D','x0','P','dr','cover'])u[k]=gl.getUniformLocation(p,k);return progs[n]={p,u}};
@@ -96,8 +99,8 @@ export function living({S,wide,calm,current,isOpen}){
  const can=s=>!dead&&!!BODY[s.d.id]&&!!DUR[s.d.id]&&!s.flat;   // no movement written for it: the photograph is shown, still
  function render(s,t){if(!can(s))return false;try{return paint(s,t)}catch(e){s.flat=1;s.el.classList.remove('live');s.over=null;s.compose&&s.compose();console.warn('Unfold: still picture for '+s.d.id,e);return false}}
  function paint(s,t){const D=DUR[s.d.id],id=s.d.id,T=get(art(s)),M=MASK[id]?get(`art/mask-${id}.webp`):null;if(!T||(MASK[id]&&!M))return false;const b=[s.A.x,s.A.y,s.A.w,s.A.h],l=s.lv;
-  if(id=='hamog'){const[W,H]=pass(id,s.w,s.h,b,t,D,{T,drops:drops(s,t,D)});s.over={W,H,gc};s.compose&&s.compose();return true}
-  const[W,H]=pass(id,s.w,s.h,b,t,D,{T,M,P:l.P,x0:id=='escolta'?(s.ang||0):id=='piedra'?1-Math.min(1,Math.max(0,s.p)/.4):0});l.pl.forEach(c=>put(c,W,H));
+  if(id=='hamog'){const[W,H]=pass(id,s.w,s.h,b,t,D,{T,drops:drops(s,t,D)});if((!s.over||t==0||t==D)&&!drawn(W,H)){s.over=null;s.compose&&s.compose();return false}s.over={W,H,gc};s.compose&&s.compose();return true}
+  const[W,H]=pass(id,s.w,s.h,b,t,D,{T,M,P:l.P,x0:id=='escolta'?(s.ang||0):id=='piedra'?1-Math.min(1,Math.max(0,s.p)/.4):0});if((t==0||t==D||!s.el.classList.contains('live'))&&!drawn(W,H)){s.el.classList.remove('live');return false}l.pl.forEach(c=>put(c,W,H));
   if(s.d.cord){const X=get('art/habi-cord.webp');if(!X)return false;const[a,z]=s.d.cord,h=(z-a)*s.A.h,[w2,h2]=pass('cord',s.A.w,h,[0,0,s.A.w,h],t,D,{T:X,P:l.P});l.pt.forEach(c=>put(c,w2,h2))}
   if(s.d.seal){const X=get('art/piedra-seal.webp');if(!X)return false;const[,,a,z]=s.d.seal,w=a*s.A.w,h=z*s.A.h,[w2,h2]=pass('seal',w,h,[0,0,w,h],t,D,{T:X});l.pt.forEach(c=>put(c,w2,h2))}
   s.el.classList.add('live');return true}
