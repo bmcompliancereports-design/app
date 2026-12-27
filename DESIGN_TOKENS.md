@@ -1,6 +1,6 @@
 # Design tokens, Seven Ways
 
-Values as built in `public/seven/seven.css`, `rest.css` and `registry.js`.
+Values as built in `public/seven/seven.css`, `rest.css`, `studio.css` and `registry.js`.
 
 | Token | Value | Used for |
 |---|---|---|
@@ -16,7 +16,8 @@ Values as built in `public/seven/seven.css`, `rest.css` and `registry.js`.
 | Opening headline, Bodoni 500 | 17.4vw / .88 | min(9.3vw, 17vh) / .9 |
 | Verb | clamp(96px, 30vw, 150px) / .82 | min(20vw, 38vh). Framed works 11 to 12.4vw |
 | Section headline | 10.7 to 14.4vw / .92 | 6.1 to 9vw |
-| Prices | 18, 21, 22vw | 7.2, 8.8, 9.8vw |
+| Prices, Essential and Bespoke | clamp(50px, 15.4vw, 76px) | min(7vw, 13.4vh) |
+| Price, Signature | clamp(66px, 21vw, 104px) | min(10vw, 19vh) |
 | Item title | 23 to 28px | 29 to 44px |
 | Body, Inter | 16px / 1.5 | same |
 | Smallest | 14px | same |

@@ -1,0 +1,5 @@
+# To run the tests and redraw pictures. The site itself needs nothing.
+playwright==1.63.0
+pillow
+numpy
+opencv-python-headless

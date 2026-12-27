@@ -18,10 +18,12 @@
 - Phase 04: `public/seven/discover.js`, `discover.css`, `*-whole.webp`, `NAVIGATION.md`
 - Correction pass: `CORRECTIONS.md`, `docs/corrections`, `tools/test_corrections.py`, `tools/measure_words.py`
 - Phase 05: `public/seven/studio.css`, `art/real-*.webp`, `art/stone.webp`, new second half in `index.html`, `studio` group in `tools/test_corrections.py`, `docs/phase-05`
+- Handoff: `AGENTS.md`, `tools/requirements.txt`, `tools/teaser.webm` for `test_entrance.py`
 - Unchanged: `public/index.html` and everything it uses
 
 ## Checkpoints
 - `dc5bbde`: the source before this work
+- Branch `seven-ways-live`: Phase 05 as it was before the package revision, served at unfold-seven-ways.vercel.app
 - Branch `seven-ways`: this work
 
 ## Next, only after approval
