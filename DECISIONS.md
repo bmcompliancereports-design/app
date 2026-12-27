@@ -1,15 +1,23 @@
 # Decisions
 
 ## Locked by the owner
-Seven Ways to Open. Colours #111110, #F5F0E6, #E34224. Bodoni and Inter. Original opening and artwork stay. No production deploy without approval. Hardin is never framed.
+Seven Ways to Open. Carbon, ivory, vermilion. Bodoni and Inter. Original opening and artwork stay. No production deploy without approval. Hardin is never framed.
 
-## Phase 02, PROPOSED until the owner approves
-1. **The verb is the title.** Pull, Wipe, Turn, Roll, Part, Push, Break. It is printed on the cover, so it leaves with the cover. Once opened it becomes past tense: Pulled.
-2. **The visitor's hand does the opening.** The material follows the finger, and settles without bounce. A half-hearted try closes again.
-3. **What is underneath is real.** Each cover opens on a true screen from that invitation, not an illustration.
-4. **Every cover fills the screen.** Sheets lie on top of each other as in a folio. Scrolling is native.
-5. **Scrolling is never trapped.** Swiping up or down passes through a closed sheet. Only the brass dial itself captures the finger.
-6. **Every gesture has a plain button** for keyboards and for anyone who would rather not play.
-7. **Invitations open as full pages,** not in frames.
-8. **The two moving layers, cord and seal,** were cut from the original covers by colour and outline. The cloth and paper behind them were filled with material from the same covers. No image was generated.
-9. Vermilion appears only after something is opened. The slip uses a slightly darker #C9341A so the word is easier to read.
+## Phase 02, PROPOSED until approved
+1. **The verb is the title,** printed on the cover, so it leaves with the cover. Opened, it turns to past tense.
+2. **Five sheets hold seven works.** Cloth alone. Glass with brass. Sun alone. Garden with doors. Seal alone. No two share a layout.
+3. **Words cross the edge** of a framed work and change colour there: one copy lies on the paper, one on the cover.
+4. **What is underneath is real:** a screen captured from that invitation.
+5. **The second half borrows its materials from the gallery.** Founder: cord on paper. Benefits: woven bands. Prices: the parasol. Process: the brass dial. Questions: the fogged glass. Closing: all seven.
+6. **Opening headline** is set in the landing of the original opening. The opening file is not edited. Its card positions and words are set from outside before it plays.
+7. **Inspection view** shows two close details, the material, and the first real screen.
+8. **Closing sketch** prints two names on a blank card. Nothing is saved or sent.
+9. **No sticky inquiry bar.** The master directive rules it out.
+10. **Copy kept** from the approved version: benefits, prices, process, nine questions. New lines, for the owner to check: "Writer, painter, and the one who makes these", "Someone left the light on inside.", "The folio is held in your name.", the short "Opens by" facts, and the sketch lines.
+
+## Second pass, after looking at the renders
+- Invisible headline blocked taps on the folded paper. Fixed.
+- Garden and doors were crowded on phones. Labels moved off the flowers.
+- Card names collided on the landing. Hidden there, still read by screen readers.
+- Two interiors were cropped through the names. Captured again at the right shape.
+- Benefits overlapped on wide screens, and prices ran into their labels. Reset.

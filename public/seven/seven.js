@@ -1,4 +1,4 @@
-import {INVITATIONS as ALL} from './registry.js';
+import {INVITATIONS as ALL,ROOMS} from './registry.js';
 const $=(s,e=document)=>e.querySelector(s),book=$('#book'),ways=$('#ways'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,px=v=>v.toFixed(2)+'px';
 const WORDS=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'],COUNT=WORDS[ALL.length]||ALL.length;
@@ -10,36 +10,32 @@ document.title=`Unfold: ${COUNT.toLowerCase()} ways to open a wedding invitation
 /* ================= the sheets ================= */
 const word=(d,real)=>`<${real?'h2':'div aria-hidden="true"'} class="word">${d.verb}<i>${d.object}</i></${real?'h2':'div'}>`;
 const HALVES={pull:1,turn:1,part:1,push:1,break:1};
-const S=ALL.map((d,i)=>{
- const el=document.createElement('section');el.className='sheet';el.id=d.id;el.dataset.how=d.how;el.style.cssText=`--tone:${d.tone};--ink:${d.ink};--inkw:${d.inkWide||d.ink};--foot:${d.foot||d.ink}`;el.setAttribute('aria-label',d.name);
- const plate=(k,real)=>`<div class="plate ${k}">${d.how=='wipe'?'<canvas></canvas>':`<img class="art" alt="" draggable="false">`}${d.dial?'<div class="disc"><img class="face" alt="" draggable="false"></div>':''}${d.veil?`<div class="veil" style="background:${d.veil}"></div>`:''}${word(d,real)}<div class="shade"></div></div>`;
- el.innerHTML=`<div class="in"><img alt="" draggable="false"></div><div class="cover">${plate('a',1)}${HALVES[d.how]?plate('b'):''}${d.cord?'<div class="part cord"><img alt="" draggable="false"></div>':''}${d.seal?'<div class="part s1"><img alt="" draggable="false"></div><div class="part s2"><img alt="" draggable="false"></div>':''}</div>
- ${d.dial?'<div class="grab"></div>':''}<div class="foot"><div><b>${d.name}</b><span>${d.help}</span></div><button type="button">${d.do}</button></div>
- <div class="slip" inert><h3>${d.past}</h3><p><b>${d.name}.</b> ${d.line}<small>A sample. The couple is fictional.</small></p><div><a href="${d.url}">Open the invitation</a><button type="button">Close it</button></div></div>`;
- book.append(el);
- const s={d,i,el,p:0,v:0,to:opened.has(d.id)?1:0,held:0,near:0,taps:0,ang:0,dir:1,q:c=>el.querySelector(c),qa:c=>[...el.querySelectorAll(c)]};s.p=s.to;return s});
-
-/* a quiet page after the third sheet */
-const quiet=document.createElement('section');quiet.className='sheet quiet';quiet.setAttribute('aria-label','From the founder');
-quiet.innerHTML=`<img class="cord" src="art/habi-cord.webp" alt="" loading="lazy"><blockquote><em>Siguro, ganun lang talaga ako mag-isip.</em>Even in ordinary things, I tend to see what else they could become.</blockquote><p>Bons, G. Studio</p>`;
-S[Math.min(3,S.length)-1].el.after(quiet);
-
-/* the last page: every material, side by side */
-const which=document.createElement('section');which.id='which';which.innerHTML=`<h2>Which one feels like you?</h2><ol class="bands">${ALL.map(d=>`<li><a href="#${d.id}" style="--ink:${d.ink};background:${d.tone}"><img alt="" loading="lazy"><b>${d.verb}</b><span>${d.name}</span></a></li>`).join('')}</ol><div class="ask">Or do we make another way in?<br><a href="${FORM}unfold-closing" target="_blank" rel="noopener">Inquire about your invitation</a></div>`;book.append(which);
+const num=d=>`<em>${ALL.indexOf(d)+1}</em>`;
+const slip=(d,full)=>`<div class="slip" inert><h3>${d.past}</h3>${full?`<p><b>${d.name}.</b> ${d.line}<small>A sample. The couple is fictional.</small></p>`:''}<div>${full?`<a class="go" href="${d.url}">Open the invitation</a>`:''}<button type="button" class="closer" data-look="${d.id}">Look closer</button><button type="button" class="shut">Close it</button></div></div>`;
+const foot=d=>`<div class="foot"><div>${num(d)}<p><b>${d.name}</b><span>${d.help}</span></p></div><button type="button">${d.do}</button></div>`;
+const rooms=new Map;ALL.forEach(d=>rooms.has(d.room)?rooms.get(d.room).push(d):rooms.set(d.room,[d]));
+const S=[];rooms.forEach((ds,k)=>{const sh=document.createElement('section'),g=ROOMS[k]||{ground:ds[0].tone,ink:ds[0].ink};sh.className='sheet room'+k;sh.style.cssText=`--ground:${g.ground};--gink:${g.ink}`;sh.setAttribute('aria-label',ds.map(d=>d.name).join(' and '));book.append(sh);
+ ds.forEach(d=>{const el=document.createElement('article'),full=!d.place;el.className='work '+(full?'full':'framed');el.id=d.id;el.dataset.how=d.how;el.style.cssText=`--tone:${d.tone};--ink:${d.ink};--inkw:${d.inkWide||d.ink};--foot:${d.foot||d.ink}`;
+  const plate=(k,real)=>`<div class="plate ${k}">${d.how=='wipe'?'<canvas></canvas>':`<img class="art" alt="" draggable="false">`}${d.dial?'<div class="disc"><img class="face" alt="" draggable="false"></div>':''}${d.veil?`<div class="veil" style="background:${d.veil}"></div>`:''}${word(d,real)}<div class="shade"></div></div>`;
+  el.innerHTML=`<div class="in"><img alt="" draggable="false"></div>${full?slip(d,1):''}<div class="cover">${plate('a',1)}${HALVES[d.how]?plate('b'):''}${d.cord?'<div class="part cord"><img alt="" draggable="false"></div>':''}${d.seal?'<div class="part s1"><img alt="" draggable="false"></div><div class="part s2"><img alt="" draggable="false"></div>':''}</div>${d.dial?'<div class="grab"></div>':''}${full?foot(d):''}`;
+  let tag=null,ground=null;if(!full){ground=document.createElement('div');ground.className='word ground';ground.setAttribute('aria-hidden','true');ground.innerHTML=`${d.verb}<i>${d.object}</i>`;sh.append(ground);tag=document.createElement('div');tag.className='tag '+d.id;tag.innerHTML=foot(d)+slip(d)}
+  sh.append(el);if(tag)sh.append(tag);
+  const find=c=>el.querySelector(c)||(tag&&tag.querySelector(c));
+  S.push({d,i:S.length,el,sh,tag,ground,p:opened.has(d.id)?1:0,v:0,to:opened.has(d.id)?1:0,held:0,taps:0,dir:1,q:find,qa:c=>[...el.querySelectorAll(c)],mark:(c,v)=>{el.classList.toggle(c,v);tag&&tag.classList.toggle(c,v)}})})});
 ways.innerHTML=ALL.map(d=>`<a href="#${d.id}"><span>${d.verb} ${d.object} ${d.name}</span></a>`).join('');
 
 /* where the artwork sits: cover the sheet, keep the chosen point in the middle, never show an edge */
-function fit(s){const[iw,ih]=s.d.size,[fx,fy,z]=s.d.at[+wide],w=s.w=s.el.clientWidth,h=s.h=s.el.clientHeight,k=Math.max(w/iw,h/ih)*z,A={w:iw*k,h:ih*k};A.x=cl(w/2-fx*A.w,w-A.w,0);A.y=cl(h/2-fy*A.h,h-A.h,0);s.A=A;
+function fit(s){if(s.d.place){const[l,t,ww,hh]=s.d.place[+wide];s.el.style.left=l+'%';s.el.style.top=t+'%';s.el.style.width=ww+'%';s.el.style.height=hh+'%'}const[iw,ih]=s.d.size,[fx,fy,z]=s.d.at[+wide],w=s.w=s.el.clientWidth,h=s.h=s.el.clientHeight,k=Math.max(w/iw,h/ih)*z,A={w:iw*k,h:ih*k};A.x=cl(w/2-fx*A.w,w-A.w,0);A.y=cl(h/2-fy*A.h,h-A.h,0);s.A=A;
  const place=(e,x,y,ww,hh)=>{e.style.left=px(x);e.style.top=px(y);e.style.width=px(ww);e.style.height=px(hh)};
  s.qa('.art').forEach(e=>place(e,A.x,A.y,A.w,A.h));
- const c=WORD[s.d.id][+wide];s.qa('.word').forEach(e=>{e.style.left=c[0];e.style.top=c[1];e.style.fontSize=c[2]||'';e.classList.toggle('row',!!c[3]);e.classList.toggle('high',c[3]=='high')});s.q('.in img').style.objectPosition=`50% ${s.d.inside[+wide]}%`;
+ const c=WORD[s.d.id][+wide];[...s.qa('.word'),s.ground].filter(Boolean).forEach(e=>{const X=e==s.ground?0:s.el.offsetLeft,Y=e==s.ground?0:s.el.offsetTop,vw=s.sh.clientWidth/100,vh=s.sh.clientHeight/100;e.style.left=px(c[0]*vw-X);e.style.top=px(c[1]*vh-Y);e.style.fontSize=c[2]||'';e.classList.toggle('row',!!c[3]);e.classList.toggle('high',c[3]=='high')});s.q('.in img').style.objectPosition=`50% ${s.d.inside[+wide]}%`;
  if(s.d.cord){const[a,b]=s.d.cord;place(s.q('.cord'),A.x,A.y+a*A.h,A.w,(b-a)*A.h)}
  if(s.d.seal){const[x,y,a,b]=s.d.seal;s.qa('.part').forEach(e=>place(e,A.x+x*A.w,A.y+y*A.h,a*A.w,b*A.h))}
  if(s.d.dial){const[x,y,r]=s.d.dial,R=r*A.w,X=A.x+x*A.w,Y=A.y+y*A.h;s.c=[X,Y,R];s.qa('.disc').forEach(e=>place(e,X-R,Y-R,2*R,2*R));s.qa('.face').forEach(e=>{place(e,A.x-X+R,A.y-Y+R,A.w,A.h);e.style.transformOrigin=`${px(X-A.x)} ${px(Y-A.y)}`});place(s.q('.grab'),X-R*1.12,Y-R*1.12,R*2.24,R*2.24)}
  if(s.d.how=='wipe')fog(s,s.p<.5);
  OPEN[s.d.how](s,s.p)}
-/* the word is printed on the cover, so it leaves with the cover. [left, top, align] phone, then wide */
-const WORD={habi:[['22px','19%'],['4.2vw','31%']],hamog:[['22px','7%'],['4.2vw','6%']],escolta:[['22px','6%'],['3.6vw','7%','min(14.5vw,27vh)']],amalfi:[['22px','3.2%','','high'],['4.2vw','12%']],hardin:[['22px','68%'],['3.6vw','45%']],intramuros:[['22px','59%'],['4.2vw','47%']],piedra:[['22px','66%'],['20.5vw','74.5%','min(13.4vw,24vh)','row']]};
+/* the word is printed on the cover, so it leaves with the cover. [left %, top %, size] of the sheet, phone then wide. On a framed work the word crosses its edge: one copy lies on the paper, one on the cover */
+const WORD={habi:[[5.6,19],[4.2,31]],hamog:[[5.6,3.2],[4.2,5]],escolta:[[5.6,49.5],[63.5,16.8,'min(12.4vw,24vh)']],amalfi:[[5.6,3.2,'','high'],[4.2,12]],hardin:[[5.6,24],[4.2,40]],intramuros:[[26,67.6,'min(26vw,130px)'],[70.5,45,'min(11vw,21vh)']],piedra:[[5.6,66],[20.5,74.5,'min(13.4vw,24vh)','row']]};
 
 /* ================= seven ways to open. p = 0 shut, 1 open. Each one is a pure function of p ================= */
 const clip=(e,t,r,b,l)=>e.style.clipPath=`inset(${px(t)} ${px(r)} ${px(b)} ${px(l)})`;
@@ -80,11 +76,11 @@ function tick(n){raf=0;const dt=Math.min(.034,(n-lastN)/1000)||.016;lastN=n;let 
   if(calm&&!s.held){s.p=s.to;s.v=0}else{const w=s.held?30:s.d.how=='break'&&s.to==1?3.4:4.3;s.v+=(w*w*e-2*w*s.v)*dt;s.p=cl(s.p+s.v*dt,-.02,1.0)}   // critically damped: it settles, it never bounces
   draw(s);busy=1}
  if(busy)wake()}
-function draw(s){const p=cl(s.p);s.q('.cover').style.visibility=p>.997?'hidden':'';OPEN[s.d.how](s,p);s.el.style.setProperty('--p',io(seg(p,.35,1)).toFixed(3));s.el.classList.toggle('moving',p>.12)}
-function finish(s){s.to=1;s.held=0;s.taps=0;s.el.classList.add('opened');s.q('.slip').inert=false;opened.add(s.d.id);mem('seven.opened',[...opened]);marks();wake();setTimeout(()=>{if(s.byKey)s.q('.slip a').focus({preventScroll:true});s.byKey=0},900)}
-function shut(s){s.to=0;s.held=0;s.taps=0;s.el.classList.remove('opened');s.q('.slip').inert=true;if(s.d.how=='wipe'){fog(s,true)}wake()}
+function draw(s){const p=cl(s.p);s.q('.cover').style.visibility=p>.997?'hidden':'';OPEN[s.d.how](s,p);s.el.style.setProperty('--p',io(seg(p,.35,1)).toFixed(3));s.mark('moving',p>.12);if(s.ground)s.ground.style.opacity=1-seg(p,.15,.7)}
+function finish(s){s.to=1;s.held=0;s.taps=0;s.mark('opened',true);s.q('.slip').inert=false;opened.add(s.d.id);mem('seven.opened',[...opened]);marks();wake();setTimeout(()=>{if(s.byKey)s.q('.slip .go,.slip .closer').focus({preventScroll:true});s.byKey=0},900)}
+function shut(s){s.to=0;s.held=0;s.taps=0;s.mark('opened',false);s.q('.slip').inert=true;if(s.d.how=='wipe'){fog(s,true)}wake()}
 const isOpen=s=>s.el.classList.contains('opened');
-function marks(){[...ways.children].forEach((a,i)=>a.classList.toggle('done',opened.has(ALL[i].id)));which.querySelectorAll('.bands b').forEach((b,i)=>b.textContent=opened.has(ALL[i].id)?ALL[i].past:ALL[i].verb)}
+function marks(){[...ways.children].forEach((a,i)=>a.classList.toggle('done',opened.has(ALL[i].id)))}
 
 /* ================= hands ================= */
 S.forEach(s=>{const{d,el}=s,area=d.how=='turn'?s.q('.grab'):el;let o=null;
@@ -102,7 +98,7 @@ S.forEach(s=>{const{d,el}=s,area=d.how=='turn'?s.q('.grab'):el;let o=null;
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
  el.addEventListener('contextmenu',e=>d.how=='hold'&&e.preventDefault());
  s.q('.foot button').onclick=e=>{s.byKey=e.detail==0;if(d.how=='wipe'&&!calm){let u=0,x0=-20,y0=s.h*.2;const f=()=>{if(isOpen(s))return;u+=.016;const x=s.w*(.5+.62*Math.sin(u*9-1.5)),y=s.h*(.2+u*.52);const c=rub(s,x0,y0,x,y);x0=x;y0=y;s.to=Math.min(.6,c||0);wake();c>.46||u>1.3?finish(s):requestAnimationFrame(f)};f()}else finish(s)};
- s.q('.slip button').onclick=()=>{shut(s);s.q('.foot button').focus({preventScroll:true})}});
+ s.q('.shut').onclick=()=>{shut(s);s.q('.foot button').focus({preventScroll:true})}});
 
 /* a sheet that has just come to rest moves once, a little, to show how it opens */
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const s=S.find(s=>s.el==e.target);if(!s||!e.isIntersecting||s.shown||calm||isOpen(s))return;s.shown=1;setTimeout(()=>{if(s.p||s.held||s.hold||isOpen(s)||s.d.how=='wipe')return;s.nudge=1;s.to=s.d.how=='push'?.13:.085;wake();setTimeout(()=>{if(s.nudge&&!s.held){s.to=0;wake()}},650)},500)}),{threshold:.92});
@@ -110,23 +106,23 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{const s=S.find(s=>s.el==e
 /* artwork loads one sheet ahead, never all at once */
 const load=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=S.find(s=>s.el==e.target);load.unobserve(e.target);if(s)dress(s)}),{rootMargin:'130% 0px'});
 function dress(s){if(s.on)return;s.on=1;const id=s.d.id,src=`art/${id}${wide?'':'-s'}.webp`;
- s.qa('.art,.face').forEach(e=>{e.decoding='async';e.src=src});s.q('.in img').src=`art/in-${id}-${wide?'d':'m'}.webp`;
+ s.qa('.art,.face').forEach(e=>{e.decoding='async';e.src=src});s.q('.in img').src=`art/in-${id}-${wide?s.d.insideWide||'d':'m'}.webp`;
  if(s.d.how=='wipe'){s.img=new Image;s.img.onload=()=>fog(s,!isOpen(s));s.img.src=src}
  if(s.d.cord)s.q('.cord img').src='art/habi-cord.webp';if(s.d.seal)s.qa('.part img').forEach(e=>e.src='art/piedra-seal.webp')}
 
 /* going to a sheet: sticky sheets all report the same top, so places are counted, not measured */
 const order=()=>[...book.children],PEEK=72,topOf=el=>{let y=0;for(const c of order()){if(c==el)return Math.max(0,y-PEEK);y+=c.offsetHeight}return y};
-const goTo=id=>{const el=document.getElementById(id);if(el)scrollTo({top:topOf(el),behavior:calm?'auto':'smooth'})};
+const goTo=id=>{const at=document.getElementById(id),el=at&&(at.closest('.sheet')||at);if(el)scrollTo({top:topOf(el),behavior:calm?'auto':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();goTo(a.getAttribute('href').slice(1))});
-let queued=0;function onScroll(){queued=0;const y=scrollY+H*.5,all=order();let acc=0,now=null;document.body.classList.add('scrolling');clearTimeout(onScroll.t);onScroll.t=setTimeout(()=>document.body.classList.remove('scrolling'),260);for(const c of all){if(y>=acc)now=c;acc+=c.offsetHeight}
- const i=S.findIndex(s=>s.el==now);ways.classList.toggle('show',i>=0);ways.style.setProperty('--now',i>=0?(isOpen(S[i])?'#F5F0E6':(wide?S[i].d.inkWide:0)||S[i].d.ink):'#111');[...ways.children].forEach((a,k)=>a.classList.toggle('here',k==i));
- const q=(scrollY-topOf(quiet))/H;if(Math.abs(q)<1.2&&!calm)quiet.firstElementChild.style.transform=`translateX(${(-q*16).toFixed(2)}%)`;
+let queued=0;function onScroll(){queued=0;const y=scrollY+H*.5;document.body.classList.add('scrolling');clearTimeout(onScroll.t);onScroll.t=setTimeout(()=>document.body.classList.remove('scrolling'),260);
+ let acc=0,now=null;for(const c of order()){if(y>=acc)now=c;acc+=c.offsetHeight}if(y>acc)now=null;
+ const s=S.find(s=>s.sh==now);ways.classList.toggle('show',!!s);if(s)ways.style.setProperty('--now',s.d.place?(ROOMS[s.d.room]||{}).ink:isOpen(s)?'#F5F0E6':(wide&&s.d.inkWide)||s.d.ink);[...ways.children].forEach((a,k)=>a.classList.toggle('here',S[k].sh==now));
+ const R=dial.getBoundingClientRect();if(!calm&&R.bottom>0&&R.top<H)dial.firstElementChild.style.transform=`rotate(${((H-R.top)/H*70-40).toFixed(2)}deg)`;
  mem('seven.at',scrollY/H)}
+const dial=$('.how .dial');
 addEventListener('scroll',()=>{if(!queued)queued=requestAnimationFrame(onScroll)},{passive:true});
 
-function layout(){W=innerWidth;H=$('#wall').clientHeight;wide=matchMedia('(orientation:landscape) and (min-height:521px)').matches;S.forEach(fit);
- which.querySelectorAll('.bands img').forEach((e,i)=>{const d=ALL[i],a=e.parentNode,w=wide?W*.33:W,k=Math.max(w/d.size[0],(wide?H*.62:92)/d.size[1])*1;e.style.width=px(d.size[0]*k);const f=BAND[d.id]||[.5,.5];const bw=wide?W*.33:W,bh=wide?H*.62:92;e.style.left=px(cl((wide?W/ALL.length*.5:w/2)-f[0]*d.size[0]*k,bw-d.size[0]*k,0));e.style.top=px(cl(bh/2-f[1]*d.size[1]*k,bh-d.size[1]*k,0));if(!e.src)e.src=`art/${d.id}-s.webp`});onScroll()}
-const BAND={habi:[.5,.32],hamog:[.5,.5],escolta:[.5,.5],amalfi:[.62,.3],hardin:[.5,.2],intramuros:[.5,.3],piedra:[.5,.46]};
+function layout(){W=innerWidth;H=$('#wall').clientHeight;wide=matchMedia('(orientation:landscape) and (min-height:521px)').matches;S.forEach(fit);onScroll()}
 let rz,lw=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!=lw||wide){lw=innerWidth;layout();hits()}},120)});
 
 /* ================= the original opening, untouched, playing in its own page ================= */
@@ -134,9 +130,32 @@ const frame=$('#opening');let O=null;
 function hits(){if(!O||!document.body.classList.contains('open'))return;const c=[...O.document.querySelectorAll('.card')];$('#hits').innerHTML='';ALL.forEach((d,i)=>{const e=c.find(e=>(e.getAttribute('aria-label')||e.textContent).startsWith(d.name));if(!e)return;const r=e.getBoundingClientRect();if(r.top>H||r.left>W)return;const a=document.createElement('a');a.href='#'+d.id;a.setAttribute('aria-label',`${d.name}. ${d.verb} ${d.object}`);a.style.cssText=`left:${px(r.left)};top:${px(r.top)};width:${px(r.width)};height:${px(r.height)}`;$('#hits').append(a)})}
 function ready(){if(document.body.classList.contains('open'))return;document.body.classList.remove('shut');document.body.classList.add('open');setTimeout(hits,400);
  const y=mem('seven.at');if(y&&performance.getEntriesByType('navigation')[0]?.type!='navigate')scrollTo(0,y*H)}
-function meet(){O=frame.contentWindow;const D=O.document,st=D.createElement('style');st.textContent='#start,#pages,#again,#info{visibility:hidden!important;pointer-events:none!important}#scroll.open{overflow:hidden!important}#what .do{display:none!important}';D.head.append(st);
- const w=D.querySelector('#what');if(w){w.querySelector('h1').innerHTML=`${COUNT} ways to open<br>a wedding invitation.`;w.querySelector('.h p').textContent='Which one feels like you?';const x=D.createElement('style');x.textContent='#what .h::after{content:none!important}';D.head.append(x);O.dispatchEvent(new O.Event('resize'))}
+/* the landing is composed here. The opening file itself is not edited: its card positions and words are set before it plays */
+const LAND={d:{habi:[7,44,37,46],hamog:[40,58,37,25],escolta:[82,49,28,37],amalfi:[103,42,62,42],hardin:[141,5,27,31]},m:{habi:[33,30,74,90],escolta:[6,66,40,54],hamog:[20,128,60,40],amalfi:[6,176,80,54]}};
+function meet(){O=frame.contentWindow;const D=O.document,st=D.createElement('style');st.textContent=`#start,#pages,#again,#info{visibility:hidden!important;pointer-events:none!important}#scroll.open{overflow:hidden!important}#what .h::after{content:none!important}#what .do{display:none!important}
+ #what{pointer-events:none}#wall .nm{opacity:0!important}#what .kick{font-weight:500;letter-spacing:.02em}#what h1{font:500 17.4vw/.88 Bodoni,serif!important;letter-spacing:-.035em!important;margin:10px 0 14px -.04em!important}#what .h p{margin:0}#what .q{font-weight:500!important}
+ @media(orientation:landscape) and (min-height:521px){#what .t{left:4.2vw!important;top:4vh!important}#what .h{left:4.2vw!important;top:7.5vh!important}#what h1{font-size:min(9.3vw,17vh)!important;line-height:.9!important}#what h1 br.m{display:none}#what .q{position:absolute;left:.3em;top:calc(100% + 1.2vh);white-space:nowrap}#what .by{position:fixed;right:4.2vw;bottom:92px}.nm{white-space:nowrap}}`;D.head.append(st);
+ try{O.eval(`(L=>PIECES.forEach(p=>{if(L.d[p.id])p.d=L.d[p.id];if(L.m[p.id])p.m=L.m[p.id]}))(${JSON.stringify(LAND)})`)}catch(e){}
+ const w=D.querySelector('#what');if(w){w.children[0].innerHTML='<p class="kick">G. STUDIO PRESENTS</p>';w.children[1].innerHTML=`<h1>${COUNT} ways<br class="m"> to open<br>a wedding<br class="m"> invitation.</h1><p class="q">Which one feels like you?</p><p class="by">Interactive wedding invitations by G. Studio.</p>`;O.dispatchEvent(new O.Event('resize'))}
  const wait=()=>D.querySelector('#scroll').classList.contains('open')&&D.querySelector('#skip').style.display=='none'?ready():setTimeout(wait,120);wait()}
-layout();lw=innerWidth;marks();S.forEach(s=>{if(opened.has(s.d.id)){s.el.classList.add('opened');s.q('.slip').inert=false;s.shown=1;draw(s)}seen.observe(s.el);load.observe(s.el)});
+
+/* ================= up close: one invitation, its material and its real first screen ================= */
+const look=$('#look');
+function closer(id){const d=ALL.find(x=>x.id==id),c=([x,y,z],k)=>`<div class="macro m${k}"><img src="art/${id}${k?'-s':wide?'':'-s'}.webp" alt="" data-at="${x},${y},${z}"></div>`;
+ look.style.cssText=`--tone:${d.tone};--ink:${d.ink=='#111110'&&d.id!='amalfi'?'#111110':d.ink}`;
+ look.innerHTML=`${c(d.closer[0],0)}<div class="tell"><p class="n">${num(d)}</p><h2>${d.name}</h2><p class="l">${d.line}</p><dl><dt>Opens by</dt><dd>${{pull:'pulling a cord',wipe:'wiping the mist',turn:'touching a dial',hold:'rolling the film',part:'walking through flowers',push:'opening the doors',break:'breaking a seal'}[d.how]}</dd><dt>Made of</dt><dd>${d.material.toLowerCase()}</dd></dl><a class="cta" href="${d.url}">Open the invitation</a><p class="fine">A sample. The couple is fictional.</p></div><figure class="first"><img src="art/in-${id}-m.webp" alt="The first screen inside ${d.name}"><figcaption>Inside</figcaption></figure>${c(d.closer[1],1)}<button type="button" class="back">Back to the collection</button>`;
+ look.showModal();look.scrollTop=0;look.querySelectorAll('[data-at]').forEach(e=>{const[x,y,z]=e.dataset.at.split(',').map(Number),b=e.parentNode,k=Math.max(b.clientWidth/d.size[0],b.clientHeight/d.size[1])*z,w=d.size[0]*k,h=d.size[1]*k;e.style.width=px(w);e.style.left=px(cl(b.clientWidth/2-x*w,b.clientWidth-w,0));e.style.top=px(cl(b.clientHeight/2-y*h,b.clientHeight-h,0))});
+ history.pushState({look:id},'');$('.back',look).onclick=()=>history.back()}
+addEventListener('popstate',()=>look.open&&look.close());look.addEventListener('cancel',e=>{e.preventDefault();history.back()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(b)closer(b.dataset.look)});
+
+/* ================= the last page: a sketch of theirs ================= */
+const pick=$('#pick'),skin=$('.skin'),who=$('.who'),way=$('.way'),names=$('#names');
+pick.innerHTML=ALL.map((d,i)=>`<label style="--i:url(art/${d.id}-s.webp)"><input type="radio" name="way" value="${d.id}"><span>${d.verb}</span></label>`).join('')+`<label class="new"><input type="radio" name="way" value=""><span>Something new</span></label>`;
+const GER={Pull:'a pull',Wipe:'a wipe',Turn:'a turn',Roll:'a film',Part:'a garden',Push:'a push',Break:'a seal'};
+function sketch(){const v=(pick.querySelector(':checked')||{}).value,d=ALL.find(x=>x.id==v),n=names.value.trim();who.textContent='';if(n)who.textContent=n;else who.innerHTML='Yours<br>goes here.';way.textContent=d?`Opens with ${GER[d.verb]||'a touch'}.`:v===''?'Opens in a way nobody has tried yet.':'';skin.style.backgroundImage=d?`url(art/${d.id}-s.webp)`:'';skin.style.backgroundPosition=d?`${d.closer[0][0]*100}% ${d.closer[0][1]*100}%`:'';skin.classList.toggle('on',!!d)}
+pick.onchange=names.oninput=sketch;
+$('#replay').onclick=()=>{try{sessionStorage.removeItem('unfold.seen');sessionStorage.removeItem('seven.at')}catch(e){}scrollTo(0,0);location.reload()};
+layout();lw=innerWidth;marks();S.forEach(s=>{if(opened.has(s.d.id)){s.mark('opened',true);s.q('.slip').inert=false;s.shown=1;draw(s)}seen.observe(s.el);load.observe(s.el)});
 if(frame.contentDocument&&frame.contentDocument.readyState=='complete'&&frame.contentDocument.querySelector('#sheet'))meet();else frame.addEventListener('load',meet,{once:true});
 document.fonts.ready.then(()=>S.forEach(fit));

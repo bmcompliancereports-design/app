@@ -4,10 +4,10 @@
 - **No real phone has been used.** Smoothness, Safari behaviour and Messenger's browser are UNTESTED.
 - Hamog's cover already shows a wiped streak. Its lake does not line up with the real one beneath.
 - Amalfi's parasol cannot turn, because the cover is one flat image.
-- At 320 x 568, "the seal." sits close to the text below it. Phones held sideways crop each sheet.
+- At 320 x 568, "the seal." and the garden sheet are tight. Phones held sideways crop each sheet.
 - The opening runs in its own page inside the prototype.
 - The cord is keyed by colour. At very large sizes its edge can look slightly hard.
-- Prices, questions and process are not in the prototype. They belong to Phase 05.
+- The second half has simple interactions only. The sketch does not pass names to the inquiry form.
 - No sound for the seven gestures yet.
 
 ## Existing site

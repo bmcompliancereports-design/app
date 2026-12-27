@@ -9,8 +9,9 @@ Headless Chromium only. No physical device.
 | Seal opens on the third tap, not before | Pass |
 | Vertical swipe scrolls past a closed sheet without opening it (Hardin) | Pass |
 | No sideways overflow at nine sizes, 320 to 1920 | Pass |
-| Large word clear of the text below it | Pass at 7 of 9 sizes. Fails slightly at 320 x 568 and 844 x 390 |
+| Words clear of labels | Pass at 6 of 9 sizes. Slight touches at 320 x 568, 844 x 390 and 1920 x 1080 |
+| No text under 14px, no text outside the screen, second half | Pass at nine sizes |
 | Reduced motion, opened by keyboard, focus lands on the link | Pass (Habí) |
 | Script errors | None |
-| Rendered and looked at, 390 and 1440 | Done. See `docs/prototype` |
+| Rendered and looked at, 390, 430 and 1440 | Done, two passes. See `docs/prototype` |
 | LCP, INP, CLS, frame rate, screen reader, measured contrast | UNTESTED |

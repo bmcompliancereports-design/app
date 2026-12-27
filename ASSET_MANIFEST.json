@@ -1,5 +1,5 @@
 {
- "count": 62,
+ "count": 64,
  "assets": [
   {
    "path": "public/share.jpg",
@@ -733,6 +733,28 @@
    "transparency": false,
    "use": "Original cover, untouched",
    "can_move": "Seal moves by itself (cut on its outline). Paper folds on its crease",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/in-hamog-f.webp",
+   "format": "webp",
+   "bytes": 35598,
+   "layers": "flattened",
+   "width": 1067,
+   "height": 854,
+   "transparency": false,
+   "use": "Real first screen inside the invitation, captured from its own code",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/in-hardin-f.webp",
+   "format": "webp",
+   "bytes": 62030,
+   "layers": "flattened",
+   "width": 1106,
+   "height": 1080,
+   "transparency": false,
+   "use": "Real first screen inside the invitation, captured from its own code",
    "status": "VERIFIED"
   }
  ],
