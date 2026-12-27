@@ -1,4 +1,4 @@
-# QA report, Phases 02 and 03
+# QA report, Phases 02 to 04
 
 Headless Chromium only. No physical device.
 
@@ -28,3 +28,24 @@ Headless Chromium only. No physical device.
 | Touch gestures on all seven | Pass |
 | Reduced motion, and no WebGL | Covers still open, no script errors |
 | Frame time with software rendering | 17 to 67 ms. Not a measure of a real phone |
+
+## Phase 04
+
+Run at 390 x 844 and 1440 x 900. Invitation pages were replaced by a stand-in during these tests.
+
+| Check | Result |
+|---|---|
+| Close view opens from a closed cover, and Back returns to the same place | Pass, both sizes |
+| Forward opens it again | Pass |
+| Invitation opens at its real address with its parameters | Pass |
+| Back from the invitation: same close view, same place behind it | Pass |
+| Suggestion after returning, and the cut lands on the right sheet | Pass |
+| Back after a cut returns to the invitation before it | Pass |
+| Escape closes the close view | Pass |
+| Different order: Amalfi, then Casa de Piedra, then Habí | Pass |
+| All seven explored leads to the blank card | Pass |
+| Links with `&look` and `&open`. Hardin as its own page | Pass |
+| Invitations loaded during the whole walk | 3, one at a time |
+| Touch gestures from Phase 02, run again | Pass |
+| Script errors | None |
+| Safari, Messenger's browser, screen reader | UNTESTED |

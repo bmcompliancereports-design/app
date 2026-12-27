@@ -1,5 +1,5 @@
 {
- "count": 68,
+ "count": 72,
  "assets": [
   {
    "path": "public/share.jpg",
@@ -799,6 +799,50 @@
    "height": 1168,
    "transparency": false,
    "use": "Mask made from the cover colours, read by living.js",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/habi-whole.webp",
+   "format": "webp",
+   "bytes": 948326,
+   "layers": "flattened",
+   "width": 1817,
+   "height": 2272,
+   "transparency": false,
+   "use": "Original cover, whole",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/habi-whole-s.webp",
+   "format": "webp",
+   "bytes": 354904,
+   "layers": "flattened",
+   "width": 1090,
+   "height": 1363,
+   "transparency": false,
+   "use": "Original cover, whole",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/piedra-whole.webp",
+   "format": "webp",
+   "bytes": 702044,
+   "layers": "flattened",
+   "width": 1752,
+   "height": 2336,
+   "transparency": false,
+   "use": "Original cover, whole",
+   "status": "VERIFIED"
+  },
+  {
+   "path": "public/seven/art/piedra-whole-s.webp",
+   "format": "webp",
+   "bytes": 242664,
+   "layers": "flattened",
+   "width": 1051,
+   "height": 1402,
+   "transparency": false,
+   "use": "Original cover, whole",
    "status": "VERIFIED"
   }
  ],

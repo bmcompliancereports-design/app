@@ -1,9 +1,10 @@
-import {INVITATIONS as ALL,ROOMS} from './registry.js';
+import {INVITATIONS as ALL,ROOMS,pic} from './registry.js';
 import {living} from './living.js';
+import {discover} from './discover.js';
 const $=(s,e=document)=>e.querySelector(s),book=$('#book'),ways=$('#ways'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,px=v=>v.toFixed(2)+'px';
 const WORDS=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'],COUNT=WORDS[ALL.length]||ALL.length;
-let W,H,wide,nowSheet=null,LIFE=null;const FORM='https://tally.so/r/rDEQ6R?from=';
+let W,H,wide,nowSheet=null,LIFE=null,DISC=null,dim=false;const FORM='https://tally.so/r/rDEQ6R?from=';
 const mem=(k,v)=>{try{return v===undefined?JSON.parse(sessionStorage.getItem(k)):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const opened=new Set(mem('seven.opened')||[]);
 document.title=`Unfold: ${COUNT.toLowerCase()} ways to open a wedding invitation`;
@@ -12,8 +13,8 @@ document.title=`Unfold: ${COUNT.toLowerCase()} ways to open a wedding invitation
 const word=(d,real)=>`<${real?'h2':'div aria-hidden="true"'} class="word">${d.verb}<i>${d.object}</i></${real?'h2':'div'}>`;
 const HALVES={pull:1,turn:1,part:1,push:1,break:1};
 const num=d=>`<em>${ALL.indexOf(d)+1}</em>`;
-const slip=(d,full)=>`<div class="slip" inert><h3>${d.past}</h3>${full?`<p><b>${d.name}.</b> ${d.line}<small>A sample. The couple is fictional.</small></p>`:''}<div>${full?`<a class="go" href="${d.url}">Open the invitation</a>`:''}<button type="button" class="closer" data-look="${d.id}">Look closer</button><button type="button" class="shut">Close it</button></div></div>`;
-const foot=d=>`<div class="foot"><div>${num(d)}<p><b>${d.name}</b><span>${d.help}</span></p></div><button type="button">${d.do}</button></div>`;
+const slip=(d,full)=>`<div class="slip" inert><h3>${d.past}</h3>${full?`<p><b>${d.name}.</b> ${d.line}<small>A sample. The couple is fictional.</small></p>`:''}<div>${full?`<a class="go" href="${d.url}">Open the invitation</a>`:`<a class="go" data-id="${d.id}" href="${d.url}">Open it</a>`}<button type="button" class="closer" data-look="${d.id}">Look closer</button><button type="button" class="shut">Close it</button></div></div>`;
+const foot=d=>`<div class="foot"><div>${num(d)}<p><button type="button" class="name" data-look="${d.id}" aria-label="Look closer at ${d.name}">${d.name}</button><span>${d.help}</span></p></div><button type="button">${d.do}</button></div>`;
 const rooms=new Map;ALL.forEach(d=>rooms.has(d.room)?rooms.get(d.room).push(d):rooms.set(d.room,[d]));
 const S=[];rooms.forEach((ds,k)=>{const sh=document.createElement('section'),g=ROOMS[k]||{ground:ds[0].tone,ink:ds[0].ink};sh.className='sheet room'+k;sh.style.cssText=`--ground:${g.ground};--gink:${g.ink}`;sh.setAttribute('aria-label',ds.map(d=>d.name).join(' and '));book.append(sh);
  ds.forEach(d=>{const el=document.createElement('article'),full=!d.place;el.className='work '+(full?'full':'framed');el.id=d.id;el.dataset.how=d.how;el.style.cssText=`--tone:${d.tone};--ink:${d.ink};--inkw:${d.inkWide||d.ink};--foot:${d.foot||d.ink}`;
@@ -23,7 +24,6 @@ const S=[];rooms.forEach((ds,k)=>{const sh=document.createElement('section'),g=R
   sh.append(el);if(tag)sh.append(tag);
   const find=c=>el.querySelector(c)||(tag&&tag.querySelector(c));
   S.push({d,i:S.length,el,sh,tag,ground,p:opened.has(d.id)?1:0,v:0,to:opened.has(d.id)?1:0,held:0,taps:0,dir:1,q:find,qa:c=>[...el.querySelectorAll(c)],mark:(c,v)=>{el.classList.toggle(c,v);tag&&tag.classList.toggle(c,v)}})})});
-ways.innerHTML=ALL.map(d=>`<a href="#${d.id}"><span>${d.verb} ${d.object} ${d.name}</span></a>`).join('');
 
 /* where the artwork sits: cover the sheet, keep the chosen point in the middle, never show an edge */
 function fit(s){if(s.d.place){const[l,t,ww,hh]=s.d.place[+wide];s.el.style.left=l+'%';s.el.style.top=t+'%';s.el.style.width=ww+'%';s.el.style.height=hh+'%'}const[iw,ih]=s.d.size,[fx,fy,z]=s.d.at[+wide],w=s.w=s.el.clientWidth,h=s.h=s.el.clientHeight,k=Math.max(w/iw,h/ih)*z,A={w:iw*k,h:ih*k};A.x=cl(w/2-fx*A.w,w-A.w,0);A.y=cl(h/2-fy*A.h,h-A.h,0);s.A=A;
@@ -82,7 +82,7 @@ function draw(s){const p=cl(s.p);s.q('.cover').style.visibility=p>.997?'hidden':
 function finish(s){s.to=1;s.held=0;s.taps=0;s.mark('opened',true);s.q('.slip').inert=false;opened.add(s.d.id);mem('seven.opened',[...opened]);marks();wake();setTimeout(()=>{if(s.byKey)s.q('.slip .go,.slip .closer').focus({preventScroll:true});s.byKey=0},900)}
 function shut(s){s.to=0;s.held=0;s.taps=0;s.mark('opened',false);s.q('.slip').inert=true;if(s.d.how=='wipe'){fog(s,true)}wake()}
 const isOpen=s=>s.el.classList.contains('opened');
-function marks(){[...ways.children].forEach((a,i)=>a.classList.toggle('done',opened.has(ALL[i].id)))}
+function marks(){DISC&&DISC.opened()}
 
 /* ================= hands ================= */
 S.forEach(s=>{const{d,el}=s,area=d.how=='turn'?s.q('.grab'):el;let o=null;
@@ -100,8 +100,8 @@ S.forEach(s=>{const{d,el}=s,area=d.how=='turn'?s.q('.grab'):el;let o=null;
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
  el.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&LIFE&&LIFE.start(s,d.how=='wipe'?null:(([x,y])=>[(x-s.A.x)/s.A.w,(y-s.A.y)/s.A.h])(at(e))));
  el.addEventListener('contextmenu',e=>d.how=='hold'&&e.preventDefault());
- s.q('.foot button').onclick=e=>{s.byKey=e.detail==0;if(d.how=='wipe'&&!calm){let u=0,x0=-20,y0=s.h*.2;const f=()=>{if(isOpen(s))return;u+=.016;const x=s.w*(.5+.62*Math.sin(u*9-1.5)),y=s.h*(.2+u*.52);const c=rub(s,x0,y0,x,y);x0=x;y0=y;s.to=Math.min(.6,c||0);wake();c>.46||u>1.3?finish(s):requestAnimationFrame(f)};f()}else finish(s)};
- s.q('.shut').onclick=()=>{shut(s);s.q('.foot button').focus({preventScroll:true})}});
+ s.q('.foot>button').onclick=e=>{s.byKey=e.detail==0;if(d.how=='wipe'&&!calm){let u=0,x0=-20,y0=s.h*.2;const f=()=>{if(isOpen(s))return;u+=.016;const x=s.w*(.5+.62*Math.sin(u*9-1.5)),y=s.h*(.2+u*.52);const c=rub(s,x0,y0,x,y);x0=x;y0=y;s.to=Math.min(.6,c||0);wake();c>.46||u>1.3?finish(s):requestAnimationFrame(f)};f()}else finish(s)};
+ s.q('.shut').onclick=()=>{shut(s);s.q('.foot>button').focus({preventScroll:true})}});
 
 /* a sheet that has just come to rest moves once, a little, to show how it opens */
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const s=S.find(s=>s.el==e.target);if(!s||!e.isIntersecting||s.shown||calm||isOpen(s))return;s.shown=1;setTimeout(()=>{if(s.p||s.held||s.hold||isOpen(s)||s.d.how=='wipe')return;s.nudge=1;s.to=s.d.how=='push'?.13:.085;wake();setTimeout(()=>{if(s.nudge&&!s.held){s.to=0;wake()}},650)},500)}),{threshold:.92});
@@ -119,10 +119,10 @@ const goTo=id=>{const at=document.getElementById(id),el=at&&(at.closest('.sheet'
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();goTo(a.getAttribute('href').slice(1))});
 let queued=0;function onScroll(){queued=0;const y=scrollY+H*.5;document.body.classList.add('scrolling');clearTimeout(onScroll.t);onScroll.t=setTimeout(()=>{document.body.classList.remove('scrolling');LIFE&&LIFE.look()},260);
  let acc=0,now=null;for(const c of order()){if(y>=acc)now=c;acc+=c.offsetHeight}if(y>acc)now=null;nowSheet=now;
- const s=S.find(s=>s.sh==now);ways.classList.toggle('show',!!s);if(s)ways.style.setProperty('--now',s.d.place?(ROOMS[s.d.room]||{}).ink:isOpen(s)?'#F5F0E6':(wide&&s.d.inkWide)||s.d.ink);[...ways.children].forEach((a,k)=>a.classList.toggle('here',S[k].sh==now));
+ const s=S.find(s=>s.sh==now);ways.classList.toggle('show',!!s);if(s)ways.style.setProperty('--now',s.d.place?(ROOMS[s.d.room]||{}).ink:isOpen(s)?'#F5F0E6':(wide&&s.d.inkWide)||s.d.ink);ways.querySelectorAll('i').forEach((a,k)=>a.classList.toggle('here',S[k].sh==now));if(s)theme.content=s.d.place?(ROOMS[s.d.room]||{}).ground:s.d.tone;
  const R=dial.getBoundingClientRect();if(!calm&&R.bottom>0&&R.top<H)dial.firstElementChild.style.transform=`rotate(${((H-R.top)/H*70-40).toFixed(2)}deg)`;
  mem('seven.at',scrollY/H)}
-const dial=$('.how .dial');
+const dial=$('.how .dial'),theme=$('meta[name=theme-color]');
 addEventListener('scroll',()=>{if(!queued)queued=requestAnimationFrame(onScroll)},{passive:true});
 
 function layout(){W=innerWidth;H=$('#wall').clientHeight;wide=matchMedia('(orientation:landscape) and (min-height:521px)').matches;S.forEach(fit);if(LIFE)S.forEach(LIFE.refresh);onScroll()}
@@ -132,7 +132,7 @@ let rz,lw=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{i
 const frame=$('#opening');let O=null;
 function hits(){if(!O||!document.body.classList.contains('open'))return;const c=[...O.document.querySelectorAll('.card')];$('#hits').innerHTML='';ALL.forEach((d,i)=>{const e=c.find(e=>(e.getAttribute('aria-label')||e.textContent).startsWith(d.name));if(!e)return;const r=e.getBoundingClientRect();if(r.top>H||r.left>W)return;const a=document.createElement('a');a.href='#'+d.id;a.setAttribute('aria-label',`${d.name}. ${d.verb} ${d.object}`);a.style.cssText=`left:${px(r.left)};top:${px(r.top)};width:${px(r.width)};height:${px(r.height)}`;$('#hits').append(a)})}
 function ready(){if(document.body.classList.contains('open'))return;document.body.classList.remove('shut');document.body.classList.add('open');setTimeout(hits,400);
- const y=mem('seven.at');if(y&&performance.getEntriesByType('navigation')[0]?.type!='navigate')scrollTo(0,y*H)}
+ DISC.arrive()}
 /* the landing is composed here. The opening file itself is not edited: its card positions and words are set before it plays */
 const LAND={d:{habi:[7,44,37,46],hamog:[40,58,37,25],escolta:[82,49,28,37],amalfi:[103,42,62,42],hardin:[141,5,27,31]},m:{habi:[33,30,74,90],escolta:[6,66,40,54],hamog:[20,128,60,40],amalfi:[6,176,80,54]}};
 function meet(){O=frame.contentWindow;const D=O.document,st=D.createElement('style');st.textContent=`#start,#pages,#again,#info{visibility:hidden!important;pointer-events:none!important}#scroll.open{overflow:hidden!important}#what .h::after{content:none!important}#what .do{display:none!important}
@@ -142,23 +142,13 @@ function meet(){O=frame.contentWindow;const D=O.document,st=D.createElement('sty
  const w=D.querySelector('#what');if(w){w.children[0].innerHTML='<p class="kick">G. STUDIO PRESENTS</p>';w.children[1].innerHTML=`<h1>${COUNT} ways<br class="m"> to open<br>a wedding<br class="m"> invitation.</h1><p class="q">Which one feels like you?</p><p class="by">Interactive wedding invitations by G. Studio.</p>`;O.dispatchEvent(new O.Event('resize'))}
  const wait=()=>D.querySelector('#scroll').classList.contains('open')&&D.querySelector('#skip').style.display=='none'?ready():setTimeout(wait,120);wait()}
 
-/* ================= up close: one invitation, its material and its real first screen ================= */
-const look=$('#look');
-function closer(id){const d=ALL.find(x=>x.id==id),c=([x,y,z],k)=>`<div class="macro m${k}"><img src="art/${id}${k?'-s':wide?'':'-s'}.webp" alt="" data-at="${x},${y},${z}"></div>`;
- look.style.cssText=`--tone:${d.tone};--ink:${d.ink=='#111110'&&d.id!='amalfi'?'#111110':d.ink}`;
- look.innerHTML=`${c(d.closer[0],0)}<div class="tell"><p class="n">${num(d)}</p><h2>${d.name}</h2><p class="l">${d.line}</p><dl><dt>Opens by</dt><dd>${{pull:'pulling a cord',wipe:'wiping the mist',turn:'touching a dial',hold:'rolling the film',part:'walking through flowers',push:'opening the doors',break:'breaking a seal'}[d.how]}</dd><dt>Made of</dt><dd>${d.material.toLowerCase()}</dd></dl><a class="cta" href="${d.url}">Open the invitation</a><p class="fine">A sample. The couple is fictional.</p></div><figure class="first"><img src="art/in-${id}-m.webp" alt="The first screen inside ${d.name}"><figcaption>Inside</figcaption></figure>${c(d.closer[1],1)}<button type="button" class="back">Back to the collection</button>`;
- look.showModal();look.scrollTop=0;look.querySelectorAll('[data-at]').forEach(e=>{const[x,y,z]=e.dataset.at.split(',').map(Number),b=e.parentNode,k=Math.max(b.clientWidth/d.size[0],b.clientHeight/d.size[1])*z,w=d.size[0]*k,h=d.size[1]*k;e.style.width=px(w);e.style.left=px(cl(b.clientWidth/2-x*w,b.clientWidth-w,0));e.style.top=px(cl(b.clientHeight/2-y*h,b.clientHeight-h,0))});
- history.pushState({look:id},'');$('.back',look).onclick=()=>history.back()}
-addEventListener('popstate',()=>look.open&&look.close());look.addEventListener('cancel',e=>{e.preventDefault();history.back()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(b)closer(b.dataset.look)});
-
 /* ================= the last page: a sketch of theirs ================= */
 const pick=$('#pick'),skin=$('.skin'),who=$('.who'),way=$('.way'),names=$('#names');
-pick.innerHTML=ALL.map((d,i)=>`<label style="--i:url(art/${d.id}-s.webp)"><input type="radio" name="way" value="${d.id}"><span>${d.verb}</span></label>`).join('')+`<label class="new"><input type="radio" name="way" value=""><span>Something new</span></label>`;
+pick.innerHTML=ALL.map((d,i)=>`<label style="--i:url(${pic(d,1)})"><input type="radio" name="way" value="${d.id}"><span>${d.verb}</span></label>`).join('')+`<label class="new"><input type="radio" name="way" value=""><span>Something new</span></label>`;
 const GER={Pull:'a pull',Wipe:'a wipe',Turn:'a turn',Roll:'a film',Part:'a garden',Push:'a push',Break:'a seal'};
-function sketch(){const v=(pick.querySelector(':checked')||{}).value,d=ALL.find(x=>x.id==v),n=names.value.trim();who.textContent='';if(n)who.textContent=n;else who.innerHTML='Yours<br>goes here.';way.textContent=d?`Opens with ${GER[d.verb]||'a touch'}.`:v===''?'Opens in a way nobody has tried yet.':'';skin.style.backgroundImage=d?`url(art/${d.id}-s.webp)`:'';skin.style.backgroundPosition=d?`${d.closer[0][0]*100}% ${d.closer[0][1]*100}%`:'';skin.classList.toggle('on',!!d)}
+function sketch(){const v=(pick.querySelector(':checked')||{}).value,d=ALL.find(x=>x.id==v),n=names.value.trim();who.textContent='';if(n)who.textContent=n;else who.innerHTML='Yours<br>goes here.';way.textContent=d?`Opens with ${GER[d.verb]||'a touch'}.`:v===''?'Opens in a way nobody has tried yet.':'';skin.style.backgroundImage=d?`url(${pic(d,1)})`:'';skin.style.backgroundPosition=d?`${d.closer[0][0]*100}% ${d.closer[0][1]*100}%`:'';skin.classList.toggle('on',!!d)}
 pick.onchange=names.oninput=sketch;
-$('#replay').onclick=()=>{try{sessionStorage.removeItem('unfold.seen');sessionStorage.removeItem('seven.at')}catch(e){}scrollTo(0,0);location.reload()};
-layout();lw=innerWidth;LIFE=window.unfoldLiving=living({S,wide:()=>wide,calm,current:()=>nowSheet,isOpen});marks();S.forEach(s=>{if(opened.has(s.d.id)){s.mark('opened',true);s.q('.slip').inert=false;s.shown=1;draw(s)}seen.observe(s.el);load.observe(s.el)});
+$('#replay').onclick=()=>{try{sessionStorage.removeItem('unfold.seen');sessionStorage.removeItem('seven.at');history.replaceState({v:'hub',y:0},'',location.pathname)}catch(e){}scrollTo(0,0);location.reload()};
+layout();lw=innerWidth;LIFE=window.unfoldLiving=living({S,wide:()=>wide,calm,current:()=>dim?null:nowSheet,isOpen});DISC=window.unfoldDiscover=discover({S,wide:()=>wide,calm,topOf,isOpen,opened,mem,LIFE,quiet:v=>{dim=v;LIFE.look()}});S.forEach(s=>{if(opened.has(s.d.id)){s.mark('opened',true);s.q('.slip').inert=false;s.shown=1;draw(s)}seen.observe(s.el);load.observe(s.el)});
 if(frame.contentDocument&&frame.contentDocument.readyState=='complete'&&frame.contentDocument.querySelector('#sheet'))meet();else frame.addEventListener('load',meet,{once:true});
 document.fonts.ready.then(()=>S.forEach(fit));

@@ -13,6 +13,9 @@
 - Material movement was tested with software rendering only. Speed on an iPhone is unknown.
 - Up to eight pictures stay in graphics memory at once.
 
+- Browsers without animated masks show the three soft cuts as a plain change.
+- If site storage is blocked, the count and the return point are lost on reload.
+
 ## Existing site
 - Card positions are typed by hand for two layouts. Films and stop times assume exactly seven.
 - Six invitations open in frames. If one ever forbids framing, the room stays blank.

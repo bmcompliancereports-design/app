@@ -28,3 +28,9 @@ Seven Ways to Open. Carbon, ivory, vermilion. Bodoni and Inter. Original opening
 3. Casa Intramuros answers its own line, "Someone left the light on inside." Someone walks past.
 4. The dial's light no longer turns with the dial.
 5. The leftover cord shadow in the cloth was removed. The cord now carries its own.
+
+## Phase 04
+1. Matched cuts play when a visitor accepts a suggestion, not on every scroll. Scrolling stays native.
+2. A suggestion lands on the closed cover, so the visitor still opens it by hand.
+3. Four lines of the requested copy were corrected to match the real invitations. See `NAVIGATION.md`.
+4. Habí and Casa de Piedra use their whole original covers up close and in cuts, because their working covers are split into layers.
