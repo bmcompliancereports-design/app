@@ -126,7 +126,7 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{const s=S.find(s=>s.el==e
 /* artwork loads one sheet ahead, never all at once */
 const load=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=S.find(s=>s.el==e.target);load.unobserve(e.target);if(s)dress(s)}),{rootMargin:'130% 0px'});
 function dress(s){if(s.on)return;s.on=1;const id=s.d.id,src=`art/${id}${wide?'':'-s'}.webp`;
- const first=s.d.how=='wipe'?null:s.q('.art'),show=()=>s.el.classList.add('ready');if(first)first.onload=first.onerror=show;s.qa('.art,.face').forEach(e=>{e.decoding='async';e.src=src});s.q('.in img').src=`art/in-${id}-${wide?s.d.insideWide||'d':'m'}.webp`;
+ const show=()=>s.el.classList.add('ready'),art=s.qa('.art,.face');art.forEach(e=>{e.decoding='sync';e.src=src});if(s.d.how!='wipe')Promise.all(art.map(e=>e.decode().catch(()=>{}))).then(()=>requestAnimationFrame(show));s.q('.in img').src=`art/in-${id}-${wide?s.d.insideWide||'d':'m'}.webp`;
  if(s.d.how=='wipe'){s.img=new Image;s.img.onload=()=>{fog(s,!isOpen(s));show()};s.img.onerror=show;s.img.src=src}
  if(s.d.cord)s.q('.cord img').src='art/habi-cord.webp';if(s.d.seal)s.qa('.part img').forEach(e=>e.src='art/piedra-seal.webp')}
 

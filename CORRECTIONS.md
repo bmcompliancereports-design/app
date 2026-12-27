@@ -3,7 +3,7 @@
 Reviewed commit: `94489de`. Work started from `c26e663`, which already held the entrance fix and part of the overlap fix. Branch `seven-ways`. Preview only. Phase 05 not started.
 
 **How to read "verified":** checked in headless Chromium, on a computer. No physical phone, Safari or screen reader was used by the tester.
-The same checks were run on the reviewed commit first. 131 of 331 failed there, some only because that version has no state names to read. On this version all 480 pass, plus 46 in the navigation walk.
+The same checks were run on the reviewed commit first. 131 of 331 failed there, some only because that version has no state names to read. On this version all 482 pass, plus 46 in the navigation walk.
 
 | # | Item | Status | What was found, and what changed |
 |---|---|---|---|

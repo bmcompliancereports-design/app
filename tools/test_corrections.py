@@ -203,7 +203,13 @@ def slow(b):
             eq(f'frame times {lag} ms late: {i} opens when asked',pg.evaluate("i=>[document.getElementById(i).dataset.state,document.getElementById(i).querySelector('.cover').style.visibility]",i),['opened','hidden'])
         eq(f'frame times {lag} ms late: script errors',pg.er,[]);pg.context.close()
 
-ALL={'slow':slow,'blank':blank,'states':states,'back':back,'paper':paper,'pairs':pairs,'labels':labels,'index':index,'cuts':cuts,'focus':focus,'many':many,'memory':memory}
+def first(b):
+    # pictures arrive late: until the cover can be drawn, nothing of the inside may show
+    pg=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True).new_page();pg.route('**/art/piedra-s.webp',lambda r:(time.sleep(1.5),r.continue_())[1])
+    pg.add_init_script("window.__peek=[];addEventListener('DOMContentLoaded',()=>{const f=()=>{const e=document.getElementById('piedra');if(e){const a=e.querySelector('.art'),v=getComputedStyle(e.querySelector('.in')).visibility;if(v=='visible'&&!(a.complete&&a.naturalWidth))__peek.push('inside'),0;const s=getComputedStyle(e.querySelector('.slip')).visibility;if(s=='visible'&&!(a.complete&&a.naturalWidth))__peek.push('sheet')}requestAnimationFrame(f)};f()})")
+    pg.goto(U+'?piece=piedra');pg.wait_for_timeout(3500);eq('late cover: the inside never shows first',pg.evaluate("[...new Set(__peek)]"),[]);eq('late cover: then everything is there',pg.evaluate("[document.querySelector('#piedra').classList.contains('ready'),document.querySelector('#piedra .art').naturalWidth>0]"),[True,True]);pg.context.close()
+
+ALL={'first':first,'slow':slow,'blank':blank,'states':states,'back':back,'paper':paper,'pairs':pairs,'labels':labels,'index':index,'cuts':cuts,'focus':focus,'many':many,'memory':memory}
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     for k in(ONLY or ALL):

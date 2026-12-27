@@ -21,7 +21,7 @@ button,a{font:inherit;color:inherit}button{background:none;border:0;padding:0;cu
 .word{position:absolute;font:500 clamp(76px,min(30vw,13.9svh),150px)/.82 Bodoni,serif;letter-spacing:-.035em;font-weight:500;white-space:nowrap}.word i{display:block;font:inherit;font-size:.27em;line-height:1.05;letter-spacing:-.01em;margin:.32em 0 0 .16em}.word.row{display:flex;align-items:baseline}.word.row i{margin:0 0 0 .7em}.word.high{align-items:flex-start}.word.high i{margin:.5em 0 0 .5em}
 .foot{position:absolute;left:var(--m);right:var(--m);bottom:max(24px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;gap:20px;z-index:3;color:var(--foot);transition:opacity .3s;font-weight:500;line-height:1.35}.foot b{font-weight:500;display:block}.foot span{font-weight:400}.foot>button{min-height:44px;padding:10px 0 0;border-bottom:1px solid;text-align:right;flex:none}
 /* the label leaves when the cover is really going, not at the first touch */
-[data-state=completing] .foot,[data-state=opened] .foot,.late .foot{opacity:0;pointer-events:none;visibility:hidden}.work:not(.ready) .in{visibility:hidden}
+[data-state=completing] .foot,[data-state=opened] .foot,.late .foot{opacity:0;pointer-events:none;visibility:hidden}.work:not(.ready) .in,.work:not(.ready) .slip{visibility:hidden}
 .grab{position:absolute;z-index:2;border-radius:50%;touch-action:none;cursor:grab}
 /* ---- the slip that comes out once it is open ---- */
 .slip{position:absolute;z-index:0;left:0;right:0;bottom:0;min-height:var(--strip);padding:20px var(--m) max(18px,env(safe-area-inset-bottom));background:var(--ivory) var(--grain);color:var(--carbon);-webkit-user-select:text;user-select:text}

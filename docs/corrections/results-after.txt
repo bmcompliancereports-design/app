@@ -126,6 +126,9 @@ PASS script errors
 
 122 checks, 0 failed
 exit 0
+== first
+PASS late cover: the inside never shows first
+PASS late cover: then everything is there
 == blank
 PASS empty frames: habi shows its photograph
 PASS empty frames: hamog is covered
@@ -403,10 +406,10 @@ PASS 20: index goes to the last one
 PASS 20: last page has every choice
 PASS 20: script errors
 == memory
-   trip 1 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 4, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
-   trip 2 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 4, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
-   trip 3 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 4, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
-   trip 4 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 4, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 1 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 2 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 3 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 4 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 6, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
 PASS pictures in graphics memory never above 8
 PASS never more than one clock, two movements
 PASS samples kept: 60 at most
@@ -426,7 +429,7 @@ PASS context lost: intramuros still opens
 PASS context lost: piedra still opens
 PASS script errors
 
-287 checks, 0 failed
+289 checks, 0 failed
 exit 0
 == cuts
 PASS Back 0 ms into a cut, while its picture is decoding
