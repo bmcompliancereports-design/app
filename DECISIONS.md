@@ -43,3 +43,10 @@ The owner saw the entrance on his iPhone and rejected it. Causes: earlier checks
 4. Escolta stands clear of Habí, so "G. Studio" can be read.
 5. Large words follow the screen height. Every sheet was checked at 393 x 695.
 6. Opened Hamog and Casa Intramuros: all actions are in reach again.
+
+## Correction pass
+1. The past tense word stays large on full sheets. On shared sheets it moved into the label, because the name and three actions need the room.
+2. The index mark sits higher on phones, clear of the labels. The explored count now slides in at the top, because it used to cover buttons.
+3. "Pull the cord." is one line on laptops. Phones keep the approved position.
+4. A soft shade was added behind "Turn", inside the cover. The photograph file is unchanged.
+5. A picture that has not loaded no longer shows the inside of the invitation first.

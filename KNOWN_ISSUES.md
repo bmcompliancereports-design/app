@@ -4,14 +4,18 @@
 - **No real phone has been used.** Smoothness, Safari behaviour and Messenger's browser are UNTESTED.
 - Hamog's cover already shows a wiped streak. Its lake does not line up with the real one beneath.
 - Amalfi's parasol cannot turn, because the cover is one flat image.
-- At 320 x 568, "the seal." and the garden sheet are tight. Phones held sideways crop each sheet.
+- At 320 x 568 "the seal." touches its label. Phones held sideways are tight and crop each sheet.
 - The opening runs in its own page inside the prototype.
 - The cord is keyed by colour. At very large sizes its edge can look slightly hard.
 - The second half has simple interactions only. The sketch does not pass names to the inquiry form.
 - No sound for the seven gestures yet.
 
 - Material movement was tested with software rendering only. Speed on an iPhone is unknown.
-- Up to eight pictures stay in graphics memory at once.
+- Up to eight pictures stay in graphics memory at once. Their real cost on an iPhone is unknown.
+- If the browser takes the graphics context away, covers stay still until the page is loaded again.
+- The paper opening holds seven covers. An eighth invitation appears in the collection, not in the opening.
+- On short phones an opened preview gives up part of its lower edge to make room for its buttons.
+- "Push" on a laptop still has 3.4% of its letter edges under 3:1 contrast, where it crosses the lit windows.
 
 - Browsers without animated masks show the three soft cuts as a plain change.
 - If site storage is blocked, the count and the return point are lost on reload.
@@ -28,4 +32,4 @@
 - Hamog's personal links depend on a server outside this workspace.
 
 ## Waiting for the owner
-Package inclusions, time online, revisions, Messenger address, partner rates, how the founder signs.
+Whether 3 to 5 days is right, and one test reply sent through each invitation to prove delivery. Package inclusions, time online, revisions, Messenger address, partner rates, how the founder signs.

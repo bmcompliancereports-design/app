@@ -56,3 +56,19 @@ Run at 390 x 844 and 1440 x 900. Invitation pages were replaced by a stand-in du
 | Entrance at seven moments, five sheets closed and opened | Looked at, corrected twice |
 | Actions on opened covers cut off or covered | None, at 393 x 695 and 390 x 844 |
 | Navigation walk and touch gestures, run again | Pass |
+
+## Correction pass, 27 December 2026
+
+Earlier tables above are kept as history. **Correction to them:** some navigation checks marked Pass only proved that a value was present, not that it was right. They were rewritten and run again.
+
+| Check | Result |
+|---|---|
+| `test_corrections.py`, ten groups, exact comparisons | 425 of 425 pass |
+| `test_navigation.py`, 390 x 844 and 1440 x 900 | 46 of 46 pass. Invitation websites replaced by a stand-in |
+| Same checks on the reviewed commit `94489de` | 131 of 331 fail, so the tests do detect the faults |
+| Touch gestures on all seven, short tries, vertical swipe | Pass |
+| Labels and words at nine sizes | Pass at seven. Tight at 320 x 568 and 844 x 390 |
+| Entrance and every sheet at 393 x 695 | Pass |
+| Script errors | None |
+
+Details in `CORRECTIONS.md`. Real websites: see the table below.

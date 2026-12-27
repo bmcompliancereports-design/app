@@ -66,18 +66,20 @@ seal:`vec4 a=texture(T,uv);c=a.rgb;al=a.a;float g=2.2;float hx=lum(textureLod(T,
 
 export function living({S,wide,calm,current,isOpen}){
  const gc=document.createElement('canvas');let gl=null;try{gl=!calm&&gc.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:false,powerPreference:'low-power'})}catch(e){}
- const api={on:!!gl,active:[],stats:[],start(){},look(){},refresh(){},at(){},spawn(){},turn(){},fogged(){return null}};if(!gl)return api;
- let dead=false;gc.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;api.on=false;S.forEach(s=>s.el.classList.remove('live'))});
+ const memory=()=>{const c=[...document.querySelectorAll('canvas')].filter(c=>c.width*c.height),w=S.filter(s=>s.wiped).map(s=>s.wiped),all=[...c,...w,gc];return{canvases:c.length+w.length,sizes:c.map(c=>c.width+'x'+c.height),MB:+(all.reduce((a,c)=>a+c.width*c.height*4,0)/1048576).toFixed(1)}};
+ const api={on:!!gl,active:[],stats:[],spare(){},measure:()=>({on:false,textures:0,waiting:0,loops:0,active:0,samples:0,...memory()}),start(){},look(){},refresh(){},at(){},spawn(){},turn(){},fogged(){return null}};if(!gl)return api;
+ let dead=false;gc.addEventListener('webglcontextlost',e=>{/* the graphics context is gone: every cover goes back to its photograph, and stays there */
+  dead=true;api.on=false;cancelAnimationFrame(raf);raf=0;tm.forEach(clearTimeout);api.active.length=0;tex.clear();S.forEach(s=>{if(s.lv){clearTimeout(s.lv.tm);s.lv.pl.concat(s.lv.pt).forEach(c=>c.width=c.height=0)}s.el.classList.remove('live');s.over=null;s.compose&&s.compose()});gc.width=gc.height=1});
  const DUR={habi:1.4,hamog:4,escolta:1.6,amalfi:5.6,hardin:6.4,intramuros:4.4,piedra:2.6},progs={},tex=new Map,MASK={hardin:1,amalfi:1,intramuros:1,piedra:1};
  const sh=(k,src)=>{const o=gl.createShader(k);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
  const prog=n=>{if(progs[n])return progs[n];const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 v=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(v,0,1);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,HEAD+BODY[n]+'o=vec4(clamp(c,0.,1.),al);}'));gl.linkProgram(p);const u={};for(const k of['T','M','R','A','t','D','x0','P','dr','cover'])u[k]=gl.getUniformLocation(p,k);return progs[n]={p,u}};
  gl.bindVertexArray(gl.createVertexArray());const an=gl.getExtension('EXT_texture_filter_anisotropic');
  /* textures: at most eight in memory, oldest leaves first */
- const get=url=>{let e=tex.get(url);if(e){tex.delete(url);tex.set(url,e);return e.ok?e:null}
-  e={ok:0,x:gl.createTexture()};tex.set(url,e);const i=new Image;i.decoding='async';i.src=url;e.wait=i.decode().then(()=>{if(dead)return;gl.bindTexture(gl.TEXTURE_2D,e.x);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);e.ok=1;
-   while(tex.size>8){const[k,v]=tex.entries().next().value;gl.deleteTexture(v.x);tex.delete(k)}}).catch(()=>{e.bad=1});return null};
+ const get=url=>{let e=tex.get(url);if(e&&!e.bad){tex.delete(url);tex.set(url,e);return e.ok?e:null}
+  e={ok:0,x:gl.createTexture()};tex.set(url,e);const i=new Image;i.decoding='async';i.src=url;e.wait=i.decode().then(()=>{if(dead||tex.get(url)!=e){/* let go while it was still loading: upload nothing */if(!dead)gl.deleteTexture(e.x);return}gl.bindTexture(gl.TEXTURE_2D,e.x);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);e.ok=1;
+   while(tex.size>8){const old=[...tex].find(([,v])=>v.ok&&v!=e);if(!old)break;gl.deleteTexture(old[1].x);tex.delete(old[0])}}).catch(()=>{e.bad=1;if(!dead)gl.deleteTexture(e.x);if(tex.get(url)==e)tex.delete(url)});return null};
  const art=s=>`art/${s.d.id}${wide()?'':'-s'}.webp`,need=s=>[art(s),...(MASK[s.d.id]?[`art/mask-${s.d.id}.webp`]:[]),...(s.d.cord?['art/habi-cord.webp']:[]),...(s.d.seal?['art/piedra-seal.webp']:[])];
- const warm=s=>Promise.all(need(s).map(u=>{get(u);const e=tex.get(u);return e.wait})).then(()=>need(s).every(u=>tex.get(u)&&tex.get(u).ok));
+ const warm=s=>Promise.all(need(s).map(u=>{get(u);const e=tex.get(u);return e&&e.wait})).then(()=>need(s).every(u=>tex.get(u)&&tex.get(u).ok));
  let K=null;const scale=()=>K||(K=Math.min(devicePixelRatio||1,wide()?1.5:2));
  function pass(n,w,h,box,t,D,o){const k=scale(),W=Math.max(1,Math.round(w*k)),H=Math.max(1,Math.round(h*k));if(gc.width<W||gc.height<H){gc.width=Math.max(gc.width,W);gc.height=Math.max(gc.height,H)}
   const{p,u}=prog(n);gl.viewport(0,gc.height-H,W,H);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,gc.height-H,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(p);
@@ -91,7 +93,9 @@ export function living({S,wide,calm,current,isOpen}){
  const rnd=(a,b)=>{const x=Math.sin(a*91.7+b*47.3)*43758.5;return x-Math.floor(x)},sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
  function drops(s,t,D){const o=[],n=s.lv.at?5:7,L=Math.min(s.w,s.h);for(let i=0;i<n;i++){const r=k=>rnd(i+s.lv.seed*13,k),st=r(1)*D*.34,x=s.lv.at?s.lv.at[0]+(r(2)-.5)*L*.42:s.w*(.07+.86*(i+r(2)*.8)/n),y=s.lv.at?s.lv.at[1]+r(3)*L*.08:s.h*(.10+r(3)*.34),R=L*(.0085+.0095*r(4)),go=t-st,f=s.h*(.16+.30*r(5));
    let k=0;for(let j=0;j<3;j++){const a=.45+j*(.75+.35*r(6+j));k+=(.25+.75*r(10+j))*sm(a,a+.42+.35*r(14+j),go)}k/=1.9;const grow=sm(0,.6,go)*(1-sm(D-.7,D-.05,t));o.push([x,y+f*k,R*grow*(1+.15*k),grow>.01?f*k+R:0])}return o}
- function render(s,t){const D=DUR[s.d.id],id=s.d.id,T=get(art(s)),M=MASK[id]?get(`art/mask-${id}.webp`):null;if(!T||(MASK[id]&&!M))return false;const b=[s.A.x,s.A.y,s.A.w,s.A.h],l=s.lv;
+ const can=s=>!dead&&!!BODY[s.d.id]&&!!DUR[s.d.id]&&!s.flat;   // no movement written for it: the photograph is shown, still
+ function render(s,t){if(!can(s))return false;try{return paint(s,t)}catch(e){s.flat=1;s.el.classList.remove('live');s.over=null;s.compose&&s.compose();console.warn('Unfold: still picture for '+s.d.id,e);return false}}
+ function paint(s,t){const D=DUR[s.d.id],id=s.d.id,T=get(art(s)),M=MASK[id]?get(`art/mask-${id}.webp`):null;if(!T||(MASK[id]&&!M))return false;const b=[s.A.x,s.A.y,s.A.w,s.A.h],l=s.lv;
   if(id=='hamog'){const[W,H]=pass(id,s.w,s.h,b,t,D,{T,drops:drops(s,t,D)});s.over={W,H,gc};s.compose&&s.compose();return true}
   const[W,H]=pass(id,s.w,s.h,b,t,D,{T,M,P:l.P,x0:id=='escolta'?(s.ang||0):id=='piedra'?1-Math.min(1,Math.max(0,s.p)/.4):0});l.pl.forEach(c=>put(c,W,H));
   if(s.d.cord){const X=get('art/habi-cord.webp');if(!X)return false;const[a,z]=s.d.cord,h=(z-a)*s.A.h,[w2,h2]=pass('cord',s.A.w,h,[0,0,s.A.w,h],t,D,{T:X,P:l.P});l.pt.forEach(c=>put(c,w2,h2))}
@@ -99,11 +103,14 @@ export function living({S,wide,calm,current,isOpen}){
   s.el.classList.add('live');return true}
  /* one clock, never more than two at once */
  let raf=0,ms=0,cnt=0;function loop(n){raf=0;if(dead)return;const t0=performance.now();for(const a of[...api.active]){const t=(n-a.t0)/1000,D=DUR[a.s.d.id];if(t>=D||document.hidden||(current()!=a.s.sh&&t>.05)){render(a.s,D);api.active.splice(api.active.indexOf(a),1);a.s.lv.at=null;again(a.s)}else render(a.s,Math.max(0,t))}
-  if(api.active.length){ms=ms?ms*.9+(performance.now()-t0)*.1:performance.now()-t0;if(++cnt==24&&api.last){const f=(n-api.last)/24;api.stats.push(+f.toFixed(1));if(f>30&&K>1){K=Math.max(1,K*.72)}else if(f>55){api.tired=1}cnt=0;api.last=n}if(!api.last){api.last=n;cnt=0}raf=requestAnimationFrame(loop)}else{api.last=0;cnt=0}}
+  if(api.active.length){ms=ms?ms*.9+(performance.now()-t0)*.1:performance.now()-t0;if(++cnt==24&&api.last){const f=(n-api.last)/24;api.stats.push(+f.toFixed(1));if(api.stats.length>60)api.stats.shift();if(f>30&&K>1){K=Math.max(1,K*.72)}else if(f>55){api.tired=1}cnt=0;api.last=n}if(!api.last){api.last=n;cnt=0}raf=requestAnimationFrame(loop)}else{api.last=0;cnt=0}}
  function again(s){clearTimeout(s.lv.tm);if(s.lv.runs<3&&!api.tired)s.lv.tm=setTimeout(()=>current()==s.sh&&api.start(s),5200+Math.random()*4600)}
- api.start=(s,P,at)=>{if(dead||api.tired||isOpen(s)||s.p>.03||document.hidden||api.active.length>=2||api.active.some(a=>a.s==s))return false;dress(s);warm(s).then(ok=>{if(!ok||isOpen(s)||s.p>.03||api.active.length>=2||api.active.some(a=>a.s==s))return;s.lv.P=P||[.36+.28*Math.random(),.5];s.lv.at=at||null;s.lv.seed=1+Math.floor(Math.random()*99);if(!P&&!at)s.lv.runs++;api.active.push({s,t0:performance.now()});if(!raf)raf=requestAnimationFrame(loop)});return true};
+ api.start=(s,P,at)=>{if(!can(s)||api.tired||isOpen(s)||s.p>.03||document.hidden||api.active.length>=2||api.active.some(a=>a.s==s))return false;dress(s);warm(s).then(ok=>{if(!ok||!can(s)||current()!=s.sh||isOpen(s)||s.p>.03||api.active.length>=2||api.active.some(a=>a.s==s))return;s.lv.P=P||[.36+.28*Math.random(),.5];s.lv.at=at||null;s.lv.seed=1+Math.floor(Math.random()*99);if(!P&&!at)s.lv.runs++;api.active.push({s,t0:performance.now()});if(!raf)raf=requestAnimationFrame(loop)});return true};
  /* a sheet that has come to rest: its first work wakes, then its second */
- let was=null,tm=[];api.look=()=>{const c=current();if(c==was)return;was=c;tm.forEach(clearTimeout);tm=[];if(!c)return;S.filter(s=>s.sh==c).forEach((s,i)=>{dress(s);warm(s).then(ok=>ok&&!isOpen(s)&&render(s,0));s.lv.runs=0;tm.push(setTimeout(()=>api.start(s),1750+i*1500))})};
+ let was=null,tm=[];api.look=()=>{const c=current();if(c==was)return;was=c;tm.forEach(clearTimeout);tm=[];if(!c)return;S.filter(s=>s.sh==c&&can(s)).forEach((s,i)=>{dress(s);warm(s).then(ok=>ok&&!isOpen(s)&&render(s,0));s.lv.runs=0;tm.push(setTimeout(()=>api.start(s),1750+i*1500))})};
  api.refresh=s=>{if(!dead&&s.lv&&(s.el.classList.contains('live')||s.d.how=='wipe'))render(s,0)};
+ /* two sheets away or more: the drawn copy is let go. Its photograph is underneath, and it is drawn again on the way back */
+ api.spare=near=>S.forEach(s=>{if(!s.lv||near(s)||api.active.some(a=>a.s==s))return;clearTimeout(s.lv.tm);s.el.classList.remove('live');s.lv.pl.concat(s.lv.pt).forEach(c=>{if(c.width)c.width=c.height=0})});
+ api.measure=()=>({on:!dead,textures:[...tex.values()].filter(e=>e.ok).length,waiting:[...tex.values()].filter(e=>!e.ok).length,loops:raf?1:0,active:api.active.length,samples:api.stats.length,...memory()});api.lose=()=>{const x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()};
  api.at=async(id,t)=>{const s=S.find(s=>s.d.id==id);dress(s);await warm(s);return render(s,t)};api.dur=DUR;
  return api}

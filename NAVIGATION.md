@@ -50,3 +50,6 @@ Shown after a visit or after closing the close view, only if that invitation was
 
 ## Sound
 Only one page is ever open, so two invitations cannot play together. The hub's opening sound is stopped before an invitation opens.
+
+## After the correction pass
+Actions are named Open invitation, View details and Close preview. The index also leads to Rates and Inquire. Every opening and every cut can be cancelled at any moment. See `CORRECTIONS.md`.

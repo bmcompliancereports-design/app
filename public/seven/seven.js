@@ -3,7 +3,7 @@ import {living} from './living.js';
 import {discover} from './discover.js';
 const $=(s,e=document)=>e.querySelector(s),book=$('#book'),ways=$('#ways'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,px=v=>v.toFixed(2)+'px';
-const WORDS=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'],COUNT=WORDS[ALL.length]||ALL.length;
+const WORDS=['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'],COUNT=String(WORDS[ALL.length]||ALL.length);
 let W,H,wide,nowSheet=null,LIFE=null,DISC=null,dim=false;const FORM='https://tally.so/r/rDEQ6R?from=';
 const mem=(k,v)=>{try{return v===undefined?JSON.parse(sessionStorage.getItem(k)):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const opened=new Set(mem('seven.opened')||[]);
@@ -13,30 +13,39 @@ document.title=`Unfold: ${COUNT.toLowerCase()} ways to open a wedding invitation
 const word=(d,real)=>`<${real?'h2':'div aria-hidden="true"'} class="word">${d.verb}<i>${d.object}</i></${real?'h2':'div'}>`;
 const HALVES={pull:1,turn:1,part:1,push:1,break:1};
 const num=d=>`<em>${ALL.indexOf(d)+1}</em>`;
-const slip=(d,full)=>`<div class="slip" inert><h3>${d.past}</h3>${full?`<p><b>${d.name}.</b> ${d.line}<small>A sample. The couple is fictional.</small></p>`:''}<div>${full?`<a class="go" href="${d.url}">Open the invitation</a>`:`<a class="go" data-id="${d.id}" href="${d.url}">Open it</a>`}<button type="button" class="closer" data-look="${d.id}">Look closer</button><button type="button" class="shut">Close it</button></div></div>`;
-const foot=d=>`<div class="foot"><div>${num(d)}<p><button type="button" class="name" data-look="${d.id}" aria-label="Look closer at ${d.name}">${d.name}</button><span>${d.help}</span></p></div><button type="button">${d.do}</button></div>`;
+const slip=(d,full)=>`<div class="slip" inert>${full?`<h3>${d.past}</h3>`:`<div class="pv">${num(d)}<p><b>${d.name}</b><span>${d.past} Preview</span></p></div>`}${full?`<p><b>${d.name}.</b> ${d.line}<small>Preview of a sample. The couple is fictional.</small></p>`:''}<div><a class="go" data-id="${d.id}" href="${d.url}"${full?'':` aria-label="Open invitation: ${d.name}"`}>Open invitation</a><button type="button" class="closer" data-look="${d.id}"${full?'':` aria-label="View details: ${d.name}"`}>View details</button><button type="button" class="shut"${full?'':` aria-label="Close preview: ${d.name}"`}>Close preview</button></div></div>`;
+const foot=d=>`<div class="foot"><div>${num(d)}<p><button type="button" class="name" data-look="${d.id}" aria-label="View details: ${d.name}">${d.name}</button><span>${d.help}</span></p></div><button type="button">${d.do}</button></div>`;
 const rooms=new Map;ALL.forEach(d=>rooms.has(d.room)?rooms.get(d.room).push(d):rooms.set(d.room,[d]));
 const S=[];rooms.forEach((ds,k)=>{const sh=document.createElement('section'),g=ROOMS[k]||{ground:ds[0].tone,ink:ds[0].ink};sh.className='sheet room'+k;sh.style.cssText=`--ground:${g.ground};--gink:${g.ink}`;sh.setAttribute('aria-label',ds.map(d=>d.name).join(' and '));book.append(sh);
  ds.forEach(d=>{const el=document.createElement('article'),full=!d.place;el.className='work '+(full?'full':'framed');el.id=d.id;el.dataset.how=d.how;el.style.cssText=`--tone:${d.tone};--ink:${d.ink};--inkw:${d.inkWide||d.ink};--foot:${d.foot||d.ink}`;
   const plate=(k,real)=>`<div class="plate ${k}">${d.how=='wipe'?'<canvas></canvas>':`<img class="art" alt="" draggable="false">`}${d.dial?'<div class="disc"><img class="face" alt="" draggable="false"></div>':''}${d.veil?`<div class="veil" style="background:${d.veil}"></div>`:''}${word(d,real)}<div class="shade"></div></div>`;
   el.innerHTML=`<div class="in"><img alt="" draggable="false"></div>${full?slip(d,1):''}<div class="cover">${plate('a',1)}${HALVES[d.how]?plate('b'):''}${d.cord?'<div class="part cord"><img alt="" draggable="false"></div>':''}${d.seal?'<div class="part s1"><img alt="" draggable="false"></div><div class="part s2"><img alt="" draggable="false"></div>':''}</div>${d.dial?'<div class="grab"></div>':''}${full?foot(d):''}`;
-  let tag=null,ground=null;if(!full){ground=document.createElement('div');ground.className='word ground';ground.setAttribute('aria-hidden','true');ground.innerHTML=`${d.verb}<i>${d.object}</i>`;sh.append(ground);tag=document.createElement('div');tag.className='tag '+d.id;tag.innerHTML=foot(d)+slip(d)}
+  let tag=null,ground=null;if(!full){ground=document.createElement('div');ground.className='word ground';ground.setAttribute('aria-hidden','true');ground.innerHTML=`${d.verb}<i>${d.object}</i>`;sh.append(ground);tag=document.createElement('div');tag.className='tag '+d.id;tag.dataset.of=d.id;tag.innerHTML=foot(d)+slip(d)}
   sh.append(el);if(tag)sh.append(tag);
   const find=c=>el.querySelector(c)||(tag&&tag.querySelector(c));
-  S.push({d,i:S.length,el,sh,tag,ground,p:opened.has(d.id)?1:0,v:0,to:opened.has(d.id)?1:0,held:0,taps:0,dir:1,q:find,qa:c=>[...el.querySelectorAll(c)],mark:(c,v)=>{el.classList.toggle(c,v);tag&&tag.classList.toggle(c,v)}})})});
+  S.push({d,open:opened.has(d.id),i:S.length,el,sh,tag,ground,p:opened.has(d.id)?1:0,v:0,to:opened.has(d.id)?1:0,held:0,taps:0,dir:1,q:find,qa:c=>[...el.querySelectorAll(c)],mark:(c,v)=>{el.classList.toggle(c,v);tag&&tag.classList.toggle(c,v)}})})});
 
 /* where the artwork sits: cover the sheet, keep the chosen point in the middle, never show an edge */
 function fit(s){if(s.d.place){const[l,t,ww,hh]=s.d.place[+wide];s.el.style.left=l+'%';s.el.style.top=t+'%';s.el.style.width=ww+'%';s.el.style.height=hh+'%'}const[iw,ih]=s.d.size,[fx,fy,z]=s.d.at[+wide],w=s.w=s.el.clientWidth,h=s.h=s.el.clientHeight,k=Math.max(w/iw,h/ih)*z,A={w:iw*k,h:ih*k};A.x=cl(w/2-fx*A.w,w-A.w,0);A.y=cl(h/2-fy*A.h,h-A.h,0);s.A=A;
  const place=(e,x,y,ww,hh)=>{e.style.left=px(x);e.style.top=px(y);e.style.width=px(ww);e.style.height=px(hh)};
  s.qa('.art').forEach(e=>place(e,A.x,A.y,A.w,A.h));
- const c=WORD[s.d.id][+wide];[...s.qa('.word'),s.ground].filter(Boolean).forEach(e=>{const X=e==s.ground?0:s.el.offsetLeft,Y=e==s.ground?0:s.el.offsetTop,vw=s.sh.clientWidth/100,vh=s.sh.clientHeight/100;e.style.left=px(c[0]*vw-X);e.style.top=px(c[1]*vh-Y);e.style.fontSize=c[2]||'';e.classList.toggle('row',!!c[3]);e.classList.toggle('high',c[3]=='high')});s.q('.in img').style.objectPosition=`50% ${s.d.inside[+wide]}%`;
+ const c=s.d.word[+wide];[...s.qa('.word'),s.ground].filter(Boolean).forEach(e=>{const X=e==s.ground?0:s.el.offsetLeft,Y=e==s.ground?0:s.el.offsetTop,vw=s.sh.clientWidth/100,vh=s.sh.clientHeight/100;e.style.left=px(c[0]*vw-X);e.style.top=px(c[1]*vh-Y);e.style.fontSize=c[2]||'';e.classList.toggle('row',!!c[3]);e.classList.toggle('high',c[3]=='high');if(c[4])e.style.top=px(A.y+c[4][1]*A.h-20-(c[4][0]=='foot'?e.offsetHeight-parseFloat(getComputedStyle(e.lastElementChild).fontSize)*.2:base(e))-Y)});s.q('.in img').style.objectPosition=`50% ${s.d.inside[+wide]}%`;
  if(s.d.cord){const[a,b]=s.d.cord;place(s.q('.cord'),A.x,A.y+a*A.h,A.w,(b-a)*A.h)}
  if(s.d.seal){const[x,y,a,b]=s.d.seal;s.qa('.part').forEach(e=>place(e,A.x+x*A.w,A.y+y*A.h,a*A.w,b*A.h))}
  if(s.d.dial){const[x,y,r]=s.d.dial,R=r*A.w,X=A.x+x*A.w,Y=A.y+y*A.h;s.c=[X,Y,R];s.qa('.disc').forEach(e=>place(e,X-R,Y-R,2*R,2*R));s.qa('.face').forEach(e=>{place(e,A.x-X+R,A.y-Y+R,A.w,A.h);e.style.transformOrigin=`${px(X-A.x)} ${px(Y-A.y)}`});place(s.q('.grab'),X-R*1.12,Y-R*1.12,R*2.24,R*2.24)}
- if(s.d.how=='wipe')fog(s,s.p<.5);
+ if(s.d.how=='wipe'){if(!s.open)s.p=s.to=0;fog(s,!s.open)}
  OPEN[s.d.how](s,s.p)}
-/* the word is printed on the cover, so it leaves with the cover. [left %, top %, size] of the sheet, phone then wide. On a framed work the word crosses its edge: one copy lies on the paper, one on the cover */
-const WORD={habi:[[5.6,19],[4.2,31]],hamog:[[5.6,3.2],[4.2,5]],escolta:[[5.6,49.5],[63.5,16.8,'min(12.4vw,24vh)']],amalfi:[[5.6,3.2,'','high'],[4.2,12]],hardin:[[5.6,24],[4.2,40]],intramuros:[[21.5,67.6,'min(26vw,12vh)'],[70.5,45,'min(11vw,21vh)']],piedra:[[5.6,66],[20.5,74.5,'min(13.4vw,24vh)','row']]};
+/* the word is printed on the cover, so it leaves with the cover. On a framed work it crosses the edge: one copy lies on the paper, one on the cover */
+const base=e=>{const b=document.createElement('span');b.style.cssText='display:inline-block;width:0;height:0';e.insertBefore(b,e.lastElementChild);const y=b.getBoundingClientRect().bottom-e.getBoundingClientRect().top;b.remove();return y};
+
+/* labels of framed works. Their size is measured as drawn, then they are given room: never over another work, never past the sheet.
+   If an opened preview is in the way, the preview gives up its lower edge. Closed covers are never touched */
+const GAP=12;
+function seat(sh){const ss=S.filter(s=>s.sh==sh&&s.tag);if(!ss.length)return;const w=sh.clientWidth,h=sh.clientHeight,meets=(a,b)=>a.l<b.r-1&&a.r>b.l+1;
+ const T=ss.map(s=>{const[l,t,ww,col]=s.d.tag[+wide],e=s.tag;e.classList.toggle('col',!!col);e.style.left=l+'%';e.style.width=ww+'%';e.style.top=t+'%';return{s,l:e.offsetLeft,r:e.offsetLeft+e.offsetWidth,t:e.offsetTop,h:e.offsetHeight}}),R=ss.map(s=>({s,l:s.el.offsetLeft,r:s.el.offsetLeft+s.el.offsetWidth,t:s.el.offsetTop,b:s.el.offsetTop+s.el.offsetHeight}));
+ for(let i=T.length;i--;){const a=T[i];let low=h-GAP;T.forEach((b,k)=>{if(k!=i&&b.t>=a.t&&k>i&&meets(a,b))low=Math.min(low,b.t-GAP)});R.forEach(r=>{if(r.s!=a.s&&r.t>R[i].t&&meets(a,r))low=Math.min(low,r.t-GAP)});a.t=Math.max(0,Math.min(a.t,low-a.h))}
+ R.forEach(r=>{let b=r.b;const inn=r.s.d.inside[+wide];if(r.s.open)T.forEach(a=>{if(meets(a,r)&&a.t+a.h>r.t&&a.t<b+GAP)b=a.t-GAP});r.s.cut=Math.max(0,r.b-b);r.s.el.style.clipPath=r.s.cut?`inset(-70px -70px ${px(r.s.cut)} -70px)`:r.s.open?'inset(-70px -70px 0px -70px)':'';/* on a phone the picture moves up a little too, so the names stay whole */r.s.q('.in img').style.objectPosition=`50% ${wide?inn+'%':`calc(${inn}% - ${px(r.s.cut*.5)})`}`});
+ T.forEach(a=>a.s.tag.style.top=px(a.t))}
 
 /* ================= seven ways to open. p = 0 shut, 1 open. Each one is a pure function of p ================= */
 const clip=(e,t,r,b,l)=>e.style.clipPath=`inset(${px(t)} ${px(r)} ${px(b)} ${px(l)})`;
@@ -62,9 +71,9 @@ const OPEN={
 function bars(s,h){let e=s.bars;if(!e){e=s.bars=[0,1].map(k=>{const b=document.createElement('div');b.style.cssText=`position:absolute;left:0;right:0;${k?'bottom':'top'}:-1px;height:100%;background:#0d0c0b;transform-origin:50% ${k?100:0}%`;s.q('.cover').append(b);return b})}s.q('.cover').style.boxShadow='';e.forEach(b=>b.style.transform=`scaleY(${(h+(h>.5?1:0))/s.h})`)}
 
 /* the glass: the cover is painted once, then a soft finger takes it away */
-function fog(s,full){const c=s.q('canvas'),k=Math.min(devicePixelRatio||1,wide?1.25:2);if(!s.img||!s.img.complete||!s.img.naturalWidth)return;c.width=s.w*k;c.height=s.h*k;const g=s.g=c.getContext('2d');s.k=k;s.cells=new Set;if(!full){g.clearRect(0,0,c.width,c.height);return}
+function fog(s,full){const c=s.q('canvas'),k=Math.min(devicePixelRatio||1,wide?1.25:2);if(!s.img||!s.img.complete||!s.img.naturalWidth)return;c.width=s.w*k;c.height=s.h*k;const g=s.g=c.getContext('2d');s.k=k;s.cells=new Set;if(!full){/* opened: nothing left to draw, so keep nothing */c.width=c.height=0;s.wiped=null;return}
  s.wiped=document.createElement('canvas');s.wiped.width=c.width;s.wiped.height=c.height;
- s.compose=()=>{g.globalCompositeOperation='copy';if(s.over)g.drawImage(s.over.gc,0,0,s.over.W,s.over.H,0,0,c.width,c.height);else g.drawImage(s.img,s.A.x*k,s.A.y*k,s.A.w*k,s.A.h*k);g.globalCompositeOperation='destination-out';g.drawImage(s.wiped,0,0)};s.over=null;s.compose();LIFE&&LIFE.refresh(s)}
+ s.compose=()=>{if(!s.wiped||!c.width)return;g.globalCompositeOperation='copy';if(s.over)g.drawImage(s.over.gc,0,0,s.over.W,s.over.H,0,0,c.width,c.height);else g.drawImage(s.img,s.A.x*k,s.A.y*k,s.A.w*k,s.A.h*k);g.globalCompositeOperation='destination-out';g.drawImage(s.wiped,0,0)};s.over=null;s.compose();LIFE&&LIFE.refresh(s)}
 function rub(s,x0,y0,x1,y1){const g=s.g;if(!g)return;const k=s.k,r=Math.max(46,Math.min(s.w,s.h)*.115),n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/(r*.22)));g.globalCompositeOperation='destination-out';
  for(let i=1;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n,q=g.createRadialGradient(x*k,y*k,0,x*k,y*k,r*k);q.addColorStop(0,'#000a');q.addColorStop(.6,'#0006');q.addColorStop(1,'#0000');for(const z of[g,s.wiped&&s.wiped.getContext('2d')])if(z){z.fillStyle=q;z.fillRect((x-r)*k,(y-r)*k,2*r*k,2*r*k)}
   for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)s.cells.add(cl(Math.floor((x+a*r*.6)/s.w*9),0,8)+','+cl(Math.floor((y+b*r*.6)/s.h*12),0,11))}
@@ -78,60 +87,75 @@ function tick(n){raf=0;const dt=Math.min(.034,(n-lastN)/1000)||.016;lastN=n;let 
   if(calm&&!s.held){s.p=s.to;s.v=0}else{const w=s.held?30:s.d.how=='break'&&s.to==1?3.4:4.3;s.v+=(w*w*e-2*w*s.v)*dt;s.p=cl(s.p+s.v*dt,-.02,1.0)}   // critically damped: it settles, it never bounces
   draw(s);busy=1}
  if(busy)wake()}
-function draw(s){const p=cl(s.p);s.q('.cover').style.visibility=p>.997?'hidden':'';OPEN[s.d.how](s,p);s.el.style.setProperty('--p',io(seg(p,.35,1)).toFixed(3));s.mark('moving',p>.12);if(s.ground)s.ground.style.opacity=1-seg(p,.15,.7)}
-function finish(s){s.to=1;s.held=0;s.taps=0;s.mark('opened',true);s.q('.slip').inert=false;opened.add(s.d.id);mem('seven.opened',[...opened]);marks();wake();setTimeout(()=>{if(s.byKey)s.q('.slip .go,.slip .closer').focus({preventScroll:true});s.byKey=0},900)}
-function shut(s){s.to=0;s.held=0;s.taps=0;s.mark('opened',false);s.q('.slip').inert=true;if(s.d.how=='wipe'){fog(s,true)}wake()}
-const isOpen=s=>s.el.classList.contains('opened');
+function draw(s){const p=cl(s.p);s.q('.cover').style.visibility=p>.997?'hidden':'';OPEN[s.d.how](s,p);s.el.style.setProperty('--p',io(seg(p,.35,1)).toFixed(3));if(s.ground)s.ground.style.opacity=1-seg(p,.15,.7);stage(s)}
+/* idle, gesture, partial, completing, opened, closing. The label leaves only when the cover really is going: a wax seal tapped once, or a half wiped glass, keeps its instructions and its button */
+function stage(s){const p=s.p,st=s.open?(p>.985?'opened':'completing'):s.auto?'completing':s.act||s.hold?'gesture':s.to>.03&&!s.nudge?'partial':p>.03&&!s.nudge?'closing':'idle';if(st!=s.state){s.state=s.el.dataset.state=st;if(s.tag)s.tag.dataset.state=st}
+ const late=!s.tag&&p>.3&&(st=='gesture'||st=='closing');s.mark('late',late);if(s.back&&!late&&!s.open){s.back=0;if(idle())focusOn(control(s))}}
+/* focus goes only to something that can be seen, and never away from a visitor who has already moved on */
+const shown=e=>!!e&&e.isConnected&&!e.disabled&&!e.closest('[inert]')&&(e.checkVisibility?e.checkVisibility({visibilityProperty:true}):!!e.offsetParent&&getComputedStyle(e).visibility!='hidden');
+const control=s=>(s.open?['.slip .go','.slip .closer','.slip .shut']:['.foot>button','.foot .name']).map(s.q).find(shown),idle=(was)=>{const a=document.activeElement;return!a||a==document.body||a==was||!shown(a)},focusOn=e=>e&&e.focus({preventScroll:true});
+function later(s,ms){clearTimeout(later.t);const was=document.activeElement;later.t=setTimeout(()=>{if(idle(was)&&nowSheet==s.sh&&!document.querySelector('dialog[open]'))focusOn(control(s))},ms)}
+addEventListener('pointerdown',()=>clearTimeout(later.t),true);
+function finish(s){if(s.open)return;s.open=true;s.to=1;s.held=s.act=s.auto=0;s.taps=0;s.back=0;s.mark('opened',true);s.q('.slip').inert=false;opened.add(s.d.id);mem('seven.opened',[...opened]);marks();stage(s);seat(s.sh);wake();if(s.byKey)later(s,calm?60:900);s.byKey=0}
+function shut(s){clearTimeout(later.t);s.back=1;s.open=false;s.to=0;s.held=s.act=s.auto=0;s.taps=0;s.mark('opened',false);s.q('.slip').inert=true;if(s.d.how=='wipe')fog(s,true);stage(s);seat(s.sh);wake()}
+const isOpen=s=>s.open;
 function marks(){DISC&&DISC.opened()}
 
 /* ================= hands ================= */
 S.forEach(s=>{const{d,el}=s,area=d.how=='turn'?s.q('.grab'):el;let o=null;
  const at=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- area.addEventListener('pointerdown',e=>{if(isOpen(s)||e.button||e.target.closest('button,a'))return;const[x,y]=at(e);s.nudge=0;if(LIFE&&d.how!='wipe')LIFE.start(s,[(x-s.A.x)/s.A.w,(y-s.A.y)/s.A.h]);o={x,y,lx:x,ly:y,id:e.pointerId,p:s.p,a:0,last:s.c?Math.atan2(y-s.c[1],x-s.c[0]):0};
+ area.addEventListener('pointerdown',e=>{if(isOpen(s)||e.button||e.target.closest('button,a'))return;const[x,y]=at(e);s.nudge=0;if(LIFE&&d.how!='wipe')LIFE.start(s,[(x-s.A.x)/s.A.w,(y-s.A.y)/s.A.h]);s.act=1;o={x,y,lx:x,ly:y,id:e.pointerId,p:s.p,a:0,last:s.c?Math.atan2(y-s.c[1],x-s.c[0]):0};
   if(d.how=='hold'){s.hold=1;s.to=Math.max(s.p,.02);wake()}
-  if(d.how=='break'){const[sx,sy,sw,sh]=d.seal,A=s.A,X=A.x+(sx+sw/2)*A.w,Y=A.y+(sy+sh/2)*A.h;if(Math.hypot(x-X,y-Y)<Math.max(70,sw*A.w*.75)){s.press=1;s.taps++;if(s.taps>=3)finish(s);else{s.to=.15*s.taps+.02;wake()}try{navigator.vibrate&&navigator.vibrate(8*s.taps)}catch(e){}}o=null;return}
+  if(d.how=='break'){const[sx,sy,sw,sh]=d.seal,A=s.A,X=A.x+(sx+sw/2)*A.w,Y=A.y+(sy+sh/2)*A.h;if(Math.hypot(x-X,y-Y)<Math.max(70,sw*A.w*.75)){s.press=1;s.taps++;if(s.taps>=3)finish(s);else{s.to=.15*s.taps+.02;wake()}try{navigator.vibrate&&navigator.vibrate(8*s.taps)}catch(e){}}s.act=0;stage(s);o=null;return}
   if(e.pointerType=='mouse'||d.how=='turn')try{area.setPointerCapture(e.pointerId)}catch(e){}});
  area.addEventListener('pointermove',e=>{if(!o||o.id!=e.pointerId||d.how=='hold')return;const[x,y]=at(e);
   if(d.how=='wipe'){const c=rub(s,o.lx,o.ly,x,y)||0;o.lx=x;o.ly=y;s.to=Math.min(.6,c*1.05);s.held=1;wake();if(c>.46){o=null;finish(s)}return}
   if(d.how=='turn'){const a=Math.atan2(y-s.c[1],x-s.c[0]);let q=a-o.last;q-=Math.round(q/(2*Math.PI))*2*Math.PI;o.last=a;o.a+=q;if(Math.abs(o.a)>.03)s.dir=Math.sign(o.a);s.to=cl(o.p+Math.abs(o.a)/3.1)}
   else{const dx=x-o.x;if(Math.abs(dx)<5)return;if(d.how=='pull')s.dir=Math.sign(dx);s.to=cl(o.p+Math.abs(dx)/(Math.min(s.w,900)*.62))}
   s.held=1;wake()});
- const up=e=>{s.press=0;if(o&&d.how=='wipe'&&!isOpen(s)&&LIFE)LIFE.start(s,null,[o.lx,o.ly]);if(d.how=='hold'){if(s.hold){s.hold=0;s.to=0;wake()}o=null;return}if(!o)return;o=null;s.held=0;if(d.how=='wipe'){wake();return}s.to>.34?finish(s):(s.to=0,wake())};
+ const up=e=>{if(o&&e.pointerId!=null&&o.id!=e.pointerId)return;s.press=0;s.act=0;if(o&&d.how=='wipe'&&!isOpen(s)&&LIFE)LIFE.start(s,null,[o.lx,o.ly]);if(d.how=='hold'){if(s.hold){s.hold=0;s.to=0;wake()}o=null;return}if(!o)return;o=null;s.held=0;if(d.how=='wipe'){stage(s);wake();return}s.to>.34?finish(s):(s.to=0,wake())};
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
  el.addEventListener('pointerenter',e=>e.pointerType=='mouse'&&LIFE&&LIFE.start(s,d.how=='wipe'?null:(([x,y])=>[(x-s.A.x)/s.A.w,(y-s.A.y)/s.A.h])(at(e))));
  el.addEventListener('contextmenu',e=>d.how=='hold'&&e.preventDefault());
- s.q('.foot>button').onclick=e=>{s.byKey=e.detail==0;if(d.how=='wipe'&&!calm){let u=0,x0=-20,y0=s.h*.2;const f=()=>{if(isOpen(s))return;u+=.016;const x=s.w*(.5+.62*Math.sin(u*9-1.5)),y=s.h*(.2+u*.52);const c=rub(s,x0,y0,x,y);x0=x;y0=y;s.to=Math.min(.6,c||0);wake();c>.46||u>1.3?finish(s):requestAnimationFrame(f)};f()}else finish(s)};
- s.q('.shut').onclick=()=>{shut(s);s.q('.foot>button').focus({preventScroll:true})}});
+ s.q('.foot>button').onclick=e=>{if(s.auto||isOpen(s))return;s.byKey=e.detail==0;if(d.how=='wipe'&&!calm){s.auto=1;stage(s);let u=0,x0=-20,y0=s.h*.2;const f=()=>{if(isOpen(s)||!s.auto)return;u+=.016;const x=s.w*(.5+.62*Math.sin(u*9-1.5)),y=s.h*(.2+u*.52);const c=rub(s,x0,y0,x,y);x0=x;y0=y;s.to=Math.min(.6,c||0);wake();c>.46||u>1.3?finish(s):requestAnimationFrame(f)};f()}else finish(s)};
+ s.q('.shut').onclick=()=>shut(s)});
 
 /* a sheet that has just come to rest moves once, a little, to show how it opens */
-const seen=new IntersectionObserver(es=>es.forEach(e=>{const s=S.find(s=>s.el==e.target);if(!s||!e.isIntersecting||s.shown||calm||isOpen(s))return;s.shown=1;setTimeout(()=>{if(s.p||s.held||s.hold||isOpen(s)||s.d.how=='wipe')return;s.nudge=1;s.to=s.d.how=='push'?.13:.085;wake();setTimeout(()=>{if(s.nudge&&!s.held){s.to=0;wake()}},650)},500)}),{threshold:.92});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const s=S.find(s=>s.el==e.target);if(!s||!e.isIntersecting||s.shown||calm||isOpen(s))return;s.shown=1;setTimeout(()=>{if(s.p||s.held||s.hold||s.act||isOpen(s)||s.d.how=='wipe')return;s.nudge=1;s.to=s.d.how=='push'?.13:.085;wake();setTimeout(()=>{if(s.nudge&&!s.held){s.to=0;wake()}},650)},500)}),{threshold:.92});
 
 /* artwork loads one sheet ahead, never all at once */
 const load=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=S.find(s=>s.el==e.target);load.unobserve(e.target);if(s)dress(s)}),{rootMargin:'130% 0px'});
 function dress(s){if(s.on)return;s.on=1;const id=s.d.id,src=`art/${id}${wide?'':'-s'}.webp`;
- s.qa('.art,.face').forEach(e=>{e.decoding='async';e.src=src});s.q('.in img').src=`art/in-${id}-${wide?s.d.insideWide||'d':'m'}.webp`;
- if(s.d.how=='wipe'){s.img=new Image;s.img.onload=()=>fog(s,!isOpen(s));s.img.src=src}
+ const first=s.d.how=='wipe'?null:s.q('.art'),show=()=>s.el.classList.add('ready');if(first)first.onload=first.onerror=show;s.qa('.art,.face').forEach(e=>{e.decoding='async';e.src=src});s.q('.in img').src=`art/in-${id}-${wide?s.d.insideWide||'d':'m'}.webp`;
+ if(s.d.how=='wipe'){s.img=new Image;s.img.onload=()=>{fog(s,!isOpen(s));show()};s.img.onerror=show;s.img.src=src}
  if(s.d.cord)s.q('.cord img').src='art/habi-cord.webp';if(s.d.seal)s.qa('.part img').forEach(e=>e.src='art/piedra-seal.webp')}
 
 /* going to a sheet: sticky sheets all report the same top, so places are counted, not measured */
 const order=()=>[...book.children],PEEK=72,topOf=el=>{let y=0;for(const c of order()){if(c==el)return Math.max(0,y-PEEK);y+=c.offsetHeight}return y};
-const goTo=id=>{const at=document.getElementById(id),el=at&&(at.closest('.sheet')||at);if(el)scrollTo({top:topOf(el),behavior:calm?'auto':'smooth'})};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();goTo(a.getAttribute('href').slice(1))});
+const goTo=id=>{const at=document.getElementById(id),el=at&&(at.closest('.sheet')||at);if(el)scrollTo({top:book.contains(el)?topOf(el):el.getBoundingClientRect().top+scrollY,behavior:calm?'auto':'smooth'})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.go)return;e.preventDefault();const id=a.getAttribute('href').slice(1),s=S.find(s=>s.d.id==id);goTo(id);if(s&&e.detail==0){a.blur();later(s,calm?120:900)}});
 let queued=0;function onScroll(){queued=0;const y=scrollY+H*.5;document.body.classList.add('scrolling');clearTimeout(onScroll.t);onScroll.t=setTimeout(()=>{document.body.classList.remove('scrolling');LIFE&&LIFE.look()},260);
- let acc=0,now=null;for(const c of order()){if(y>=acc)now=c;acc+=c.offsetHeight}if(y>acc)now=null;nowSheet=now;
- const s=S.find(s=>s.sh==now);ways.classList.toggle('show',!!s);if(s)ways.style.setProperty('--now',s.d.place?(ROOMS[s.d.room]||{}).ink:isOpen(s)?'#F5F0E6':(wide&&s.d.inkWide)||s.d.ink);ways.querySelectorAll('i').forEach((a,k)=>a.classList.toggle('here',S[k].sh==now));if(s)theme.content=s.d.place?(ROOMS[s.d.room]||{}).ground:s.d.tone;
+ let acc=0,now=null;for(const c of order()){if(y>=acc)now=c;acc+=c.offsetHeight}if(y>acc)now=null;if(now!=nowSheet||!onScroll.n){onScroll.n=1;nowSheet=now;spare()}
+ const s=S.find(s=>s.sh==now);ways.classList.toggle('show',!!s);if(s)ways.style.setProperty('--now',s.d.place?(ROOMS[s.d.room]||{}).ink:isOpen(s)?s.d.mark||'#F5F0E6':(!wide&&s.d.mark)||s.d.ink);ways.querySelectorAll('i').forEach((a,k)=>a.classList.toggle('here',S[k].sh==now));if(s)theme.content=s.d.place?(ROOMS[s.d.room]||{}).ground:s.d.tone;
  const R=dial.getBoundingClientRect();if(!calm&&R.bottom>0&&R.top<H)dial.firstElementChild.style.transform=`rotate(${((H-R.top)/H*70-40).toFixed(2)}deg)`;
  mem('seven.at',scrollY/H)}
+/* pictures drawn by hand are kept for this sheet and its neighbours only */
+function spare(){const o=order(),i=nowSheet?o.indexOf(nowSheet):o.length,near=s=>Math.abs(o.indexOf(s.sh)-i)<2;S.forEach(s=>{if(s.d.how=='wipe'&&!s.open&&s.wiped!==undefined){const c=s.q('canvas');if(!near(s)&&!s.cells.size&&c.width){c.width=c.height=0;s.wiped=null}else if(near(s)&&!c.width)fog(s,true)}});LIFE&&LIFE.spare(near)}
 const dial=$('.how .dial'),theme=$('meta[name=theme-color]');
 addEventListener('scroll',()=>{if(!queued)queued=requestAnimationFrame(onScroll)},{passive:true});
 
-function layout(){W=innerWidth;H=$('#wall').clientHeight;wide=matchMedia('(orientation:landscape) and (min-height:521px)').matches;S.forEach(fit);if(LIFE)S.forEach(LIFE.refresh);onScroll()}
+const sheets=[...book.querySelectorAll('.sheet')];
+function layout(){W=innerWidth;H=$('#wall').clientHeight;wide=matchMedia('(orientation:landscape) and (min-height:521px)').matches;S.forEach(fit);sheets.forEach(seat);if(LIFE)S.forEach(LIFE.refresh);onScroll()}
 let rz,lw=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!=lw||wide){lw=innerWidth;layout();hits()}},120)});
 
 /* ================= the original opening, untouched, playing in its own page ================= */
 const frame=$('#opening');let O=null;
+const behind=on=>[...sheets,$('#rest'),ways].forEach(e=>e.inert=on);   // until the paper opens, only the paper can be reached
 function hits(){if(!O||!document.body.classList.contains('open'))return;const c=[...O.document.querySelectorAll('.card')];$('#hits').innerHTML='';ALL.forEach((d,i)=>{const e=c.find(e=>(e.getAttribute('aria-label')||e.textContent).startsWith(d.name));if(!e)return;const r=e.getBoundingClientRect();if(r.top>H||r.left>W)return;const a=document.createElement('a');a.href='#'+d.id;a.setAttribute('aria-label',`${d.name}. ${d.verb} ${d.object}`);a.style.cssText=`left:${px(r.left)};top:${px(r.top)};width:${px(r.width)};height:${px(r.height)}`;$('#hits').append(a)})}
-function ready(){if(document.body.classList.contains('open'))return;document.body.classList.remove('shut');document.body.classList.add('open');setTimeout(hits,400);
+function ready(){if(document.body.classList.contains('open'))return;document.body.classList.remove('shut');document.body.classList.add('open');behind(false);
+ /* the opening stays as a picture. Its own links and buttons are put away, so nothing is offered twice */
+ const had=document.activeElement==frame;frame.blur();frame.inert=true;frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');try{O.document.body.inert=true}catch(e){}
+ const wall=$('#wall'),h=document.createElement('h1');h.className='vh';h.textContent=`${COUNT} ways to open a wedding invitation.`;wall.prepend(h);wall.tabIndex=-1;hits();if(had)focusOn(wall);setTimeout(hits,400);
  DISC.arrive()}
 /* the landing is composed here. The opening file itself is not edited: its card positions and words are set before it plays */
 const LAND={d:{habi:[7,44,37,46],hamog:[40,58,37,25],escolta:[82,49,28,37],amalfi:[103,42,62,42],hardin:[141,5,27,31]},m:{habi:[38,30,35,44],escolta:[5,43,30,41],amalfi:[76,39,48,33],hamog:[47,70,48,32],hardin:[5,88,38,48],intramuros:[60,108,35,46],piedra:[6,142,60,74]}};
@@ -150,7 +174,7 @@ pick.innerHTML=ALL.map((d,i)=>`<label style="--i:url(${pic(d,1)})"><input type="
 const GER={Pull:'a pull',Wipe:'a wipe',Turn:'a turn',Roll:'a film',Part:'a garden',Push:'a push',Break:'a seal'};
 function sketch(){const v=(pick.querySelector(':checked')||{}).value,d=ALL.find(x=>x.id==v),n=names.value.trim();who.textContent='';if(n)who.textContent=n;else who.innerHTML='Yours<br>goes here.';way.textContent=d?`Opens with ${GER[d.verb]||'a touch'}.`:v===''?'Opens in a way nobody has tried yet.':'';skin.style.backgroundImage=d?`url(${pic(d,1)})`:'';skin.style.backgroundPosition=d?`${d.closer[0][0]*100}% ${d.closer[0][1]*100}%`:'';skin.classList.toggle('on',!!d)}
 pick.onchange=names.oninput=sketch;
-$('#replay').onclick=()=>{try{sessionStorage.removeItem('unfold.seen');sessionStorage.removeItem('seven.at');history.replaceState({v:'hub',y:0},'',location.pathname)}catch(e){}scrollTo(0,0);location.reload()};
-layout();lw=innerWidth;LIFE=window.unfoldLiving=living({S,wide:()=>wide,calm,current:()=>dim?null:nowSheet,isOpen});DISC=window.unfoldDiscover=discover({S,wide:()=>wide,calm,topOf,isOpen,opened,mem,LIFE,quiet:v=>{dim=v;LIFE.look()}});S.forEach(s=>{if(opened.has(s.d.id)){s.mark('opened',true);s.q('.slip').inert=false;s.shown=1;draw(s)}seen.observe(s.el);load.observe(s.el)});
+$('#replay').onclick=()=>{try{sessionStorage.setItem('seven.replay','1');sessionStorage.removeItem('seven.at');history.replaceState({v:'hub',y:0},'',location.pathname)}catch(e){}scrollTo(0,0);location.reload()};
+behind(true);layout();lw=innerWidth;LIFE=window.unfoldLiving=living({S,wide:()=>wide,calm,current:()=>dim?null:nowSheet,isOpen});DISC=window.unfoldDiscover=discover({S,control,shown,wide:()=>wide,calm,topOf,isOpen,opened,mem,LIFE,quiet:v=>{dim=v;LIFE.look()}});S.forEach(s=>{if(opened.has(s.d.id)){s.mark('opened',true);s.q('.slip').inert=false;s.shown=1}draw(s);seen.observe(s.el);load.observe(s.el)});
 if(frame.contentDocument&&frame.contentDocument.readyState=='complete'&&frame.contentDocument.querySelector('#sheet'))meet();else frame.addEventListener('load',meet,{once:true});
-document.fonts.ready.then(()=>S.forEach(fit));
+document.fonts.ready.then(()=>{S.forEach(fit);sheets.forEach(seat)});

@@ -1,0 +1,344 @@
+== back
+FAIL Back at 0 ms   got {'state': 'hub', 'dialog': 'look:habi', 'url': 'hub', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+FAIL Escape at 0 ms   got {'state': 'look:habi', 'dialog': 'look:habi', 'url': 'look:habi', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+PASS Back then Forward at 0 ms
+FAIL Forward then Back at 0 ms   got {'state': 'hub', 'dialog': 'look:habi', 'url': 'hub', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+FAIL Back at 50 ms   got {'state': 'hub', 'dialog': 'look:habi', 'url': 'hub', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+FAIL Escape at 50 ms   got {'state': 'look:habi', 'dialog': 'look:habi', 'url': 'look:habi', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+PASS Back then Forward at 50 ms
+FAIL Forward then Back at 50 ms   got {'state': 'hub', 'dialog': 'look:habi', 'url': 'hub', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+FAIL Back at 100 ms   got {'state': 'hub', 'dialog': 'look:habi', 'url': 'hub', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+FAIL Escape at 100 ms   got {'state': 'look:habi', 'dialog': 'look:habi', 'url': 'look:habi', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+PASS Back then Forward at 100 ms
+FAIL Forward then Back at 100 ms   got {'state': 'hub', 'dialog': 'look:habi', 'url': 'hub', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+FAIL Back at 190 ms   got {'state': 'hub', 'dialog': 'look:habi', 'url': 'hub', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+FAIL Escape at 190 ms   got {'state': 'look:habi', 'dialog': 'look:habi', 'url': 'look:habi', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+PASS Back then Forward at 190 ms
+FAIL Forward then Back at 190 ms   got {'state': 'hub', 'dialog': 'look:habi', 'url': 'hub', 'inside': 'look:habi', 'left': 0}, expected {'state': 'hub', 'dialog': 'hub', 'url': 'hub', 'inside': 'hub', 'left': 0}
+PASS Back at 250 ms
+PASS Escape at 250 ms
+PASS Back then Forward at 250 ms
+PASS Forward then Back at 250 ms
+PASS Back at 450 ms
+PASS Escape at 450 ms
+PASS Back then Forward at 450 ms
+PASS Forward then Back at 450 ms
+PASS Back at 700 ms
+PASS Escape at 700 ms
+PASS Back then Forward at 700 ms
+PASS Forward then Back at 700 ms
+FAIL index opened while a close view was on its way   got {'state': 'index', 'dialog': 'look:habi', 'url': 'look:habi', 'inside': 'look:habi', 'left': 0}, expected {'state': 'index', 'dialog': 'index', 'url': 'look:habi', 'inside': 'hub', 'left': 0}
+PASS Back from that index
+PASS Escape pressed twice, quickly
+PASS never left the page
+PASS after all of it the material moves again: quiet mode is off
+FAIL script errors   got ["Cannot read properties of undefined (reading 'el')"], expected []
+== paper
+PASS before opening, Tab stays on the paper
+FAIL Skip to gallery: focus has left the opening   got 'opening', expected 'wall'
+FAIL Tab 34 times: never inside the old gallery   got True, expected False
+FAIL Shift+Tab 40 times: never inside the old gallery   got True, expected False
+FAIL old gallery is inert   got [False, None], expected [True, 'true']
+PASS covers in view have one link each
+FAIL one main heading   got 0, expected 1
+PASS picture of the opening is still there
+FAIL replay: the paper can be reached again   got [False, False], expected [False, True]
+PASS script errors
+PASS accessibility tree: no links from the old gallery
+== many
+FAIL 8 invitations: the collection starts   got ['undefined is not iterable (cannot read property Symbol(Symbol.iterator))'], expected []
+FAIL 12 invitations: the collection starts   got ["Cannot read properties of null (reading 'addEventListener')"], expected []
+FAIL 13 invitations: the collection starts   got ['COUNT.toLowerCase is not a function'], expected []
+FAIL 20 invitations: the collection starts   got ['COUNT.toLowerCase is not a function'], expected []
+
+49 checks, 24 failed
+== states
+PASS seal, tap 1: still closed
+PASS seal, tap 1: instructions seen
+PASS seal, tap 1: button can be pressed
+FAIL seal, tap 1: state   got None, expected 'partial'
+PASS seal, tap 2: still closed
+FAIL seal, tap 2: instructions seen   got 'hidden', expected 'visible'
+FAIL seal, tap 2: button can be pressed   got 'hidden', expected 'ok'
+FAIL seal, tap 2: state   got None, expected 'partial'
+FAIL seal, tap 3: opened   got [True, None], expected [True, 'opened']
+PASS seal opened: main action
+PASS seal opened: old button gone
+FAIL seal closed again: button back   got [False, 'ok', None], expected [False, 'ok', 'idle']
+PASS seal, one tap then the button: opened
+FAIL incomplete wipe: still closed, partial   got [False, None], expected [False, 'partial']
+FAIL incomplete wipe: button can be pressed   got 'hidden', expected 'ok'
+FAIL interrupted wipe: still closed, partial   got [False, None], expected [False, 'partial']
+FAIL interrupted wipe: button can be pressed   got 'hidden', expected 'ok'
+PASS button after a partial wipe: opened
+FAIL glass closed again: covered   got [False, 'missed 0.96,0.92:ways', 255], expected [False, 'ok', 255]
+PASS glass opened a second time
+PASS script errors
+PASS seal, tap 1: still closed (reduced motion)
+FAIL seal, tap 1: instructions seen (reduced motion)   got 'hidden', expected 'visible'
+FAIL seal, tap 1: button can be pressed (reduced motion)   got 'hidden', expected 'ok'
+FAIL seal, tap 1: state (reduced motion)   got None, expected 'partial'
+PASS seal, tap 2: still closed (reduced motion)
+FAIL seal, tap 2: instructions seen (reduced motion)   got 'hidden', expected 'visible'
+FAIL seal, tap 2: button can be pressed (reduced motion)   got 'hidden', expected 'ok'
+FAIL seal, tap 2: state (reduced motion)   got None, expected 'partial'
+FAIL seal, tap 3: opened (reduced motion)   got [True, None], expected [True, 'opened']
+PASS seal opened: main action (reduced motion)
+PASS seal opened: old button gone (reduced motion)
+FAIL seal closed again: button back (reduced motion)   got [False, 'ok', None], expected [False, 'ok', 'idle']
+PASS seal, one tap then the button: opened (reduced motion)
+FAIL incomplete wipe: still closed, partial (reduced motion)   got [False, None], expected [False, 'partial']
+FAIL incomplete wipe: button can be pressed (reduced motion)   got 'hidden', expected 'ok'
+FAIL interrupted wipe: still closed, partial (reduced motion)   got [False, None], expected [False, 'partial']
+FAIL interrupted wipe: button can be pressed (reduced motion)   got 'hidden', expected 'ok'
+PASS button after a partial wipe: opened (reduced motion)
+FAIL glass closed again: covered (reduced motion)   got [False, 'missed 0.96,0.92:ways', 255], expected [False, 'ok', 255]
+PASS glass opened a second time (reduced motion)
+PASS script errors (reduced motion)
+FAIL keyboard, habi: opens to its main action, closes back to its button   got [True, 'go', False, False], expected [True, 'go', False, True]
+FAIL keyboard, hamog: opens to its main action, closes back to its button   got [True, 'go', False, False], expected [True, 'go', False, True]
+FAIL keyboard, escolta: opens to its main action, closes back to its button   got [True, 'go', False, False], expected [True, 'go', False, True]
+PASS keyboard, amalfi: opens to its main action, closes back to its button
+FAIL keyboard, hardin: opens to its main action, closes back to its button   got [True, 'go', False, False], expected [True, 'go', False, True]
+FAIL keyboard, intramuros: opens to its main action, closes back to its button   got [True, 'go', False, False], expected [True, 'go', False, True]
+PASS keyboard, piedra: opens to its main action, closes back to its button
+== cuts
+FAIL Back 0 ms into a cut, while its picture is decoding   got {'state': 'look:habi', 'dialog': 'hub', 'url': 'look:habi', 'inside': 'hub', 'left': 0}, expected {'state': 'look:habi', 'dialog': 'look:habi', 'url': 'look:habi', 'inside': 'look:habi', 'left': 0}
+FAIL    and it stays on Habí   got 844, expected 0
+PASS    then Forward
+PASS    lands on the suggested sheet
+FAIL Back 120 ms into a cut, while its picture is decoding   got {'state': 'look:habi', 'dialog': 'hub', 'url': 'look:habi', 'inside': 'hub', 'left': 0}, expected {'state': 'look:habi', 'dialog': 'look:habi', 'url': 'look:habi', 'inside': 'look:habi', 'left': 0}
+FAIL    and it stays on Habí   got 844, expected 0
+PASS    then Forward
+PASS    lands on the suggested sheet
+FAIL Back 400 ms into a cut, while its picture is decoding   got {'state': 'look:habi', 'dialog': 'hub', 'url': 'look:habi', 'inside': 'hub', 'left': 0}, expected {'state': 'look:habi', 'dialog': 'look:habi', 'url': 'look:habi', 'inside': 'look:habi', 'left': 0}
+FAIL    and it stays on Habí   got 844, expected 0
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 900 ms into a cut, while its picture is decoding
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 0 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 120 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 400 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 900 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back and Forward during decoding
+PASS three suggestions in a row: only the last one arrives
+PASS index opened during a cut
+PASS skipped four times
+PASS    lands on the suggested sheet
+PASS nothing left running
+PASS script errors
+
+88 checks, 35 failed
+== pairs
+FAIL 375x812 hamog and escolta: both closed   got [{'hamog .foot>button': 'missed 0.96,0.92:ways'}, []], expected [{}, []]
+FAIL 375x812 hamog and escolta: first open   got [{}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 375x812 hamog and escolta: second open   got [{'hamog .foot>button': 'missed 0.96,0.92:ways', 'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 375x812 hamog and escolta: both open   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 375x812 hamog and escolta: first reopened   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 375x812 hamog and escolta: second reopened   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+PASS 375x812 hardin and intramuros: both closed
+FAIL 375x812 hardin and intramuros: first open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 375x812 hardin and intramuros: second open   got [{'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 375x812 hardin and intramuros: both open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 375x812 hardin and intramuros: first reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 375x812 hardin and intramuros: second reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+PASS 375x812 habi open
+PASS 375x812 habi sheet text fits
+PASS 375x812 amalfi open
+PASS 375x812 amalfi sheet text fits
+PASS 375x812 piedra open
+PASS 375x812 piedra sheet text fits
+FAIL 390x844 hamog and escolta: both closed   got [{'hamog .foot>button': 'missed 0.96,0.92:ways'}, []], expected [{}, []]
+FAIL 390x844 hamog and escolta: first open   got [{}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 390x844 hamog and escolta: second open   got [{'hamog .foot>button': 'missed 0.96,0.92:ways', 'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 390x844 hamog and escolta: both open   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 390x844 hamog and escolta: first reopened   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 390x844 hamog and escolta: second reopened   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+PASS 390x844 hardin and intramuros: both closed
+FAIL 390x844 hardin and intramuros: first open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 390x844 hardin and intramuros: second open   got [{'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 390x844 hardin and intramuros: both open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 390x844 hardin and intramuros: first reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 390x844 hardin and intramuros: second reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+PASS 390x844 habi open
+PASS 390x844 habi sheet text fits
+PASS 390x844 amalfi open
+PASS 390x844 amalfi sheet text fits
+PASS 390x844 piedra open
+PASS 390x844 piedra sheet text fits
+FAIL 393x852 hamog and escolta: both closed   got [{'hamog .foot>button': 'missed 0.96,0.92:ways'}, []], expected [{}, []]
+FAIL 393x852 hamog and escolta: first open   got [{}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 393x852 hamog and escolta: second open   got [{'hamog .foot>button': 'missed 0.96,0.92:ways', 'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 393x852 hamog and escolta: both open   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 393x852 hamog and escolta: first reopened   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 393x852 hamog and escolta: second reopened   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+PASS 393x852 hardin and intramuros: both closed
+FAIL 393x852 hardin and intramuros: first open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 393x852 hardin and intramuros: second open   got [{'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 393x852 hardin and intramuros: both open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 393x852 hardin and intramuros: first reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 393x852 hardin and intramuros: second reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.5:outside 0.04,0.92:outside 0.25,0.5:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+PASS 393x852 habi open
+PASS 393x852 habi sheet text fits
+PASS 393x852 amalfi open
+PASS 393x852 amalfi sheet text fits
+PASS 393x852 piedra open
+PASS 393x852 piedra sheet text fits
+PASS 430x932 hamog and escolta: both closed
+PASS 430x932 hamog and escolta: first open
+FAIL 430x932 hamog and escolta: second open   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 430x932 hamog and escolta: both open   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 430x932 hamog and escolta: first reopened   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 430x932 hamog and escolta: second reopened   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+PASS 430x932 hardin and intramuros: both closed
+FAIL 430x932 hardin and intramuros: first open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 430x932 hardin and intramuros: second open   got [{'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.92:outside 0.25,0.92:outside 0.5,0.92:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 430x932 hardin and intramuros: both open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.92:outside 0.25,0.92:outside 0.5,0.92:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 430x932 hardin and intramuros: first reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.92:outside 0.25,0.92:outside 0.5,0.92:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 430x932 hardin and intramuros: second reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .shut': 'missed 0.04,0.92:outside 0.25,0.92:outside 0.5,0.92:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+PASS 430x932 habi open
+PASS 430x932 habi sheet text fits
+PASS 430x932 amalfi open
+PASS 430x932 amalfi sheet text fits
+PASS 430x932 piedra open
+PASS 430x932 piedra sheet text fits
+FAIL 393x695 hamog and escolta: both closed   got [{'hamog .foot>button': 'missed 0.96,0.5:ways 0.96,0.92:here'}, []], expected [{}, []]
+FAIL 393x695 hamog and escolta: first open   got [{}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 393x695 hamog and escolta: second open   got [{'hamog .foot>button': 'missed 0.96,0.5:ways 0.96,0.92:here done', 'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, []], expected [{}, []]
+FAIL 393x695 hamog and escolta: both open   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 393x695 hamog and escolta: first reopened   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 393x695 hamog and escolta: second reopened   got [{'escolta .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hamog closer on escolta', 'hamog shut on escolta']], expected [{}, []]
+FAIL 393x695 hardin and intramuros: both closed   got [{'intramuros .foot>button': 'missed 0.04,0.92:outside 0.25,0.92:outside 0.5,0.92:outside'}, []], expected [{}, []]
+FAIL 393x695 hardin and intramuros: first open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .foot>button': 'missed 0.04,0.92:outside 0.25,0.92:outside 0.5,0.92:outside'}, []], expected [{}, []]
+FAIL 393x695 hardin and intramuros: second open   got [{'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .closer': 'missed 0.04,0.92:outside 0.25,0.92:outside 0.5,0.92:outside', 'intramuros .slip .shut': 'missed 0.04,0.08:outside 0.04,0.5:outside 0.04,0.92:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 393x695 hardin and intramuros: both open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .closer': 'missed 0.04,0.92:outside 0.25,0.92:outside 0.5,0.92:outside', 'intramuros .slip .shut': 'missed 0.04,0.08:outside 0.04,0.5:outside 0.04,0.92:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 393x695 hardin and intramuros: first reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .closer': 'missed 0.04,0.92:outside 0.25,0.92:outside 0.5,0.92:outside', 'intramuros .slip .shut': 'missed 0.04,0.08:outside 0.04,0.5:outside 0.04,0.92:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+FAIL 393x695 hardin and intramuros: second reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3', 'intramuros .slip .closer': 'missed 0.04,0.92:outside 0.25,0.92:outside 0.5,0.92:outside', 'intramuros .slip .shut': 'missed 0.04,0.08:outside 0.04,0.5:outside 0.04,0.92:outside'}, ['intramuros leaves the sheet']], expected [{}, []]
+PASS 393x695 habi open
+PASS 393x695 habi sheet text fits
+PASS 393x695 amalfi open
+PASS 393x695 amalfi sheet text fits
+PASS 393x695 piedra open
+PASS 393x695 piedra sheet text fits
+PASS 1440x900 hamog and escolta: both closed
+PASS 1440x900 hamog and escolta: first open
+PASS 1440x900 hamog and escolta: second open
+PASS 1440x900 hamog and escolta: both open
+PASS 1440x900 hamog and escolta: first reopened
+PASS 1440x900 hamog and escolta: second reopened
+PASS 1440x900 hardin and intramuros: both closed
+FAIL 1440x900 hardin and intramuros: first open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+PASS 1440x900 hardin and intramuros: second open
+FAIL 1440x900 hardin and intramuros: both open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+FAIL 1440x900 hardin and intramuros: first reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+FAIL 1440x900 hardin and intramuros: second reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+PASS 1440x900 habi open
+PASS 1440x900 habi sheet text fits
+PASS 1440x900 amalfi open
+PASS 1440x900 amalfi sheet text fits
+PASS 1440x900 piedra open
+PASS 1440x900 piedra sheet text fits
+PASS 1280x800 hamog and escolta: both closed
+PASS 1280x800 hamog and escolta: first open
+PASS 1280x800 hamog and escolta: second open
+PASS 1280x800 hamog and escolta: both open
+PASS 1280x800 hamog and escolta: first reopened
+PASS 1280x800 hamog and escolta: second reopened
+PASS 1280x800 hardin and intramuros: both closed
+FAIL 1280x800 hardin and intramuros: first open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+PASS 1280x800 hardin and intramuros: second open
+FAIL 1280x800 hardin and intramuros: both open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+FAIL 1280x800 hardin and intramuros: first reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+FAIL 1280x800 hardin and intramuros: second reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+PASS 1280x800 habi open
+PASS 1280x800 habi sheet text fits
+PASS 1280x800 amalfi open
+PASS 1280x800 amalfi sheet text fits
+PASS 1280x800 piedra open
+PASS 1280x800 piedra sheet text fits
+PASS 1024x768 hamog and escolta: both closed
+PASS 1024x768 hamog and escolta: first open
+PASS 1024x768 hamog and escolta: second open
+PASS 1024x768 hamog and escolta: both open
+PASS 1024x768 hamog and escolta: first reopened
+PASS 1024x768 hamog and escolta: second reopened
+PASS 1024x768 hardin and intramuros: both closed
+FAIL 1024x768 hardin and intramuros: first open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+PASS 1024x768 hardin and intramuros: second open
+FAIL 1024x768 hardin and intramuros: both open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+FAIL 1024x768 hardin and intramuros: first reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+FAIL 1024x768 hardin and intramuros: second reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+PASS 1024x768 habi open
+PASS 1024x768 habi sheet text fits
+PASS 1024x768 amalfi open
+PASS 1024x768 amalfi sheet text fits
+PASS 1024x768 piedra open
+PASS 1024x768 piedra sheet text fits
+PASS 1920x1080 hamog and escolta: both closed
+PASS 1920x1080 hamog and escolta: first open
+PASS 1920x1080 hamog and escolta: second open
+PASS 1920x1080 hamog and escolta: both open
+PASS 1920x1080 hamog and escolta: first reopened
+PASS 1920x1080 hamog and escolta: second reopened
+PASS 1920x1080 hardin and intramuros: both closed
+FAIL 1920x1080 hardin and intramuros: first open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+PASS 1920x1080 hardin and intramuros: second open
+FAIL 1920x1080 hardin and intramuros: both open   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+FAIL 1920x1080 hardin and intramuros: first reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+FAIL 1920x1080 hardin and intramuros: second reopened   got [{'hardin .slip .go': 'missed 0.04,0.08:H3 0.25,0.08:H3 0.5,0.08:H3'}, ['hardin go on hardin', 'hardin closer on hardin', 'hardin shut on hardin']], expected [{}, []]
+PASS 1920x1080 habi open
+PASS 1920x1080 habi sheet text fits
+PASS 1920x1080 amalfi open
+PASS 1920x1080 amalfi sheet text fits
+PASS 1920x1080 piedra open
+PASS 1920x1080 piedra sheet text fits
+== focus
+PASS 390 habi closed: focus returns to its name
+PASS 390 habi open: focus returns to View details
+PASS 390 hamog closed: focus returns to its name
+PASS 390 hamog open: focus returns to View details
+PASS 390 escolta closed: focus returns to its name
+PASS 390 escolta open: focus returns to View details
+PASS 390 amalfi closed: focus returns to its name
+PASS 390 amalfi open: focus returns to View details
+PASS 390 hardin closed: focus returns to its name
+PASS 390 hardin open: focus returns to View details
+PASS 390 intramuros closed: focus returns to its name
+PASS 390 intramuros open: focus returns to View details
+PASS 390 piedra closed: focus returns to its name
+PASS 390 piedra open: focus returns to View details
+FAIL 390 a visitor who has moved on keeps the focus   got '', expected 'ways'
+PASS script errors
+PASS 1440 habi closed: focus returns to its name
+PASS 1440 habi open: focus returns to View details
+PASS 1440 hamog closed: focus returns to its name
+PASS 1440 hamog open: focus returns to View details
+PASS 1440 escolta closed: focus returns to its name
+PASS 1440 escolta open: focus returns to View details
+PASS 1440 amalfi closed: focus returns to its name
+PASS 1440 amalfi open: focus returns to View details
+PASS 1440 hardin closed: focus returns to its name
+PASS 1440 hardin open: focus returns to View details
+PASS 1440 intramuros closed: focus returns to its name
+PASS 1440 intramuros open: focus returns to View details
+PASS 1440 piedra closed: focus returns to its name
+PASS 1440 piedra open: focus returns to View details
+FAIL 1440 a visitor who has moved on keeps the focus   got '', expected 'ways'
+PASS script errors
+
+194 checks, 72 failed

@@ -1,0 +1,504 @@
+== states
+PASS seal, tap 1: still closed
+PASS seal, tap 1: instructions seen
+PASS seal, tap 1: button can be pressed
+PASS seal, tap 1: state
+PASS seal, tap 2: still closed
+PASS seal, tap 2: instructions seen
+PASS seal, tap 2: button can be pressed
+PASS seal, tap 2: state
+PASS seal, tap 3: opened
+PASS seal opened: main action
+PASS seal opened: old button gone
+PASS seal closed again: button back
+PASS seal, one tap then the button: opened
+PASS incomplete wipe: still closed, partial
+PASS incomplete wipe: button can be pressed
+PASS interrupted wipe: still closed, partial
+PASS interrupted wipe: button can be pressed
+PASS button after a partial wipe: opened
+PASS glass closed again: covered
+PASS glass opened a second time
+PASS script errors
+PASS seal, tap 1: still closed (reduced motion)
+PASS seal, tap 1: instructions seen (reduced motion)
+PASS seal, tap 1: button can be pressed (reduced motion)
+PASS seal, tap 1: state (reduced motion)
+PASS seal, tap 2: still closed (reduced motion)
+PASS seal, tap 2: instructions seen (reduced motion)
+PASS seal, tap 2: button can be pressed (reduced motion)
+PASS seal, tap 2: state (reduced motion)
+PASS seal, tap 3: opened (reduced motion)
+PASS seal opened: main action (reduced motion)
+PASS seal opened: old button gone (reduced motion)
+PASS seal closed again: button back (reduced motion)
+PASS seal, one tap then the button: opened (reduced motion)
+PASS incomplete wipe: still closed, partial (reduced motion)
+PASS incomplete wipe: button can be pressed (reduced motion)
+PASS interrupted wipe: still closed, partial (reduced motion)
+PASS interrupted wipe: button can be pressed (reduced motion)
+PASS button after a partial wipe: opened (reduced motion)
+PASS glass closed again: covered (reduced motion)
+PASS glass opened a second time (reduced motion)
+PASS script errors (reduced motion)
+PASS keyboard, habi: opens to its main action, closes back to its button
+PASS keyboard, hamog: opens to its main action, closes back to its button
+PASS keyboard, escolta: opens to its main action, closes back to its button
+PASS keyboard, amalfi: opens to its main action, closes back to its button
+PASS keyboard, hardin: opens to its main action, closes back to its button
+PASS keyboard, intramuros: opens to its main action, closes back to its button
+PASS keyboard, piedra: opens to its main action, closes back to its button
+== back
+PASS Back at 0 ms
+PASS Escape at 0 ms
+PASS Back then Forward at 0 ms
+PASS Forward then Back at 0 ms
+PASS Back at 50 ms
+PASS Escape at 50 ms
+PASS Back then Forward at 50 ms
+PASS Forward then Back at 50 ms
+PASS Back at 100 ms
+PASS Escape at 100 ms
+PASS Back then Forward at 100 ms
+PASS Forward then Back at 100 ms
+PASS Back at 190 ms
+PASS Escape at 190 ms
+PASS Back then Forward at 190 ms
+PASS Forward then Back at 190 ms
+PASS Back at 250 ms
+PASS Escape at 250 ms
+PASS Back then Forward at 250 ms
+PASS Forward then Back at 250 ms
+PASS Back at 450 ms
+PASS Escape at 450 ms
+PASS Back then Forward at 450 ms
+PASS Forward then Back at 450 ms
+PASS Back at 700 ms
+PASS Escape at 700 ms
+PASS Back then Forward at 700 ms
+PASS Forward then Back at 700 ms
+PASS index opened while a close view was on its way
+PASS Back from that index
+PASS Escape pressed twice, quickly
+PASS never left the page
+PASS after all of it the materials wake again: quiet mode is off
+PASS script errors
+== cuts
+PASS Back 0 ms into a cut, while its picture is decoding
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 120 ms into a cut, while its picture is decoding
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 400 ms into a cut, while its picture is decoding
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 900 ms into a cut, while its picture is decoding
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 0 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 120 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 400 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back 900 ms into a cut, while it is moving
+PASS    and it stays on Habí
+PASS    then Forward
+PASS    lands on the suggested sheet
+PASS Back and Forward during decoding
+PASS three suggestions in a row: only the last one arrives
+PASS index opened during a cut
+PASS skipped four times
+PASS    lands on the suggested sheet
+PASS nothing left running
+PASS script errors
+
+122 checks, 0 failed
+exit 0
+== paper
+PASS before opening, Tab stays on the paper
+PASS Skip to gallery: focus has left the opening
+PASS Tab 34 times: never inside the old gallery
+PASS Shift+Tab 40 times: never inside the old gallery
+PASS old gallery is inert
+PASS covers in view have one link each
+PASS one main heading
+PASS picture of the opening is still there
+PASS replay: the paper can be reached again
+PASS script errors
+PASS accessibility tree: no links from the old gallery
+== pairs
+PASS 375x812 hamog and escolta: both closed
+PASS 375x812 hamog and escolta: first open
+PASS 375x812 hamog and escolta: second open
+PASS 375x812 hamog and escolta: both open
+PASS 375x812 hamog and escolta: first reopened
+PASS 375x812 hamog and escolta: second reopened
+PASS 375x812 hardin and intramuros: both closed
+PASS 375x812 hardin and intramuros: first open
+PASS 375x812 hardin and intramuros: second open
+PASS 375x812 hardin and intramuros: both open
+PASS 375x812 hardin and intramuros: first reopened
+PASS 375x812 hardin and intramuros: second reopened
+PASS 375x812 habi open
+PASS 375x812 habi sheet text fits
+PASS 375x812 amalfi open
+PASS 375x812 amalfi sheet text fits
+PASS 375x812 piedra open
+PASS 375x812 piedra sheet text fits
+PASS 390x844 hamog and escolta: both closed
+PASS 390x844 hamog and escolta: first open
+PASS 390x844 hamog and escolta: second open
+PASS 390x844 hamog and escolta: both open
+PASS 390x844 hamog and escolta: first reopened
+PASS 390x844 hamog and escolta: second reopened
+PASS 390x844 hardin and intramuros: both closed
+PASS 390x844 hardin and intramuros: first open
+PASS 390x844 hardin and intramuros: second open
+PASS 390x844 hardin and intramuros: both open
+PASS 390x844 hardin and intramuros: first reopened
+PASS 390x844 hardin and intramuros: second reopened
+PASS 390x844 habi open
+PASS 390x844 habi sheet text fits
+PASS 390x844 amalfi open
+PASS 390x844 amalfi sheet text fits
+PASS 390x844 piedra open
+PASS 390x844 piedra sheet text fits
+PASS 393x852 hamog and escolta: both closed
+PASS 393x852 hamog and escolta: first open
+PASS 393x852 hamog and escolta: second open
+PASS 393x852 hamog and escolta: both open
+PASS 393x852 hamog and escolta: first reopened
+PASS 393x852 hamog and escolta: second reopened
+PASS 393x852 hardin and intramuros: both closed
+PASS 393x852 hardin and intramuros: first open
+PASS 393x852 hardin and intramuros: second open
+PASS 393x852 hardin and intramuros: both open
+PASS 393x852 hardin and intramuros: first reopened
+PASS 393x852 hardin and intramuros: second reopened
+PASS 393x852 habi open
+PASS 393x852 habi sheet text fits
+PASS 393x852 amalfi open
+PASS 393x852 amalfi sheet text fits
+PASS 393x852 piedra open
+PASS 393x852 piedra sheet text fits
+PASS 430x932 hamog and escolta: both closed
+PASS 430x932 hamog and escolta: first open
+PASS 430x932 hamog and escolta: second open
+PASS 430x932 hamog and escolta: both open
+PASS 430x932 hamog and escolta: first reopened
+PASS 430x932 hamog and escolta: second reopened
+PASS 430x932 hardin and intramuros: both closed
+PASS 430x932 hardin and intramuros: first open
+PASS 430x932 hardin and intramuros: second open
+PASS 430x932 hardin and intramuros: both open
+PASS 430x932 hardin and intramuros: first reopened
+PASS 430x932 hardin and intramuros: second reopened
+PASS 430x932 habi open
+PASS 430x932 habi sheet text fits
+PASS 430x932 amalfi open
+PASS 430x932 amalfi sheet text fits
+PASS 430x932 piedra open
+PASS 430x932 piedra sheet text fits
+PASS 393x695 hamog and escolta: both closed
+PASS 393x695 hamog and escolta: first open
+PASS 393x695 hamog and escolta: second open
+PASS 393x695 hamog and escolta: both open
+PASS 393x695 hamog and escolta: first reopened
+PASS 393x695 hamog and escolta: second reopened
+PASS 393x695 hardin and intramuros: both closed
+PASS 393x695 hardin and intramuros: first open
+PASS 393x695 hardin and intramuros: second open
+PASS 393x695 hardin and intramuros: both open
+PASS 393x695 hardin and intramuros: first reopened
+PASS 393x695 hardin and intramuros: second reopened
+PASS 393x695 habi open
+PASS 393x695 habi sheet text fits
+PASS 393x695 amalfi open
+PASS 393x695 amalfi sheet text fits
+PASS 393x695 piedra open
+PASS 393x695 piedra sheet text fits
+PASS 1440x900 hamog and escolta: both closed
+PASS 1440x900 hamog and escolta: first open
+PASS 1440x900 hamog and escolta: second open
+PASS 1440x900 hamog and escolta: both open
+PASS 1440x900 hamog and escolta: first reopened
+PASS 1440x900 hamog and escolta: second reopened
+PASS 1440x900 hardin and intramuros: both closed
+PASS 1440x900 hardin and intramuros: first open
+PASS 1440x900 hardin and intramuros: second open
+PASS 1440x900 hardin and intramuros: both open
+PASS 1440x900 hardin and intramuros: first reopened
+PASS 1440x900 hardin and intramuros: second reopened
+PASS 1440x900 habi open
+PASS 1440x900 habi sheet text fits
+PASS 1440x900 amalfi open
+PASS 1440x900 amalfi sheet text fits
+PASS 1440x900 piedra open
+PASS 1440x900 piedra sheet text fits
+PASS 1280x800 hamog and escolta: both closed
+PASS 1280x800 hamog and escolta: first open
+PASS 1280x800 hamog and escolta: second open
+PASS 1280x800 hamog and escolta: both open
+PASS 1280x800 hamog and escolta: first reopened
+PASS 1280x800 hamog and escolta: second reopened
+PASS 1280x800 hardin and intramuros: both closed
+PASS 1280x800 hardin and intramuros: first open
+PASS 1280x800 hardin and intramuros: second open
+PASS 1280x800 hardin and intramuros: both open
+PASS 1280x800 hardin and intramuros: first reopened
+PASS 1280x800 hardin and intramuros: second reopened
+PASS 1280x800 habi open
+PASS 1280x800 habi sheet text fits
+PASS 1280x800 amalfi open
+PASS 1280x800 amalfi sheet text fits
+PASS 1280x800 piedra open
+PASS 1280x800 piedra sheet text fits
+PASS 1024x768 hamog and escolta: both closed
+PASS 1024x768 hamog and escolta: first open
+PASS 1024x768 hamog and escolta: second open
+PASS 1024x768 hamog and escolta: both open
+PASS 1024x768 hamog and escolta: first reopened
+PASS 1024x768 hamog and escolta: second reopened
+PASS 1024x768 hardin and intramuros: both closed
+PASS 1024x768 hardin and intramuros: first open
+PASS 1024x768 hardin and intramuros: second open
+PASS 1024x768 hardin and intramuros: both open
+PASS 1024x768 hardin and intramuros: first reopened
+PASS 1024x768 hardin and intramuros: second reopened
+PASS 1024x768 habi open
+PASS 1024x768 habi sheet text fits
+PASS 1024x768 amalfi open
+PASS 1024x768 amalfi sheet text fits
+PASS 1024x768 piedra open
+PASS 1024x768 piedra sheet text fits
+PASS 1920x1080 hamog and escolta: both closed
+PASS 1920x1080 hamog and escolta: first open
+PASS 1920x1080 hamog and escolta: second open
+PASS 1920x1080 hamog and escolta: both open
+PASS 1920x1080 hamog and escolta: first reopened
+PASS 1920x1080 hamog and escolta: second reopened
+PASS 1920x1080 hardin and intramuros: both closed
+PASS 1920x1080 hardin and intramuros: first open
+PASS 1920x1080 hardin and intramuros: second open
+PASS 1920x1080 hardin and intramuros: both open
+PASS 1920x1080 hardin and intramuros: first reopened
+PASS 1920x1080 hardin and intramuros: second reopened
+PASS 1920x1080 habi open
+PASS 1920x1080 habi sheet text fits
+PASS 1920x1080 amalfi open
+PASS 1920x1080 amalfi sheet text fits
+PASS 1920x1080 piedra open
+PASS 1920x1080 piedra sheet text fits
+== labels
+PASS habi: actions
+PASS habi: says it is a preview
+PASS habi: goes to its own address
+PASS hamog: actions
+PASS hamog: says it is a preview
+PASS hamog: goes to its own address
+PASS escolta: actions
+PASS escolta: says it is a preview
+PASS escolta: goes to its own address
+PASS amalfi: actions
+PASS amalfi: says it is a preview
+PASS amalfi: goes to its own address
+PASS hardin: actions
+PASS hardin: says it is a preview
+PASS hardin: goes to its own address
+PASS intramuros: actions
+PASS intramuros: says it is a preview
+PASS intramuros: goes to its own address
+PASS piedra: actions
+PASS piedra: says it is a preview
+PASS piedra: goes to its own address
+== index
+PASS 390 Rates: seen in the index without searching
+PASS 390 Rates: arrives, focus with it
+PASS 390 Rates: Back returns to the same place
+PASS 390 Rates: Forward goes there again
+PASS 390 Inquire: seen in the index without searching
+PASS 390 Inquire: arrives, focus with it
+PASS 390 Inquire: Back returns to the same place
+PASS 390 Inquire: Forward goes there again
+PASS 390 inquiry address unchanged
+PASS 390 prices unchanged
+PASS 1440 Rates: seen in the index without searching
+PASS 1440 Rates: arrives, focus with it
+PASS 1440 Rates: Back returns to the same place
+PASS 1440 Rates: Forward goes there again
+PASS 1440 Inquire: seen in the index without searching
+PASS 1440 Inquire: arrives, focus with it
+PASS 1440 Inquire: Back returns to the same place
+PASS 1440 Inquire: Forward goes there again
+PASS 1440 inquiry address unchanged
+PASS 1440 prices unchanged
+== focus
+PASS 390 habi closed: focus returns to its name
+PASS 390 habi open: focus returns to View details
+PASS 390 hamog closed: focus returns to its name
+PASS 390 hamog open: focus returns to View details
+PASS 390 escolta closed: focus returns to its name
+PASS 390 escolta open: focus returns to View details
+PASS 390 amalfi closed: focus returns to its name
+PASS 390 amalfi open: focus returns to View details
+PASS 390 hardin closed: focus returns to its name
+PASS 390 hardin open: focus returns to View details
+PASS 390 intramuros closed: focus returns to its name
+PASS 390 intramuros open: focus returns to View details
+PASS 390 piedra closed: focus returns to its name
+PASS 390 piedra open: focus returns to View details
+PASS 390 a visitor who has moved on keeps the focus
+PASS script errors
+PASS 1440 habi closed: focus returns to its name
+PASS 1440 habi open: focus returns to View details
+PASS 1440 hamog closed: focus returns to its name
+PASS 1440 hamog open: focus returns to View details
+PASS 1440 escolta closed: focus returns to its name
+PASS 1440 escolta open: focus returns to View details
+PASS 1440 amalfi closed: focus returns to its name
+PASS 1440 amalfi open: focus returns to View details
+PASS 1440 hardin closed: focus returns to its name
+PASS 1440 hardin open: focus returns to View details
+PASS 1440 intramuros closed: focus returns to its name
+PASS 1440 intramuros open: focus returns to View details
+PASS 1440 piedra closed: focus returns to its name
+PASS 1440 piedra open: focus returns to View details
+PASS 1440 a visitor who has moved on keeps the focus
+PASS script errors
+== many
+PASS 8: title
+PASS 8: works and marks
+PASS 8: marks fit the screen
+PASS 8: an unknown entry shows its still picture
+PASS 8: and opens
+PASS 8: details and a suggestion
+PASS 8: index lists all, Rates and Inquire in view
+PASS 8: index goes to the last one
+PASS 8: last page has every choice
+PASS 8: script errors
+PASS 12: title
+PASS 12: works and marks
+PASS 12: marks fit the screen
+PASS 12: an unknown entry shows its still picture
+PASS 12: and opens
+PASS 12: details and a suggestion
+PASS 12: index lists all, Rates and Inquire in view
+PASS 12: index goes to the last one
+PASS 12: last page has every choice
+PASS 12: script errors
+PASS 13: title
+PASS 13: works and marks
+PASS 13: marks fit the screen
+PASS 13: an unknown entry shows its still picture
+PASS 13: and opens
+PASS 13: details and a suggestion
+PASS 13: index lists all, Rates and Inquire in view
+PASS 13: index goes to the last one
+PASS 13: last page has every choice
+PASS 13: script errors
+PASS 20: title
+PASS 20: works and marks
+PASS 20: marks fit the screen
+PASS 20: an unknown entry shows its still picture
+PASS 20: and opens
+PASS 20: details and a suggestion
+PASS 20: index lists all, Rates and Inquire in view
+PASS 20: index goes to the last one
+PASS 20: last page has every choice
+PASS 20: script errors
+== memory
+   trip 1 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 10, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 2 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 10, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 3 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 10, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+   trip 4 {"on": true, "textures": 8, "waiting": 0, "loops": 0, "active": 0, "samples": 10, "canvases": 4, "sizes": ["390x844", "390x844", "156x161", "156x161"], "MB": 5.4} | highest on the way 7.8 MB
+PASS pictures in graphics memory never above 8
+PASS never more than one clock, two movements
+PASS samples kept: 60 at most
+PASS at the end of each trip only the neighbouring sheet, Casa de Piedra, is kept: cover, cover, two halves of wax
+PASS later trips do not hold more than the second
+PASS Hamog is covered again on return
+   after losing the context {"on": false, "textures": 0, "waiting": 0, "loops": 0, "active": 0, "samples": 0, "canvases": 2, "sizes": ["328x312"], "MB": 0.8}
+PASS context lost: off, nothing running
+PASS context lost: every cover is its photograph
+PASS context lost: Hamog still covered
+PASS context lost: habi still opens
+PASS context lost: hamog still opens
+PASS context lost: escolta still opens
+PASS context lost: amalfi still opens
+PASS context lost: hardin still opens
+PASS context lost: intramuros still opens
+PASS context lost: piedra still opens
+PASS script errors
+
+303 checks, 0 failed
+exit 0
+--- m
+PASS look opens from closed cover
+PASS Back closes it, same place
+PASS no suggestion before it is explored
+PASS Forward opens it again
+PASS Amalfi: exact address, as its own page, no frame
+PASS back from invitation: close view, same place
+     01 / 07 explored | From the coast, into the garden. | Hardin
+PASS match cut lands on Hardin sheet
+PASS Back returns to Amalfi up close
+PASS Escape closes, suggestion shown
+     02 / 07 explored | Index. 2 of 7 explored
+PASS Casa de Piedra: exact address
+PASS direct open and return, same place, cover still open
+     There’s a cord waiting to be pulled. | Habí
+PASS index: count is Amalfi and Casa de Piedra
+PASS index goes to Habí
+     And how would yours open? | A design of your own
+PASS all seven leads to the blank card
+PASS session keeps only ids: opened here
+PASS session keeps only ids: links followed
+PASS nothing else is kept
+PASS nothing kept for longer than the visit
+PASS deep link look
+PASS deep link closes to its sheet
+PASS deep link open: Hardin at its exact address, as its own page, no frame
+PASS three invitations loaded in the whole visit, in this order
+PASS script errors
+--- d
+PASS look opens from closed cover
+PASS Back closes it, same place
+PASS no suggestion before it is explored
+PASS Forward opens it again
+PASS Amalfi: exact address, as its own page, no frame
+PASS back from invitation: close view, same place
+     01 / 07 explored | From the coast, into the garden. | Hardin
+PASS match cut lands on Hardin sheet
+PASS Back returns to Amalfi up close
+PASS Escape closes, suggestion shown
+     02 / 07 explored | Index. 2 of 7 explored
+PASS Casa de Piedra: exact address
+PASS direct open and return, same place, cover still open
+     There’s a cord waiting to be pulled. | Habí
+PASS index: count is Amalfi and Casa de Piedra
+PASS index goes to Habí
+     And how would yours open? | A design of your own
+PASS all seven leads to the blank card
+PASS session keeps only ids: opened here
+PASS session keeps only ids: links followed
+PASS nothing else is kept
+PASS nothing kept for longer than the visit
+PASS deep link look
+PASS deep link closes to its sheet
+PASS deep link open: Hardin at its exact address, as its own page, no frame
+PASS three invitations loaded in the whole visit, in this order
+PASS script errors
+
+46 checks, 0 failed
