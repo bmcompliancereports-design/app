@@ -188,6 +188,7 @@ textarea{resize:vertical;min-height:120px}input::placeholder,textarea::placehold
 #pass{width:100%;height:auto;margin-top:24px}
 
 .wish-grid{display:grid;gap:56px}.wish-grid h2{font-size:clamp(68px,8.4vw,136px)}
+.us{width:100%}.us .pic{aspect-ratio:1}
 .wish form{display:grid;gap:16px}.count{text-align:right;font-weight:600;font-size:15px;margin-top:6px}
 .cards{display:grid;gap:20px;align-content:start}
 .pc{display:grid;grid-template-columns:1fr 92px;min-height:210px}
@@ -260,7 +261,7 @@ footer .wrap{padding-block:40px 112px}
   .fabric{height:560px}.fabric button span{font-size:56px;bottom:32px}.fabric button[aria-checked=true] span{left:48px;font-size:104px;bottom:40px}
   .worn{grid-template-columns:1fr .7fr;gap:96px;margin-top:80px}.dress{align-content:space-between}
   .two{grid-template-columns:1.1fr 1fr}
-  .rsvp-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}.rsvp-grid .head{display:block;position:sticky;top:120px}.rsvp-grid h2{font-size:clamp(120px,14vw,232px)}.rsvp-grid .head .lead{margin-top:32px}
+  .rsvp-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}.rsvp-grid .head{display:block}.us{margin-top:48px;max-width:440px}.us .pic{aspect-ratio:4/5}.rsvp-grid h2{font-size:clamp(120px,14vw,232px)}.rsvp-grid .head .lead{margin-top:32px}
   .wish-grid{grid-template-columns:.8fr 1fr;gap:96px}.pc{grid-template-columns:1fr 150px;min-height:240px}.pc blockquote{padding:28px 20px 24px 28px}.pc blockquote p{font-size:22px;line-height:32px}.pc .post{width:88px;height:110px}.pc .mark{right:66px;top:64px}
   .end{grid-template-columns:1fr auto;align-items:end}
   #deskHead{grid-template-columns:1.4fr 1fr;align-items:end;gap:64px}.tally{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1fr 1fr;gap:96px}.tools{grid-template-columns:auto 1fr auto}.seg button{padding:0 20px}
@@ -321,6 +322,8 @@ const CONFIG = {
   photos: {
     hero:   { url: "https://images.unsplash.com/photo-1561956021-947f09ae0101?auto=format&fit=crop&q=75", alt: "Positano climbing the hillside above its beach, seen from the water", position: "50% 88%" },
     coast:  { url: "https://images.unsplash.com/photo-1612698093158-e07ac200d44e?auto=format&fit=crop&q=75", alt: "The town of Amalfi and its cliffs from the sea", position: "50% 60%" },
+    ceremony: { url: "ceremony.jpg", alt: "The bride and groom walk hand in hand between their guests on a terrace above the sea", position: "50% 30%" },
+    blacktie: { url: "blacktie.jpg", alt: "A couple in a long black silk gown and a dinner jacket under a lantern at dusk", position: "50% 30%" },
     couple: { url: "couple.jpg", alt: "A couple in black tie and a long veil on a pebble beach", position: "50% 33%" },
     boat:   { url: "https://images.unsplash.com/photo-1612698093158-e07ac200d44e?auto=format&q=75&fit=crop&rect=1947,2250,2714,1683", alt: "A small white ferry crossing in front of the harbor wall at Amalfi", position: "41% 50%" },
     beach:  { url: "https://images.unsplash.com/photo-1561956021-947f09ae0101?auto=format&fit=crop&q=75", alt: "Boats along the beach at Positano", position: "50% 80%" }
@@ -330,7 +333,7 @@ const CONFIG = {
   titles: [
     { photo: "coast", place: "top", dim: .46, title: ["Georgia", "& Nicholas"], label: "Praiano, Italy. September 17\u201319, 2027.", text: "Come for the weekend. There is a wedding in the middle of it." },
     { photo: "hero", place: "top", dim: .5, day: "Friday", title: ["Welcome", "Spritz"], label: "Friday, 5:30 PM", text: "First pour on the Lower Terrace, down at the water." },
-    { photo: "couple", place: "low", dim: .46, day: "Saturday", title: ["The", "Ceremony"], label: "Saturday, 4:30 PM", text: "Vows in the garden, one long table, then dancing until half past midnight." },
+    { photo: "ceremony", place: "low", dim: .46, day: "Saturday", title: ["The", "Ceremony"], label: "Saturday, 4:30 PM", text: "Vows in the garden, one long table, then dancing until half past midnight." },
     { photo: "boat", place: "top", dim: .42, day: "Sunday", title: ["Farewell", "Brunch"], label: "Sunday, 10:30 AM", text: "Peaches, strong coffee and one last swim before the ride back." }
   ],
 
@@ -607,7 +610,7 @@ function build() {
   <section id="attire" class="on-w"><div class="wrap">
     <div class="head"><h2>${esc(a.heading)}</h2><p class="lead">${esc(a.sub)}</p></div>
     <div class="fabric" role="radiogroup" aria-label="Attire palette">${a.swatches.map((s, i) => `<button type="button" role="radio" aria-checked="${!i}" tabindex="${i ? -1 : 0}" style="--c:${esc(s.hex)};--t:${esc(s.text)}"><span>${esc(s.name)}</span></button>`).join("")}</div>
-    <div class="worn"><div class="dress" id="dress" aria-live="polite"></div><figure>${pic(ph.couple, "(min-width:960px) 34vw, 100vw")}</figure></div>
+    <div class="worn"><div class="dress" id="dress" aria-live="polite"></div><figure>${pic(ph.blacktie, "(min-width:960px) 34vw, 100vw")}</figure></div>
   </div></section>
 
   <section id="details" class="on-k"><div class="wrap two">
@@ -618,7 +621,7 @@ function build() {
   </div></section>
 
   <section id="rsvp" class="rsvp on-r"><div class="wrap rsvp-grid">
-    <div class="head"><h2>${esc(rs.heading)}</h2><p class="lead">${esc(rs.intro)}</p></div>
+    <div class="head"><h2>${esc(rs.heading)}</h2><p class="lead">${esc(rs.intro)}</p><figure class="us">${pic(ph.couple, "(min-width:960px) 40vw, 100vw")}</figure></div>
     <div class="card on-w" id="card"><form id="form" novalidate></form><div class="done" id="done" hidden></div></div>
   </div></section>
 
