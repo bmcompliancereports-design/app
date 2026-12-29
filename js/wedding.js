@@ -58,8 +58,8 @@ window.WEDDING = {
     { src: '68', cap: 'Sa ilalim ng aranya', alt: 'Magkahawak-kamay sina Clara at Lorenzo sa ilalim ng aranya', pos: '50% 82%' },
     { src: '74', cap: 'Inaayos ang kuwelyo', alt: 'Inaayos ni Clara ang kuwelyo ni Lorenzo', pos: '55% 72%' },
     { src: '64', cap: 'Isang lingon', alt: 'Nakangiting lumilingon si Clara kay Lorenzo', pos: '50% 66%' },
-    { src: '58', cap: 'Hindi mapigil ang tawa', alt: 'Tumatawa si Clara habang itinataas ni Lorenzo ang palumpon', pos: '60% 46%' },
-    { src: '67', cap: 'Haplos sa pisngi', alt: 'Hawak ni Clara ang baba ni Lorenzo', pos: '50% 48%' },
+    { src: '58', cap: 'Hindi mapigil ang tawa', alt: 'Tumatawa sina Clara at Lorenzo', pos: '45% 50%' },
+    { src: '67', cap: 'Haplos sa pisngi', alt: 'Hinahaplos ni Clara ang pisngi ni Lorenzo', pos: '50% 28%' },
     { src: '57', cap: 'Magkatabi, gaya ng dati', alt: 'Magkatabing nakangiti sina Clara at Lorenzo', pos: '50% 50%' },
     { src: '78', cap: 'Sa pagitan ng mga pinto', alt: 'Magkahawak-kamay ang magkasintahan sa pagitan ng dalawang pinto', pos: '50% 60%' }
   ],

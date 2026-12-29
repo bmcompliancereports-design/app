@@ -21,7 +21,7 @@ For another couple, use a separate database, or rename the `casa_*` tables and f
 `?g=CODE` personal link with seat allocation. `?to=Name` name only. `?petsa=YYYY-MM-DD` previews another date.
 
 ## Replace before sending to guests
-Couple photos (stock), names, story, entourage, greetings and gift accounts (samples).
+Couple photos (AI-generated), names, story, entourage, greetings and gift accounts (samples).
 
 ## Credits
 Wood: "Dark Wood", Poly Haven (CC0).

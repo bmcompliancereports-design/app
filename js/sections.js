@@ -78,7 +78,7 @@
 
   /* ---------- album + viewer (swipe, arrows, pinch, double-tap) ---------- */
   var shots = [], at = 0, V = $('#viewer'), im = $('#vImg'), T = { s: 1, x: 0, y: 0 };
-  function url(p, w) { return /[/.]/.test(p.src) ? p.src : 'assets/photos/' + p.src + '-' + w + '.webp'; }
+  function url(p, w) { return /[/.]/.test(p.src) ? p.src : 'assets/photos/' + p.src + '-' + w + '.webp?v=2'; }
   function album(list) {
     shots = list; var A = $('#album'); A.textContent = '';
     list.forEach(function (p, i) {
