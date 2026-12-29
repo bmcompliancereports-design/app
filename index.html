@@ -184,6 +184,19 @@ h1 .ln{display:block;white-space:nowrap}h1 .and{font-style:italic;font-weight:30
 .count b{display:block;font:300 2.6rem/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
 .count .mono{margin-top:4px;display:block}
 
+.hours .lede{margin-top:calc(var(--b)*1.4);max-width:26em}
+.hang{margin-top:calc(var(--b)*4);display:grid;gap:calc(var(--b)*5)}
+/* Each print throws the shadow of its own hour: --dx, --dy and --bl grow toward sunset. */
+.pr{position:relative;width:86%}
+.pr:nth-child(even){margin-left:auto;width:78%}
+.pr.wide{width:100%}
+.pr .sh{position:absolute;inset:0 0 auto;aspect-ratio:var(--ar);background:rgba(70,54,44,.42);filter:blur(var(--bl));transform:translate(var(--dx),var(--dy));transition:transform 2.2s var(--ease),filter 2.2s var(--ease)}
+.pr.rv:not(.in) .sh{transform:translate(4px,4px);filter:blur(3px)}
+.pr .im{position:relative;aspect-ratio:var(--ar);background:#cfc6b4;border:7px solid var(--parchment-vellum);outline:1px solid rgba(122,114,103,.35)}
+.pr img{width:100%;height:100%;object-fit:cover}
+.pr figcaption{position:relative;display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:baseline;padding-top:calc(var(--dy) + 14px)}
+.pr figcaption time{font:300 1.75rem/1 var(--serif);letter-spacing:-.01em}
+.pr figcaption p{font:400 1.2rem/1.32 var(--serif);text-wrap:pretty}
 .story .txt{margin-top:calc(var(--b)*2);display:grid;gap:calc(var(--b)*1.4);max-width:34em}
 .story .plate{margin-top:calc(var(--b)*3)}.story .ph{aspect-ratio:600/640;background:var(--parchment-vellum)}.crack,.plan{width:100%;height:100%}.crack .bot{aspect-ratio:auto}
 .sign{font:400 2.1rem/1.2 var(--script);color:var(--olive-moss)}
@@ -374,6 +387,15 @@ footer{position:relative;height:210vh;height:210svh;margin-top:calc(var(--b)*4)}
   .ntxt{bottom:92px}
   .story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 72px;align-items:end}
   .story .plate{margin:0;order:-1}
+  .hours h2{max-width:8em}.hours .lede{max-width:20em}
+  .hang{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 32px;margin-top:0}
+  .hang .pr{width:auto;margin:0}
+  .pr figcaption time{font-size:2.3rem}.pr figcaption p{font-size:1.35rem}
+  .hang .pr1{grid-area:1/8/2/12;margin-top:-190px}
+  .hang .pr2{grid-area:1/2/2/6;margin-top:110px}
+  .hang .pr3{grid-area:2/5/3/12;margin-top:96px}
+  .hang .pr4{grid-area:3/1/4/5;margin-top:96px}
+  .hang .pr5{grid-area:4/1/5/12;margin-top:112px}
   .day{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 72px}
   .day h2{grid-column:1/-1;max-width:14em}
   .ledger li{grid-template-columns:104px 1fr;}
@@ -486,6 +508,15 @@ const CONFIG = {
     cadena:     { name: "Cadena de Amor", latin: "Antigonon leptopus", note: { en: "The chain of love. A vine that climbs old walls and holds on with its tendrils.", fil: "Tanikala ng pag-ibig. Baging na umaakyat sa lumang pader at kumakapit nang mahigpit." } },
   },
 
+  /* Five portraits, one per hour. The shadow behind each print follows its time. */
+  hours: [
+    { t: "14:30", time: "2:30", src: "assets/oras-1.webp", ar: "2/3", alt: { en: "Marisol and Andrés walk hand in hand under the stone arcade, laughing.", fil: "Magkahawak-kamay na naglalakad sina Marisol at Andrés sa ilalim ng arkong bato, tumatawa." }, p: { en: "Too bright. We stayed under the arches.", fil: "Tirik ang araw. Sa ilalim ng arko muna kami." } },
+    { t: "15:00", time: "3:00", src: "assets/oras-2.webp", ar: "4/5", alt: { en: "The couple stand against the courtyard wall, shoulders touching.", fil: "Magkadikit ang balikat ng dalawa sa harap ng pader ng patyo." }, p: { en: "This is where we will stand.", fil: "Dito kami tatayo." } },
+    { t: "16:00", time: "4:00", src: "assets/oras-3.webp", ar: "3/2", alt: { en: "The couple share merienda on a mat above the lake.", fil: "Nagmemerienda ang dalawa sa banig sa itaas ng lawa." }, p: { en: "One cup between us. There will be more on the day.", fil: "Iisang tasa muna. Mas marami sa mismong araw." } },
+    { t: "16:45", time: "4:45", src: "assets/oras-4.webp", ar: "4/5", alt: { en: "Foreheads together, eyes closed, in low gold light.", fil: "Magkadikit ang noo at nakapikit ang dalawa sa gintong liwanag." }, p: { en: "Nobody said anything for a while.", fil: "Matagal na walang nagsalita." } },
+    { t: "17:24", time: "5:24", src: "assets/oras-5.webp", ar: "16/9", alt: { en: "The couple lean on the west wall as the sun touches the ridge.", fil: "Nakasandal ang dalawa sa kanlurang pader habang lumulubog ang araw." }, p: { en: "The last light left the stone. We knew the hour.", fil: "Umalis sa bato ang huling sinag. Alam na namin ang oras." } },
+  ],
+
   schedule: [
     { t: "14:30", at: "arcade", time: "2:30 PM", h: { en: "Gates open", fil: "Pagbubukas ng tarangkahan" }, w: { en: "Stone arcade", fil: "Arkong bato" }, p: { en: "Cold salabat and calamansi while everyone finds a seat.", fil: "Malamig na salabat at kalamansi habang umuupo ang lahat." } },
     { t: "15:00", at: "court", time: "3:00 PM", h: { en: "Ceremony", fil: "Seremonya" }, w: { en: "The Courtyard", fil: "Ang Patyo" }, p: { en: "Forty minutes, with the west wall behind us. Phones away, please.", fil: "Apatnapung minuto, sa harap ng kanlurang pader. Pakitago muna ang telepono." } },
@@ -582,6 +613,8 @@ const CONFIG = {
     "story.2": { en: "There was jasmine in the mortar. They agreed on a compromise: he would work around the roots, and she would come back every afternoon to check.", fil: "May sampaguitang tumutubo sa pagitan ng mga bato. Nagkasundo sila: iiwasan niya ang mga ugat, at babalik si Marisol tuwing hapon para tingnan." },
     "story.3": { en: "The wall was finished in September. She kept coming back.", fil: "Natapos ang pader noong Setyembre. Bumabalik pa rin siya." },
     "story.plate": { en: "Plate II — Found in the mortar", fil: "Plate II — Natagpuan sa bitak" },
+    "hours.h": { en: "We tried the light first", fil: "Sinubukan muna namin ang liwanag" },
+    "hours.p": { en: "One November afternoon we stood where you will stand, at the hours you will be here.", fil: "Isang hapon ng Nobyembre, tumayo kami sa tatayuan ninyo, sa mga oras na narito kayo." },
     "day.h": { en: "One wall, one afternoon", fil: "Isang pader, isang hapon" },
     "day.plate": { en: "Plate III — The garden path", fil: "Plate III — Ang daanan sa hardin" },
     "attire.h": { en: "Garden Formal, Modern Filipiniana", fil: "Pormal sa Hardin, Makabagong Filipiniana" },
@@ -718,6 +751,11 @@ const CONFIG = {
   <section class="story" id="story">
     <div><h2 data-t="story.h"></h2><div class="txt" id="storyTxt"></div></div>
     <figure class="plate"><div class="ph" id="storyArt"></div><figcaption class="mono"><span data-t="story.plate"></span></figcaption></figure>
+  </section>
+
+  <section class="hours" id="hours">
+    <h2 data-t="hours.h"></h2><p class="lede" data-t="hours.p"></p>
+    <div class="hang" id="hang"></div>
   </section>
 
   <section class="day" id="schedule">
@@ -1127,6 +1165,9 @@ function render() {
   for (const k of ["story", "venue"]) { const p = C.photos[k], h = $("#" + k + "Art"); h.innerHTML = p.src ? `<img src="${esc(p.src)}" alt="${esc(L(p.alt))}" loading="lazy">` : k === "story" ? crackArt() : planArt(); }
   $("#clock").dataset.d = "";
   $("#storyTxt").innerHTML = ["1", "2", "3"].map(k => `<p>${esc(t("story." + k))}</p>`).join("");
+  /* Hang the prints once; a language change only rewrites their words, so the reveal is not lost. */
+  if ($(".pr")) $$(".pr").forEach((e, i) => { $("img", e).alt = L(C.hours[i].alt); $("p", e).textContent = L(C.hours[i].p); });
+  else $("#hang").innerHTML = C.hours.map((s, i) => { const [h, m] = s.t.split(":"), k = Math.min(1, (h * 60 + +m - 870) / 174), n = (a, b) => (a + (b - a) * k ** 1.5).toFixed(1); return `<figure class="pr pr${i + 1}${i % 2 || s.ar !== "3/2" && s.ar !== "16/9" ? "" : " wide"}" style="--ar:${s.ar};--dx:min(${n(2, 11)}vw,${n(12, 110)}px);--dy:${n(12, 26)}px;--bl:${n(5, 15)}px"><span class="sh" aria-hidden="true"></span><div class="im"><img src="${esc(s.src)}" alt="${esc(L(s.alt))}" loading="lazy" decoding="async"></div><figcaption><time datetime="${s.t}">${s.time}</time><p>${esc(L(s.p))}</p></figcaption></figure>`; }).join(""), reveal && $$(".pr").forEach(reveal);
   $("#ledger").innerHTML = C.schedule.map(s => `<li data-at="${s.at}"><div><time datetime="${s.t}">${s.time}</time>${dial(s.t)}</div><div><h3>${esc(L(s.h))}</h3><button type="button" class="where" aria-label="${esc(L(s.w))}. ${t("ui.show")}">${esc(L(s.w))}</button><p>${esc(L(s.p))}</p></div></li>`).join("");
   $("#venueName").textContent = C.venue.name; $("#venueAddr").textContent = C.venue.address; $("#venueNote").textContent = L(C.venue.note);
   $("#gmap").href = `https://www.google.com/maps/search/?api=1&query=${C.venue.lat}%2C${C.venue.lng}`;
@@ -1224,8 +1265,9 @@ addEventListener("keydown", e => { if (e.key === "Escape" && $("#nav").classList
 document.addEventListener("click", e => { if (!e.target.closest(".header")) menu(false); });
 let current = "";
 function spy() { $$("#nav a").forEach(a => a.getAttribute("href") === "#" + current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
+let reveal = null;
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) current = e.target.id; }); spy(); }, { rootMargin: "-45% 0px -50% 0px" }); $$("main section").forEach(s => io.observe(s));
-  const ho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ho.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" }); $$("main h2, .dear, .plate, .ledger").forEach(e => { e.classList.add("rv"); ho.observe(e); }); }
+  const ho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ho.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" }); reveal = e => { e.classList.add("rv"); ho.observe(e); }; $$("main h2, .dear, .plate, .ledger").forEach(reveal); }
 
 /* ---------- scroll is time of day ---------- */
 let scrollN = 0, scrollPx = 0, heroP = 0, nightP = 0, sceneOn = true, nightOn = false;
