@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lorenzo & Clara · 13 Nobyembre 2027</title>
+<meta name="claude:search" content="An interactive wedding invitation in Filipino. Two narra doors with capiz windows open in 3D onto a heritage sala, then a letter, the couple's story, countdown, schedule, entourage, dress code lookbook, photo album, gift notes and an RSVP card that seals into an envelope. Digital wedding stationery, e-invite.">
+<meta name="description" content="Buong puso namin kayong inaanyayahan sa aming kasal sa Intramuros, Maynila.">
+<meta name="theme-color" content="#24140F">
+<link rel="preconnect" href="https://ybpsttrlbnopmnohnsib.supabase.co" crossorigin>
+<link rel="preload" href="assets/fonts/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/tex/narra.webp" as="image">
+<link rel="stylesheet" href="css/casa.css">
+<script>document.documentElement.classList.add('js','closed')</script>
+</head>
+<body>
+
+<!-- Living monogram: the couple's initials, interlocked. Built once by js/kit.js, used everywhere by <svg data-mono> -->
+
+<!-- ============ THE HOUSE: doors, sala, card ============ -->
+<section id="casa" aria-label="Paanyaya">
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="world" id="world">
+      <div class="sala" id="sala"><img src="assets/tex/sala.webp" alt="" width="1664" height="2080"><div class="kard" id="kard"></div><div class="dusk" id="dusk"></div></div>
+      <div class="wall wl"></div><div class="wall wr"></div>
+      <div class="spill" id="spill"></div>
+      <div class="leaf l" id="leafL">
+        <div class="face front"><canvas class="capiz u"></canvas><canvas class="capiz d"></canvas><i class="brass"></i><i class="mould"></i><b class="shade"></b></div>
+        <div class="face back"><canvas class="capiz u"></canvas><canvas class="capiz d"></canvas><i class="mould"></i><b class="shade"></b></div>
+        <div class="edge"></div>
+      </div>
+      <div class="leaf r" id="leafR">
+        <div class="face front"><canvas class="capiz u"></canvas><canvas class="capiz d"></canvas><i class="brass"></i><i class="mould"></i><b class="shade"></b></div>
+        <div class="face back"><canvas class="capiz u"></canvas><canvas class="capiz d"></canvas><i class="mould"></i><b class="shade"></b></div>
+        <div class="edge"></div>
+      </div>
+    </div>
+  </div>
+  <div class="cover" id="cover">
+    <p class="kasal"><span>Ang Kasal Nina</span></p>
+    <h1><span class="ln"><span data-b="groom">Lorenzo</span></span><span class="ln amp"><span>&amp;</span></span><span class="ln"><span data-b="bride">Clara</span></span></h1>
+    <p class="when"><span><span data-b="date">13 Nobyembre 2027</span>, Intramuros</span></p>
+    <p class="para"><small>Para kay / Specially Invited:</small><strong id="guestName">Minamahal naming Panauhin</strong></p>
+    <button type="button" class="stationery" id="openBtn"><span>Buksan ang Imbitasyon</span></button>
+  </div>
+  <button type="button" class="skip" id="skipBtn" hidden>Laktawan</button>
+</section>
+
+<main id="main" tabindex="-1">
+
+<!-- A. INTRODUCTION: the paper the camera arrives at, then the portrait -->
+<header class="hero" id="hero">
+  <svg class="mono" id="heroMono" data-mono aria-hidden="true"></svg>
+  <figure id="heroPic"><img src="assets/photos/66-800.webp?v=2" srcset="assets/photos/66-800.webp?v=2 800w, assets/photos/66-1600.webp?v=2 1600w" sizes="(min-width:900px) 62vw, 100vw" alt="Sina Clara at Lorenzo, nakangiti, sa harap ng mahahabang puting kurtina" width="1600" height="2400"></figure>
+  <div class="hero-t">
+    <h2><span class="ln"><span data-b="groom">Lorenzo</span></span> <span class="ln"><span><i>&amp;</i> <span data-b="bride">Clara</span></span></span></h2>
+    <p class="ln"><span data-b="fulldate"></span></p>
+    <p class="ln"><span>San Agustin Church, Intramuros</span></p>
+    <a href="#liham" class="cue">Tumuloy po kayo</a>
+  </div>
+</header>
+
+<!-- B. PERSONAL INVITATION: a letter on the narra desk -->
+<section class="desk" id="liham" aria-labelledby="lihamT">
+  <div class="letter">
+    <svg class="mono" data-mono aria-hidden="true"></svg>
+    <h2 id="lihamT">Mahal naming <span id="letterGuest">Panauhin</span>,</h2>
+    <p>Lumaki kaming magkabilang-panig ng Ilog Pasig. Sa iisang bubong na kami uuwi.</p>
+    <p>Kasama ang aming mga magulang, buong puso namin kayong inaanyayahan na sumaksi sa aming pag-iisang dibdib.</p>
+    <p class="sign" aria-label="Lorenzo at Clara"><span data-b="groom">Lorenzo</span> at <span data-b="bride">Clara</span></p>
+  </div>
+  <figure class="desk-pic"><img loading="lazy" src="assets/photos/63-800.webp?v=2" srcset="assets/photos/63-800.webp?v=2 800w, assets/photos/63-1600.webp?v=2 1600w" sizes="(min-width:900px) 46vw, 86vw" alt="Sina Clara at Lorenzo, magkahawak-kamay sa harap ng isang pinto" width="1600" height="2400"></figure>
+  <dl class="pair">
+    <div><dt>Ang nobya</dt><dd><b data-b="brideFull"></b><span data-b="brideParents"></span></dd></div>
+    <div><dt>Ang nobyo</dt><dd><b data-b="groomFull"></b><span data-b="groomParents"></span></dd></div>
+  </dl>
+</section>
+
+<!-- C. OUR STORY -->
+<section class="story" id="kuwento" aria-labelledby="storyT">
+  <div class="bleed"><img data-drift loading="lazy" src="assets/photos/69-800.webp?v=2" srcset="assets/photos/69-800.webp?v=2 800w, assets/photos/69-1600.webp?v=2 1600w" sizes="100vw" alt="Nakatalikod ang magkasintahan, nakatingin sa mataas na bintana" width="1600" height="2400"><h2 id="storyT">Ang Aming Kuwento</h2></div>
+  <article class="ch c1"><time>2017</time><div><h3>Unang Pagkikita</h3><p>Bumubuhos ang ulan sa Escolta. Sumilong si Lorenzo sa isang lumang aklatan at naroon si Clara, may yakap na dalawang aklat at payong na ayaw bumukas.</p></div></article>
+  <article class="ch c2"><figure class="print"><img loading="lazy" src="assets/photos/60-800.webp?v=2" alt="Magkatabi sina Clara at Lorenzo sa harap ng mataas na bintana" width="800" height="1208"></figure><div><time>2019</time><h3>Ang Panliligaw</h3><p class="hand">Isang harana na wala sa tono.</p><p>Mga liham na sulat-kamay. Mahabang lakad sa Intramuros tuwing Linggo, hanggang sa pati ang mga kutsero ay kilala na sila.</p></div></article>
+  <article class="ch c3"><div><time>2023</time><h3>Ang Pamamanhikan</h3><p>Dala ng mga Dela Cruz ang bibingka; nagluto ng kare-kare ang mga Reyes. Hatinggabi na nang may makaalalang pag-usapan ang kasal.</p></div></article>
+  <article class="ch c4"><div class="crop"><img data-drift loading="lazy" src="assets/photos/72-800.webp?v=2" srcset="assets/photos/72-800.webp?v=2 800w, assets/photos/72-1600.webp?v=2 1600w" sizes="(min-width:900px) 60vw, 100vw" alt="Lumilingon si Clara habang nakahawak sa bisig ni Lorenzo" width="1600" height="2400"></div><div><time>2025</time><h3>Ang Pangako</h3><p>Takipsilim sa Fort Santiago. Lumuhod si Lorenzo, nanginginig ang kamay. Tumango si Clara bago pa niya matapos ang tanong.</p></div></article>
+</section>
+
+<!-- D. COUNTDOWN -->
+<section class="orasan" id="orasan" aria-labelledby="cdT">
+  <h2 id="cdT">Bago ang aming matamis na oo</h2>
+  <div id="cd" role="timer" aria-labelledby="cdT" aria-live="off">
+    <div class="days"><span class="roll" data-u="d"></span><small>Araw</small></div>
+    <div class="hms"><div><span class="roll" data-u="h"></span><small>Oras</small></div><div><span class="roll" data-u="m"></span><small>Minuto</small></div><div><span class="roll" data-u="s"></span><small>Segundo</small></div></div>
+  </div>
+  <p id="cdNote" hidden></p>
+</section>
+
+<!-- E. SCHEDULE -->
+<section class="araw" id="araw" aria-labelledby="arawT">
+  <h2 id="arawT">Ang araw ng kasal</h2>
+  <div class="sched" id="sched"></div>
+  <button type="button" class="line-btn" id="icsBtn">Idagdag sa kalendaryo</button>
+</section>
+
+<!-- F. ENTOURAGE: a printed programme -->
+<section class="programa" id="abay" aria-labelledby="abayT">
+  <h2 id="abayT">Mga Ninong, Ninang at Abay</h2>
+  <div id="prog"></div>
+</section>
+
+<!-- G. DRESS CODE -->
+<section class="bihis" id="kasuotan" aria-labelledby="bihisT">
+  <div class="forms" id="forms">
+    <div class="terno" role="img" aria-label="Terno na may manggas-paruparo, sa napiling kulay"><img loading="lazy" src="assets/tex/terno.webp" alt="" width="722" height="1100"><i></i></div>
+    <img class="barong" loading="lazy" src="assets/tex/barong.webp" alt="Barong Tagalog na may burdang pechera at itim na pantalon" width="709" height="1100">
+  </div>
+  <div class="bihis-t">
+    <h2 id="bihisT">Gabay sa Kasuotan</h2>
+    <p class="lead">Modern Filipiniana / Barong Tagalog, Formal</p>
+    <div class="telas" id="telas" role="radiogroup" aria-label="Mga kulay ng kasuotan"></div>
+    <div class="tela-info" aria-live="polite"><p><b id="telaName"></b><button type="button" id="telaCopy" class="line-btn"></button></p><p id="telaNote"></p></div>
+    <p class="fine">Ipaubaya po natin ang purong puti sa nobya.</p>
+  </div>
+</section>
+
+<!-- H. ALBUM -->
+<section class="album" id="galeriya" aria-labelledby="albumT">
+  <h2 id="albumT">Galeriya</h2>
+  <div id="album"></div>
+</section>
+
+<!-- I. LOCATION -->
+<section class="lugar" id="lokasyon" aria-labelledby="lugarT">
+  <h2 id="lugarT">Dalawang pinto sa iisang kalye</h2>
+  <p class="lead">Magkatapat sa General Luna ang simbahan at ang salu-salo; maaaring lakarin.</p>
+  <div id="places"></div>
+</section>
+
+<!-- J. GIFTS -->
+<section class="regalo" id="regalo" aria-labelledby="giftT">
+  <svg class="mono" data-mono aria-hidden="true"></svg>
+  <div class="note">
+    <h2 id="giftT">Regalo ng Pagmamahal</h2>
+    <p>Ang inyong presensya ang pinakamahalagang regalo. Kung nais pa rin ninyong mag-abot, narito ang paraan, at maraming salamat po.</p>
+    <button type="button" class="line-btn" id="giftBtn" aria-expanded="false" aria-controls="giftBox">Tingnan ang detalye ng regalo</button>
+    <div id="giftBox" hidden></div>
+  </div>
+</section>
+
+<!-- K. RSVP: a reply card that goes into its envelope -->
+<section class="tugon" id="rsvp" aria-labelledby="rsvpT">
+  <div class="tugon-in">
+    <form id="rsvpForm" class="reply" novalidate>
+      <svg class="mono" data-mono aria-hidden="true"></svg>
+      <h2 id="rsvpT">Makakasama ba namin kayo?</h2>
+      <p class="fine" id="rsvpBy"></p>
+      <div class="f"><label for="rName">Pangalan</label><input id="rName" name="name" autocomplete="name" maxlength="80" aria-describedby="eName"><span class="err" id="eName" role="alert"></span></div>
+      <fieldset class="f" id="attF"><legend>Dadalo po ba kayo?</legend>
+        <label class="pick"><input type="radio" name="attend" value="yes" aria-describedby="eAtt"><span>Oo, buong pusong dadalo</span></label>
+        <label class="pick"><input type="radio" name="attend" value="no" aria-describedby="eAtt"><span>Paumanhin, hindi makakadalo</span></label>
+        <span class="err" id="eAtt" role="alert"></span></fieldset>
+      <div id="yesOnly" hidden>
+        <fieldset class="f" id="compF"><legend id="compL"></legend><div id="comps"></div><button type="button" class="line-btn" id="addComp">Magdagdag ng kasama</button></fieldset>
+        <div class="f"><label for="rDiet">May bawal po ba sa pagkain? <small>Kung mayroon</small></label><input id="rDiet" name="diet" maxlength="160"></div>
+      </div>
+      <div class="f"><label for="rMsg">Mensahe para sa ikakasal <small>Kung nais ninyo</small></label><textarea id="rMsg" name="message" maxlength="400" rows="3"></textarea></div>
+      <p class="err big" id="eSend" role="alert"></p>
+      <button type="submit" class="stationery" id="sendBtn"><span>Ipadala ang Tugon</span></button>
+      <p class="fine" id="previewNote" hidden>Preview: sa device na ito lamang mananatili ang tugon hangga’t hindi pa nakakonekta ang listahan ng ikakasal.</p>
+    </form>
+    <div class="sobre" id="sobre" aria-hidden="true" hidden><div class="s-back"></div><div class="s-card"><svg class="mono" data-mono></svg></div><div class="s-front"></div><div class="s-flap"><i></i></div><svg class="mono emboss" data-mono></svg></div>
+    <div class="salamat" id="salamat" tabindex="-1" hidden>
+      <h2 id="saT"></h2><p id="saP"></p><p class="sign"><span data-b="groom">Lorenzo</span> at <span data-b="bride">Clara</span></p>
+      <p class="fine" id="saD"></p>
+      <div class="row"><button type="button" class="line-btn" id="passDl">I-save ang guest pass</button><button type="button" class="line-btn" id="editBtn">Baguhin ang tugon</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="aklat" id="pagbati" aria-labelledby="aklatT">
+  <h2 id="aklatT">Aklat ng Pagbati</h2>
+  <div id="wall"></div>
+</section>
+</main>
+
+<!-- L. CLOSING -->
+<footer class="wakas" id="wakas">
+  <img data-drift loading="lazy" src="assets/photos/76-800.webp?v=2" srcset="assets/photos/76-800.webp?v=2 800w, assets/photos/76-1600.webp?v=2 1600w" sizes="100vw" alt="Magkayakap sina Clara at Lorenzo sa pagitan ng dalawang bukás na pinto" width="1600" height="2400">
+  <div>
+    <p class="inits" aria-hidden="true"><span data-b="gi">L</span> &amp; <span data-b="bi">C</span></p>
+    <p class="lead">Bukás ang aming pinto para sa inyo. Hanggang sa muli nating pagkikita, sa Intramuros.</p>
+    <p id="tag"></p>
+    <div class="row"><button type="button" class="line-btn" id="replayBtn">Buksan muli ang pinto</button><button type="button" class="line-btn" id="hostBtn">Para sa ikakasal</button></div>
+    <p class="maker">G. STUDIO</p>
+  </div>
+</footer>
+
+<!-- Sound control -->
+<button type="button" id="sound" aria-pressed="false" aria-label="Musika"><svg viewBox="0 0 44 20" aria-hidden="true"><path id="wave" d="M2 10H42"/></svg></button>
+
+<!-- Album viewer -->
+<div class="layer viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Larawan" hidden>
+  <div class="pane" id="pane"><img id="vImg" alt="" draggable="false"></div>
+  <p id="vCap"></p>
+  <div class="v-nav"><button type="button" id="vPrev">Nakaraan</button><span id="vN" aria-live="polite"></span><button type="button" id="vNext">Susunod</button></div>
+  <button type="button" class="x" data-close>Isara</button>
+</div>
+
+<!-- Host desk -->
+<div class="layer" id="host" role="dialog" aria-modal="true" aria-labelledby="hoT" hidden><div class="sheet">
+  <button type="button" class="x" data-close>Isara</button>
+  <h2 id="hoT">Para sa ikakasal</h2>
+  <form id="hKeyF" hidden><div class="f"><label for="hKey">Susi ng ikakasal</label><input id="hKey" type="password" autocomplete="off"></div><button type="submit" class="line-btn">Buksan ang listahan</button><p class="err" id="hErr" role="alert"></p></form>
+  <div id="hBody">
+    <form id="hAdd"><div class="f"><label for="hName">Pangalan ng panauhin</label><input id="hName" maxlength="80" placeholder="Hal. Ginoo at Ginang Santos"></div>
+      <div class="f" id="hSeatsF"><label for="hSeats">Bilang ng upuan</label><input id="hSeats" type="number" min="1" max="12" value="2" inputmode="numeric"></div>
+      <button type="submit" class="line-btn">Gumawa at kopyahin ang link</button><input id="hLink" readonly aria-label="Link ng panauhin" hidden></form>
+    <p class="tally" id="hTally"></p>
+    <ul id="hList"></ul>
+    <div class="row"><button type="button" class="line-btn" id="hCsv">I-download ang CSV</button><button type="button" class="line-btn" id="hClear" hidden>Burahin ang mga tugon sa device na ito</button></div>
+    <p class="fine" id="hNote"></p>
+  </div>
+</div></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><style>#casa,#sound{display:none}</style></noscript>
+
+<script src="js/wedding.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/door.js"></script>
+<script src="js/sections.js"></script>
+<script src="js/rsvp.js"></script>
+</body>
+</html>
