@@ -1165,8 +1165,9 @@ function render() {
   for (const k of ["story", "venue"]) { const p = C.photos[k], h = $("#" + k + "Art"); h.innerHTML = p.src ? `<img src="${esc(p.src)}" alt="${esc(L(p.alt))}" loading="lazy">` : k === "story" ? crackArt() : planArt(); }
   $("#clock").dataset.d = "";
   $("#storyTxt").innerHTML = ["1", "2", "3"].map(k => `<p>${esc(t("story." + k))}</p>`).join("");
-  const hung = !!$(".pr.in");
-  $("#hang").innerHTML = C.hours.map((s, i) => { const [h, m] = s.t.split(":"), k = Math.min(1, (h * 60 + +m - 870) / 174), n = (a, b) => (a + (b - a) * k ** 1.5).toFixed(1); return `<figure class="pr pr${i + 1}${i % 2 || s.ar !== "3/2" && s.ar !== "16/9" ? "" : " wide"}${hung ? " in" : ""}" style="--ar:${s.ar};--dx:min(${n(2, 11)}vw,${n(12, 110)}px);--dy:${n(12, 26)}px;--bl:${n(5, 15)}px"><span class="sh" aria-hidden="true"></span><div class="im"><img src="${esc(s.src)}" alt="${esc(L(s.alt))}" loading="lazy" decoding="async"></div><figcaption><time datetime="${s.t}">${s.time}</time><p>${esc(L(s.p))}</p></figcaption></figure>`; }).join("");
+  /* Hang the prints once; a language change only rewrites their words, so the reveal is not lost. */
+  if ($(".pr")) $$(".pr").forEach((e, i) => { $("img", e).alt = L(C.hours[i].alt); $("p", e).textContent = L(C.hours[i].p); });
+  else $("#hang").innerHTML = C.hours.map((s, i) => { const [h, m] = s.t.split(":"), k = Math.min(1, (h * 60 + +m - 870) / 174), n = (a, b) => (a + (b - a) * k ** 1.5).toFixed(1); return `<figure class="pr pr${i + 1}${i % 2 || s.ar !== "3/2" && s.ar !== "16/9" ? "" : " wide"}" style="--ar:${s.ar};--dx:min(${n(2, 11)}vw,${n(12, 110)}px);--dy:${n(12, 26)}px;--bl:${n(5, 15)}px"><span class="sh" aria-hidden="true"></span><div class="im"><img src="${esc(s.src)}" alt="${esc(L(s.alt))}" loading="lazy" decoding="async"></div><figcaption><time datetime="${s.t}">${s.time}</time><p>${esc(L(s.p))}</p></figcaption></figure>`; }).join(""), reveal && $$(".pr").forEach(reveal);
   $("#ledger").innerHTML = C.schedule.map(s => `<li data-at="${s.at}"><div><time datetime="${s.t}">${s.time}</time>${dial(s.t)}</div><div><h3>${esc(L(s.h))}</h3><button type="button" class="where" aria-label="${esc(L(s.w))}. ${t("ui.show")}">${esc(L(s.w))}</button><p>${esc(L(s.p))}</p></div></li>`).join("");
   $("#venueName").textContent = C.venue.name; $("#venueAddr").textContent = C.venue.address; $("#venueNote").textContent = L(C.venue.note);
   $("#gmap").href = `https://www.google.com/maps/search/?api=1&query=${C.venue.lat}%2C${C.venue.lng}`;
@@ -1264,8 +1265,9 @@ addEventListener("keydown", e => { if (e.key === "Escape" && $("#nav").classList
 document.addEventListener("click", e => { if (!e.target.closest(".header")) menu(false); });
 let current = "";
 function spy() { $$("#nav a").forEach(a => a.getAttribute("href") === "#" + current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
+let reveal = null;
 if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) current = e.target.id; }); spy(); }, { rootMargin: "-45% 0px -50% 0px" }); $$("main section").forEach(s => io.observe(s));
-  const ho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ho.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" }); $$("main h2, .dear, .plate, .pr, .ledger").forEach(e => { e.classList.add("rv"); ho.observe(e); }); }
+  const ho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ho.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" }); reveal = e => { e.classList.add("rv"); ho.observe(e); }; $$("main h2, .dear, .plate, .ledger").forEach(reveal); }
 
 /* ---------- scroll is time of day ---------- */
 let scrollN = 0, scrollPx = 0, heroP = 0, nightP = 0, sceneOn = true, nightOn = false;
