@@ -1,0 +1,46 @@
+/* The paper opening ends on a printed contents spread. */
+#what .mast{display:flex;align-items:baseline;width:auto;height:auto;margin:0;font-size:clamp(58px,min(21vw,10.6svh),124px);letter-spacing:-.061em;line-height:.96}
+#what .mast span{line-height:.96;transform-origin:50% 100%}
+.lead #what .mast span{color:#b8341c;text-shadow:0 1px #fff7}
+#what .t{display:flex;align-items:center;justify-content:space-between;position:relative;border-bottom:1px solid #403b303d;padding-bottom:10px}
+#what .t:after{content:'G. STUDIO';font:500 10px/1.5 Inter,sans-serif;letter-spacing:.17em;align-self:flex-end;padding-bottom:.35em}
+body:not(.lead) #what .t{visibility:hidden}
+#what .h .q{font-size:14px!important;letter-spacing:-.012em}
+#what .h .by{display:none}
+#what .h h1{font:500 min(8.7vw,4.95svh)/.99 Bodoni,serif!important;letter-spacing:-.041em!important;margin:clamp(10px,2svh,25px) 0 8px!important}
+#what h1 i{font:inherit;color:#a3331e;font-style:italic}
+.crease{opacity:.26!important}
+.card .im{box-shadow:0 1px 1px #2b1e1966,1px 4px 5px -2px #30211a30,3px 10px 13px -9px #30211a63;transition:box-shadow .36s,translate .36s cubic-bezier(.16,1,.3,1)}
+.card .im:after{content:'';position:absolute;inset:0;box-shadow:inset 0 1px #fff3,inset 0 -1px #0001}
+.card .vb{display:flex;gap:6px;align-items:baseline;color:#211b17;inset:calc(100% + 7px) auto auto 0;background:none!important;padding:0!important;font:500 clamp(12px,3.18vw,15px)/1.13 Inter,sans-serif;letter-spacing:-.025em;max-width:100%}
+.card .vb:before{content:attr(data-no);color:#9f3621;font:500 10px/1 Inter,sans-serif;letter-spacing:0}
+.card.inspect .im{translate:0 -5px;box-shadow:0 2px 3px #24190855,2px 13px 18px -5px #27140b55}
+.card.inspect .vb{color:#922610}
+@media(max-width:460px){.card .vb{gap:4px}.card .vb:before{display:none}}
+@media(max-height:680px) and (orientation:portrait){#what .t{padding-bottom:5px}#what .h h1{margin:10px 0 4px!important}#what .mast{font-size:9svh}.card .vb{font-size:11.5px}}
+@media(orientation:landscape) and (min-height:521px){
+ #what .t{position:absolute;left:4.2vw!important;top:6.2vh!important;width:24.5vw;display:block;padding-bottom:3vh}
+ #what .t:after{position:absolute;top:0;left:0;letter-spacing:.23em;font-size:12px}
+ #what .mast{margin:5.6vh 0 0 -.045em;font-size:min(8.65vw,15vh)}
+ #what .h{position:absolute;top:38vh!important;left:4.2vw!important}
+ #what .h h1{font-size:min(4.2vw,7.6vh)!important;line-height:.99!important;margin:0 0 3vh!important}
+ #what .h .q{font-size:clamp(14px,1.15vw,19px)!important;max-width:21vw;white-space:normal}
+ .card .vb{font-size:clamp(13px,1.05vw,18px);gap:10px;top:calc(100% + 11px)}
+ .card .vb:before{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.card .im{transition:none!important;translate:none!important}}
+#what .mast{letter-spacing:-.045em}
+#what .h .q{font-weight:400!important}
+#what .h .q:after{content:' ↘';color:#ae351b}
+@media (min-width:950px) and (orientation:landscape) and (min-height:521px){
+ #what .h .by{display:block;width:19vw;font-size:clamp(13px,1vw,16px);margin-top:4vh;color:#554c40}
+ #what .h .q:after{content:' →'}
+}
+@media (max-width:360px){.card .vb{font-size:11px;letter-spacing:-.04em}}
+#what .h .by{display:none!important}
+@media (orientation:landscape) and (min-height:521px) and (max-height:730px){
+ #what .h{top:33vh!important}
+ #what .h h1{font-size:min(4.15vw,7.3vh)!important;margin-bottom:1.6vh!important}
+}
+@media(max-width:380px){.card .vb.escolta{width:max-content;max-width:112%;white-space:nowrap}}
+@media(orientation:landscape) and (max-height:520px){#what .mast{font-size:39px}#what .h h1{font-size:20px!important;margin:5px 0!important}#what .t{padding-bottom:4px}#what .h .q{font-size:12px!important}.card .vb{font-size:11px;top:calc(100% + 4px)}}
