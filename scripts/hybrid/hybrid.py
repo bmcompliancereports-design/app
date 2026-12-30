@@ -3,7 +3,7 @@ import cv2,numpy as np,json,sys,subprocess,os,functools
 from PIL import Image,ImageDraw,ImageFont
 cv2.setNumThreads(1);S=os.environ.get('SRC','/tmp/claude-0/s/461851518510/scratchpad/fin')+'/';D=os.environ.get('UP','/root/.claude/uploads/1bf797bc-b11e-5ba6-bce9-10d996f7fd65')+'/'
 FONT='/tmp/claude-0/s/461851518510/scratchpad/font/';LOCK='/home/user/app/out/locked/'
-W,H=1080,1920;ESP=np.float32([25,29,33]);LIN=(251,249,244);TER=(185,54,32)
+W,H=1080,1920;ESP=np.float32([25,29,33]);LIN=(251,249,244);TER=(185,54,32);VMARK=(224,62,45);VTEXT=(232,80,63)
 cl=lambda v,a=0.,b=1.:min(b,max(a,v));p=lambda f,a,b:cl((f-a)/(b-a));mix=lambda a,b,k:a+(b-a)*k;sm=lambda k:k*k*(3-2*k)
 def site(x):  # cubic-bezier(.22,1,.36,1)
     if x<=0:return 0.
@@ -20,6 +20,16 @@ def spring(t,w=11,z=.8):
 def sheen(img,h):
     """the glass's own reflection, sampled without the bright hand so no glow leaks round the fingers"""
     k=(1-np.clip(cv2.dilate(h,np.ones((9,9)))*1.5,0,1))[...,None];return cv2.GaussianBlur(img*k,(0,0),9)/(cv2.GaussianBlur(k,(0,0),9)[...,None]+.02)
+def bez(a,b,c,d,x):
+    if x<=0:return 0.
+    if x>=1:return 1.
+    lo,hi=0.,1.
+    for _ in range(24):
+        t=(lo+hi)/2;v=3*(1-t)**2*t*a+3*(1-t)*t*t*c+t**3
+        lo,hi=(t,hi) if v<x else (lo,t)
+    return 3*(1-t)**2*t*b+3*(1-t)*t*t*d+t**3
+OUTC=lambda x:bez(.16,1,.3,1,x);INOUT=lambda x:bez(.65,0,.35,1,x)
+def K(f,a,b,y0,y1,e=OUTC):return y0+(y1-y0)*e(cl((f/60-a)/(b-a)))   # a, b in film seconds
 rd=functools.lru_cache(64)(lambda n:cv2.imread(n if n[0]=='/' else S+n,cv2.IMREAD_UNCHANGED))
 bgr=lambda n:rd(n)[...,:3]
 A3=lambda s,x,y:np.array([[s,0,x],[0,s,y],[0,0,1.]])
@@ -52,7 +62,7 @@ def subimg(i):
     _,_,L,cx,by,kind=SUB[i];im=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(im)
     for j,l in enumerate(L):
         parts=[(t,k%2) for k,t in enumerate(l.split('*')) if t];w=sum(G[k].getlength(t) for t,k in parts);x=cx-w/2;y=by-50*(len(L)-1-j)
-        for t,k in parts:d.text((x,y),t,font=G[k],fill=(TER if k else LIN)+(255,),anchor='ls');x+=G[k].getlength(t)
+        for t,k in parts:d.text((x,y),t,font=G[k],fill=((VTEXT if i in(1,2,3) else TER) if k else LIN)+(255,),anchor='ls');x+=G[k].getlength(t)
     a=np.asarray(im).astype(np.float32);al=a[...,3:]/255;return a[...,2::-1],al,(cv2.GaussianBlur(al[...,0],(0,0),16)[...,None]*2.2).clip(0,1),(cv2.GaussianBlur(al[...,0],(0,0),3)[...,None]*1.3).clip(0,1)
 def subs(img,f):
     for i,s in enumerate(SUB):
@@ -63,6 +73,8 @@ def subs(img,f):
     return img
 yy,xx=np.mgrid[:H,:W].astype(np.float32)
 def scrim(img,f,kind,o=1.):
+    if kind=='top2':
+        t=np.clip((410-yy[:,:1])/200,0,1);t=t*t*(3-2*t);return img*(1-.86*t[...,None]*o)
     if kind=='top':t=np.clip((470-yy[:,:1])/330,0,1);m=.74*t*t*(3-2*t)
     else:t=np.clip((yy[:,:1]-1330)/330,0,1);m=.46*t*t*(3-2*t)
     return img*(1-m[...,None]*o)
@@ -102,20 +114,23 @@ _dk=928/1177.;_dM=np.float32([[_dk,0,464-724.*_dk],[0,_dk,1039-1293*_dk]])
 DATU,DCL=[cv2.warpAffine(cv2.resize(x,None,fx=1,fy=1),_dM,(928,2078),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REFLECT) for x in(cv2.imread(D+'aa134f07-image.jpg'),bgr('datu_clean.png'))]
 CLASP=rd('clasp.png');CX,CY=464,1039+(int(1004*1.288)-1293)*_dk+0
 CW=872;CTOP=360;_cd=cv2.resize(CARD,(CW,1308),interpolation=cv2.INTER_AREA).astype(np.float32)
-def wrapped(f,with_card=True):
-    """the royal wrap: clasp turns and lifts away, then the two velvet panels part on the exact centre seam"""
-    o=.45*site(p(f,982,1034))+.55*sm(p(f,982,1034));base=np.empty((2078,928,3),np.float32);base[:]=ESP
-    if o>0:
-        if with_card:
-            sh=np.zeros((2078,928),np.float32);sh[CTOP+18:CTOP+1326,28:900]=1;base*=1-.6*cv2.GaussianBlur(sh,(0,0),20)[...,None];m=(rr(CW,1308,10)/255.)[...,None];t=base[CTOP:CTOP+1308,28:900];t[:]=over(t,_cd,m)
-        off=int(round(o*560));X=np.arange(928);dist=np.minimum(np.abs(X-(464-off)),np.abs(X-(464+off)));base*=1-(.62*np.exp(-dist/70.)*(1-.55*o))[None,:,None]
-        L=DCL[:,:464][:, off:] if off<464 else None
-        if L is not None and L.shape[1]:base[:,:464-off]=L;base[:,464+off:]=DCL[:,464:928-off]
-        return base
-    k=p(f,968,984);im=(DCL if k>0 else DATU).astype(np.float32).copy()
-    if k>0:
-        a=sm(k);sc=_dk*(1+.12*a);an=np.radians(48*a);h,w=CLASP.shape[:2];c,q=np.cos(an)*sc,np.sin(an)*sc;M=np.float32([[c,-q,CX-c*w/2+q*h/2],[q,c,CY-14*a-q*w/2-c*h/2]]);z=cv2.warpAffine(CLASP,M,(928,2078),flags=cv2.INTER_AREA);al=z[...,3:]/255.*(1-sm(p(f,975,984)));sh=cv2.GaussianBlur(al[...,0].astype(np.float32),(0,0),8+14*a);im*=1-.5*np.roll(sh,int(10+16*a),0)[...,None];im=over(im,z[...,:3],al)
-    return im
+ENV=(470+16,2132-18);_es=2078/(ENV[1]-ENV[0]);_eM=np.float32([[_es,0,464-724.*_es],[0,_es,-ENV[0]*_es]])
+DT=cv2.warpAffine(bgr('datu_clean.png'),_eM,(928,2078),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)   # envelope only, no table
+HABI=cv2.resize(bgr('rope/000.jpg'),(928,2078),interpolation=cv2.INTER_AREA).astype(np.float32)               # the same full-bleed screen as the pull shot
+def clasp(im,o,s=1.):
+    if o<=0:return im
+    h,w=CLASP.shape[:2];c=_es*s;M=np.float32([[c,0,464-c*w/2],[0,c,(1293-ENV[0])*_es-c*h/2]]);z=cv2.warpAffine(CLASP,M,(928,2078),flags=cv2.INTER_CUBIC);al=z[...,3:]/255.*o
+    sh=cv2.GaussianBlur(al[...,0].astype(np.float32),(0,0),12);im=im*(1-.5*np.roll(sh,14,0)[...,None]);return over(im,z[...,:3],al)
+DATU=np.clip(clasp(DT.astype(np.float32),1.),0,255).astype(np.uint8)
+def wrapped(f):
+    """clasp lifts off, then two velvet doors clear a Habi screen that never moves"""
+    o=K(f,16.33,16.75,0,1)
+    if o<=0:
+        k=K(f,16.20,16.33,1,0,INOUT);return clasp(DT.astype(np.float32),k,1+.06*(1-k))
+    base=HABI.copy();off=o*.52*928;n=int(off);u=off-n
+    if n<464:
+        L=DT[:,n:464].astype(np.float32);base[:,:464-n]=L;base[:,464+n:]=DT[:,464:928-n]
+    return base
 def screen2(f):
     if f<914:return chat(f)
     e=site(p(f,914,944))
@@ -138,42 +153,79 @@ def shot1_still(f):
     img=phone(img,chat(f),M@persp(GL,Q1),h,.32,(-4,-3,7),mix(.1,1,sm(p(f,664,680))))
     return scrim(img,f,'top')
 TIP=np.float32([775,1265])*PS
-def press(f):return p(f,892,905)*(1-sm(p(f,908,924)))+p(f,956,969)*(1-sm(p(f,973,1000)))
+def press(f):return p(f,892,905)*(1-sm(p(f,908,924)))
 def cam2(f):
     s=PS*(1+.03*p(f,840,1122));c=np.float32([540,922]);return A3(s,c[0]*(1-s/PS),c[1]*(1-s/PS))
 CY0,CW0=790,886
-def card_cam(f):return CW0*(1+.06*sm(p(f,1150,1345))*.6+.06*.4*p(f,1150,1345))
+_h2=np.load(S+'hand2.npz');PL2=cv2.imread(S+'plate2.png');HS2=cv2.imread(S+'hshadow.png',0);PHM=cv2.imread(S+'phmask.png',0);HRGB,HA,HC=_h2['rgb'],_h2['a'],_h2['cut'];HAC=(HA*(1-HC/255.)).astype(np.uint8);PL2k,HRk=reg(PL2),reg(HRGB)
+T3=lambda x,y:A3(1,x,y)
+def hand_at(f):
+    t=f/60
+    if t<15.9:x,y=K(f,15.10,15.40,0,140),K(f,15.10,15.40,0,120)
+    elif t<16.30:x,y=K(f,15.95,16.18,140,0,INOUT),K(f,15.95,16.18,120,0,INOUT)
+    else:x,y=K(f,16.30,16.95,0,640,INOUT),K(f,16.30,16.95,0,700,INOUT)
+    return x,y,K(f,16.30,16.95,0,8,INOUT)
+def rig(f):
+    s=K(f,16.30,17.30,1,1.30);y=K(f,16.30,17.30,0,165);return T3(540,922+y)@np.diag([s,s,1.])@T3(-540,-922)
+def wm(im,x0,x1,y0,y1):
+    """rectangle of the woven HABI wordmark"""
+    a=im[y0:y1,x0:x1].astype(np.float32);m=cv2.GaussianBlur((a.min(2)>120).astype(np.float32),(0,0),3)>.35;ys,xs=np.where(m);return x0+np.percentile(xs,.5),y0+np.percentile(ys,.5),x0+np.percentile(xs,99.5),y0+np.percentile(ys,99.5)
+WC=wm(CARD,240,1360,300,780);WH=wm(HABI,60,880,235,560)
+def notext(im,x0,x1,y0,y1):
+    """the same weave without the guest lines: each half is filled from its own side, on the weave's own repeat"""
+    a=im.astype(np.float32);o=a.copy();c=(x0+x1)//2;w=c-x0;m=np.zeros(a.shape[:2],np.float32);m[y0:y1,x0:x1]=1;m=cv2.GaussianBlur(m,(0,0),4)[...,None]
+    for dst,sg in((x0-8,-1),(c,1)):
+        e=[(np.abs(a[y0-26:y0-6,dst:dst+w]-a[y0-26:y0-6,dst+sg*k:dst+sg*k+w]).mean(),k) for k in range(w+10,w+60) if 0<=dst+sg*k and dst+sg*k+w+8<=a.shape[1]];k=min(e)[1] if e else w;o[y0-12:y1+12,dst:dst+w+8]=a[y0-12:y1+12,dst+sg*k:dst+sg*k+w+8]
+    return a*(1-m)+o*m
+def text_box(im,y0,y1):
+    m=im[y0:y1,int(im.shape[1]*.2):int(im.shape[1]*.8)].min(2)>175;ys,xs=np.where(m);return int(im.shape[1]*.2)+xs.min()-14,int(im.shape[1]*.2)+xs.max()+14,y0+ys.min()-12,y0+ys.max()+14
+HABI0=notext(HABI,*text_box(HABI,1180,1450));CARD0=notext(CARD,*text_box(CARD,1550,1890))
+def card_pose(f):
+    """floating card, anchored at its bottom edge for the macro push"""
+    m=K(f,19.40,22.25,1,1.18,INOUT);return CW0*m,CY0+CW0*.75-CW0*.75*m
 def shot2(f):
-    M0=cam2(min(f,1122)) if f<1122 else cam2(1122)@np.eye(3)
-    k=p(f,1118,1160);z=k*k*k*(k*(6*k-15)+10);M=M0
-    if z>0:
-        H0=M0@persp(GL,Q2)@TX;a=H0@np.array([28,CTOP,1.]);b=H0@np.array([900,CTOP+1308,1.]);a,b=a[:2]/a[2],b[:2]/b[2];w0=b[0]-a[0];c0=(a+b)/2;w=w0*(card_cam(f)/w0)**z;s=w/w0;c1=c0+(np.array([540,CY0])-c0)*(1-(1-z)**1.0);M=A3(s,c1[0]-s*c0[0],c1[1]-s*c0[1])@M0
-    img=warp(P2,M,cv2.INTER_LINEAR,cv2.BORDER_REPLICATE,key=P2k);h=warp(hz['h2'],M,cv2.INTER_LINEAR);d=press(f)
-    if d>0:
-        r=np.exp(-((xx-TIP[0]-70)**2+(yy-TIP[1]-110)**2)/(2*150.**2))*d;mx,my=xx+3.5*r,yy-7*r;img=cv2.remap(img,mx,my,1);h=cv2.remap(h,mx,my,1)
-    img=img.astype(np.float32);h=h.astype(np.float32)/255;fd=sm(p(f,1122,1146))
-    ui=screen2(f) if f<1040 else _late()
-    img=phone(img,ui,M@persp(GL,Q2),h,.4,(-9,6,12-3*d))
-    img=scrim(img,f,'top',1-fd)
-    if fd>0:
-        q=M@persp(GL,Q2)@TX;a=q@np.array([28,CTOP,1.]);b=q@np.array([900,CTOP+1308,1.]);a,b=a[:2]/a[2],b[:2]/b[2]
-        st=card(STAGE,CARD,(a[0]+b[0])/2,(a[1]+b[1])/2,b[0]-a[0],key=CARDk);img=over(img,st,fd)
+    Mc=rig(f)@cam2(min(f,1122));k=p(f,1118,1160);z=k*k*k*(k*(6*k-15)+10);M=Mc;cw=None
+    if f>=1118:
+        H0=Mc@persp(GL,Q2)@TX;q=lambda x,y:(lambda v:v[:2]/v[2])(H0@np.array([x,y,1.]));a,b=q(WH[0],WH[1]),q(WH[2],WH[3])
+        w0=(b[0]-a[0])/(WC[2]-WC[0])*1600;mid=np.array([(WC[0]+WC[2])/2-800,(WC[1]+WC[3])/2-1200]);c0=(a+b)/2-mid*w0/1600;cw=w0*(CW0/w0)**z;cc=c0+(np.array([540,CY0])-c0)*z
+        s=cw/w0;w1=cc+mid*cw/1600;w_=(a+b)/2;M=A3(s,w1[0]-s*w_[0],w1[1]-s*w_[1])@Mc
+    ui=screen2(f) if f<1006 else HABI if f<=1125 else over(HABI,HABI0,p(f,1125,1130));H2=M@persp(GL,Q2);fd=sm(p(f,1122,1146));live=p(f,900,906)
+    if fd>=1:img=np.zeros((H,W,3),np.float32)
+    else:
+        img=0
+        if live<1:   # the untouched still, up to the moment the thumb lifts
+            im=warp(P2,M,cv2.INTER_LINEAR,cv2.BORDER_REPLICATE,key=P2k);h=warp(hz['h2'],M,cv2.INTER_LINEAR);d=press(f)
+            if d>0:r=np.exp(-((xx-TIP[0]-70)**2+(yy-TIP[1]-110)**2)/(2*150.**2))*d;mx,my=xx+3.5*r,yy-7*r;im=cv2.remap(im,mx,my,1);h=cv2.remap(h,mx,my,1)
+            img=phone(im.astype(np.float32),ui,H2,h.astype(np.float32)/255,.4,(-9,6,12-3*d))
+        if live>0:
+            pl=warp(PL2,M,cv2.INTER_LINEAR,cv2.BORDER_REPLICATE,key=PL2k).astype(np.float32);x,y,r=hand_at(f)
+            if f>=1017:im=phone(pl,ui,H2,np.zeros((H,W),np.float32),.4,(-9,6,12))
+            else:
+                a=np.radians(r);R_=T3(1080+x,1920+y)@np.array([[np.cos(a),-np.sin(a),0],[np.sin(a),np.cos(a),0],[0,0,1.]])@T3(-1080,-1920);B=Mc@np.linalg.inv(cam2(f));C=cam2(f)
+                N=B@R_@C;c=cl(x/30);A_=HA if c<=0 else HAC if c>=1 else (HA*(1-c)+HAC*c).astype(np.uint8)
+                ha=warp(A_,N,cv2.INTER_LINEAR);hc=warp(HRGB,N,cv2.INTER_LINEAR,cv2.BORDER_REPLICATE,key=HRk);sh=255-warp(255-HS2,N,cv2.INTER_LINEAR);d=press(f)
+                if d>0:g=np.exp(-((xx-TIP[0]-70-x)**2+(yy-TIP[1]-110-y)**2)/(2*150.**2))*d;mx,my=xx+3.5*g,yy-7*g;ha=cv2.remap(ha,mx,my,1);hc=cv2.remap(hc,mx,my,1)
+                ha=ha.astype(np.float32)/255;lift=cl((x+y)/260);sf=sh.astype(np.float32)/255
+                if lift>0:sf=cv2.GaussianBlur(sf,(0,0),.1+10*lift);sf=1-(1-sf)*(1-.35*lift);sf*=1-.30*lift*cv2.resize(cv2.GaussianBlur(cv2.resize(np.roll(np.roll(ha,16,1),26,0),(270,480),interpolation=3),(0,0),7),(W,H))
+                sf=1-(1-sf)*(1-warp(PHM,M,cv2.INTER_LINEAR).astype(np.float32)/255);im=phone(pl*sf[...,None],ui,H2,ha,.4,(-9+8*lift,6+10*lift,12+10*lift-3*d));im=over(im,hc.astype(np.float32),ha[...,None])
+            img=im if live>=1 else img*(1-live)+im*live
+        img=scrim(img,f,'top2',1-fd)
+    if fd>0:img=over(img,STAGE,fd)
+    if f>=1125:k=p(f,1131,1138);img=card(img,CARD if k>=1 else np.clip(over(CARD0,CARD,k),0,255).astype(np.uint8),cc[0],cc[1],cw,key=CARDk if k>=1 else None,o=p(f,1125,1137))
     return img
-_late=functools.lru_cache(1)(lambda:wrapped(1040))
+# baselines measured on the 1600 px card
+BASE=((1748,524,1080),(1840,706,894))
 def spot(f):
-    w=card_cam(f);img=card(STAGE,CARD,540,CY0,w,key=CARDk);s=w/1600;Y=lambda v:CY0+(v-1200)*s;a=sm(p(f,1160,1180));m=sm(p(f,1228,1252))
-    y=mix(Y(1683),Y(1822),m);rx,ry=mix(330,190,m)*s*2.0,mix(105,62,m)*s*1.7
-    d=((xx-540)/rx)**2+((yy-y)/ry)**2;g=1/(1+d**2);inside=1-np.clip(1-g,0,1)*.52*a;img=img*inside[...,None]
-    # the thread: under her name, then under her seats
-    n=site(p(f,1176,1204))
-    if n>0:
-        hw=mix(285,110,m)*s;yy0=mix(Y(1768),Y(1862),m);x0=540-hw;m_=np.zeros((H,W),np.uint8);cv2.line(m_,(int(x0*16),int(yy0*16)),(int((x0+2*hw*n)*16),int(yy0*16)),255,6,cv2.LINE_AA,4);img=over(img,np.float32([44,72,205]),(m_/255.)[...,None])
+    w,cy=card_pose(f);img=card(STAGE,CARD,540,cy,w,key=CARDk);s=w/1600
+    for (by,x0,x1),u,o in((BASE[0],K(f,19.60,19.95,0,1),K(f,20.40,20.60,1,0,INOUT)),(BASE[1],K(f,20.60,20.95,0,1),1.)):
+        if u<=0 or o<=0:continue
+        k=w/CW0;X0=540+(x0-800)*s;X1=X0+(x1-x0)*s*u;Y0=cy+(by-1200)*s+8*k;m_=np.zeros((H,W),np.uint8);cv2.rectangle(m_,(int(X0*16),int(Y0*16)),(int(X1*16),int((Y0+3*k)*16)),255,-1,cv2.LINE_AA,4);img=over(img,np.float32(VMARK[::-1]),(m_/255.)[...,None]*o)
     return img
-CF,CF0=bgr('conf.png'),bgr('conf0.png');CFk,CF0k=reg(CF),reg(CF0)
+CF,CF0=bgr('confd.png'),bgr('confd0.png');CFk,CF0k=reg(CF),reg(CF0)
 def confirmed(f):
     k=p(f,1349,1439);w=886*(1+.03*k);t=CF0.copy() if False else CF0.copy();c=sm(p(f,1366,1384));x=546-10;n=int(112*c)
     if n:t[720:840,x:x+n]=CF[720:840,x:x+n]
-    return card(thread(STAGE,CY0,1,14*np.sin(k*2.2)),t,540,CY0,w)
+    return card(STAGE,t,540,CY0,w)
 # ---------------------------------------------------------------- the pull
 TM=json.load(open(S+'tmap.json'));QV=np.load(S+'quad_s.npy')
 fr=functools.lru_cache(8)(lambda i:cv2.imread(S+f'clean/{i+1:03d}.png'))
@@ -204,14 +256,38 @@ def pull1(f):
 def pull(f):
     if f<1549:return pull1(f)
     return sum(pull1(cl(f+d,1440,1559.9)) for d in np.linspace(-.24,.24,9))/9
+KL,SEAM=46,1020;CLOTH=bgr('cloth.png')
+def beam_top(im):
+    """row where the wooden beam starts"""
+    r=im[300:1700].mean(1).astype(np.float32);b=r[:,2]-r[:,0];i=int(np.argmax(b>18));return 300+i
+def warp_ext(im,o):
+    """the loom's own warp threads carried up from the beam to the top of the frame"""
+    if o<=0:return im
+    y=beam_top(im);bh=int(np.argmax((im[y+10:y+200].mean(1)[:,2]-im[y+10:y+200].mean(1)[:,0])<14))+10;y1=y+bh+22;prof=np.median(im[y1:y1+90].astype(np.float32),0)
+    t=np.linspace(0,1,y)[:,None,None];tex=np.repeat(prof[None],y,0)*(.82+.18*t)*(1-.35*np.clip((np.arange(y)-(y-26))/26.,0,1)[:,None,None]);im=im.astype(np.float32).copy();im[:y]=im[:y]*(1-o)+tex*o;return np.clip(im,0,255).astype(np.uint8)
 def loom(f):
-    i=int(cl(f-1560,0,149));im=bgr(f'loom/{i:03d}.jpg');s=1080/1170*(1+.045*site(p(f,1560,1610))*(1-sm(p(f,1610,1709))));return warp(im,A3(s,540-585*s,830*(1-s*1170/1080)-OFF*s*1170/1080),border=1).astype(np.float32)
+    i=int(cl(f-1560,0,149));s=1080/1170*(1+.045*site(p(f,1560,1610))*(1-sm(p(f,1610,1709))));M=A3(s,540-585*s,830*(1-s*1170/1080)-OFF*s*1170/1080)
+    bot,top=K(f,26.36,26.66,0,1150,INOUT),K(f,26.42,26.72,0,-900,INOUT)
+    if f<1582:im=CLOTH
+    else:
+        im=warp_ext(bgr(f'loom/{max(i,KL):03d}.jpg'),1. if f<1605 else K(f,26.75,27.10,1,.35,INOUT)).copy();k=1080/1170
+        b,t=int(round(bot/k)),int(round(-top/k));h0=im.shape[0]
+        for edge,sg in((SEAM+b,-1),(SEAM-t,1)):   # soft shadow each cloth edge drops on the loom
+            if 0<edge<h0 and (b or t):
+                n=46;a,c=(max(0,edge-n),edge) if sg<0 else (edge,min(h0,edge+n))
+                if c>a:d=(edge-np.arange(a,c)) if sg<0 else (np.arange(a,c)-edge);im[a:c]=(im[a:c]*(1-.45*np.exp(-d/16.)*min(1,(b+t)/90.))[:,None,None]).astype(np.uint8)
+        if SEAM+b<h0:im[SEAM+b:]=CLOTH[SEAM:h0-b]
+        if t<SEAM:im[:SEAM-t]=CLOTH[t:SEAM]
+    if i<KL:
+        r=rd(f'rope2/{i:03d}.png');a=r[...,3:]/255.;im=np.clip(im*(1-a)+r[...,:3]*a,0,255).astype(np.uint8)
+    return warp(im,M,border=1).astype(np.float32)
 # ---------------------------------------------------------------- the message arrives: moving footage, two pieces around the clip's own cut
 CUT=718;QA=np.load(S+'q1a.npy');QB=np.load(S+'q2.npy')
 f2=functools.lru_cache(8)(lambda i:cv2.imread(S+f'c2/{i:03d}.png'));h2m=functools.lru_cache(8)(lambda i:cv2.imread(S+f'm2/{i:03d}.png',0).astype(np.float32)/255)
 @functools.lru_cache(6)
 def flow2(i):
     a,b=[cv2.cvtColor(f2(j),6) for j in(i,i+1)];d=cv2.DISOpticalFlow_create(1);return d.calc(a,b,None),d.calc(b,a,None)
+_gy,_gx=np.mgrid[:2078,:928].astype(np.float32);GLOW=(np.clip(1-np.hypot((_gx-464)/(464*2**.5),(_gy-727)/(1351*2**.5))/.7,0,1)[...,None]*np.float32([168,217,255])).astype(np.uint8)
 def tween(get,i,u):
     if u<.02:return get(i)
     F,B=flow2(i);a=cv2.remap(get(i),np.float32(gx-F[...,0]*u),np.float32(gy-F[...,1]*u),1,borderMode=1);b=cv2.remap(get(i+1),np.float32(gx-B[...,0]*(1-u)),np.float32(gy-B[...,1]*(1-u)),1,borderMode=1);return cv2.addWeighted(a,1-u,b,u,0)
@@ -223,11 +299,11 @@ def shot1(f):
         t=max(78.,min(105.9,t));i=int(t);u=t-i;src=tween(f2,i,u);q=(1-u)*QB[i-78]+u*QB[i-77];z=1.5*(1+.03*sm(p(f,CUT-20,860)))
     A=A3(z,540-360*z,960-640*z);img=cv2.warpPerspective(src,A,(W,H),flags=cv2.INTER_CUBIC,borderMode=1).astype(np.float32);q=cv2.perspectiveTransform(np.float32(q)[None],A)[0]
     img=np.clip(img+(img-cv2.GaussianBlur(img,(0,0),1.6))*.35,0,255)
-    if f<CUT:
-        o=sm(p(f,682,692))
-        if o>0:
+    if f<CUT:   # flat phone: a notification glow only, no chat
+        g=K(f,11.10,11.35,0,.22) if f<681 else K(f,11.35,11.95,.22,.12,INOUT)
+        if g>0:
             R=img[...,2];ss=lambda x,a,b:np.clip((x-a)/(b-a),0,1);h=ss(R,58,96)*ss(R-img[...,0],16,34);h=h*h*(3-2*h);b=cv2.erode(cv2.morphologyEx((h>.5).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((21,21))),np.ones((7,7)));h=cv2.GaussianBlur(np.maximum(h,b).astype(np.float32),(0,0),.8)
-            img=over(img,phone(img,chat(f),persp(GL,q),h,.4,(-6,-5,9)),o)
+            M=persp(GL,q)@TX;m=warp(DM,M,1,key=DMk)[...,None]/255.*(1-h[...,None]);gl=warp(GLOW,M,1).astype(np.float32);img=255-(255-img)*(1-gl/255*g*m)
         return scrim(img,f,'top')
     h=cv2.warpPerspective(tween(h2m,i,u),A,(W,H),flags=1);h=np.clip((cv2.GaussianBlur(h,(0,0),1.2)-.32)/.6,0,1).astype(np.float32)
     # the generated page is replaced whole; q is the lit display itself, so the chat fills it edge to edge
@@ -250,7 +326,7 @@ def seven(f):
     def pose(k):
         k=max(0,k);u=k/l;s=1.01+.09*np.exp(-k/1.7)+.03*u+.045*cl((k-(l-5))/5)**2;return w*s,540+d*(7-14*u)*1.2,CY0+10-20*u,d*(1.5-1.1*u)
     k=f-a;mb=[pose(k+j) for j in(-.4,-.13,.13,.4)] if k<3 or k>l-4 else None;ww,x,y,r=pose(k)
-    return card(thread(STAGE,CY0,1,12*np.sin((f-1710)/19)),t,x,y,ww,r,key=CVk[i],mb=mb)
+    return card(STAGE,t,x,y,ww,r,key=CVk[i],mb=mb)
 # ---------------------------------------------------------------- film
 def frame(f):
     if f<840:im=shot1(f)

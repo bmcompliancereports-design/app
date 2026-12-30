@@ -7,3 +7,5 @@
 5. `hybrid.py still <frames>` checks frames, `hybrid.py clip <a> <b> <out>` renders a range. `SRC`, `UP`, `FONT` and `LOCK` at the top of the file name the working folders.
 
 Audio: `assets/audio_master.wav`, muxed without any processing.
+
+v5 (debug and patch pass): `prep2.py` builds the hand-free phone plate and the moving hand cutout, `cap2.js` captures the Habí cloth halves and the cord as separate layers, and `ui2.js` draws the dark confirmation card. Check stills are in `out/v5-stills/`.
