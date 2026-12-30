@@ -1,0 +1,9 @@
+# Hybrid commercial: how it is built
+
+1. `npx remotion render` draws only the two locked ends (f0-671, f1874-2099) into `out/locked/`. Georgia is licensed, so it stays out of git: put `Georgia.TTF` and `Georgiai.TTF` in the folder named by `FONT` and embed them in `src/georgia.local.json`.
+2. `cap.js` captures the live Habí site (guest "Ninang Cora", 3 seats). The cord's free end is pinned to the tracked fingertip.
+3. `track.py`, `tip.py`, `tmap.py` track the phone glass and the fingertip in `assets/live/shot3_swipe.mp4`.
+4. `prep.py` cuts the hands, the clasp and the clean velvet under it. `ui.js` draws the chat and the confirmation card.
+5. `hybrid.py still <frames>` checks frames, `hybrid.py clip <a> <b> <out>` renders a range. `SRC`, `UP`, `FONT` and `LOCK` at the top of the file name the working folders.
+
+Audio: `assets/audio_master.wav`, muxed without any processing.
