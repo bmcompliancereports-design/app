@@ -17,6 +17,9 @@ def site(x):  # cubic-bezier(.22,1,.36,1)
 def spring(t,w=11,z=.8):
     if t<=0:return 0.
     d=w*(1-z*z)**.5;return 1-np.exp(-z*w*t)*(np.cos(d*t)+z*w/d*np.sin(d*t))
+def sheen(img,h):
+    """the glass's own reflection, sampled without the bright hand so no glow leaks round the fingers"""
+    k=(1-np.clip(cv2.dilate(h,np.ones((9,9)))*1.5,0,1))[...,None];return cv2.GaussianBlur(img*k,(0,0),9)/(cv2.GaussianBlur(k,(0,0),9)[...,None]+.02)
 rd=functools.lru_cache(64)(lambda n:cv2.imread(n if n[0]=='/' else S+n,cv2.IMREAD_UNCHANGED))
 bgr=lambda n:rd(n)[...,:3]
 A3=lambda s,x,y:np.array([[s,0,x],[0,s,y],[0,0,1.]])
@@ -82,7 +85,7 @@ def card(img,tex,cx,cy,w,rot=0.,sx=0.,o=1.,key=None,rad=8,mb=None):
     return (img*(1-.62*sh*o))*(1-am*o)+acc*o
 _mask=functools.lru_cache(16)(lambda w,h,r:rr(w,h,r))
 # ---------------------------------------------------------------- phone screens
-hz=np.load(S+'hands.npz');P1=cv2.imread(D+'4fa6cf72-image.jpg');P2=cv2.imread(D+'595bd8e4-image.jpg');P1k,P2k=reg(P1),reg(P2)
+hz=np.load(S+'hands.npz');P1=cv2.imread(S+'clean/P1.png');P2=cv2.imread(S+'clean/P2.png');P1k,P2k=reg(P1),reg(P2)
 Q1=np.float32([[1029.7,663.1],[1307.6,769.4],[1001.9,1270.2],[710.5,1139.6]]);Q2=np.float32([[377.3,493],[1069,493],[1069,1980.5],[377.3,1980.5]])
 UI0,UI1=bgr('ui0.png'),bgr('ui1.png');CARD=bgr('card.png');CARDk=reg(CARD)
 R_M,R_L=(40,446,760,248),(40,712,760,846)
@@ -126,7 +129,7 @@ def phone(img,ui,Hg,handm,spec,shade,on=1.):
     """put ui inside the glass: display mask, hand on top, contact shadow under the hand, a little of the real reflection screened back"""
     M=Hg@TX;m=warp(DM,M,cv2.INTER_LINEAR,key=DMk)[...,None]/255.;u=np.clip(warp(np.clip(ui,0,255).astype(np.uint8),M),0,255).astype(np.float32)
     hs=cv2.GaussianBlur(cv2.resize(handm,(W//2,H//2)),(0,0),shade[2]/2);hs=cv2.warpAffine(cv2.resize(hs,(W,H)),np.float32([[1,0,shade[0]],[0,1,shade[1]]]),(W,H))[...,None]
-    u=u*on*np.float32([.955,.985,1.0])*(1-.55*hs);g=cv2.GaussianBlur(img,(0,0),5)*spec*(1-handm[...,None]);u=255-(255-u)*(255-np.clip(g,0,255))/255
+    u=u*on*np.float32([.955,.985,1.0])*(1-.55*hs);g=sheen(img,handm)*spec*(1-handm[...,None]);u=255-(255-u)*(255-np.clip(g,0,255))/255
     return over(img,u,m*(1-handm[...,None]))
 PS=1080/1449.
 def shot1(f):
@@ -173,7 +176,7 @@ def confirmed(f):
     return card(thread(STAGE,CY0,1,14*np.sin(k*2.2)),t,540,CY0,w)
 # ---------------------------------------------------------------- the pull
 TM=json.load(open(S+'tmap.json'));QV=np.load(S+'quad_s.npy')
-fr=functools.lru_cache(8)(lambda i:cv2.imread(S+f'src/{i+1:03d}.png'))
+fr=functools.lru_cache(8)(lambda i:cv2.imread(S+f'clean/{i+1:03d}.png'))
 @functools.lru_cache(6)
 def flow(i):
     a,b=[cv2.cvtColor(fr(j),6) for j in(i,i+1)];d=cv2.DISOpticalFlow_create(1);return d.calc(a,b,None),d.calc(b,a,None)
@@ -196,7 +199,7 @@ def pull1(f):
     ui=cv2.warpPerspective(ui,np.linalg.inv(TX)@M,(928,2078),flags=cv2.INTER_AREA) if w==0 else ui
     if w==0:img=phone(img,ui,Hs@persp(GL,q),h,.42,(-10,14,11))
     else:
-        T=Hs@persp(GL,q)@M;m=warp(DM,Hs@persp(GL,q)@TX,1)[...,None]/255.;m=np.maximum(m,sm(p(f,1556,1560)));u_=warp(ui,T,border=1).astype(np.float32);sh=cv2.GaussianBlur(h,(0,0),12)[...,None];u_*=1-.5*sh;g=cv2.GaussianBlur(img,(0,0),5)*.42*(1-w)*(1-h[...,None]);u_=255-(255-u_)*(255-np.clip(g,0,255))/255;img=over(img,u_,m*(1-h[...,None]))
+        T=Hs@persp(GL,q)@M;m=warp(DM,Hs@persp(GL,q)@TX,1)[...,None]/255.;m=np.maximum(m,sm(p(f,1556,1560)));u_=warp(ui,T,border=1).astype(np.float32);sh=cv2.GaussianBlur(h,(0,0),12)[...,None];u_*=1-.5*sh;g=sheen(img,h)*.42*(1-w)*(1-h[...,None]);u_=255-(255-u_)*(255-np.clip(g,0,255))/255;img=over(img,u_,m*(1-h[...,None]))
     return scrim(img,f,'low',1-p(f,1546,1558))
 def pull(f):
     if f<1549:return pull1(f)
@@ -226,11 +229,10 @@ def frame(f):
     elif f<1710:im=loom(f)
     else:im=seven(f)
     return subs(im,f)
-_r=np.random.default_rng(7);GR=[cv2.GaussianBlur(_r.normal(0,1,(H+64,W+64)).astype(np.float32),(0,0),.75) for _ in range(6)];GR=[g/g.std() for g in GR]
+DITHER=np.random.default_rng(7).random((H,W,1)).astype(np.float32)-.5
 def grain(im,f):
-    n=int(f*24/60);r=np.random.default_rng(n);g=GR[n%6];y,x=r.integers(0,64,2);g=g[y:y+H,x:x+W]
-    if n%2:g=g[:,::-1]
-    l=im.mean(2)/255;return np.clip(im+(g*(1.7+5.2*np.sqrt(np.clip(l*(1-l),0,1))))[...,None],0,255).astype(np.uint8)
+    """no film grain: only sub-level rounding dither, so dark gradients do not band"""
+    return np.clip(np.rint(im+DITHER*.9),0,255).astype(np.uint8)
 def locked(a,b):
     """decode locked Remotion frames a..b-1"""
     for lo,hi in((0,335),(336,671),(1874,2099)):
@@ -244,7 +246,7 @@ def frames(a,b):
         for f,im in locked(a,min(b,666)):yield f,(im if f<660 else over(im,shot1(f),sm((f-659)/7)))
     for f in range(max(a,666),min(b,1874)):yield f,frame(f)
     if b>1874:yield from locked(max(a,1874),b)
-def enc(a,b,out,scale=None,fps=60,step=1,crf='16'):
+def enc(a,b,out,scale=None,fps=60,step=1,crf='12'):
     v=['-vf',('scale=%s:flags=area,'%scale if scale else '')+'scale=out_color_matrix=bt709,format=yuv420p']
     e=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(fps),'-i','-',*v,'-c:v','libx264','-preset','fast','-crf',crf,'-threads','1','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',out],stdin=subprocess.PIPE)
     for f,im in frames(a,b):
