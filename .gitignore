@@ -1,0 +1,5 @@
+node_modules/
+assets/cap/
+out/proxy*
+out/video-only*
+out/stills/
