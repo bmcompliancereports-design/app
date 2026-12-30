@@ -1,0 +1,18 @@
+const {chromium}=require('playwright'),fs=require('fs');const U='https://habi-loom.vercel.app/?guest=Ninang+Cora&seats=3',m=JSON.parse(fs.readFileSync('tmap.json'));
+const HIDE='#studio,#bar,#tip,#say,.skip,[id*="netlify"]{display:none!important} *{cursor:none!important}';
+const rep=(t,a,b)=>{if(!t.includes(a))throw Error('hook '+a.slice(0,50));return t.replace(a,b)};
+async function page(b,w,h,d,phone){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:d}),p=await c.newPage();await p.addInitScript({path:'/home/user/app/scripts/clock.js'});
+ await p.route('**/app.js',async r=>{const q=await r.fetch();let t=await q.text();t=rep(t,'dp = Math.min(devicePixelRatio || 1, 2);','dp = Math.min(devicePixelRatio || 1, 4);');
+ if(phone){t=rep(t,'(tight ? .47 : .5)','.39');t=rep(t,'const l1 = cl(1 - p * 1.75), l2 = cl(1 - (p - .42) * 1.9)','const l2 = cl(1 - p * 1.75), l1 = cl(1 - (p - .42) * 1.9)');
+  t=rep(t,'const fade = cl((1 - p) * 7);',`const fade = 1, qo = cl((p - .885) / .115), OX = qo * qo * w * 1.15, OY = qo * h * .05, TP = window.__tip, tail0 = tail; const tailF = (s, k) => { if (s > 0 || !TP) return tail0(s, k); const e = TP.e, nx = w * .3, ny = y + drop * 1.0, ex = mix(nx, TP.x, e), ey = mix(ny, TP.y, e), sl = 26 * (1 - p); return bez([cx, y], [cx + (ex - cx) * .12, y + (ey - y) * .55 + sl], [cx + (ex - cx) * .6, ey + sl], [ex, ey], 70); };`);
+  t=rep(t,'const q = tail(s, k); strand(q','const q = tailF(s, k).map(e => [e[0] + OX, e[1] + OY]); strand(q');t=rep(t,'let opened = false;','let opened = false; window.__pull=(v,tip)=>{pull=v;pulled=0;window.__tip=tip;rope()};window.__untie=()=>untie();')}
+ await r.fulfill({response:q,body:t})});
+ await p.goto(U,{waitUntil:'load'});await p.addStyleTag({content:HIDE});await p.evaluate(()=>document.fonts.ready.then(()=>{dispatchEvent(new Event('resize'))}));await p.waitForTimeout(2200);
+ const g=await p.evaluate(()=>[document.querySelector('#gname').innerText,document.querySelector('#gseats').innerText].join());if(g!=='Ninang Cora,3 seats')throw Error(g);await p.evaluate(()=>__freeze());return p}
+const J=(p,f)=>p.screenshot({path:f,type:'jpeg',quality:95});const n=i=>String(i).padStart(3,'0'),ss=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x));
+const tip=k=>({x:m.px[k],y:m.py[k],e:ss(cl(k/16))});
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await page(b,390,873,3,true);await p.addStyleTag({content:'.how{visibility:hidden!important}'});
+await p.evaluate(([v,t])=>__pull(v,t),[m.p[119],tip(119)]);const r=await p.evaluate(()=>{const q=document.querySelector('.pan.bot').getBoundingClientRect(),c=document.querySelector('.pan.top').getBoundingClientRect();return[c.top,c.bottom,q.top,q.bottom,getComputedStyle(document.querySelector('.pan.top')).cssText.length,document.querySelector('#rope').width]});console.log(r);
+await p.addStyleTag({content:'#rope{opacity:0!important}'});await p.screenshot({path:'cloth.png'});
+await p.evaluate(()=>__untie());for(let i=0;i<48;i++){if(i<21)await p.evaluate(()=>__step(16.7));else await p.evaluate(()=>{__step(32);__step(32)});const d=await p.evaluate(()=>{const c=document.querySelector('#rope');return c?c.toDataURL():''});if(d)fs.writeFileSync(`rope2/${n(i)}.png`,Buffer.from(d.split(',')[1],'base64'))}
+await b.close()})().catch(e=>{console.log(e.message);process.exit(1)});
