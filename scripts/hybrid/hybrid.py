@@ -93,7 +93,7 @@ def pop(base,r,t,o):
     if o<=0:return
     x,y,w,h=r;s=.86+.14*t;ww,hh=int(w*s),int(h*s);b=cv2.resize(UI1[y:y+h,x:x+w],(ww,hh),interpolation=3);y0=y+h-hh;m=(rr(ww,hh,56*s)/255.*o)[...,None];t0=base[y0:y0+hh,x:x+ww];hh=t0.shape[0];ww=t0.shape[1];t0[:]=over(t0,b[:hh,:ww],m[:hh,:ww])
 def chat(f):
-    b=UI0.astype(np.float32).copy();pop(b,R_M,spring((f-686)/60),p(f,686,691));pop(b,R_L,spring((f-728)/60),p(f,728,733))
+    b=UI0.astype(np.float32).copy();pop(b,R_M,spring((f-686)/60),p(f,686,691));pop(b,R_L,spring((f-736)/60),p(f,736,741))
     k=p(f,900,906)*(1-p(f,908,916))
     if k>0:  # the card answers the press
         x,y,w,h=R_L;s=1-.035*k;ww,hh=int(w*s),int(h*s);b[y:y+h,x:x+w]=UI0[y:y+h,x:x+w];q=cv2.resize(UI1[y:y+h,x:x+w],(ww,hh),interpolation=3)*(1-.16*k);X,Y=x+(w-ww)//2,y+(h-hh)//2;b[Y:Y+hh,X:X+ww]=over(b[Y:Y+hh,X:X+ww],q,(rr(ww,hh,56)/255.)[...,None])
@@ -132,7 +132,7 @@ def phone(img,ui,Hg,handm,spec,shade,on=1.):
     u=u*on*np.float32([.955,.985,1.0])*(1-.55*hs);g=sheen(img,handm)*spec*(1-handm[...,None]);u=255-(255-u)*(255-np.clip(g,0,255))/255
     return over(img,u,m*(1-handm[...,None]))
 PS=1080/1449.
-def shot1(f):
+def shot1_still(f):
     s=PS*(1.0+.04*p(f,660,840)*1.0);c=np.float32([600,980]) ;s0=PS;M=A3(s,c[0]*(1-s/s0),c[1]*(1-s/s0)) 
     img=warp(P1,M,key=P1k).astype(np.float32);h=warp(hz['h1'],M,cv2.INTER_LINEAR).astype(np.float32)/255
     img=phone(img,chat(f),M@persp(GL,Q1),h,.32,(-4,-3,7),mix(.1,1,sm(p(f,664,680))))
@@ -206,6 +206,38 @@ def pull(f):
     return sum(pull1(cl(f+d,1440,1559.9)) for d in np.linspace(-.24,.24,9))/9
 def loom(f):
     i=int(cl(f-1560,0,149));im=bgr(f'loom/{i:03d}.jpg');s=1080/1170*(1+.045*site(p(f,1560,1610))*(1-sm(p(f,1610,1709))));return warp(im,A3(s,540-585*s,830*(1-s*1170/1080)-OFF*s*1170/1080),border=1).astype(np.float32)
+# ---------------------------------------------------------------- the message arrives: moving footage, two pieces around the clip's own cut
+CUT=718;QA=np.load(S+'q1a.npy');QB=np.load(S+'q2.npy')
+f2=functools.lru_cache(8)(lambda i:cv2.imread(S+f'c2/{i:03d}.png'));h2m=functools.lru_cache(8)(lambda i:cv2.imread(S+f'm2/{i:03d}.png',0).astype(np.float32)/255)
+@functools.lru_cache(6)
+def flow2(i):
+    a,b=[cv2.cvtColor(f2(j),6) for j in(i,i+1)];d=cv2.DISOpticalFlow_create(1);return d.calc(a,b,None),d.calc(b,a,None)
+def tween(get,i,u):
+    if u<.02:return get(i)
+    F,B=flow2(i);a=cv2.remap(get(i),np.float32(gx-F[...,0]*u),np.float32(gy-F[...,1]*u),1,borderMode=1);b=cv2.remap(get(i+1),np.float32(gx-B[...,0]*(1-u)),np.float32(gy-B[...,1]*(1-u)),1,borderMode=1);return cv2.addWeighted(a,1-u,b,u,0)
+def shot1(f):
+    if f<CUT:
+        t=1+(f-660)*20/57.;i=int(t);u=t-i;src=tween(f2,i,u);q=(1-u)*QA[i-1]+u*QA[i];z=1.5*(1+.012*(f-660)/57)
+    else:
+        t=float(np.interp(f,[718,766,778,808,822,839],[78,87,89.4,98.6,102,105.6]));t=float(np.mean([np.interp(f+d,[700,718,766,778,808,822,839,860],[74.6,78,87,89.4,98.6,102,105.6,110]) for d in range(-6,7,2)])) if f>724 else t
+        t=max(78.,min(105.9,t));i=int(t);u=t-i;src=tween(f2,i,u);q=(1-u)*QB[i-78]+u*QB[i-77];z=1.5*(1+.03*sm(p(f,CUT-20,860)))
+    A=A3(z,540-360*z,960-640*z);img=cv2.warpPerspective(src,A,(W,H),flags=cv2.INTER_CUBIC,borderMode=1).astype(np.float32);q=cv2.perspectiveTransform(np.float32(q)[None],A)[0]
+    img=np.clip(img+(img-cv2.GaussianBlur(img,(0,0),1.6))*.35,0,255)
+    if f<CUT:
+        o=sm(p(f,682,692))
+        if o>0:
+            R=img[...,2];ss=lambda x,a,b:np.clip((x-a)/(b-a),0,1);h=ss(R,58,96)*ss(R-img[...,0],16,34);h=h*h*(3-2*h);b=cv2.erode(cv2.morphologyEx((h>.5).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((21,21))),np.ones((7,7)));h=cv2.GaussianBlur(np.maximum(h,b).astype(np.float32),(0,0),.8)
+            img=over(img,phone(img,chat(f),persp(GL,q),h,.4,(-6,-5,9)),o)
+        return scrim(img,f,'top')
+    h=cv2.warpPerspective(tween(h2m,i,u),A,(W,H),flags=1);h=np.clip((cv2.GaussianBlur(h,(0,0),1.2)-.32)/.6,0,1).astype(np.float32)
+    # the generated page is replaced whole; q is the lit display itself, so the chat fills it edge to edge
+    e=6.;c=q.mean(0);n=q+np.float32([(v-c)/np.linalg.norm(v-c)*e for v in q]);M=persp([[0,0],[928,0],[928,2078],[0,2078]],n)
+    m=warp(DM,M,1,key=DMk)[...,None]/255.;ui=warp(np.clip(chat(f),0,255).astype(np.uint8),M).astype(np.float32)
+    hs=cv2.resize(cv2.GaussianBlur(cv2.resize(h,(W//2,H//2)),(0,0),6),(W,H));hs=np.roll(np.roll(hs,-9,1),8,0)[...,None]
+    ui=ui*np.float32([.955,.985,1.])*(1-.5*hs)+np.float32([5,6,7])
+    # light from the old white page no longer falls on the thumb: ease its rim down
+    rim=np.clip(1-cv2.GaussianBlur(h,(0,0),7),0,.6)[...,None]*h[...,None]*m;img=img*(1-.55*rim)
+    return scrim(over(img,ui,m*(1-h[...,None])),f,'top')
 # ---------------------------------------------------------------- seven
 LEN=[('habi-whole-s',28,864),('hamog-s',27,880),('escolta-s',25,864),('amalfi-s',23,880),('hardin-s',22,864),('intramuros-s',20,864),('piedra-whole-s',19,864)]
 CV=[(cv2.cvtColor(np.asarray(Image.open(S+f'cov/{n}.webp').convert('RGB')),4),l,w) for n,l,w in LEN];CVk=[reg(c[0]) for c in CV]
