@@ -1,0 +1,16 @@
+{
+ "name": "unfold-campaign-kit",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "setup": "npm install && playwright install chromium",
+  "capture": "node capture.mjs",
+  "record": "node record.mjs",
+  "build": "node build.mjs",
+  "all": "node capture.mjs && node record.mjs && node build.mjs"
+ },
+ "dependencies": {
+  "playwright": "^1.63.0",
+  "sharp": "^0.35.5"
+ }
+}

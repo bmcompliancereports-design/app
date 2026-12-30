@@ -1,0 +1,9 @@
+@font-face{font-family:'IBM Plex Mono';src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Georgia;src:local('Georgia'),url(../fonts/gelasio-latin-400-normal.woff2)}
+@font-face{font-family:Georgia;font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic'),url(../fonts/gelasio-latin-400-italic.woff2)}
+:root{--obsidian:#080707;--charcoal:#141210;--paper:#F1EDE5;--vermilion:#DB2E29}*{margin:0;box-sizing:border-box}
+.canvas{position:relative;overflow:hidden;color:var(--paper)}.canvas>*{position:absolute}.grain{inset:0;background:url(../fonts/grain.png);opacity:.025}
+.clip{overflow:hidden}.clip img{position:absolute;max-width:none}.sh{box-shadow:0 34px 70px rgba(8,7,7,.38)}
+.headline{font:400 112px/1.08 Georgia,serif;letter-spacing:-.02em}.headline i{font-style:italic;color:var(--em,var(--vermilion))}
+.body{font:400 48px/1.35 Georgia,serif}.mono{font:400 24px/1.2 'IBM Plex Mono',monospace;letter-spacing:.04em}
+.slot{visibility:hidden;border:3px dashed var(--paper);display:grid;place-items:center;font:400 24px 'IBM Plex Mono',monospace}
