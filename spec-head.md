@@ -14,7 +14,7 @@ You are building the G. Studio Unfold campaign from this folder. UNFOLD-PRODUCTI
 4. node build.mjs         (2x masters, 1080 finals, contact sheets, preflight)
 5. Open proof/contact-*.png and proof/preflight.md. Report every FAIL and FLAG. Do not hide or reword them.
 Never invent a card, line of copy, colour or coordinate. Never submit a form on a live suite. Never publish.
-Build on a machine with Georgia installed. If preflight says Georgia is missing, the output is a proof, not a final.
+Type is Georgia, or the bundled Gelasio when Georgia is not installed. Both are approved. Use one computer for the whole set.
 ```
 
 ## Conflicts inside the decomposition, and the ruling used

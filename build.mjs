@@ -64,7 +64,7 @@ for (const a of ASSETS) {
     if (k === 'axis') ok = a.layers.filter(l => l.k === 'img').every(l => l.cy === v[0]); if (k === 'strips') ok = a.layers.filter(l => l.k === 'img').length === v[0]; if (k === 'bg') ok = a.bg === v[0];
     if (k === 'cornerRadius') ok = a.layers.some(l => l.r?.includes(v[0] + 'px')); if (k === 'square') ok = a.layers[0].box[2] === v[0] && a.layers[0].box[3] === v[0];
     out.push(`${ok ? 'PASS' : 'FAIL'} lock ${k} ${note}`); }
-  if (!real) out.push('WARN Georgia not installed here: proof uses Gelasio'); if (a.flag) out.push('FLAG ' + a.flag); if (a.partial) out.push('PARTIAL locked geometry only');
+  if (!real) out.push('INFO type set in bundled Gelasio (approved, Georgia not installed)'); if (a.flag) out.push('FLAG ' + a.flag); if (a.partial) out.push('PARTIAL locked geometry only');
   const fw = 1080, fh = a.h / 2; await sharp(buf).resize(fw, fh, { kernel: 'lanczos3' }).png().toFile(`final/${a.id}.png`);
   const sv = Buffer.from(`<svg width="360" height="${fh / 3}"><rect x="14" y="14" width="332" height="${fh / 3 - 28}" fill="none" stroke="#00e5ff" stroke-width="1"/></svg>`);
   tiles.push({ g: a.group, h: fh / 3, b: await sharp(await sharp(buf).resize(360, Math.round(fh / 3), { kernel: 'lanczos3' }).png().toBuffer()).composite([{ input: sv }]).png().toBuffer() });

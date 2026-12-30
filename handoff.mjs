@@ -10,7 +10,7 @@ One asset per generation: ${ASSETS.length} assets, plus one setup turn.
 
 **How to use this**
 
-1. Codex clones this branch and follows the **Starter prompt**. It sets up, reports, and stops. The computer needs Georgia, Node 20 or newer, and FFmpeg.
+1. Codex clones this branch and follows the **Starter prompt**. It sets up, reports, and stops. The computer needs Node 20 or newer and FFmpeg. Georgia is used if installed; if not, the bundled Gelasio is.
 2. Say \`NEXT\` for each asset. Say \`REDO <id>: <change>\` to fix one. Say \`SKIP <id>\` to pass.
 
 ## Starter prompt
@@ -46,14 +46,15 @@ FOR EACH ASSET
 HARD RULES
 - Never use image generation. Every picture comes from covers/, captures/ or the live product. No redrawing, relighting, retouching or recolouring.
 - Only four colours: #080707, #141210, #F1EDE5, #DB2E29. Colours inside photos and product screens stay as they are.
-- Georgia Regular and Georgia Italic for all campaign type. IBM Plex Mono for small labels only. If preflight says Georgia is missing, stop: the result is a proof.
+- Campaign type is Georgia. If this computer has no Georgia, the build uses the bundled Gelasio, which has the same letter widths. That is approved: continue, do not stop, and do not let any other font stand in. IBM Plex Mono for small labels only.
+- Build all 55 assets on one computer so the type never changes midway.
 - Do not commit or push to GitHub. Do not change copy, or add cards, badges, dividers, phone frames, gradients or effects.
 - Demo guest: Ninang Cora, 3 seats. Sample data only. The scripts reply only in Habi's preview mode, which sends nothing. Never submit a real reply. Never publish, post, deploy or message anyone.
 - Never hide or reword a FAIL or FLAG.
 
 THIS GENERATION IS SETUP ONLY
 Run: npm run setup, then node capture.mjs, then node build.mjs p01-intramuros as a test.
-Create PROGRESS.md with every ID in build order. Tell me: Georgia found or not, captures ok or failed, and anything missing. Do not start the build order yet. Then stop and wait for NEXT.
+Create PROGRESS.md with every ID in build order. Tell me: Georgia or Gelasio in use, captures ok or failed, and anything missing. Do not start the build order yet. Then stop and wait for NEXT.
 \`\`\`
 
 ## Settled, do not reopen
